@@ -1,14 +1,14 @@
 {
- "napravljeno": "2026-12-04T12:56:56+00:00",
+ "napravljeno": "2026-12-04T13:05:06+00:00",
  "rezim": "pun (SHA-256)",
- "redova": 540,
+ "redova": 543,
  "neispravan_json": 0,
- "ok": 395,
- "neuspelih_redova": 145,
- "neuspelih_kasnije_uspelo": 93,
- "neuspelih": 24,
+ "ok": 396,
+ "neuspelih_redova": 147,
+ "neuspelih_kasnije_uspelo": 94,
+ "neuspelih": 23,
  "stanje_ok_redova": {
-  "sha_ok": 378,
+  "sha_ok": 379,
   "fajl_nedostaje": 2,
   "velicina_razlicita": 15
  },
@@ -115,7 +115,7 @@
   }
  ],
  "isti_local_path_vise_redova": 14,
- "raw_fajlova": 471,
+ "raw_fajlova": 472,
  "raw_bez_manifesta": 96,
  "raw_bez_manifesta_po_gradu": {
   "common": 1,
@@ -134,20 +134,13 @@
  },
  "neuspeli_po_uzroku": {
   "mrezni timeout -> ponoviti sa duzim rokom": 10,
-  "HTTP 404 (adresa ne postoji) -> naci novu adresu ili precrtati izvor": 5,
   "HTTP 5xx (greska servera) -> ponoviti kasnije": 5,
+  "HTTP 404 (adresa ne postoji) -> naci novu adresu ili precrtati izvor": 4,
   "HTTP 4xx klijent (zahtev/zaglavlja) -> ispitati zahtev; probati drugu adresu ili zaglavlja": 2,
   "drugo -> pregledati rucno": 1,
   "HTTP 429 (ogranicenje stope) -> ponoviti sporo, sa pauzom": 1
  },
  "neuspeli": [
-  {
-   "city": "common",
-   "layer": "ippfbih_meta",
-   "url": "https://metapodaci.ippfbih.gov.ba/srv/api/records?any=Sarajevo",
-   "error": "HTTP 404: ",
-   "uzrok": "HTTP 404 (adresa ne postoji)"
-  },
   {
    "city": "beograd",
    "layer": "osm_economic_pois",

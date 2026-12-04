@@ -1,21 +1,21 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-04T12:56:56+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-04T13:05:06+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
 | Mera | Vrednost |
 |---|---:|
-| Redova u manifestu | 540 |
-| Uspešnih preuzimanja (`ok`) | 395 |
-| Neuspelih redova (ukupno) | 145 |
-| od toga isti URL kasnije uspeo | 93 |
-| Neuspelih otvorenih (URL nikad nije uspeo) | 24 |
+| Redova u manifestu | 543 |
+| Uspešnih preuzimanja (`ok`) | 396 |
+| Neuspelih redova (ukupno) | 147 |
+| od toga isti URL kasnije uspeo | 94 |
+| Neuspelih otvorenih (URL nikad nije uspeo) | 23 |
 | Uspešni red: fajl_nedostaje | 2 |
-| Uspešni red: sha_ok | 378 |
+| Uspešni red: sha_ok | 379 |
 | Uspešni red: velicina_razlicita | 15 |
 | Isti `local_path` iz više redova | 14 |
-| Fajlova u `raw/` | 471 |
+| Fajlova u `raw/` | 472 |
 | Fajlova u `raw/` bez reda u manifestu | 96 |
 
 ## Otvorena neuspela preuzimanja po uzroku
@@ -23,8 +23,8 @@ Generisano: 2026-12-04T12:56:56+00:00 · skripta `scripts/37_audit_manifest.py` 
 | Uzrok | Broj | Popravka |
 |---|---:|---|
 | mrezni timeout | 10 | ponoviti sa duzim rokom |
-| HTTP 404 (adresa ne postoji) | 5 | naci novu adresu ili precrtati izvor |
 | HTTP 5xx (greska servera) | 5 | ponoviti kasnije |
+| HTTP 404 (adresa ne postoji) | 4 | naci novu adresu ili precrtati izvor |
 | HTTP 4xx klijent (zahtev/zaglavlja) | 2 | ispitati zahtev; probati drugu adresu ili zaglavlja |
 | drugo | 1 | pregledati rucno |
 | HTTP 429 (ogranicenje stope) | 1 | ponoviti sporo, sa pauzom |
@@ -42,14 +42,6 @@ Generisano: 2026-12-04T12:56:56+00:00 · skripta `scripts/37_audit_manifest.py` 
 - `travnik` · `osm_economic_pois` · https://overpass.private.coffee/api/interpreter
 - `zagreb` · `osm_economic_pois` · https://overpass.private.coffee/api/interpreter
 
-### HTTP 404 (adresa ne postoji) (5)
-
-- `common` · `ippfbih_meta` · https://metapodaci.ippfbih.gov.ba/srv/api/records?any=Sarajevo
-- `sarajevo` · `wave2_l_hinterland` · https://fzs.ba/Podaci/KantBr4.pdf
-- `sarajevo` · `wave4_news_rss` · https://www.indikator.ba/index.php?format=feed&type=rss
-- `travnik` · `wave2_l_fiscal` · https://sbk-ksb.gov.ba/hr/dokumenti/budzet-proracun.html
-- `zagreb` · `wave4_news_rss` · https://lidermedia.hr/rss/
-
 ### HTTP 5xx (greska servera) (5)
 
 - `common` · `wave4_elections_bih` · https://www.izbori.ba/api_2018/race5_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1
@@ -57,6 +49,13 @@ Generisano: 2026-12-04T12:56:56+00:00 · skripta `scripts/37_audit_manifest.py` 
 - `sarajevo` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
 - `travnik` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
 - `zagreb` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
+
+### HTTP 404 (adresa ne postoji) (4)
+
+- `sarajevo` · `wave2_l_hinterland` · https://fzs.ba/Podaci/KantBr4.pdf
+- `sarajevo` · `wave4_news_rss` · https://www.indikator.ba/index.php?format=feed&type=rss
+- `travnik` · `wave2_l_fiscal` · https://sbk-ksb.gov.ba/hr/dokumenti/budzet-proracun.html
+- `zagreb` · `wave4_news_rss` · https://lidermedia.hr/rss/
 
 ### HTTP 4xx klijent (zahtev/zaglavlja) (2)
 
