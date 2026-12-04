@@ -7,9 +7,9 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | Mera | Vrednost |
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
-| Zapisa u registru | 47 |
-| od toga potvrdjeno na izvoru | 31 |
-| od toga nepotvrdjeno | 16 |
+| Zapisa u registru | 48 |
+| od toga potvrdjeno na izvoru | 33 |
+| od toga nepotvrdjeno | 15 |
 | Hostova bez ikakvog zapisa (nije proveren) | 0 |
 
 ## Potvrdjeno
@@ -104,6 +104,13 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Uslovi: stat.gov.rs/sr-Latn/copyright: podaci i fajlovi se mogu preuzimati, reprodukovati, distribuirati, deliti i koristiti komercijalno i nekomercijalno 'uz obavezno navodjenje RZS kao izvora'; izmene jasno naznaciti (ko i sta je menjao; predlozeni oblik 'Izvor: RZS; Preracunao/Modifikovao: ...; Napomena o izmeni: ...'); izuzeci gde je 'drugacije naznaceno' (fotografije sa Shutterstock/Pixabay). opendata.stat.gov.rs (Uslovi koriscenja): kopirati, distribuirati, prilagodjavati, menjati za bilo koju svrhu; svaki put oznaciti izvor, datum preuzimanja i izmene. Procitan je prvi deo stranice portala (100000 od ~187000 znakova).
 - Posledica: RZS tabele u bazi smeju u izvedenu bazu i objavu (i komercijalno) uz 'Izvor: RZS', datum preuzimanja i oznaku izmena. Podsajtovi popisa i GIS nisu citani - v. sledeci zapis.
 - Dokaz: https://www.stat.gov.rs/sr-Latn/copyright ; https://opendata.stat.gov.rs/odatasdgun/?id=sr-lat (2026-12-04)
+
+### RZS Srbije - podsajtovi (popis poljoprivrede, popis 2022, publikacije)
+- Host: `popispoljoprivrede.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs`
+- Licenca: **Uslovi RZS: preuzimanje, umnozavanje, distribucija i upotreba (i komercijalna) uz navodjenje RZS kao izvora, osim ako nije drugacije naznaceno; bez imenovane licence**
+- Uslovi: Podnozje popispoljoprivrede.stat.gov.rs i popis2022.stat.gov.rs: 'Uslovi koriscenja' vodi na www.stat.gov.rs/sr-cyrl/copyright/ (isti uslovi vaze). Uslovi RZS: datoteke i statisticki podaci smeju se preuzimati, umnozavati, distribuirati i koristiti komercijalno i nekomercijalno uz navodjenje RZS kao izvora; izmenjene/preracunate podatke treba jasno oznaciti kao izmenjene, uz izvor, naziv ko je menjao i opis izmene; fotografije su sa Shutterstock/Pixabay pod njihovim pravilima. Publikacije: lokalni PDF 'Opstine i regioni u Republici Srbiji 2025' (raw/common/rzs_opstine_i_regioni_2025.pdf) kaze 'Prilikom koriscenja podataka objavljenih u ovoj publikaciji obavezno je navesti izvor.' publikacije.stat.gov.rs vraca HTTP 403 iz ovog okruzenja, pa je njegova naslovna stranica nepregledana; zakljucak o njemu se oslanja na tekst publikacije i opste uslove RZS.
+- Posledica: RZS podaci (popis 2022, popis poljoprivrede, publikacije) smeju u izvedenu bazu i objavu uz 'Izvor: RZS'; preracunate vrednosti oznaciti kao izmenjene (ko i sta). Fotografije sa sajta ne koristiti.
+- Dokaz: https://www.stat.gov.rs/sr-Latn/copyright ; https://popispoljoprivrede.stat.gov.rs/ ; https://popis2022.stat.gov.rs/sr-Latn/ (2026-12-04)
 
 ### DZS Hrvatska (podaci.dzs.hr)
 - Host: `podaci.dzs.hr`
@@ -231,6 +238,13 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Posledica: Nastava je nekomercijalna - dopusteno uz navodjenje RIK-a kao izvora. ND: izvedene tabele/karte oznaciti kao nasu analizu, ne kao RIK-ov proizvod; bez komercijalne upotrebe; sloj 'biracki odbori 2026' (imena osoba) ne uzimati.
 - Dokaz: https://rezultatiizbora.rs/o-sajtu.html ; https://www.rik.parlament.gov.rs/ (2026-12-04)
 
+### Lokalne kopije gradskih odluka o zonama (Beograd, Novi Pazar) iz raw/
+- Host: `raw`
+- Licenca: **Gradski propisi nisu autorsko delo (ZASP cl. 6 st. 2 t. 1 i 2); izvor je sluzbeni list grada, kopija je preuzeta preko Paragraf demo izdanja**
+- Uslovi: Poreklo iz manifest.jsonl (SHA256 lokalnih fajlova se poklapa): raw/beograd/beograd_odluka_zone_granice.htm = Odluka o odredjivanju zona i najopremljenijih zona (Sl. list grada Beograda 55/2013, 87/2014, 69/2015, 78/2017, 96/2022), url http://demo.paragraf.rs/demo/combined/Old/t/t2022_11/BG_096_2022_005.htm; raw/beograd/beograd_poreske_zone_cene_2026.htm = Odluka o prosecnim cenama m2 za 2026 (Sl. list grada Beograda 82/2025 i 100/2025 - ispr.), BG_082_2025_002.htm; raw/novi_pazar/novi_pazar_odluka_zone_granice.htm = Odluka o odredjivanju zona i najopremljenije zone (Sl. list grada Novog Pazara 9/2015, 11/2016, 9/2021), NP_009_2021_002.htm; raw/novi_pazar/novi_pazar_poreske_zone_cene_2026.htm = Resenje o utvrdjivanju prosecnih cena m2 za 2026 (Sl. list grada Novog Pazara 14/2025 i 4/2026 - ispr.), NP_014_2025_002.htm. Zakon o autorskom i srodnim pravima cl. 6: 'Ne smatraju se autorskim delom: zakoni, podzakonski akti i drugi propisi; sluzbeni materijali drzavnih organa...' (tekst procitan na paragraf.rs/propisi/zakon_o_autorskom_i_srodnim_pravima.html). Ostaje nepregledano: uslovi Paragraf demo izdanja (sajt nedostupan), pa i prikaz/redakcija Paragrafa; autenticni tekst je u sluzbenom listu.
+- Posledica: Tekst odluka sme se citirati i navoditi uz oznaku sluzbenog lista (brojevi iznad); raw/ HTML kopije Paragrafa i dalje ne redistribuirati (van repa). Izvedeni GeoJSON poreskih zona sme se objaviti uz navedeni sluzbeni list kao izvor. Ispravke provereno: NP 4/2026 menja cenu poslovnih zgrada u II i III zoni na 178.230 i 142.583 RSD/m2 - te vrednosti su vec u raw tekstu i u izvedenom sloju (poslovne_eur_m2 1523.33 i 1218.66 pri kursu 117 RSD/EUR). BG 100/2025 brise iznose u koloni 'Drugo zemljište'; izvedeni sloj tu kolonu ne koristi.
+- Dokaz: manifest.jsonl (url + sha256 po fajlu) ; https://www.paragraf.rs/propisi/zakon_o_autorskom_i_srodnim_pravima.html (2026-12-04)
+
 ## Nepotvrdjeno (zapis postoji, uslov nije procitan)
 
 ### e-Javne nabavke BiH (OData)
@@ -238,10 +252,10 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Stanje: Procitano: korenski OData indeks i Swagger (open.ejn.gov.ba/docs) bez licence; www.ejn.gov.ba podnozje samo '2014 (c) Agencija za javne nabavke BiH'; stranica javnenabavke.gov.ba/news/378 kaze samo 'Otvoreni podaci (Open Data) predstavljaju podatke koji su dostupni siroj javnosti za koristenje i daljnju obradu' (nije licenca). next.ejn.gov.ba ima stranicu /terms-and-conditions, ali je klijentski renderovana (SPA) i tekst se ne moze procitati HTTP-om bez preglednika. Pravilnik o centralnom portalu otvorenih podataka institucija BiH (Sl. glasnik BiH 57/26, po sekundarnom izvoru) vazi za taj portal, ne za ejn.
 - Posledica: Do citanja /terms-and-conditions u pregledniku ili odgovora Agencije: ne objavljivati sirove zapise ugovora, samo agregate (gradski zbirovi) uz 'Izvor: Agencija za javne nabavke BiH, e-Nabavke OData, datum preuzimanja'. Ugovori u bazi sadrze nazive pravnih lica - ne objavljivati pojedinacno.
 
-### RZS Srbije - podsajtovi (popis poljoprivrede, GIS, popis 2022, publikacije)
-- Host: `popispoljoprivrede.stat.gov.rs; gis.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs`
-- Stanje: Nije citana nijedna stranica ovih podsajtova; stranica autorskog prava ne pominje GIS ni popis (samo ih navodi u meniju).
-- Posledica: Do citanja podsajtova: interna/nastavna upotreba uz 'Izvor: RZS'; GIS granice (gis.stat.gov.rs) ne objavljivati kao sirove fajlove.
+### RZS Srbije - GIS (ArcGIS REST katalog slojeva)
+- Host: `gis.stat.gov.rs`
+- Stanje: Koren https://gis.stat.gov.rs/ vraca podrazumevanu IIS stranicu (703 bajta) bez podnozja, uslova i autorskih obavestenja; usluga je samo REST katalog (/server/rest/services). Opsti uslovi RZS (stat.gov.rs/copyright) ne pominju GIS izricito i vaze 'osim ako nije drugacije naznaceno'. Metapodaci pojedinih slojeva (copyrightText, licenseInfo) nisu citani.
+- Posledica: Do citanja metapodataka sloja ili odgovora RZS: nastavna upotreba uz 'Izvor: RZS'; granice sa gis.stat.gov.rs ne objavljivati kao sirove fajlove, izvedene slojeve oznaciti kao izmenjene. Sledeci korak: citati copyrightText/description po sloju u REST JSON-u.
 
 ### Federalni zavod za statistiku FBiH - publikacije (Kantoni u brojkama, Popis 2013)
 - Host: `fzs.ba; www.fzs.ba`
@@ -286,7 +300,7 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 ### Paragraf - demo izdanje propisa (BG/NP sluzbeni listovi)
 - Host: `demo.paragraf.rs`
 - Stanje: Stranica nije dostupna iz ovog okruzenja (ECONNREFUSED 46.4.52.202:443), uslovi nisu procitani. Pet sacuvanih fajlova su 'demo' izdanja komercijalnog izdavaca pravnih propisa.
-- Posledica: Ne objavljivati i ne redistribuirati tekst iz Paragrafa; za citiranje propisa koristiti sluzbeno glasilo (Sl. list grada Beograda / Novog Pazara).
+- Posledica: Ne objavljivati i ne redistribuirati HTML/prikaz iz Paragrafa (uslovi izdavaca nepoznati, sajt nedostupan). Sami propisi nisu autorsko delo (ZASP cl. 6), pa za citiranje navoditi sluzbeni list (Sl. list grada Beograda / Novog Pazara); vidi zapis 'raw' za brojeve.
 
 ### Geoportal gradske trznice (ArcGIS Online Grada Zagreba)
 - Host: `opendata.arcgis.com`
@@ -307,11 +321,6 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Host: `travnik-grad.info`
 - Stanje: Podnozje: 'Copyright 2026 Travnik-grad.info. All rights reserved.'; stranica uslova nije nadjena.
 - Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; za duzi prenos pitati izdavaca.
-
-### Lokalne kopije gradskih odluka o zonama (Beograd, Novi Pazar) iz raw/
-- Host: `raw`
-- Stanje: Dva lokalna .htm fajla ('file://raw/...') sa gradskim odlukama o zonama; sluzbeni listovi nisu ponovo otvoreni u ovom koraku, pa tacan izvor preuzimanja i uslovi nisu potvrdjeni (moguce preko Paragraf demo izdanja - vidi zapis demo.paragraf.rs).
-- Posledica: Izvedeni GeoJSON poreskih zona (curated/boundaries) ne predstavljati kao 'sluzbeni' sloj dok se ne navede sluzbeni list; raw/ je van repa.
 
 ## Hostovi bez zapisa - sledeci za proveru (po broju fajlova)
 

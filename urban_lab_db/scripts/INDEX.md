@@ -126,6 +126,7 @@ Vrsta je izvedena iz imena fajla. Slovo iza broja (b, c, d…) znači popravku i
 | `41_prava_izvora.py` | registar prava izvora -> docs/07_PRAVA_IZVORA.md (samo cita) |
 | `42_zagreb_licence_po_skupu.py` | licenca po skupu data.zagreb.hr (CKAN API) |
 | `43_prava_izvora_dopuna_f3m.py` | F3m: dopis zapisa u registar (mediji, RIK, ArcGIS Zagreb, raw/), idempotentno |
+| `44_prava_izvora_dopuna_f3n.py` | F3n: podela zapisa RZS podsajtova, poreklo raw/ iz manifesta (ZASP cl. 6), Paragraf; idempotentno |
 
 ## Zajedničko
 
