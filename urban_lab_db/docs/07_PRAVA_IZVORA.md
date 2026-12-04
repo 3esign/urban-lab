@@ -292,12 +292,12 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 
 ### Ministarstvo finansija Kantona Sarajevo - budzet 2026 (stranice i PDF)
 - Host: `mf.ks.gov.ba`
-- Stanje: Podnozje na /pravila-o-privatnosti: '© Ministarstvo finansija Kantona Sarajevo 2023', izrada Zavod za informatiku i statistiku KS. Stranica o privatnosti (kolacici) ne sadrzi uslove ponovne upotrebe, licencu ni zahtev za navodjenje izvora. Dokument budzeta (PDF) nije posebno citan u pogledu autorskih napomena.
+- Stanje: Podnozje na /pravila-o-privatnosti: '© Ministarstvo finansija Kantona Sarajevo 2023', izrada Zavod za informatiku i statistiku KS. Stranica o privatnosti (kolacici) ne sadrzi uslove ponovne upotrebe, licencu ni zahtev za navodjenje izvora. Dokument budzeta (PDF) nije posebno citan u pogledu autorskih napomena. [F3n8 PDF] Budzet KS 2026 (raw/sarajevo/budzet_ks_2026.pdf, 302 str., 1,24 M znakova teksta, pdftotext) procitan: nema napomene o autorskom pravu, zabrani umnozavanja ni uslovu navodjenja izvora; pogoci 'autorska prava/licence' su iskljucivo budzetske stavke prihoda/rashoda. Odsustvo napomene nije licenca - status ostaje nepotvrdjeno.
 - Posledica: Licenca za ponovnu objavu nije potvrdjena. Budzetski brojevi kao cinjenice: analiza i nastava uz 'Izvor: Ministarstvo finansija KS, Budzet 2026'; ne ponovo objavljivati PDF-ove ni cele tabele bez pisanog odobrenja.
 
 ### Zavod za planiranje razvoja Kantona Sarajevo - Izvjestaj o razvoju KS za 2025 (PDF)
 - Host: `zpr.ks.gov.ba`
-- Stanje: Podnozje naslovne stranice: '© Zavod za planiranje razvoja Kantona Sarajevo 2025'. Nema linka na stranicu uslova ni licencu; link 'Propisi' vodi na zakonodavstvo, ne na uslove sajta. Pojedinacne PDF stranice uslova nisu citane.
+- Stanje: Podnozje naslovne stranice: '© Zavod za planiranje razvoja Kantona Sarajevo 2025'. Nema linka na stranicu uslova ni licencu; link 'Propisi' vodi na zakonodavstvo, ne na uslove sajta. Pojedinacne PDF stranice uslova nisu citane. [F3n8 PDF] Izvjestaj o razvoju KS za 2025 (raw/sarajevo/zpr_ks_izvjestaj_razvoj_2025.pdf, 178 str.) procitan: nema autorsko-pravne napomene ni uslova ponovne upotrebe. Tabele nose 'Izvor: ...' (npr. 'Zavod za planiranje razvoja KS na osnovu Mjesecnog statistickog biltena FZZS', 'Izvjestaja o razvoju FBiH') - za te brojeve vazi uslov izvornog izdavaoca. Odsustvo napomene nije licenca - status ostaje nepotvrdjeno.
 - Posledica: Licenca za ponovnu objavu nije potvrdjena. Analiza i nastava uz 'Izvor: ZPR KS, Izvjestaj o razvoju KS za 2025'; ne preobjavljivati PDF; upit ZPR-u pre javne objave.
 
 ### Federalna uprava za geodetske i imovinsko-pravne poslove (FGU) - Registar cijena nekretnina, Izvjestaj 2024
@@ -307,7 +307,7 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 
 ### Opcina Travnik - budzet 2026, rebalans, izvrsenje 2025, podaci o dugu (PDF/XLS/XLSX)
 - Host: `opcinatravnik.com.ba`
-- Stanje: Podnozje naslovne stranice: '(c) 2026 Opcina Travnik'. Nema uslova koristenja ni licence. Stranica Pristup informacijama (vodic) spominje samo temu naknada za trazene informacije, bez iznosa i bez uslova ponovne upotrebe. Stranica /ba/dokumenti/budzet-2 i pojedinacni dokumenti nisu citani radi obavestenja o pravima. Politika kolacica i zastita licnih podataka nisu uslovi ponovne upotrebe.
+- Stanje: Podnozje naslovne stranice: '(c) 2026 Opcina Travnik'. Nema uslova koristenja ni licence. Stranica Pristup informacijama (vodic) spominje samo temu naknada za trazene informacije, bez iznosa i bez uslova ponovne upotrebe. Stranica /ba/dokumenti/budzet-2 i pojedinacni dokumenti nisu citani radi obavestenja o pravima. Politika kolacica i zastita licnih podataka nisu uslovi ponovne upotrebe. [F3n8 PDF] Budzet 2026 i rebalans 2026 (raw/travnik/travnik_budzet_2026.pdf, travnik_rebalans_2026.pdf, po 56 str.) procitani pdftotext-om: nema autorsko-pravne napomene ni uslova ponovne upotrebe. Odsustvo napomene nije licenca - status ostaje nepotvrdjeno. travnik_dug_2026.xlsx i travnik_izvrsenje_2025.xls nisu citani u pogledu napomena.
 - Posledica: Licenca za ponovnu objavu nije potvrdjena. Budzetski dokumenti su javni akt; analiza i nastava uz 'Izvor: Opcina Travnik, naziv dokumenta'; ne preobjavljivati fajlove; upit Opcini pre javne objave.
 
 ### Grad Novi Pazar - budzet 2026 (PDF)
