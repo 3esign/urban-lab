@@ -1,21 +1,21 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-04T12:46:32+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-04T12:53:16+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
 | Mera | Vrednost |
 |---|---:|
-| Redova u manifestu | 532 |
-| Uspešnih preuzimanja (`ok`) | 393 |
-| Neuspelih redova (ukupno) | 139 |
-| od toga isti URL kasnije uspeo | 87 |
-| Neuspelih otvorenih (URL nikad nije uspeo) | 26 |
+| Redova u manifestu | 537 |
+| Uspešnih preuzimanja (`ok`) | 395 |
+| Neuspelih redova (ukupno) | 142 |
+| od toga isti URL kasnije uspeo | 93 |
+| Neuspelih otvorenih (URL nikad nije uspeo) | 24 |
 | Uspešni red: fajl_nedostaje | 2 |
-| Uspešni red: sha_ok | 376 |
+| Uspešni red: sha_ok | 378 |
 | Uspešni red: velicina_razlicita | 15 |
 | Isti `local_path` iz više redova | 14 |
-| Fajlova u `raw/` | 469 |
+| Fajlova u `raw/` | 471 |
 | Fajlova u `raw/` bez reda u manifestu | 96 |
 
 ## Otvorena neuspela preuzimanja po uzroku
@@ -25,9 +25,9 @@ Generisano: 2026-12-04T12:46:32+00:00 · skripta `scripts/37_audit_manifest.py` 
 | mrezni timeout | 10 | ponoviti sa duzim rokom |
 | HTTP 404 (adresa ne postoji) | 5 | naci novu adresu ili precrtati izvor |
 | HTTP 5xx (greska servera) | 5 | ponoviti kasnije |
-| HTTP 429 (ogranicenje stope) | 3 | ponoviti sporo, sa pauzom |
 | HTTP 4xx klijent (zahtev/zaglavlja) | 2 | ispitati zahtev; probati drugu adresu ili zaglavlja |
 | drugo | 1 | pregledati rucno |
+| HTTP 429 (ogranicenje stope) | 1 | ponoviti sporo, sa pauzom |
 
 ### mrezni timeout (10)
 
@@ -58,12 +58,6 @@ Generisano: 2026-12-04T12:46:32+00:00 · skripta `scripts/37_audit_manifest.py` 
 - `travnik` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
 - `zagreb` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
 
-### HTTP 429 (ogranicenje stope) (3)
-
-- `sarajevo` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+pollution+OR+infrastructure+OR+investment%29&mode=artlist&maxrecords=40&timespan=3m&format=json
-- `travnik` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json
-- `travnik` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json
-
 ### HTTP 4xx klijent (zahtev/zaglavlja) (2)
 
 - `beograd` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
@@ -72,6 +66,10 @@ Generisano: 2026-12-04T12:46:32+00:00 · skripta `scripts/37_audit_manifest.py` 
 ### drugo (1)
 
 - `common` · `rzs_agri2023_tables` · https://popispoljoprivrede.stat.gov.rs/media/31161/табела-43-живина-по-врстама-на-дан-30-септембра-2023.xlsx
+
+### HTTP 429 (ogranicenje stope) (1)
+
+- `travnik` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json
 
 ## Fajlovi u raw/ bez reda u manifestu
 

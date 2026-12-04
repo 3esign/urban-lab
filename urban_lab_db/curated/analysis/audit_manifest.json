@@ -1,14 +1,14 @@
 {
- "napravljeno": "2026-12-04T12:46:32+00:00",
+ "napravljeno": "2026-12-04T12:53:16+00:00",
  "rezim": "pun (SHA-256)",
- "redova": 532,
+ "redova": 537,
  "neispravan_json": 0,
- "ok": 393,
- "neuspelih_redova": 139,
- "neuspelih_kasnije_uspelo": 87,
- "neuspelih": 26,
+ "ok": 395,
+ "neuspelih_redova": 142,
+ "neuspelih_kasnije_uspelo": 93,
+ "neuspelih": 24,
  "stanje_ok_redova": {
-  "sha_ok": 376,
+  "sha_ok": 378,
   "fajl_nedostaje": 2,
   "velicina_razlicita": 15
  },
@@ -115,7 +115,7 @@
   }
  ],
  "isti_local_path_vise_redova": 14,
- "raw_fajlova": 469,
+ "raw_fajlova": 471,
  "raw_bez_manifesta": 96,
  "raw_bez_manifesta_po_gradu": {
   "common": 1,
@@ -136,9 +136,9 @@
   "mrezni timeout -> ponoviti sa duzim rokom": 10,
   "HTTP 404 (adresa ne postoji) -> naci novu adresu ili precrtati izvor": 5,
   "HTTP 5xx (greska servera) -> ponoviti kasnije": 5,
-  "HTTP 429 (ogranicenje stope) -> ponoviti sporo, sa pauzom": 3,
   "HTTP 4xx klijent (zahtev/zaglavlja) -> ispitati zahtev; probati drugu adresu ili zaglavlja": 2,
-  "drugo -> pregledati rucno": 1
+  "drugo -> pregledati rucno": 1,
+  "HTTP 429 (ogranicenje stope) -> ponoviti sporo, sa pauzom": 1
  },
  "neuspeli": [
   {
@@ -254,13 +254,6 @@
    "uzrok": "HTTP 404 (adresa ne postoji)"
   },
   {
-   "city": "sarajevo",
-   "layer": "wave4_news_gdelt",
-   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+pollution+OR+infrastructure+OR+investment%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
-   "error": "HTTP 429: Too Many Requests",
-   "uzrok": "HTTP 429 (ogranicenje stope)"
-  },
-  {
    "city": "beograd",
    "layer": "wave4_xs_3d_osm",
    "url": "https://overpass-api.de/api/interpreter",
@@ -271,13 +264,6 @@
    "city": "travnik",
    "layer": "wave4_news_gdelt",
    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
-   "error": "HTTP 429: Too Many Requests",
-   "uzrok": "HTTP 429 (ogranicenje stope)"
-  },
-  {
-   "city": "travnik",
-   "layer": "wave4_news_gdelt",
-   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
    "error": "HTTP 429: Too Many Requests",
    "uzrok": "HTTP 429 (ogranicenje stope)"
   },
