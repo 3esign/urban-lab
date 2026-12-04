@@ -130,6 +130,26 @@
    "provereno": "2026-12-04",
    "status": "nepotvrdjeno",
    "posledica": "Do potvrde: ne objavljivati sirove zapise, samo agregate uz napomenu izvora; potraziti uslove na ejn.gov.ba."
+  },
+  {
+   "host": "opendata.stat.gov.rs; www.stat.gov.rs",
+   "izvor": "RZS Srbije - opsta pravila sajta i portal otvorenih podataka",
+   "licenca": "Slobodna ponovna upotreba uz izvor (bez oznake standardne licence); RZS zadrzava autorska prava",
+   "uslovi": "stat.gov.rs/sr-Latn/copyright: podaci i fajlovi se mogu preuzimati, reprodukovati, distribuirati, deliti i koristiti komercijalno i nekomercijalno 'uz obavezno navodjenje RZS kao izvora'; izmene jasno naznaciti (ko i sta je menjao; predlozeni oblik 'Izvor: RZS; Preracunao/Modifikovao: ...; Napomena o izmeni: ...'); izuzeci gde je 'drugacije naznaceno' (fotografije sa Shutterstock/Pixabay). opendata.stat.gov.rs (Uslovi koriscenja): kopirati, distribuirati, prilagodjavati, menjati za bilo koju svrhu; svaki put oznaciti izvor, datum preuzimanja i izmene. Procitan je prvi deo stranice portala (100000 od ~187000 znakova).",
+   "dokaz_url": "https://www.stat.gov.rs/sr-Latn/copyright ; https://opendata.stat.gov.rs/odatasdgun/?id=sr-lat",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "RZS tabele u bazi smeju u izvedenu bazu i objavu (i komercijalno) uz 'Izvor: RZS', datum preuzimanja i oznaku izmena. Podsajtovi popisa i GIS nisu citani - v. sledeci zapis."
+  },
+  {
+   "host": "popispoljoprivrede.stat.gov.rs; gis.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs",
+   "izvor": "RZS Srbije - podsajtovi (popis poljoprivrede, GIS, popis 2022, publikacije)",
+   "licenca": "nepotvrdjeno za podsajtove; opsta pravila www.stat.gov.rs verovatno vaze, ali stranica kaze 'osim ako nije drugacije naznaceno'",
+   "uslovi": "Nije citana nijedna stranica ovih podsajtova; stranica autorskog prava ne pominje GIS ni popis (samo ih navodi u meniju).",
+   "dokaz_url": "https://www.stat.gov.rs/sr-Latn/copyright",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "Do citanja podsajtova: interna/nastavna upotreba uz 'Izvor: RZS'; GIS granice (gis.stat.gov.rs) ne objavljivati kao sirove fajlove."
   }
  ]
 }

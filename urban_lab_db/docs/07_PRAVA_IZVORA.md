@@ -7,10 +7,10 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | Mera | Vrednost |
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
-| Zapisa u registru | 13 |
-| od toga potvrdjeno na izvoru | 11 |
-| od toga nepotvrdjeno | 2 |
-| Hostova bez ikakvog zapisa (nije proveren) | 37 |
+| Zapisa u registru | 15 |
+| od toga potvrdjeno na izvoru | 12 |
+| od toga nepotvrdjeno | 3 |
+| Hostova bez ikakvog zapisa (nije proveren) | 32 |
 
 ## Potvrdjeno
 
@@ -91,6 +91,13 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Posledica: OD se po sadrzaju priblizava CC BY. Za sve skupove sa license_id open-license navesti izvor, datum izmene, poveznicu na dozvolu; naznaciti izmene.
 - Dokaz: https://sudovi.hr/sites/default/files/dokumenti/2023-02/Pravilnik%20o%20vrstama%20i%20sadr%C5%BEaju%20dozvola%20kojima%20se%20ure%C4%91uju%20uvjeti%20ponovne%20uporabe%20informacija.pdf; CKAN license_list data.gov.hr -> open-license = https://data.gov.hr/id/licence/otvorena-dozvola-rh (2026-12-04)
 
+### RZS Srbije - opsta pravila sajta i portal otvorenih podataka
+- Host: `opendata.stat.gov.rs; www.stat.gov.rs`
+- Licenca: **Slobodna ponovna upotreba uz izvor (bez oznake standardne licence); RZS zadrzava autorska prava**
+- Uslovi: stat.gov.rs/sr-Latn/copyright: podaci i fajlovi se mogu preuzimati, reprodukovati, distribuirati, deliti i koristiti komercijalno i nekomercijalno 'uz obavezno navodjenje RZS kao izvora'; izmene jasno naznaciti (ko i sta je menjao; predlozeni oblik 'Izvor: RZS; Preracunao/Modifikovao: ...; Napomena o izmeni: ...'); izuzeci gde je 'drugacije naznaceno' (fotografije sa Shutterstock/Pixabay). opendata.stat.gov.rs (Uslovi koriscenja): kopirati, distribuirati, prilagodjavati, menjati za bilo koju svrhu; svaki put oznaciti izvor, datum preuzimanja i izmene. Procitan je prvi deo stranice portala (100000 od ~187000 znakova).
+- Posledica: RZS tabele u bazi smeju u izvedenu bazu i objavu (i komercijalno) uz 'Izvor: RZS', datum preuzimanja i oznaku izmena. Podsajtovi popisa i GIS nisu citani - v. sledeci zapis.
+- Dokaz: https://www.stat.gov.rs/sr-Latn/copyright ; https://opendata.stat.gov.rs/odatasdgun/?id=sr-lat (2026-12-04)
+
 ## Nepotvrdjeno (zapis postoji, uslov nije procitan)
 
 ### World Bank indikatori
@@ -103,22 +110,22 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Stanje: Korenski OData indeks ne sadrzi licencu niti uslove; link na uslove nije nadjen.
 - Posledica: Do potvrde: ne objavljivati sirove zapise, samo agregate uz napomenu izvora; potraziti uslove na ejn.gov.ba.
 
+### RZS Srbije - podsajtovi (popis poljoprivrede, GIS, popis 2022, publikacije)
+- Host: `popispoljoprivrede.stat.gov.rs; gis.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs`
+- Stanje: Nije citana nijedna stranica ovih podsajtova; stranica autorskog prava ne pominje GIS ni popis (samo ih navodi u meniju).
+- Posledica: Do citanja podsajtova: interna/nastavna upotreba uz 'Izvor: RZS'; GIS granice (gis.stat.gov.rs) ne objavljivati kao sirove fajlove.
+
 ## Hostovi bez zapisa - sledeci za proveru (po broju fajlova)
 
 | Host | Fajlova | KB |
 |---|---:|---:|
-| popispoljoprivrede.stat.gov.rs | 21 | 1495 |
 | openapi.apr.gov.rs | 14 | 159882 |
-| gis.stat.gov.rs | 13 | 23456 |
-| popis2022.stat.gov.rs | 7 | 1314 |
 | api.gdeltproject.org | 6 | 86 |
 | fzs.ba | 6 | 12621 |
 | demo.paragraf.rs | 5 | 394 |
 | opcinatravnik.com.ba | 5 | 2158 |
 | mf.ks.gov.ba | 4 | 4171 |
-| opendata.stat.gov.rs | 4 | 121375 |
 | podaci.dzs.hr | 3 | 15095 |
-| publikacije.stat.gov.rs | 3 | 8142 |
 | www.izbori.ba | 3 | 30 |
 | raw | 2 | 10674 |
 | www.apprrr.hr | 2 | 19323 |
