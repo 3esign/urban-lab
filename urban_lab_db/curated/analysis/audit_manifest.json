@@ -1,10 +1,10 @@
 {
- "napravljeno": "2026-12-04T12:53:16+00:00",
+ "napravljeno": "2026-12-04T12:56:56+00:00",
  "rezim": "pun (SHA-256)",
- "redova": 537,
+ "redova": 540,
  "neispravan_json": 0,
  "ok": 395,
- "neuspelih_redova": 142,
+ "neuspelih_redova": 145,
  "neuspelih_kasnije_uspelo": 93,
  "neuspelih": 24,
  "stanje_ok_redova": {
