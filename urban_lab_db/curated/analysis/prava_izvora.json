@@ -125,7 +125,7 @@
    "host": "open.ejn.gov.ba",
    "izvor": "e-Javne nabavke BiH (OData)",
    "licenca": "nepotvrdjeno",
-   "uslovi": "Procitano: korenski OData indeks i Swagger (open.ejn.gov.ba/docs) bez licence; www.ejn.gov.ba podnozje samo '2014 (c) Agencija za javne nabavke BiH'; stranica javnenabavke.gov.ba/news/378 kaze samo 'Otvoreni podaci (Open Data) predstavljaju podatke koji su dostupni siroj javnosti za koristenje i daljnju obradu' (nije licenca). next.ejn.gov.ba ima stranicu /terms-and-conditions, ali je klijentski renderovana (SPA) i tekst se ne moze procitati HTTP-om bez preglednika. Pravilnik o centralnom portalu otvorenih podataka institucija BiH (Sl. glasnik BiH 57/26, po sekundarnom izvoru) vazi za taj portal, ne za ejn.",
+   "uslovi": "Procitano: korenski OData indeks i Swagger (open.ejn.gov.ba/docs) bez licence; www.ejn.gov.ba podnozje samo '2014 (c) Agencija za javne nabavke BiH'; stranica javnenabavke.gov.ba/news/378 kaze samo 'Otvoreni podaci (Open Data) predstavljaju podatke koji su dostupni siroj javnosti za koristenje i daljnju obradu' (nije licenca). next.ejn.gov.ba ima stranicu /terms-and-conditions, ali je klijentski renderovana (SPA) i tekst se ne moze procitati HTTP-om bez preglednika. Pravilnik o centralnom portalu otvorenih podataka institucija BiH (Sl. glasnik BiH 57/26, po sekundarnom izvoru) vazi za taj portal, ne za ejn. [F3n2 CMS] /terms-and-conditions na next.ejn.gov.ba je Angular SPA (main-UN6EKBQT.js, 122 KB); statican HTML vraca samo ljusku (isti za svaku putanju, i za api.next.ejn.gov.ba/), link 'Terms and conditions' postoji u podnozju ali tekst se ucitava iz CMS-a preko API-ja bez javno dokumentovane putanje; pokusaj statickog citanja ne daje tekst. Potrebno: pregledac (JS) ili pisani odgovor Agencije za javne nabavke BiH.",
    "dokaz_url": "https://www.javnenabavke.gov.ba/bs-latn-ba/news/378/novi-javni-dio-portala-e-nabavke-i-otvoreni-podaci-u-javnim-nabavkama ; https://next.ejn.gov.ba/bs-latn-ba/open-data ; https://next.ejn.gov.ba/terms-and-conditions",
    "provereno": "2026-12-04",
    "status": "nepotvrdjeno",
@@ -155,11 +155,11 @@
    "host": "gis.stat.gov.rs",
    "izvor": "RZS Srbije - GIS (ArcGIS REST katalog slojeva)",
    "licenca": "nepotvrdjeno",
-   "uslovi": "Koren https://gis.stat.gov.rs/ vraca podrazumevanu IIS stranicu (703 bajta) bez podnozja, uslova i autorskih obavestenja; usluga je samo REST katalog (/server/rest/services). Opsti uslovi RZS (stat.gov.rs/copyright) ne pominju GIS izricito i vaze 'osim ako nije drugacije naznaceno'. Metapodaci pojedinih slojeva (copyrightText, licenseInfo) nisu citani.",
+   "uslovi": "Koren https://gis.stat.gov.rs/ vraca podrazumevanu IIS stranicu (703 bajta) bez podnozja, uslova i autorskih obavestenja; usluga je samo REST katalog (/server/rest/services). Opsti uslovi RZS (stat.gov.rs/copyright) ne pominju GIS izricito i vaze 'osim ako nije drugacije naznaceno'. Metapodaci pojedinih slojeva (copyrightText, licenseInfo) nisu citani. [F3n2 REST pregled] Procitano 2026-12-04: REST katalog /server/rest/services ima 21 uslugu (5 MapServer MIL*, GeoRS/kosovo_i_metohija i GeoRS/republika_2022 Feature+MapServer, 11 Hosted FeatureServer slojeva popisa 2022 i popisa poljoprivrede 2023, 1 GPServer). Polje copyrightText je prazno ('') u svih 21; description/serviceDescription su prazni; licenseInfo/accessInformation ne postoje u odgovorima; documentInfo.Author prazan. Dakle servis ne nosi nikakvu naznaku prava, ni ogranicenje ni licencu. To nije licenca - pa status ostaje nepotvrdjeno. Bazi koristene usluge: Hosted/Indikatori_Popis_stanovistva_grid_4, Indikatori_popis_stanivnistva_2022_1 (slojevi 24 i 29), Opstine_dashboard, Popis_poljoprivrede_2023_Opstine.",
    "dokaz_url": "https://gis.stat.gov.rs/ ; https://www.stat.gov.rs/sr-Latn/copyright",
    "provereno": "2026-12-04",
    "status": "nepotvrdjeno",
-   "posledica": "Do citanja metapodataka sloja ili odgovora RZS: nastavna upotreba uz 'Izvor: RZS'; granice sa gis.stat.gov.rs ne objavljivati kao sirove fajlove, izvedene slojeve oznaciti kao izmenjene. Sledeci korak: citati copyrightText/description po sloju u REST JSON-u."
+   "posledica": "Servis ne nosi licencu ni ogranicenje (copyrightText prazan u 21 usluzi). Nastavna upotreba uz 'Izvor: RZS'; izvedene/preracunate vrednosti oznaciti kao izmenjene (uslovi RZS); sirove granice ne objavljivati dok RZS ne odgovori. Nacrt upita: docs/08_NACRTI_UPITA_PRAVA.md."
   },
   {
    "host": "podaci.dzs.hr",
