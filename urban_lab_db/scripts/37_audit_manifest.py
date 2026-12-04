@@ -1,0 +1,118 @@
+"""Urban Lab — audit manifest.jsonl: ponovljivost i poreklo sirovih fajlova.
+Samo cita. Za svaki red manifesta proverava da li fajl postoji, da li se velicina i SHA-256 poklapaju,
+sortira neuspela preuzimanja po uzroku i nalazi fajlove u raw/ koji nisu u manifestu.
+Izlaz: docs/01_AUDIT_MANIFESTA.md (citljivo) i curated/analysis/audit_manifest.json (masinski).
+Pokretanje: python 37_audit_manifest.py [--brzo]   (--brzo preskace SHA-256 i proverava samo postojanje/velicinu)
+"""
+import hashlib, json, re, sys
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from _paths import DB_DIR, REPO_DIR
+
+BRZO = "--brzo" in sys.argv
+RAW = DB_DIR / "raw"
+
+
+def uzrok(err):
+    """Svodi tekst greske na uzrok i vrstu popravke."""
+    e = str(err or "")
+    if re.search(r"HTTP 4(00|06|13)", e): return ("HTTP 4xx klijent (zahtev/zaglavlja)", "ispitati zahtev; probati drugu adresu ili zaglavlja")
+    if re.search(r"HTTP 404", e): return ("HTTP 404 (adresa ne postoji)", "naci novu adresu ili precrtati izvor")
+    if re.search(r"HTTP 429", e): return ("HTTP 429 (ogranicenje stope)", "ponoviti sporo, sa pauzom")
+    if re.search(r"HTTP 5\d\d", e): return ("HTTP 5xx (greska servera)", "ponoviti kasnije")
+    if "AttributeError" in e: return ("greska u skripti (AttributeError)", "ispraviti kod, ne izvor")
+    if "UnicodeEncodeError" in e: return ("greska u skripti (UnicodeEncodeError)", "ispraviti kod, ne izvor")
+    if "Timeout" in e or "timed out" in e or "10060" in e: return ("mrezni timeout", "ponoviti sa duzim rokom")
+    return ("drugo", "pregledati rucno")
+
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for blok in iter(lambda: f.read(1 << 20), b""):
+            h.update(blok)
+    return h.hexdigest()
+
+
+redovi, losi_json = [], 0
+for l in open(DB_DIR / "manifest.jsonl", encoding="utf-8"):
+    l = l.strip()
+    if not l: continue
+    try: redovi.append(json.loads(l))
+    except json.JSONDecodeError: losi_json += 1
+
+ok_redovi = [r for r in redovi if r.get("ok")]
+neuspeli = [r for r in redovi if not r.get("ok")]
+
+stanje = Counter(); problemi = []
+u_manifestu = set()
+duplikati = defaultdict(list)
+for r in ok_redovi:
+    lp = r.get("local_path") or ""
+    p = (REPO_DIR / lp).resolve()
+    u_manifestu.add(p)
+    duplikati[lp].append(r.get("url"))
+    if not p.is_file():
+        stanje["fajl_nedostaje"] += 1; problemi.append({"vrsta": "fajl_nedostaje", "local_path": lp, "url": r.get("url")}); continue
+    if r.get("bytes") is not None and p.stat().st_size != r["bytes"]:
+        stanje["velicina_razlicita"] += 1
+        problemi.append({"vrsta": "velicina_razlicita", "local_path": lp, "manifest": r["bytes"], "disk": p.stat().st_size}); continue
+    if BRZO:
+        stanje["velicina_ok"] += 1; continue
+    if sha256(p) == r.get("sha256"): stanje["sha_ok"] += 1
+    else:
+        stanje["sha_razlicit"] += 1; problemi.append({"vrsta": "sha_razlicit", "local_path": lp, "url": r.get("url")})
+
+# isti local_path iz vise redova (prepisan fajl: SHA moze da se poklapa samo sa poslednjim)
+vise = {k: v for k, v in duplikati.items() if len(v) > 1}
+
+raw_fajlovi = {f.resolve() for f in RAW.rglob("*") if f.is_file()} if RAW.exists() else set()
+bez_manifesta = sorted(raw_fajlovi - u_manifestu)
+bez_manifesta_rel = [p.relative_to(REPO_DIR.resolve()).as_posix() for p in bez_manifesta]
+po_gradu = Counter(p.split("/")[2] if p.count("/") >= 2 else "?" for p in bez_manifesta_rel)
+po_ekst = Counter((("." + p.rsplit(".", 1)[1].lower()) if "." in p.rsplit("/", 1)[-1] else "(bez)") for p in bez_manifesta_rel)
+
+grupe = defaultdict(list)
+for r in neuspeli:
+    u, fix = uzrok(r.get("error"))
+    grupe[(u, fix)].append(r)
+
+izvestaj = {
+    "napravljeno": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    "rezim": "brzo (bez SHA)" if BRZO else "pun (SHA-256)",
+    "redova": len(redovi), "neispravan_json": losi_json, "ok": len(ok_redovi), "neuspelih": len(neuspeli),
+    "stanje_ok_redova": dict(stanje), "problemi": problemi,
+    "isti_local_path_vise_redova": len(vise),
+    "raw_fajlova": len(raw_fajlovi), "raw_bez_manifesta": len(bez_manifesta_rel),
+    "raw_bez_manifesta_po_gradu": dict(po_gradu), "raw_bez_manifesta_po_ekstenziji": dict(po_ekst),
+    "neuspeli_po_uzroku": {f"{u} -> {fix}": len(v) for (u, fix), v in sorted(grupe.items(), key=lambda kv: -len(kv[1]))},
+    "neuspeli": [{"city": r.get("city"), "layer": r.get("layer"), "url": r.get("url"), "error": str(r.get("error"))[:160],
+                  "uzrok": uzrok(r.get("error"))[0]} for r in neuspeli],
+    "raw_bez_manifesta_spisak": bez_manifesta_rel,
+}
+(DB_DIR / "curated" / "analysis").mkdir(parents=True, exist_ok=True)
+(DB_DIR / "curated" / "analysis" / "audit_manifest.json").write_text(json.dumps(izvestaj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+L = ["# Urban Lab — audit manifesta (generisano)", "",
+     f"Generisano: {izvestaj['napravljeno']} · skripta `scripts/37_audit_manifest.py` · režim: {izvestaj['rezim']}. Samo čita; ne uređuje se ručno.", "",
+     "## Zbir", "", "| Mera | Vrednost |", "|---|---:|",
+     f"| Redova u manifestu | {len(redovi)} |", f"| Uspešnih preuzimanja (`ok`) | {len(ok_redovi)} |", f"| Neuspelih | {len(neuspeli)} |"]
+for k, v in sorted(stanje.items()): L.append(f"| Uspešni red: {k} | {v} |")
+L += [f"| Isti `local_path` iz više redova | {len(vise)} |", f"| Fajlova u `raw/` | {len(raw_fajlovi)} |", f"| Fajlova u `raw/` bez reda u manifestu | {len(bez_manifesta_rel)} |", "",
+      "## Neuspela preuzimanja po uzroku", "", "| Uzrok | Broj | Popravka |", "|---|---:|---|"]
+for (u, fix), v in sorted(grupe.items(), key=lambda kv: -len(kv[1])): L.append(f"| {u} | {len(v)} | {fix} |")
+for (u, fix), v in sorted(grupe.items(), key=lambda kv: -len(kv[1])):
+    L += ["", f"### {u} ({len(v)})", ""]
+    for r in sorted(v, key=lambda r: (r.get("city") or "", r.get("layer") or "")):
+        L.append(f"- `{r.get('city')}` · `{r.get('layer')}` · {r.get('url')}")
+L += ["", "## Fajlovi u raw/ bez reda u manifestu", "", "| Grad (folder) | Broj |", "|---|---:|"]
+for k, v in sorted(po_gradu.items()): L.append(f"| {k} | {v} |")
+L += ["", "| Ekstenzija | Broj |", "|---|---:|"]
+for k, v in sorted(po_ekst.items(), key=lambda kv: -kv[1]): L.append(f"| {k} | {v} |")
+if problemi:
+    L += ["", "## Problemi uspešnih redova", ""]
+    for p in problemi: L.append(f"- {json.dumps(p, ensure_ascii=False)}")
+(DB_DIR / "docs").mkdir(exist_ok=True)
+(DB_DIR / "docs" / "01_AUDIT_MANIFESTA.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+print(json.dumps({k: izvestaj[k] for k in ("rezim", "redova", "ok", "neuspelih", "stanje_ok_redova", "isti_local_path_vise_redova", "raw_fajlova", "raw_bez_manifesta")}, ensure_ascii=False))
+print(json.dumps(izvestaj["neuspeli_po_uzroku"], ensure_ascii=False, indent=1))
