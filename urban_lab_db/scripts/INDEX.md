@@ -132,6 +132,8 @@ Vrsta je izvedena iz imena fajla. Slovo iza broja (b, c, d…) znači popravku i
 | `47_prava_izvora_dopuna_f3n4.py`, `47_cdp_paragraf_dijalog.cjs` | F3n: Paragraf uslovi procitani preko headless Chrome-a (JS alert, sva prava zadrzana) -> potvrdjeno; ejn terms ruta u Chrome-u prikazuje samo ljusku |
 | `48_ippfbih_svi_zapisi.py`, `48_prava_izvora_dopuna_f3n5.py` | F3n: IPP FBiH katalog - preuzeto svih 404 zapisa (strane po 100), legalConstraints razvrstan po zapisu; potvrdjeno |
 | `49_cdp_tekst_stranice.cjs`, `49_izbori_pristup_informacijama.py`, `49_prava_izvora_dopuna_f3n6.py` | F3n: opsti headless-Chrome citac stranice (CDP, samo citanje; .cjs jer paket je ESM); izbori.ba - Vodic CIK BiH o ponovnoj upotrebi (ZOSPI) procitan -> potvrdjeno |
+| `50_prava_izvora_dopuna_f3n7.py`, `51_prava_izvora_dopuna_f3n8.py` | F3n: dopune registra prava (Zagreb trznice OD licenca; PDF-ovi KS/ZPR KS/Travnik procitani - bez napomene o pravima) |
+| `52_prava_izvora_status_f3n9.py` | F3n: trostepeni status prava (potvrdjeno / procitano-bez-licence / nepotvrdjeno); 38/10/0; idempotentno, zatim 41 |
 
 ## Zajedničko
 

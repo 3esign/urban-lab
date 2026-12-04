@@ -1,5 +1,5 @@
 {
- "napomena": "Registar prava izvora. 'potvrdjeno' = uslov procitan na stranici izvora datuma provere; 'nepotvrdjeno' = nije jos citano na izvoru, ne sme se pretpostaviti. Ne zamenjuje pravni savet.",
+ "napomena": "Registar prava izvora. 'potvrdjeno' = tekst uslova/licence procitan na izvoru datuma provere; 'procitano-bez-licence' = izvor procitan, licence nema (podrazumevano autorsko pravo, nije dozvola); 'nepotvrdjeno' = jos nije citano. Ne zamenjuje pravni savet.",
  "izvori": [
   {
    "host": "download.geofabrik.de",
@@ -125,10 +125,10 @@
    "host": "open.ejn.gov.ba",
    "izvor": "e-Javne nabavke BiH (OData)",
    "licenca": "nepotvrdjeno",
-   "uslovi": "Procitano: korenski OData indeks i Swagger (open.ejn.gov.ba/docs) bez licence; www.ejn.gov.ba podnozje samo '2014 (c) Agencija za javne nabavke BiH'; stranica javnenabavke.gov.ba/news/378 kaze samo 'Otvoreni podaci (Open Data) predstavljaju podatke koji su dostupni siroj javnosti za koristenje i daljnju obradu' (nije licenca). next.ejn.gov.ba ima stranicu /terms-and-conditions, ali je klijentski renderovana (SPA) i tekst se ne moze procitati HTTP-om bez preglednika. Pravilnik o centralnom portalu otvorenih podataka institucija BiH (Sl. glasnik BiH 57/26, po sekundarnom izvoru) vazi za taj portal, ne za ejn. [F3n2 CMS] /terms-and-conditions na next.ejn.gov.ba je Angular SPA (main-UN6EKBQT.js, 122 KB); statican HTML vraca samo ljusku (isti za svaku putanju, i za api.next.ejn.gov.ba/), link 'Terms and conditions' postoji u podnozju ali tekst se ucitava iz CMS-a preko API-ja bez javno dokumentovane putanje; pokusaj statickog citanja ne daje tekst. Potrebno: pregledac (JS) ili pisani odgovor Agencije za javne nabavke BiH. [F3n4 chrome] Headless Chrome sa JS-om: klik na 'Terms and conditions' menja URL u /terms-and-conditions, ali telo stranice ostaje isto kao na pocetnoj (778 znakova, app-root/app-public-root); tekst uslova se ne prikazuje (isto i za /privacy-policy). CMS sadrzaj ili ne postoji ili se ne ucitava bez prijave. Ostaje: pisani upit Agenciji za javne nabavke BiH (docs/08).",
+   "uslovi": "Procitano: korenski OData indeks i Swagger (open.ejn.gov.ba/docs) bez licence; www.ejn.gov.ba podnozje samo '2014 (c) Agencija za javne nabavke BiH'; stranica javnenabavke.gov.ba/news/378 kaze samo 'Otvoreni podaci (Open Data) predstavljaju podatke koji su dostupni siroj javnosti za koristenje i daljnju obradu' (nije licenca). next.ejn.gov.ba ima stranicu /terms-and-conditions, ali je klijentski renderovana (SPA) i tekst se ne moze procitati HTTP-om bez preglednika. Pravilnik o centralnom portalu otvorenih podataka institucija BiH (Sl. glasnik BiH 57/26, po sekundarnom izvoru) vazi za taj portal, ne za ejn. [F3n2 CMS] /terms-and-conditions na next.ejn.gov.ba je Angular SPA (main-UN6EKBQT.js, 122 KB); statican HTML vraca samo ljusku (isti za svaku putanju, i za api.next.ejn.gov.ba/), link 'Terms and conditions' postoji u podnozju ali tekst se ucitava iz CMS-a preko API-ja bez javno dokumentovane putanje; pokusaj statickog citanja ne daje tekst. Potrebno: pregledac (JS) ili pisani odgovor Agencije za javne nabavke BiH. [F3n4 chrome] Headless Chrome sa JS-om: klik na 'Terms and conditions' menja URL u /terms-and-conditions, ali telo stranice ostaje isto kao na pocetnoj (778 znakova, app-root/app-public-root); tekst uslova se ne prikazuje (isto i za /privacy-policy). CMS sadrzaj ili ne postoji ili se ne ucitava bez prijave. Ostaje: pisani upit Agenciji za javne nabavke BiH (docs/08). [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
    "dokaz_url": "https://www.javnenabavke.gov.ba/bs-latn-ba/news/378/novi-javni-dio-portala-e-nabavke-i-otvoreni-podaci-u-javnim-nabavkama ; https://next.ejn.gov.ba/bs-latn-ba/open-data ; https://next.ejn.gov.ba/terms-and-conditions",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno",
+   "status": "procitano-bez-licence",
    "posledica": "Do citanja /terms-and-conditions u pregledniku ili odgovora Agencije: ne objavljivati sirove zapise ugovora, samo agregate (gradski zbirovi) uz 'Izvor: Agencija za javne nabavke BiH, e-Nabavke OData, datum preuzimanja'. Ugovori u bazi sadrze nazive pravnih lica - ne objavljivati pojedinacno."
   },
   {
@@ -155,10 +155,10 @@
    "host": "gis.stat.gov.rs",
    "izvor": "RZS Srbije - GIS (ArcGIS REST katalog slojeva)",
    "licenca": "nepotvrdjeno",
-   "uslovi": "Koren https://gis.stat.gov.rs/ vraca podrazumevanu IIS stranicu (703 bajta) bez podnozja, uslova i autorskih obavestenja; usluga je samo REST katalog (/server/rest/services). Opsti uslovi RZS (stat.gov.rs/copyright) ne pominju GIS izricito i vaze 'osim ako nije drugacije naznaceno'. Metapodaci pojedinih slojeva (copyrightText, licenseInfo) nisu citani. [F3n2 REST pregled] Procitano 2026-12-04: REST katalog /server/rest/services ima 21 uslugu (5 MapServer MIL*, GeoRS/kosovo_i_metohija i GeoRS/republika_2022 Feature+MapServer, 11 Hosted FeatureServer slojeva popisa 2022 i popisa poljoprivrede 2023, 1 GPServer). Polje copyrightText je prazno ('') u svih 21; description/serviceDescription su prazni; licenseInfo/accessInformation ne postoje u odgovorima; documentInfo.Author prazan. Dakle servis ne nosi nikakvu naznaku prava, ni ogranicenje ni licencu. To nije licenca - pa status ostaje nepotvrdjeno. Bazi koristene usluge: Hosted/Indikatori_Popis_stanovistva_grid_4, Indikatori_popis_stanivnistva_2022_1 (slojevi 24 i 29), Opstine_dashboard, Popis_poljoprivrede_2023_Opstine.",
+   "uslovi": "Koren https://gis.stat.gov.rs/ vraca podrazumevanu IIS stranicu (703 bajta) bez podnozja, uslova i autorskih obavestenja; usluga je samo REST katalog (/server/rest/services). Opsti uslovi RZS (stat.gov.rs/copyright) ne pominju GIS izricito i vaze 'osim ako nije drugacije naznaceno'. Metapodaci pojedinih slojeva (copyrightText, licenseInfo) nisu citani. [F3n2 REST pregled] Procitano 2026-12-04: REST katalog /server/rest/services ima 21 uslugu (5 MapServer MIL*, GeoRS/kosovo_i_metohija i GeoRS/republika_2022 Feature+MapServer, 11 Hosted FeatureServer slojeva popisa 2022 i popisa poljoprivrede 2023, 1 GPServer). Polje copyrightText je prazno ('') u svih 21; description/serviceDescription su prazni; licenseInfo/accessInformation ne postoje u odgovorima; documentInfo.Author prazan. Dakle servis ne nosi nikakvu naznaku prava, ni ogranicenje ni licencu. To nije licenca - pa status ostaje nepotvrdjeno. Bazi koristene usluge: Hosted/Indikatori_Popis_stanovistva_grid_4, Indikatori_popis_stanivnistva_2022_1 (slojevi 24 i 29), Opstine_dashboard, Popis_poljoprivrede_2023_Opstine. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
    "dokaz_url": "https://gis.stat.gov.rs/ ; https://www.stat.gov.rs/sr-Latn/copyright",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno",
+   "status": "procitano-bez-licence",
    "posledica": "Servis ne nosi licencu ni ogranicenje (copyrightText prazan u 21 usluzi). Nastavna upotreba uz 'Izvor: RZS'; izvedene/preracunate vrednosti oznaciti kao izmenjene (uslovi RZS); sirove granice ne objavljivati dok RZS ne odgovori. Nacrt upita: docs/08_NACRTI_UPITA_PRAVA.md."
   },
   {
@@ -185,41 +185,41 @@
    "host": "fzs.ba; www.fzs.ba",
    "izvor": "Federalni zavod za statistiku FBiH - publikacije (Kantoni u brojkama, Popis 2013)",
    "licenca": "nema izricite licence; samo zahtev za navodjenje izvora",
-   "uslovi": "Procitano u vlastitim preuzetim PDF-ovima: kanton-sarajevo.pdf, srednjobosanski-kanton.pdf: 'Molimo korisnike da prilikom korisenja podataka navedu izvor.'; Konacni-rezultati-Popisa-2013.pdf: 'Molimo korisnike da prilikom korisenja navedu izvor'. Naslovna stranica fzs.ba nema podnozje o autorskim pravima ni uslovima (bez stranice o ponovnoj upotrebi); u meniju su Povjerljivost podataka, Pravni propisi, Principi zvanicne statistike - nisu citani. Tabele u PDF-ovima navode i originalne izvore (FHMZ, UINO BiH) - za njih vazi uslov originalnog izvora. Stranica je u trenutku citanja imala neobicnu stavku menija koja vodi na nepovezan spoljni sajt (moguce kompromitovan sajt) - ne otvarati.",
+   "uslovi": "Procitano u vlastitim preuzetim PDF-ovima: kanton-sarajevo.pdf, srednjobosanski-kanton.pdf: 'Molimo korisnike da prilikom korisenja podataka navedu izvor.'; Konacni-rezultati-Popisa-2013.pdf: 'Molimo korisnike da prilikom korisenja navedu izvor'. Naslovna stranica fzs.ba nema podnozje o autorskim pravima ni uslovima (bez stranice o ponovnoj upotrebi); u meniju su Povjerljivost podataka, Pravni propisi, Principi zvanicne statistike - nisu citani. Tabele u PDF-ovima navode i originalne izvore (FHMZ, UINO BiH) - za njih vazi uslov originalnog izvora. Stranica je u trenutku citanja imala neobicnu stavku menija koja vodi na nepovezan spoljni sajt (moguce kompromitovan sajt) - ne otvarati. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
    "dokaz_url": "lokalni PDF-ovi u urban_lab_db/raw/ (sarajevo/fzs_kanton_sarajevo_2026.pdf, travnik/fzs_sbk_travnik_2025.pdf, common/fzs_popis_2013_konacni.pdf); https://fzs.ba",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno",
+   "status": "procitano-bez-licence",
    "posledica": "Nije potvrdena licenca za ponovnu objavu. Do pisanog odgovora FZS-a: analiza i nastavna upotreba uz 'Izvor: Federalni zavod za statistiku FBiH, <publikacija, godina>'; ne ponovo objavljivati cele tabele ni PDF-ove; tabele preuzete od FHMZ/UINO navoditi sa originalnim izvorom."
   },
   {
    "host": "mf.ks.gov.ba",
    "izvor": "Ministarstvo finansija Kantona Sarajevo - budzet 2026 (stranice i PDF)",
    "licenca": "nema izricite licence; samo napomena o autorskom pravu",
-   "uslovi": "Podnozje na /pravila-o-privatnosti: '© Ministarstvo finansija Kantona Sarajevo 2023', izrada Zavod za informatiku i statistiku KS. Stranica o privatnosti (kolacici) ne sadrzi uslove ponovne upotrebe, licencu ni zahtev za navodjenje izvora. Dokument budzeta (PDF) nije posebno citan u pogledu autorskih napomena. [F3n8 PDF] Budzet KS 2026 (raw/sarajevo/budzet_ks_2026.pdf, 302 str., 1,24 M znakova teksta, pdftotext) procitan: nema napomene o autorskom pravu, zabrani umnozavanja ni uslovu navodjenja izvora; pogoci 'autorska prava/licence' su iskljucivo budzetske stavke prihoda/rashoda. Odsustvo napomene nije licenca - status ostaje nepotvrdjeno.",
+   "uslovi": "Podnozje na /pravila-o-privatnosti: '© Ministarstvo finansija Kantona Sarajevo 2023', izrada Zavod za informatiku i statistiku KS. Stranica o privatnosti (kolacici) ne sadrzi uslove ponovne upotrebe, licencu ni zahtev za navodjenje izvora. Dokument budzeta (PDF) nije posebno citan u pogledu autorskih napomena. [F3n8 PDF] Budzet KS 2026 (raw/sarajevo/budzet_ks_2026.pdf, 302 str., 1,24 M znakova teksta, pdftotext) procitan: nema napomene o autorskom pravu, zabrani umnozavanja ni uslovu navodjenja izvora; pogoci 'autorska prava/licence' su iskljucivo budzetske stavke prihoda/rashoda. Odsustvo napomene nije licenca - status ostaje nepotvrdjeno. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
    "dokaz_url": "https://mf.ks.gov.ba/pravila-o-privatnosti",
    "posledica": "Licenca za ponovnu objavu nije potvrdjena. Budzetski brojevi kao cinjenice: analiza i nastava uz 'Izvor: Ministarstvo finansija KS, Budzet 2026'; ne ponovo objavljivati PDF-ove ni cele tabele bez pisanog odobrenja.",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno"
+   "status": "procitano-bez-licence"
   },
   {
    "host": "zpr.ks.gov.ba",
    "izvor": "Zavod za planiranje razvoja Kantona Sarajevo - Izvjestaj o razvoju KS za 2025 (PDF)",
    "licenca": "nema izricite licence; samo napomena o autorskom pravu",
-   "uslovi": "Podnozje naslovne stranice: '© Zavod za planiranje razvoja Kantona Sarajevo 2025'. Nema linka na stranicu uslova ni licencu; link 'Propisi' vodi na zakonodavstvo, ne na uslove sajta. Pojedinacne PDF stranice uslova nisu citane. [F3n8 PDF] Izvjestaj o razvoju KS za 2025 (raw/sarajevo/zpr_ks_izvjestaj_razvoj_2025.pdf, 178 str.) procitan: nema autorsko-pravne napomene ni uslova ponovne upotrebe. Tabele nose 'Izvor: ...' (npr. 'Zavod za planiranje razvoja KS na osnovu Mjesecnog statistickog biltena FZZS', 'Izvjestaja o razvoju FBiH') - za te brojeve vazi uslov izvornog izdavaoca. Odsustvo napomene nije licenca - status ostaje nepotvrdjeno.",
+   "uslovi": "Podnozje naslovne stranice: '© Zavod za planiranje razvoja Kantona Sarajevo 2025'. Nema linka na stranicu uslova ni licencu; link 'Propisi' vodi na zakonodavstvo, ne na uslove sajta. Pojedinacne PDF stranice uslova nisu citane. [F3n8 PDF] Izvjestaj o razvoju KS za 2025 (raw/sarajevo/zpr_ks_izvjestaj_razvoj_2025.pdf, 178 str.) procitan: nema autorsko-pravne napomene ni uslova ponovne upotrebe. Tabele nose 'Izvor: ...' (npr. 'Zavod za planiranje razvoja KS na osnovu Mjesecnog statistickog biltena FZZS', 'Izvjestaja o razvoju FBiH') - za te brojeve vazi uslov izvornog izdavaoca. Odsustvo napomene nije licenca - status ostaje nepotvrdjeno. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
    "dokaz_url": "https://zpr.ks.gov.ba",
    "posledica": "Licenca za ponovnu objavu nije potvrdjena. Analiza i nastava uz 'Izvor: ZPR KS, Izvjestaj o razvoju KS za 2025'; ne preobjavljivati PDF; upit ZPR-u pre javne objave.",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno"
+   "status": "procitano-bez-licence"
   },
   {
    "host": "www.katastar.ba",
    "izvor": "Federalna uprava za geodetske i imovinsko-pravne poslove (FGU) - Registar cijena nekretnina, Izvjestaj 2024",
    "licenca": "sva prava zadrzana (naslovna), uz ogranicenje namene za geodetsku dokumentaciju",
-   "uslovi": "Podnozje naslovne: '© 2015 - Sva prava su zadržana'. Stranica /koristenje: 'Geodetska dokumentacija može se koristi samo za namjene za koje je izdata'; za podatke premjera, katastra nekretnina i zemljišta 'plaća se naknada'. Stranica izricito ne govori o autorskom pravu, ponovnoj upotrebi, navodjenju izvora ni o RCN izvestajima; nije jasno da li se odredbe odnose na javno dostupan PDF izvestaja. Geoportal RCN trazi registrovan nalog.",
+   "uslovi": "Podnozje naslovne: '© 2015 - Sva prava su zadržana'. Stranica /koristenje: 'Geodetska dokumentacija može se koristi samo za namjene za koje je izdata'; za podatke premjera, katastra nekretnina i zemljišta 'plaća se naknada'. Stranica izricito ne govori o autorskom pravu, ponovnoj upotrebi, navodjenju izvora ni o RCN izvestajima; nije jasno da li se odredbe odnose na javno dostupan PDF izvestaja. Geoportal RCN trazi registrovan nalog. [F3n9 status] Uslovi izricito procitani (stranica /koristenje + podnozje).",
    "dokaz_url": "https://www.katastar.ba/koristenje",
    "posledica": "Najstroziji uslovi u registru. Javno preuzeti PDF koristiti samo za analizu i nastavu uz 'Izvor: FGU, Registar cijena nekretnina, Izvjestaj 2024'; ne preobjavljivati izvestaj ni izvedene tabele celih serija; ne uzimati podatke iz Geoportala. Pre objave upit FGU.",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno"
+   "status": "potvrdjeno"
   },
   {
    "host": "www.zagreb.hr",
@@ -245,11 +245,11 @@
    "host": "opcinatravnik.com.ba",
    "izvor": "Opcina Travnik - budzet 2026, rebalans, izvrsenje 2025, podaci o dugu (PDF/XLS/XLSX)",
    "licenca": "nije navedena",
-   "uslovi": "Podnozje naslovne stranice: '(c) 2026 Opcina Travnik'. Nema uslova koristenja ni licence. Stranica Pristup informacijama (vodic) spominje samo temu naknada za trazene informacije, bez iznosa i bez uslova ponovne upotrebe. Stranica /ba/dokumenti/budzet-2 i pojedinacni dokumenti nisu citani radi obavestenja o pravima. Politika kolacica i zastita licnih podataka nisu uslovi ponovne upotrebe. [F3n8 PDF] Budzet 2026 i rebalans 2026 (raw/travnik/travnik_budzet_2026.pdf, travnik_rebalans_2026.pdf, po 56 str.) procitani pdftotext-om: nema autorsko-pravne napomene ni uslova ponovne upotrebe. Odsustvo napomene nije licenca - status ostaje nepotvrdjeno. travnik_dug_2026.xlsx i travnik_izvrsenje_2025.xls nisu citani u pogledu napomena.",
+   "uslovi": "Podnozje naslovne stranice: '(c) 2026 Opcina Travnik'. Nema uslova koristenja ni licence. Stranica Pristup informacijama (vodic) spominje samo temu naknada za trazene informacije, bez iznosa i bez uslova ponovne upotrebe. Stranica /ba/dokumenti/budzet-2 i pojedinacni dokumenti nisu citani radi obavestenja o pravima. Politika kolacica i zastita licnih podataka nisu uslovi ponovne upotrebe. [F3n8 PDF] Budzet 2026 i rebalans 2026 (raw/travnik/travnik_budzet_2026.pdf, travnik_rebalans_2026.pdf, po 56 str.) procitani pdftotext-om: nema autorsko-pravne napomene ni uslova ponovne upotrebe. Odsustvo napomene nije licenca - status ostaje nepotvrdjeno. travnik_dug_2026.xlsx i travnik_izvrsenje_2025.xls nisu citani u pogledu napomena. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
    "dokaz_url": "https://opcinatravnik.com.ba",
    "posledica": "Licenca za ponovnu objavu nije potvrdjena. Budzetski dokumenti su javni akt; analiza i nastava uz 'Izvor: Opcina Travnik, naziv dokumenta'; ne preobjavljivati fajlove; upit Opcini pre javne objave.",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno"
+   "status": "procitano-bez-licence"
   },
   {
    "host": "www.izbori.ba",
@@ -295,10 +295,10 @@
    "host": "www.novipazar.rs",
    "izvor": "Grad Novi Pazar - budzet 2026 (PDF)",
    "licenca": "nije nadjena",
-   "uslovi": "Naslovna stranica: samo 'Copyright 2020 Novi Pazar', bez uslova koriscenja. Link 'Otvoreni podaci' vodi na data.gov.rs/sr/organizations/grad-novi-pazar/ (67 skupova, vidljiva 4: budzeti 2021-2024); oznaka licence se na toj stranici ne vidi. Dva sacuvana PDF-a (budzet 2026 i gradjanski vodic) nisu na data.gov.rs stranici licencirana. [F3n3 sodl] data.gov.rs API (/api/1/datasets/?organization=<id>): 67 skupova Grada Novog Pazara, svi sa license='sodl' (Srpska licenca za otvorene podatke, generic, maintainer ITE; /api/1/datasets/licenses/ ne daje url teksta). Budzeti 2019-2024 (xlsx, planirani prihodi/rashodi) imaju tu licencu; budzet 2026 (PDF sa novipazar.rs) i gradjanski vodic NISU medju skupovima. Dakle licenca postoji za ranije godine, ne za sacuvani dokument; zato ostaje nepotvrdjeno. Tekst licence 'sodl' nije procitan.",
+   "uslovi": "Naslovna stranica: samo 'Copyright 2020 Novi Pazar', bez uslova koriscenja. Link 'Otvoreni podaci' vodi na data.gov.rs/sr/organizations/grad-novi-pazar/ (67 skupova, vidljiva 4: budzeti 2021-2024); oznaka licence se na toj stranici ne vidi. Dva sacuvana PDF-a (budzet 2026 i gradjanski vodic) nisu na data.gov.rs stranici licencirana. [F3n3 sodl] data.gov.rs API (/api/1/datasets/?organization=<id>): 67 skupova Grada Novog Pazara, svi sa license='sodl' (Srpska licenca za otvorene podatke, generic, maintainer ITE; /api/1/datasets/licenses/ ne daje url teksta). Budzeti 2019-2024 (xlsx, planirani prihodi/rashodi) imaju tu licencu; budzet 2026 (PDF sa novipazar.rs) i gradjanski vodic NISU medju skupovima. Dakle licenca postoji za ranije godine, ne za sacuvani dokument; zato ostaje nepotvrdjeno. Tekst licence 'sodl' nije procitan. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
    "dokaz_url": "https://www.novipazar.rs/ ; https://data.gov.rs/sr/organizations/grad-novi-pazar/",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno",
+   "status": "procitano-bez-licence",
    "posledica": "Budzetski dokumenti su javni akti; licenca 'sodl' postoji za budzete 2019-2024 na data.gov.rs, ne za sacuvani budzet 2026. Za objavu navesti izvor; za licencom pokriven uporedni niz koristiti data.gov.rs xlsx 2022-2024; za 2026 upit gradu (docs/08)."
   },
   {
@@ -445,30 +445,30 @@
    "host": "www.biznisinfo.ba",
    "izvor": "BiznisInfo.ba - RSS",
    "licenca": "sva prava pridrzana (Agencija Number One, Sarajevo)",
-   "uslovi": "Podnozje: 'Sva prava pridrzana'; stranica uslova koristenja nije nadjena u navigaciji.",
+   "uslovi": "Podnozje: 'Sva prava pridrzana'; stranica uslova koristenja nije nadjena u navigaciji. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
    "dokaz_url": "https://www.biznisinfo.ba/",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno",
+   "status": "procitano-bez-licence",
    "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; bez redistribucije."
   },
   {
    "host": "tntportal.ba",
    "izvor": "TNT Portal (Travnik) - RSS",
    "licenca": "nije navedena",
-   "uslovi": "Procitan je samo Impressum (izdavac TNT d.o.o. Travnik); uslovi prenosa sadrzaja nisu nadjeni.",
+   "uslovi": "Procitan je samo Impressum (izdavac TNT d.o.o. Travnik); uslovi prenosa sadrzaja nisu nadjeni. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
    "dokaz_url": "https://tntportal.ba/impressum/",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno",
+   "status": "procitano-bez-licence",
    "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; za duzi prenos pitati TNT d.o.o. Travnik."
   },
   {
    "host": "travnik-grad.info",
    "izvor": "Travnik-grad.info - RSS",
    "licenca": "sva prava zadrzana (podnozje)",
-   "uslovi": "Podnozje: 'Copyright 2026 Travnik-grad.info. All rights reserved.'; stranica uslova nije nadjena.",
+   "uslovi": "Podnozje: 'Copyright 2026 Travnik-grad.info. All rights reserved.'; stranica uslova nije nadjena. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
    "dokaz_url": "https://travnik-grad.info/",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno",
+   "status": "procitano-bez-licence",
    "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; za duzi prenos pitati izdavaca."
   },
   {

@@ -22,19 +22,24 @@ alias = {"maps.mail.ru": "download.geofabrik.de", "overpass.kumi.systems": "down
          "github.com": "www.geoboundaries.org"}
 nepokriveni = {h: v for h, v in hosts.items() if h not in pokriveno and alias.get(h) not in pokriveno}
 potv = [z for z in reg["izvori"] if z["status"] == "potvrdjeno"]
-nep = [z for z in reg["izvori"] if z["status"] != "potvrdjeno"]
+bl = [z for z in reg["izvori"] if z["status"] == "procitano-bez-licence"]
+nep = [z for z in reg["izvori"] if z["status"] not in ("potvrdjeno", "procitano-bez-licence")]
 out = ["# Urban Lab - prava izvora (generisano)", "",
        "Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvora.json` i `manifest.jsonl`. Ne uredjuje se rucno - dopuni JSON.", "",
        "## Zbir", "", "| Mera | Vrednost |", "|---|---:|",
        f"| Hostova sa uspesnim preuzimanjem | {len(hosts)} |",
        f"| Zapisa u registru | {len(reg['izvori'])} |",
        f"| od toga potvrdjeno na izvoru | {len(potv)} |",
-       f"| od toga nepotvrdjeno | {len(nep)} |",
+       f"| od toga procitano, bez licence (podrazumevano autorsko pravo) | {len(bl)} |",
+       f"| od toga nepotvrdjeno (nije citano) | {len(nep)} |",
        f"| Hostova bez ikakvog zapisa (nije proveren) | {len(nepokriveni)} |", "",
        "## Potvrdjeno", ""]
 for z in potv:
     out += [f"### {z['izvor']}", f"- Host: `{z['host']}`", f"- Licenca: **{z['licenca']}**", f"- Uslovi: {z['uslovi']}",
             f"- Posledica: {z['posledica']}", f"- Dokaz: {z['dokaz_url']} ({z['provereno']})", ""]
+out += ["## Procitano, bez licence (izvor procitan, dozvola ne postoji - pisani upit: docs/08)", ""]
+for z in bl:
+    out += [f"### {z['izvor']}", f"- Host: `{z['host']}`", f"- Stanje: {z['uslovi']}", f"- Posledica: {z['posledica']}", ""]
 out += ["## Nepotvrdjeno (zapis postoji, uslov nije procitan)", ""]
 for z in nep:
     out += [f"### {z['izvor']}", f"- Host: `{z['host']}`", f"- Stanje: {z['uslovi']}", f"- Posledica: {z['posledica']}", ""]
@@ -42,4 +47,4 @@ out += ["## Hostovi bez zapisa - sledeci za proveru (po broju fajlova)", "", "| 
 for h, (n, b) in sorted(nepokriveni.items(), key=lambda x: (-x[1][0], x[0])):
     out.append(f"| {h} | {n} | {b // 1024} |")
 (DB_DIR / "docs/07_PRAVA_IZVORA.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-print(json.dumps({"hostova": len(hosts), "potvrdjeno": len(potv), "nepotvrdjeno": len(nep), "bez_zapisa": len(nepokriveni)}))
+print(json.dumps({"hostova": len(hosts), "potvrdjeno": len(potv), "procitano_bez_licence": len(bl), "nepotvrdjeno": len(nep), "bez_zapisa": len(nepokriveni)}))
