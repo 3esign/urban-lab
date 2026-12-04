@@ -294,13 +294,13 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 
 ### Grad Novi Pazar - budzet 2026 (PDF)
 - Host: `www.novipazar.rs`
-- Stanje: Naslovna stranica: samo 'Copyright 2020 Novi Pazar', bez uslova koriscenja. Link 'Otvoreni podaci' vodi na data.gov.rs/sr/organizations/grad-novi-pazar/ (67 skupova, vidljiva 4: budzeti 2021-2024); oznaka licence se na toj stranici ne vidi. Dva sacuvana PDF-a (budzet 2026 i gradjanski vodic) nisu na data.gov.rs stranici licencirana.
-- Posledica: Budzetski dokumenti su javni akti, ali licenca ponovne upotrebe nije potvrdjena. Za objavu navesti izvor; licencu proveriti na stranici pojedinacnog skupa na data.gov.rs.
+- Stanje: Naslovna stranica: samo 'Copyright 2020 Novi Pazar', bez uslova koriscenja. Link 'Otvoreni podaci' vodi na data.gov.rs/sr/organizations/grad-novi-pazar/ (67 skupova, vidljiva 4: budzeti 2021-2024); oznaka licence se na toj stranici ne vidi. Dva sacuvana PDF-a (budzet 2026 i gradjanski vodic) nisu na data.gov.rs stranici licencirana. [F3n3 sodl] data.gov.rs API (/api/1/datasets/?organization=<id>): 67 skupova Grada Novog Pazara, svi sa license='sodl' (Srpska licenca za otvorene podatke, generic, maintainer ITE; /api/1/datasets/licenses/ ne daje url teksta). Budzeti 2019-2024 (xlsx, planirani prihodi/rashodi) imaju tu licencu; budzet 2026 (PDF sa novipazar.rs) i gradjanski vodic NISU medju skupovima. Dakle licenca postoji za ranije godine, ne za sacuvani dokument; zato ostaje nepotvrdjeno. Tekst licence 'sodl' nije procitan.
+- Posledica: Budzetski dokumenti su javni akti; licenca 'sodl' postoji za budzete 2019-2024 na data.gov.rs, ne za sacuvani budzet 2026. Za objavu navesti izvor; za licencom pokriven uporedni niz koristiti data.gov.rs xlsx 2022-2024; za 2026 upit gradu (docs/08).
 
 ### Paragraf - demo izdanje propisa (BG/NP sluzbeni listovi)
 - Host: `demo.paragraf.rs`
-- Stanje: Stranica nije dostupna iz ovog okruzenja (ECONNREFUSED 46.4.52.202:443), uslovi nisu procitani. Pet sacuvanih fajlova su 'demo' izdanja komercijalnog izdavaca pravnih propisa.
-- Posledica: Ne objavljivati i ne redistribuirati HTML/prikaz iz Paragrafa (uslovi izdavaca nepoznati, sajt nedostupan). Sami propisi nisu autorsko delo (ZASP cl. 6), pa za citiranje navoditi sluzbeni list (Sl. list grada Beograda / Novog Pazara); vidi zapis 'raw' za brojeve.
+- Stanje: Stranica nije dostupna iz ovog okruzenja (ECONNREFUSED 46.4.52.202:443), uslovi nisu procitani. Pet sacuvanih fajlova su 'demo' izdanja komercijalnog izdavaca pravnih propisa. [F3n3 http] Ispravka: sajt JESTE dostupan - http://demo.paragraf.rs/ vraca 302 na /WebParagrafDemo/ (200, 202 KB, 'Paragraf Lex Demo'); raniji ECONNREFUSED bio je samo za https:443 (https nema slusaoca). Stranica je ICEfaces aplikacija; 'Informacije o licenci' je popup (accountPopup) ciji se tekst ne ucitava u statickom HTML-u, pa uslovi izdavaca i dalje nisu procitani. Potrebno: pregledac sa JS-om ili pisani upit izdavacu.
+- Posledica: Ne objavljivati i ne redistribuirati HTML/prikaz iz Paragrafa (uslovi izdavaca nisu procitani - licencni popup je dinamicki). Sami propisi nisu autorsko delo (ZASP cl. 6), pa za citiranje navoditi sluzbeni list (Sl. list grada Beograda / Novog Pazara); vidi zapis 'raw' za brojeve.
 
 ### Geoportal gradske trznice (ArcGIS Online Grada Zagreba)
 - Host: `opendata.arcgis.com`
