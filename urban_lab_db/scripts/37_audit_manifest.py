@@ -16,6 +16,7 @@ RAW = DB_DIR / "raw"
 # Izvori precrtani rucno, svaki sa razlogom i datumom provere. Izlaze iz "otvorenih" ali ostaju vidljivi u posebnom odeljku izvestaja.
 # Dodati red samo posle provere: sajt radi, a adresa i njene uobicajene zamene (/feed, /rss) vracaju 404, bez novog feeda na naslovnoj.
 PRECRTANO = {
+    "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json": "api.gdeltproject.org (2026-12-04): HTTP 429 u 13 pokusaja kroz vise krugova, i posle pauze od 30 s (56_retry_gdelt_travnik.py); zamenski upit bez 'municipality' prosao (gdelt_artlist_travnik_retry.json, 1172 B) ali vraca 2 clanka iz SAD (Abraham, hometownsource.com) - nema vrednosti za Travnik; GDELT pokriva Beograd, Zagreb, Sarajevo i Novi Pazar",
     "https://www.indikator.ba/index.php?format=feed&type=rss": "indikator.ba (2026-12-04): sajt radi (200), RSS adresa i /feed, /feed/ vracaju 404, naslovna nema <link rel=alternate> feed",
     "https://lidermedia.hr/rss/": "lidermedia.hr (2026-12-04): sajt radi (200), /rss/, /rss, /feed, /feed/, /feed/rss vracaju 404, naslovna nema feed",
     "https://sbk-ksb.gov.ba/hr/dokumenti/budzet-proracun.html": "sbk-ksb.gov.ba (2026-12-04): sajt radi (200), stranica proracuna ne postoji; naslovna nema veze na proracun/budzet; drugi izvor za fiskalne podatke Travnika je potreban",
@@ -64,14 +65,21 @@ for r in neuspeli_svi:                                                     # otv
 precrtani = [r for r in _otv.values() if r.get("url") in PRECRTANO]
 neuspeli = [r for r in _otv.values() if r.get("url") not in PRECRTANO]
 
-stanje = Counter(); problemi = []
+stanje = Counter(); problemi = []; tokovi = []
 u_manifestu = set()
 duplikati = defaultdict(list)
-for r in ok_redovi:
+poslednji_ok = {}                                                         # manifest je dnevnik (samo dopisuje): na disku je samo poslednje preuzimanje po putanji, raniji redovi su zamenjeni
+for i, r in enumerate(ok_redovi):
+    if r.get("local_path"): poslednji_ok[r["local_path"]] = i
+for i, r in enumerate(ok_redovi):
     lp = r.get("local_path") or ""
+    if not lp:                                                            # tok (stream): zabelezeni samo velicina i SHA-256, fajl nikad nije sacuvan
+        stanje["tok_bez_fajla"] += 1; tokovi.append({"url": r.get("url"), "bytes": r.get("bytes"), "sha256": r.get("sha256"), "layer": r.get("layer")}); continue
     p = (REPO_DIR / lp).resolve()
     u_manifestu.add(p)
     duplikati[lp].append(r.get("url"))
+    if poslednji_ok[lp] != i:
+        stanje["zamenjen_novijim_redom"] += 1; continue
     if not p.is_file():
         stanje["fajl_nedostaje"] += 1; problemi.append({"vrsta": "fajl_nedostaje", "local_path": lp, "url": r.get("url")}); continue
     if r.get("bytes") is not None and p.stat().st_size != r["bytes"]:
@@ -102,7 +110,7 @@ izvestaj = {
     "rezim": "brzo (bez SHA)" if BRZO else "pun (SHA-256)",
     "redova": len(redovi), "neispravan_json": losi_json, "ok": len(ok_redovi), "neuspelih_redova": len(neuspeli_svi),
     "neuspelih_kasnije_uspelo": len(kasnije_uspelo), "neuspelih": len(neuspeli),
-    "stanje_ok_redova": dict(stanje), "problemi": problemi,
+    "stanje_ok_redova": dict(stanje), "problemi": problemi, "tokovi_bez_fajla": tokovi,
     "isti_local_path_vise_redova": len(vise),
     "raw_fajlova": len(raw_fajlovi), "raw_bez_manifesta": len(bez_manifesta_rel),
     "raw_bez_manifesta_po_gradu": dict(po_gradu), "raw_bez_manifesta_po_ekstenziji": dict(po_ekst),
@@ -135,6 +143,9 @@ L += ["", "## Fajlovi u raw/ bez reda u manifestu", "", "| Grad (folder) | Broj 
 for k, v in sorted(po_gradu.items()): L.append(f"| {k} | {v} |")
 L += ["", "| Ekstenzija | Broj |", "|---|---:|"]
 for k, v in sorted(po_ekst.items(), key=lambda kv: -kv[1]): L.append(f"| {k} | {v} |")
+if tokovi:
+    L += ["", f"## Tokovi bez sačuvanog fajla ({len(tokovi)})", "", "Zabeleženi samo veličina i SHA-256 (strim, bez `local_path`). Ponovljivost: ponovo preuzeti i uporediti SHA; API je živ pa se snimak može promeniti.", ""]
+    for t in tokovi: L.append(f"- `{t['layer']}` · {t['url']} · {t['bytes']} B · sha256 `{str(t['sha256'])[:16]}…`")
 if problemi:
     L += ["", "## Problemi uspešnih redova", ""]
     for p in problemi: L.append(f"- {json.dumps(p, ensure_ascii=False)}")

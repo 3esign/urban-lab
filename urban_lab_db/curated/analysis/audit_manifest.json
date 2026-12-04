@@ -1,120 +1,33 @@
 {
- "napravljeno": "2026-12-04T14:27:55+00:00",
+ "napravljeno": "2026-12-04T14:33:31+00:00",
  "rezim": "pun (SHA-256)",
- "redova": 587,
+ "redova": 588,
  "neispravan_json": 0,
  "ok": 431,
- "neuspelih_redova": 156,
+ "neuspelih_redova": 157,
  "neuspelih_kasnije_uspelo": 132,
- "neuspelih": 1,
+ "neuspelih": 0,
  "stanje_ok_redova": {
   "sha_ok": 414,
-  "fajl_nedostaje": 2,
-  "velicina_razlicita": 15
+  "tok_bez_fajla": 2,
+  "zamenjen_novijim_redom": 15
  },
- "problemi": [
+ "problemi": [],
+ "tokovi_bez_fajla": [
   {
-   "vrsta": "fajl_nedostaje",
-   "local_path": "",
-   "url": "https://openapi.apr.gov.rs/api/opendata/companies"
+   "url": "https://openapi.apr.gov.rs/api/opendata/companies",
+   "bytes": 57715910,
+   "sha256": "9e22b54254f442e0b541c2e298d32edffca8983e71e03bfb9da97af86708c1ad",
+   "layer": "companies_raw_stream"
   },
   {
-   "vrsta": "fajl_nedostaje",
-   "local_path": "",
-   "url": "https://openapi.apr.gov.rs/api/opendata/companies/financial-statements"
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/beograd/apr_beograd_companies.jsonl",
-   "manifest": 0,
-   "disk": 39033968
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/novi_pazar/apr_novi_pazar_companies.jsonl",
-   "manifest": 0,
-   "disk": 802856
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/beograd/apr_beograd_companies.jsonl",
-   "manifest": 0,
-   "disk": 39033968
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/novi_pazar/apr_novi_pazar_companies.jsonl",
-   "manifest": 0,
-   "disk": 802856
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/wave2_l/rzs_popis_poljoprivrede_2023.html",
-   "manifest": 24859,
-   "disk": 21747
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_ilidza_p0.json",
-   "manifest": 85409,
-   "disk": 85194
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/wave4/procurement_bih/ejn_awards_travnik_all_p0.json",
-   "manifest": 86884,
-   "disk": 86666
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_top_cited.json",
-   "manifest": 841969,
-   "disk": 5332469
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_top_cited.json",
-   "manifest": 871574,
-   "disk": 3090812
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_top_cited.json",
-   "manifest": 821769,
-   "disk": 1352464
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_top_cited.json",
-   "manifest": 364733,
-   "disk": 596303
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_top_cited.json",
-   "manifest": 613438,
-   "disk": 649754
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/wave4/science/title_sarajevo_cited_by_count_68.json",
-   "manifest": 696377,
-   "disk": 823001
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/wave4/science/title_sarajevo_publication_date_68.json",
-   "manifest": 469390,
-   "disk": 525605
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/raw/wave5/procurement/ted_v3_awards_zg_srb_bih.json",
-   "manifest": 575,
-   "disk": 8061449
+   "url": "https://openapi.apr.gov.rs/api/opendata/companies/financial-statements",
+   "bytes": 56946109,
+   "sha256": "fa0933ca595715da7360502cf387aa34b0fb7cb635e94d296a378c78d2869ff1",
+   "layer": "companies_fi_raw_stream"
   }
  ],
- "isti_local_path_vise_redova": 14,
+ "isti_local_path_vise_redova": 13,
  "raw_fajlova": 507,
  "raw_bez_manifesta": 96,
  "raw_bez_manifesta_po_gradu": {
@@ -132,9 +45,7 @@
   ".js": 3,
   ".html": 2
  },
- "neuspeli_po_uzroku": {
-  "HTTP 429 (ogranicenje stope) -> ponoviti sporo, sa pauzom": 1
- },
+ "neuspeli_po_uzroku": {},
  "precrtano_rucno": [
   {
    "city": "travnik",
@@ -161,6 +72,12 @@
    "razlog": "lidermedia.hr (2026-12-04): sajt radi (200), /rss/, /rss, /feed, /feed/, /feed/rss vracaju 404, naslovna nema feed"
   },
   {
+   "city": "travnik",
+   "layer": "wave4_news_gdelt",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
+   "razlog": "api.gdeltproject.org (2026-12-04): HTTP 429 u 13 pokusaja kroz vise krugova, i posle pauze od 30 s (56_retry_gdelt_travnik.py); zamenski upit bez 'municipality' prosao (gdelt_artlist_travnik_retry.json, 1172 B) ali vraca 2 clanka iz SAD (Abraham, hometownsource.com) - nema vrednosti za Travnik; GDELT pokriva Beograd, Zagreb, Sarajevo i Novi Pazar"
+  },
+  {
    "city": "common",
    "layer": "wave4_elections_bih",
    "url": "https://www.izbori.ba/api_2018/race5_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
@@ -173,15 +90,7 @@
    "razlog": "izbori.ba (2026-12-04): stari snimak MUNIP1_2026_2_11 ne postoji (SQL 'Invalid object name'); isti race9 u konacnom snimku MUNI_2024_9_19 uspeo (15991 B)"
   }
  ],
- "neuspeli": [
-  {
-   "city": "travnik",
-   "layer": "wave4_news_gdelt",
-   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
-   "error": "HTTP 429: Too Many Requests",
-   "uzrok": "HTTP 429 (ogranicenje stope)"
-  }
- ],
+ "neuspeli": [],
  "raw_bez_manifesta_spisak": [
   "urban_lab_db/raw/common/apr_serbia_nace2_baseline.json",
   "urban_lab_db/raw/wave2_l/apr_bakery_supply_chain_core.json",
