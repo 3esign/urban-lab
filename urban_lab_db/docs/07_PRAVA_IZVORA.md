@@ -8,8 +8,8 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
 | Zapisa u registru | 48 |
-| od toga potvrdjeno na izvoru | 34 |
-| od toga nepotvrdjeno | 14 |
+| od toga potvrdjeno na izvoru | 35 |
+| od toga nepotvrdjeno | 13 |
 | Hostova bez ikakvog zapisa (nije proveren) | 0 |
 
 ## Potvrdjeno
@@ -139,6 +139,13 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Uslovi: Dokument 'Otvoreni-podaci-APPRRR.docx' (stranica Pristup informacijama): 'Otvoreni podaci su podaci koji su javno i besplatno dostupni, a namijenjeni su ponovnoj uporabi u komercijalnu ili nekomercijalnu svrhu'; 'Pristup podacima: slobodan'; ucestalost godisnja. Dokument nabraja izdanje 'Upisnik_poljoprivrednika_broj_PG-a_31.12.2025.'; preuzeta izdanja 2021 i 2022 u dokumentu nisu imenovana - da vaze i za starija izdanja iste serije je zakljucak, ne citat. Podnozje: 'Copyright 2026. Agencija za placanja u poljoprivredi, ribarstvu i ruralnom razvoju'. Stranica Upisnik poljoprivrednika nema posebnu izjavu o licenci.
 - Posledica: Analiza, nastava i objava izvedenih agregata uz 'Izvor: APPRRR, Upisnik poljoprivrednika'. Nema tekstualnog zahteva za navodjenje izvora ni imenovane licence - navesti ga svejedno. Za izdanja 2021/2022 po potrebi potvrda APPRRR (info@apprrr.hr).
 - Dokaz: https://www.apprrr.hr/wp-content/uploads/2026/06/Otvoreni-podaci-APPRRR.docx (2026-12-04)
+
+### IPP FBiH - katalog metapodataka (GeoNetwork), upit 'Sarajevo'
+- Host: `metapodaci.ippfbih.gov.ba`
+- Licenca: **nema licence na nivou kataloga; po zapisu: 370/404 ograniceno ili na zahtjev, 8 uz naknadu, 3 tajnost; otvorena licenca ni u jednom**
+- Uslovi: Naslovna stranica nema uslova. Sacuvani odgovor sadrzi 100 od 404 zapisa; polje legalConstraints u njima daje 147 navoda, vecinom ogranicenja, npr. 'Vektorski podaci imaju ograničeno koristenje i izdaju se na zahtjev' (21+10+7), 'ima ogranicenja javnom pristupu' (studije), 'Upotreba podataka dozvoljena je ... uz saglasnost Ministarstva kojom ce biti utvrdjena i naknada' (4), 'izdaje se na zahtjev uz naknadu' (6). Pdf tekstualni i graficki deo planova u 31 navodu 'nema ogranicenja javnom pristupu'. Ostalih 304 zapisa nisu citani. [F3n5 404] PROCITANO SVIH 404 zapisa (2026-12-04; raniji tekst o 100 zapisa je zamenjen). Katalog nema opste uslove; uslovi su po zapisu (legalConstraints). Po zapisu, najstroza oznaka: 370 zapisa ograniceno korisenje ili izdavanje na zahtjev (npr. 'Vektorski podaci imaju ogranicen pristup i izdaju se na zahtjev'), 8 izdavanje uz naknadu, 3 zasticeno tajnoscu, 1 'nisu dostupni za javni pregled ... ne ustupaju se trecim licima' (JP Autoceste FBiH), 15 samo 'nema ogranicenja javnom uvidu/pristupu', 5 'u skladu sa vazecim propisima', 2 bez polja. 301 zapis je mesovit: pdf tekstualni i graficki dio plana 'nema ogranicenja javnom pristupu' (uvid), a vektorski/dwg dio ogranicen. 'Nema ogranicenja javnom pristupu' je uslov pristupa (uvid), ne licenca za ponovnu upotrebu; nijedan zapis ne daje otvorenu licencu (CC/ODbL).
+- Posledica: Preuzeti su samo metapodaci kataloga (404 zapisa), ne sami skupovi. Vektorske/dwg skupove NE preuzimati ni objavljivati bez pisanog odobrenja vlasnika zapisa (uglavnom opcine KS i FGU); pdf planove samo za uvid i citiranje uz izvor. Metapodaci se u radu koriste kao popis i upucivanje (naslov, vlasnik, identifikator), uz 'Izvor: IPP FBiH, metapodaci.ippfbih.gov.ba'. Sam tekst metapodataka nema izricit uslov ponovne upotrebe - ne objavljivati ih u celosti.
+- Dokaz: urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo_*.json (6 fajlova, 404 zapisa, polje legalConstraints) (2026-12-04)
 
 ### GDELT Project (DOC 2.0 API, upiti po gradovima)
 - Host: `api.gdeltproject.org`
@@ -293,11 +300,6 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Host: `www.izbori.ba`
 - Stanje: Naslovna stranica ima samo izbor jezika (bosanski, hrvatski, srpski, engleski); nema podnozja, uslova koristenja ni obavestenja o autorskom pravu. Stranica /Documents/ vraca 'This Web Page is suspended'. Uslovi nisu nadjeni - to nije dokaz da ih nema.
 - Posledica: Licenca nije potvrdjena. Izborni rezultati su javni, ali uslovi ponovne upotrebe nisu procitani; analiza i nastava uz 'Izvor: CIK BiH, www.izbori.ba'; pre objave upit CIK-u.
-
-### IPP FBiH - katalog metapodataka (GeoNetwork), upit 'Sarajevo'
-- Host: `metapodaci.ippfbih.gov.ba`
-- Stanje: Naslovna stranica nema uslova. Sacuvani odgovor sadrzi 100 od 404 zapisa; polje legalConstraints u njima daje 147 navoda, vecinom ogranicenja, npr. 'Vektorski podaci imaju ograničeno koristenje i izdaju se na zahtjev' (21+10+7), 'ima ogranicenja javnom pristupu' (studije), 'Upotreba podataka dozvoljena je ... uz saglasnost Ministarstva kojom ce biti utvrdjena i naknada' (4), 'izdaje se na zahtjev uz naknadu' (6). Pdf tekstualni i graficki deo planova u 31 navodu 'nema ogranicenja javnom pristupu'. Ostalih 304 zapisa nisu citani.
-- Posledica: Preuzeti su samo metapodaci kataloga, ne sami skupovi. Pojedinacne skupove ne preuzimati i ne objavljivati bez provere njihovog legalConstraints; vektorski podaci i studije su ogranicenog koristenja ili uz naknadu.
 
 ### Grad Novi Pazar - budzet 2026 (PDF)
 - Host: `www.novipazar.rs`

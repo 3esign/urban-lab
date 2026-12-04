@@ -264,12 +264,12 @@
   {
    "host": "metapodaci.ippfbih.gov.ba",
    "izvor": "IPP FBiH - katalog metapodataka (GeoNetwork), upit 'Sarajevo'",
-   "licenca": "nema licence na nivou kataloga; uslovi su po zapisu (legalConstraints)",
-   "uslovi": "Naslovna stranica nema uslova. Sacuvani odgovor sadrzi 100 od 404 zapisa; polje legalConstraints u njima daje 147 navoda, vecinom ogranicenja, npr. 'Vektorski podaci imaju ograničeno koristenje i izdaju se na zahtjev' (21+10+7), 'ima ogranicenja javnom pristupu' (studije), 'Upotreba podataka dozvoljena je ... uz saglasnost Ministarstva kojom ce biti utvrdjena i naknada' (4), 'izdaje se na zahtjev uz naknadu' (6). Pdf tekstualni i graficki deo planova u 31 navodu 'nema ogranicenja javnom pristupu'. Ostalih 304 zapisa nisu citani.",
-   "dokaz_url": "urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo.json (polje legalConstraints)",
-   "posledica": "Preuzeti su samo metapodaci kataloga, ne sami skupovi. Pojedinacne skupove ne preuzimati i ne objavljivati bez provere njihovog legalConstraints; vektorski podaci i studije su ogranicenog koristenja ili uz naknadu.",
+   "licenca": "nema licence na nivou kataloga; po zapisu: 370/404 ograniceno ili na zahtjev, 8 uz naknadu, 3 tajnost; otvorena licenca ni u jednom",
+   "uslovi": "Naslovna stranica nema uslova. Sacuvani odgovor sadrzi 100 od 404 zapisa; polje legalConstraints u njima daje 147 navoda, vecinom ogranicenja, npr. 'Vektorski podaci imaju ograničeno koristenje i izdaju se na zahtjev' (21+10+7), 'ima ogranicenja javnom pristupu' (studije), 'Upotreba podataka dozvoljena je ... uz saglasnost Ministarstva kojom ce biti utvrdjena i naknada' (4), 'izdaje se na zahtjev uz naknadu' (6). Pdf tekstualni i graficki deo planova u 31 navodu 'nema ogranicenja javnom pristupu'. Ostalih 304 zapisa nisu citani. [F3n5 404] PROCITANO SVIH 404 zapisa (2026-12-04; raniji tekst o 100 zapisa je zamenjen). Katalog nema opste uslove; uslovi su po zapisu (legalConstraints). Po zapisu, najstroza oznaka: 370 zapisa ograniceno korisenje ili izdavanje na zahtjev (npr. 'Vektorski podaci imaju ogranicen pristup i izdaju se na zahtjev'), 8 izdavanje uz naknadu, 3 zasticeno tajnoscu, 1 'nisu dostupni za javni pregled ... ne ustupaju se trecim licima' (JP Autoceste FBiH), 15 samo 'nema ogranicenja javnom uvidu/pristupu', 5 'u skladu sa vazecim propisima', 2 bez polja. 301 zapis je mesovit: pdf tekstualni i graficki dio plana 'nema ogranicenja javnom pristupu' (uvid), a vektorski/dwg dio ogranicen. 'Nema ogranicenja javnom pristupu' je uslov pristupa (uvid), ne licenca za ponovnu upotrebu; nijedan zapis ne daje otvorenu licencu (CC/ODbL).",
+   "dokaz_url": "urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo_*.json (6 fajlova, 404 zapisa, polje legalConstraints)",
+   "posledica": "Preuzeti su samo metapodaci kataloga (404 zapisa), ne sami skupovi. Vektorske/dwg skupove NE preuzimati ni objavljivati bez pisanog odobrenja vlasnika zapisa (uglavnom opcine KS i FGU); pdf planove samo za uvid i citiranje uz izvor. Metapodaci se u radu koriste kao popis i upucivanje (naslov, vlasnik, identifikator), uz 'Izvor: IPP FBiH, metapodaci.ippfbih.gov.ba'. Sam tekst metapodataka nema izricit uslov ponovne upotrebe - ne objavljivati ih u celosti.",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno"
+   "status": "potvrdjeno"
   },
   {
    "host": "api.gdeltproject.org",
