@@ -1,12 +1,135 @@
 {
  "napomena": "Registar prava izvora. 'potvrdjeno' = uslov procitan na stranici izvora datuma provere; 'nepotvrdjeno' = nije jos citano na izvoru, ne sme se pretpostaviti. Ne zamenjuje pravni savet.",
  "izvori": [
-  {"host":"download.geofabrik.de","izvor":"OpenStreetMap (Geofabrik izvodi), takodje maps.mail.ru/overpass zrcala","licenca":"ODbL","uslovi":"Navesti OpenStreetMap kao izvor; izvedena baza ide pod istom licencom (share-alike).","dokaz_url":"https://www.openstreetmap.org/copyright","provereno":"2026-12-04","status":"potvrdjeno","posledica":"Izvedeni OSM slojevi (zgrade, landuse, POI) objavljivati pod ODbL uz atribuciju."},
-  {"host":"ec.europa.eu","izvor":"Eurostat","licenca":"CC BY 4.0","uslovi":"Navesti izvor i naznaciti izmene; komercijalna i nekomercijalna ponovna upotreba dozvoljena; izuzeti podaci trecih strana i podaci za zemlje van EU/EFTA 'mogu ne biti za komercijalnu upotrebu'.","dokaz_url":"https://ec.europa.eu/eurostat/web/main/help/copyright-notice","provereno":"2026-12-04","status":"potvrdjeno","posledica":"Srpski/bosanski redovi Eurostata (zemlje van EU/EFTA) - komercijalna upotreba nije sigurna; za nastavu OK uz atribuciju."},
-  {"host":"api.worldbank.org","izvor":"World Bank indikatori","licenca":"nije potvrdjena","uslovi":"Opsti uslovi sajta trazi atribuciju i govori o nekomercijalnoj upotrebi 'ostalih materijala'; skupovi podataka imaju poseban dokument 'Terms of Use for Datasets' koji NIJE procitan (stranica vratila samo opste uslove).","dokaz_url":"https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets","provereno":"2026-12-04","status":"nepotvrdjeno","posledica":"Pre objave procitati stranicu Datasets terms/Data Catalog; do tada samo interna upotreba sa atribucijom."},
-  {"host":"air-quality-api.open-meteo.com; archive-api.open-meteo.com","izvor":"Open-Meteo","licenca":"CC BY 4.0 (podaci iz API-ja); besplatni API samo nekomercijalno","uslovi":"Atribucija; 'You may only use the free API services for non-commercial purposes'. Licence nizvodnih izvora (npr. ERA5/CAMS) nisu citane.","dokaz_url":"https://open-meteo.com/en/terms","provereno":"2026-12-04","status":"potvrdjeno","posledica":"Nastava/istrazivanje OK; komercijalna upotreba trazi placeni plan."},
-  {"host":"ookla-open-data.s3.amazonaws.com","izvor":"Ookla Open Data","licenca":"CC BY-NC-SA 4.0","uslovi":"Atribucija po predlosku ('Speedtest by Ookla Global Fixed and Mobile Network Performance Maps was accessed on [datum] from AWS' ...), nekomercijalno, share-alike.","dokaz_url":"https://github.com/teamookla/ookla-open-data","provereno":"2026-12-04","status":"potvrdjeno","posledica":"Ookla slojevi ne smeju u komercijalni proizvod; izvedeni materijal pod istom licencom."},
-  {"host":"www.geoboundaries.org; github.com (geoBoundaries)","izvor":"geoBoundaries gbOpen","licenca":"CC BY 4.0 / ODbL (po granici, zapis svake granice ima svoju licencu)","uslovi":"Atribucija geoBoundaries + link www.geoboundaries.org; citat Runfola et al. 2020; proveriti zapis svake granice pre ponovne distribucije.","dokaz_url":"https://www.geoboundaries.org/index.html#usage","provereno":"2026-12-04","status":"potvrdjeno","posledica":"U README navesti citat; zapise BIH ADM2/ADM3 proveriti pojedinacno (nije jos)."},
-  {"host":"api.openalex.org","izvor":"OpenAlex","licenca":"nije potvrdjena sa stranice","uslovi":"help.openalex.org (naslovna) ne navodi licencu; uobicajeno se navodi CC0 ali to NIJE procitano ovde.","dokaz_url":"https://help.openalex.org/","provereno":"2026-12-04","status":"nepotvrdjeno","posledica":"Procitati help.openalex.org/access pre objave."}
+  {
+   "host": "download.geofabrik.de",
+   "izvor": "OpenStreetMap (Geofabrik izvodi), takodje maps.mail.ru/overpass zrcala",
+   "licenca": "ODbL",
+   "uslovi": "Navesti OpenStreetMap kao izvor; izvedena baza ide pod istom licencom (share-alike).",
+   "dokaz_url": "https://www.openstreetmap.org/copyright",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Izvedeni OSM slojevi (zgrade, landuse, POI) objavljivati pod ODbL uz atribuciju."
+  },
+  {
+   "host": "ec.europa.eu",
+   "izvor": "Eurostat",
+   "licenca": "CC BY 4.0",
+   "uslovi": "Navesti izvor i naznaciti izmene; komercijalna i nekomercijalna ponovna upotreba dozvoljena; izuzeti podaci trecih strana i podaci za zemlje van EU/EFTA 'mogu ne biti za komercijalnu upotrebu'.",
+   "dokaz_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Srpski/bosanski redovi Eurostata (zemlje van EU/EFTA) - komercijalna upotreba nije sigurna; za nastavu OK uz atribuciju."
+  },
+  {
+   "host": "api.worldbank.org",
+   "izvor": "World Bank indikatori",
+   "licenca": "nije potvrdjena",
+   "uslovi": "Opsti uslovi sajta trazi atribuciju i govori o nekomercijalnoj upotrebi 'ostalih materijala'; skupovi podataka imaju poseban dokument 'Terms of Use for Datasets' koji NIJE procitan (stranica vratila samo opste uslove).",
+   "dokaz_url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "Pre objave procitati stranicu Datasets terms/Data Catalog; do tada samo interna upotreba sa atribucijom."
+  },
+  {
+   "host": "air-quality-api.open-meteo.com; archive-api.open-meteo.com",
+   "izvor": "Open-Meteo",
+   "licenca": "CC BY 4.0 (podaci iz API-ja); besplatni API samo nekomercijalno",
+   "uslovi": "Atribucija; 'You may only use the free API services for non-commercial purposes'. Licence nizvodnih izvora (npr. ERA5/CAMS) nisu citane.",
+   "dokaz_url": "https://open-meteo.com/en/terms",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Nastava/istrazivanje OK; komercijalna upotreba trazi placeni plan."
+  },
+  {
+   "host": "ookla-open-data.s3.amazonaws.com",
+   "izvor": "Ookla Open Data",
+   "licenca": "CC BY-NC-SA 4.0",
+   "uslovi": "Atribucija po predlosku ('Speedtest by Ookla Global Fixed and Mobile Network Performance Maps was accessed on [datum] from AWS' ...), nekomercijalno, share-alike.",
+   "dokaz_url": "https://github.com/teamookla/ookla-open-data",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Ookla slojevi ne smeju u komercijalni proizvod; izvedeni materijal pod istom licencom."
+  },
+  {
+   "host": "www.geoboundaries.org; github.com (geoBoundaries)",
+   "izvor": "geoBoundaries gbOpen",
+   "licenca": "CC BY 4.0 / ODbL (po granici, zapis svake granice ima svoju licencu)",
+   "uslovi": "Atribucija geoBoundaries + link www.geoboundaries.org; citat Runfola et al. 2020; proveriti zapis svake granice pre ponovne distribucije.",
+   "dokaz_url": "https://www.geoboundaries.org/index.html#usage",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "U README navesti citat; zapise BIH ADM2/ADM3 proveriti pojedinacno (nije jos)."
+  },
+  {
+   "host": "api.openalex.org",
+   "izvor": "OpenAlex",
+   "licenca": "CC0 (podaci); API pod posebnim uslovima usluge",
+   "uslovi": "Svaki zapis pod CC0, atribucija nije obavezna ('Data from OpenAlex (openalex.org), CC0'). Uslovi usluge (API kljuc, budzet $1/dan besplatno) uredjuju pristup, ne ponovnu upotrebu podataka. Tekst uslova usluge nije citan.",
+   "dokaz_url": "https://help.openalex.org/hc/en-us/articles/24397762024087-Pricing",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Bibliografski podaci smeju u izvedenu bazu; navesti OpenAlex iz uljudnosti. Pri masovnom preuzimanju poštovati dnevni budzet API-ja."
+  },
+  {
+   "host": "api.ted.europa.eu",
+   "izvor": "TED (javne nabavke EU)",
+   "licenca": "Slobodna ponovna upotreba (Odluka Komisije od 12.12.2011); urednicki sadrzaj CC BY 4.0; metapodaci CC0",
+   "uslovi": "Obavestenja o nabavkama: 'can be freely reused, for commercial or non-commercial purposes' osim ako nije drugacije navedeno. Logo TED-a i prava trecih strana iskljuceni.",
+   "dokaz_url": "https://ted.europa.eu/en/legal-notice",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Podaci o nabavkama mogu u analizu i objavu; bez TED logotipa; navesti izvor."
+  },
+  {
+   "host": "cordis.europa.eu",
+   "izvor": "CORDIS (EU istrazivacki projekti)",
+   "licenca": "CC BY 4.0 (urednicki sadrzaj)",
+   "uslovi": "Navesti izvor i oznaciti izmene. Sadrzaj trecih strana i materijali korisnika grantova podlezu svojim uslovima; pojedinacna napomena o autorskom pravu ima prednost.",
+   "dokaz_url": "https://cordis.europa.eu/about/legal",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Podaci o projektima u izvedenoj bazi uz atribuciju i oznaku izmena. (Raniji URL /about/terms bio 404; tacna adresa je /about/legal.)"
+  },
+  {
+   "host": "data.gov.rs",
+   "izvor": "Portal otvorenih podataka Srbije",
+   "licenca": "Licenca za koriscenje podataka (cl. 26 Zakona o elektronskoj upravi, Sl. glasnik 27/2018)",
+   "uslovi": "Komercijalna i nekomercijalna ponovna upotreba, bez naknade, neisključiva, bez vremenskog i teritorijalnog ogranicenja; pri svakoj upotrebi navesti izvor (izdavac, portal, datum preuzimanja, adresa); oznaciti izmene; podaci 'u originalnom obliku' bez garancije tacnosti.",
+   "dokaz_url": "https://data.gov.rs/terms",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Skupovi sa data.gov.rs se smeju koristiti uz atribuciju; skupovi koji nose drugu licenciju na stranici skupa idu po njoj (nije proveravano po skupu)."
+  },
+  {
+   "host": "data.zagreb.hr",
+   "izvor": "Otvoreni podaci Grada Zagreba (CKAN)",
+   "licenca": "nepotvrdjeno za sve skupove; API za 1 skup ('proracun') javlja 'Otvorena dozvola (OD)'",
+   "uslovi": "Naslovna ne navodi licencu. package_show za 'proracun' vraca license_id open-license, license_url data.gov.hr/otvorena-dozvola. Tekst dozvole NIJE citan (stranica nije vratila sadrzaj), ostalih skupova nema provere.",
+   "dokaz_url": "https://data.zagreb.hr/api/3/action/package_show?id=proracun",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "Sledece: package_show za svaki od preuzetih skupova (49 fajlova) pa tekst Otvorene dozvole sa data.gov.hr."
+  },
+  {
+   "host": "data.gov.hr",
+   "izvor": "Portal otvorenih podataka RH",
+   "licenca": "nepotvrdjeno (portal upucuje na 'Otvorenu dozvolu')",
+   "uslovi": "Naslovna i /otvorena-dozvola nisu vratile tekst licence kroz alat za citanje (verovatno JS stranica).",
+   "dokaz_url": "https://data.gov.hr/otvorena-dozvola",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "Procitati tekst dozvole drugim putem (CKAN license_list ili PDF)."
+  },
+  {
+   "host": "open.ejn.gov.ba",
+   "izvor": "e-Javne nabavke BiH (OData)",
+   "licenca": "nepotvrdjeno",
+   "uslovi": "Korenski OData indeks ne sadrzi licencu niti uslove; link na uslove nije nadjen.",
+   "dokaz_url": "https://open.ejn.gov.ba/",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "Do potvrde: ne objavljivati sirove zapise, samo agregate uz napomenu izvora; potraziti uslove na ejn.gov.ba."
+  }
  ]
 }

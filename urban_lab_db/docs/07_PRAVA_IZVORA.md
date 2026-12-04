@@ -7,10 +7,10 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | Mera | Vrednost |
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
-| Zapisa u registru | 7 |
-| od toga potvrdjeno na izvoru | 5 |
-| od toga nepotvrdjeno | 2 |
-| Hostova bez ikakvog zapisa (nije proveren) | 43 |
+| Zapisa u registru | 13 |
+| od toga potvrdjeno na izvoru | 9 |
+| od toga nepotvrdjeno | 4 |
+| Hostova bez ikakvog zapisa (nije proveren) | 37 |
 
 ## Potvrdjeno
 
@@ -49,6 +49,34 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Posledica: U README navesti citat; zapise BIH ADM2/ADM3 proveriti pojedinacno (nije jos).
 - Dokaz: https://www.geoboundaries.org/index.html#usage (2026-12-04)
 
+### OpenAlex
+- Host: `api.openalex.org`
+- Licenca: **CC0 (podaci); API pod posebnim uslovima usluge**
+- Uslovi: Svaki zapis pod CC0, atribucija nije obavezna ('Data from OpenAlex (openalex.org), CC0'). Uslovi usluge (API kljuc, budzet $1/dan besplatno) uredjuju pristup, ne ponovnu upotrebu podataka. Tekst uslova usluge nije citan.
+- Posledica: Bibliografski podaci smeju u izvedenu bazu; navesti OpenAlex iz uljudnosti. Pri masovnom preuzimanju poštovati dnevni budzet API-ja.
+- Dokaz: https://help.openalex.org/hc/en-us/articles/24397762024087-Pricing (2026-12-04)
+
+### TED (javne nabavke EU)
+- Host: `api.ted.europa.eu`
+- Licenca: **Slobodna ponovna upotreba (Odluka Komisije od 12.12.2011); urednicki sadrzaj CC BY 4.0; metapodaci CC0**
+- Uslovi: Obavestenja o nabavkama: 'can be freely reused, for commercial or non-commercial purposes' osim ako nije drugacije navedeno. Logo TED-a i prava trecih strana iskljuceni.
+- Posledica: Podaci o nabavkama mogu u analizu i objavu; bez TED logotipa; navesti izvor.
+- Dokaz: https://ted.europa.eu/en/legal-notice (2026-12-04)
+
+### CORDIS (EU istrazivacki projekti)
+- Host: `cordis.europa.eu`
+- Licenca: **CC BY 4.0 (urednicki sadrzaj)**
+- Uslovi: Navesti izvor i oznaciti izmene. Sadrzaj trecih strana i materijali korisnika grantova podlezu svojim uslovima; pojedinacna napomena o autorskom pravu ima prednost.
+- Posledica: Podaci o projektima u izvedenoj bazi uz atribuciju i oznaku izmena. (Raniji URL /about/terms bio 404; tacna adresa je /about/legal.)
+- Dokaz: https://cordis.europa.eu/about/legal (2026-12-04)
+
+### Portal otvorenih podataka Srbije
+- Host: `data.gov.rs`
+- Licenca: **Licenca za koriscenje podataka (cl. 26 Zakona o elektronskoj upravi, Sl. glasnik 27/2018)**
+- Uslovi: Komercijalna i nekomercijalna ponovna upotreba, bez naknade, neisključiva, bez vremenskog i teritorijalnog ogranicenja; pri svakoj upotrebi navesti izvor (izdavac, portal, datum preuzimanja, adresa); oznaciti izmene; podaci 'u originalnom obliku' bez garancije tacnosti.
+- Posledica: Skupovi sa data.gov.rs se smeju koristiti uz atribuciju; skupovi koji nose drugu licenciju na stranici skupa idu po njoj (nije proveravano po skupu).
+- Dokaz: https://data.gov.rs/terms (2026-12-04)
+
 ## Nepotvrdjeno (zapis postoji, uslov nije procitan)
 
 ### World Bank indikatori
@@ -56,34 +84,38 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Stanje: Opsti uslovi sajta trazi atribuciju i govori o nekomercijalnoj upotrebi 'ostalih materijala'; skupovi podataka imaju poseban dokument 'Terms of Use for Datasets' koji NIJE procitan (stranica vratila samo opste uslove).
 - Posledica: Pre objave procitati stranicu Datasets terms/Data Catalog; do tada samo interna upotreba sa atribucijom.
 
-### OpenAlex
-- Host: `api.openalex.org`
-- Stanje: help.openalex.org (naslovna) ne navodi licencu; uobicajeno se navodi CC0 ali to NIJE procitano ovde.
-- Posledica: Procitati help.openalex.org/access pre objave.
+### Otvoreni podaci Grada Zagreba (CKAN)
+- Host: `data.zagreb.hr`
+- Stanje: Naslovna ne navodi licencu. package_show za 'proracun' vraca license_id open-license, license_url data.gov.hr/otvorena-dozvola. Tekst dozvole NIJE citan (stranica nije vratila sadrzaj), ostalih skupova nema provere.
+- Posledica: Sledece: package_show za svaki od preuzetih skupova (49 fajlova) pa tekst Otvorene dozvole sa data.gov.hr.
+
+### Portal otvorenih podataka RH
+- Host: `data.gov.hr`
+- Stanje: Naslovna i /otvorena-dozvola nisu vratile tekst licence kroz alat za citanje (verovatno JS stranica).
+- Posledica: Procitati tekst dozvole drugim putem (CKAN license_list ili PDF).
+
+### e-Javne nabavke BiH (OData)
+- Host: `open.ejn.gov.ba`
+- Stanje: Korenski OData indeks ne sadrzi licencu niti uslove; link na uslove nije nadjen.
+- Posledica: Do potvrde: ne objavljivati sirove zapise, samo agregate uz napomenu izvora; potraziti uslove na ejn.gov.ba.
 
 ## Hostovi bez zapisa - sledeci za proveru (po broju fajlova)
 
 | Host | Fajlova | KB |
 |---|---:|---:|
-| data.zagreb.hr | 49 | 35039 |
-| open.ejn.gov.ba | 28 | 2386 |
 | popispoljoprivrede.stat.gov.rs | 21 | 1495 |
 | openapi.apr.gov.rs | 14 | 159882 |
 | gis.stat.gov.rs | 13 | 23456 |
 | popis2022.stat.gov.rs | 7 | 1314 |
 | api.gdeltproject.org | 6 | 86 |
-| data.gov.hr | 6 | 21800 |
 | fzs.ba | 6 | 12621 |
-| cordis.europa.eu | 5 | 8520 |
 | demo.paragraf.rs | 5 | 394 |
 | opcinatravnik.com.ba | 5 | 2158 |
-| data.gov.rs | 4 | 23413 |
 | mf.ks.gov.ba | 4 | 4171 |
 | opendata.stat.gov.rs | 4 | 121375 |
 | podaci.dzs.hr | 3 | 15095 |
 | publikacije.stat.gov.rs | 3 | 8142 |
 | www.izbori.ba | 3 | 30 |
-| api.ted.europa.eu | 2 | 7873 |
 | raw | 2 | 10674 |
 | www.apprrr.hr | 2 | 19323 |
 | www.danas.rs | 2 | 223 |
