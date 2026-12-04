@@ -32,6 +32,11 @@ RUCNO = [
     (r"/sensors/worldbank_diaspora_macro_3countries\.json$", "izvedeno", ["24_wave4_sensors_air_weather_wb.py"], "24:189 zbir Svetske banke (wb_* odgovori su u manifestu)"),
     (r"/probes/", "probe", ["21a_probe_wave4_endpoints.py", "25a_discover_elections_gtfs_permits.py", "25b_probe_elections_exact_apis.py", "25h_cik_exact_probe.py"], "probni odgovor, ime fajla se ne pominje doslovno; tacna skripta nije utvrdjena (jedna od navedenih)"),
 ]
+
+# F3n krug 29: fajlovi snimljeni ad-hoc tokom sondiranja, bez sacuvane skripte (skripta_utvrdjena ostaje False).
+ADHOC = {
+    r"/nabavke_sonda/ds_[0-9a-f]+\.json$": "probe: CKAN dataset JSON (data.gov.rs) snimljen ad-hoc tokom F3n kruga 27/28; nijedna sacuvana skripta ga ne pise (kontekst sondiranja: 60_novi_pazar_nabavke_probe.py)",
+}
 izlaz = []
 for rel in audit["raw_bez_manifesta_spisak"]:
     p = REPO_DIR / rel
@@ -47,6 +52,9 @@ for rel in audit["raw_bez_manifesta_spisak"]:
             vrsta, napomena = v, nap
             if not skripte: skripte, utvrdjeno = sk, "/probes/" not in rel
             break
+    for rx, nap in ADHOC.items():
+        if re.search(rx, rel):
+            vrsta, napomena, utvrdjeno, skripte = "probe", nap, False, []
     izlaz.append({"local_path": rel, "bytes": p.stat().st_size, "sha256": h, "vrsta": vrsta, "isti_sha_u_manifestu": sha_u_manifestu.get(h), "skripte_koje_pominju": skripte, "skripta_utvrdjena": utvrdjeno, "napomena": napomena})
 with open(DB_DIR / "provenance_raw_bez_manifesta.jsonl", "w", encoding="utf-8", newline="\n") as f:
     for r in izlaz: f.write(json.dumps(r, ensure_ascii=False) + "\n")
