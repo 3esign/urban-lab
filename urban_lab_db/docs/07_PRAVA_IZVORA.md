@@ -7,10 +7,10 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | Mera | Vrednost |
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
-| Zapisa u registru | 17 |
+| Zapisa u registru | 18 |
 | od toga potvrdjeno na izvoru | 15 |
-| od toga nepotvrdjeno | 2 |
-| Hostova bez ikakvog zapisa (nije proveren) | 30 |
+| od toga nepotvrdjeno | 3 |
+| Hostova bez ikakvog zapisa (nije proveren) | 29 |
 
 ## Potvrdjeno
 
@@ -123,20 +123,24 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 
 ### e-Javne nabavke BiH (OData)
 - Host: `open.ejn.gov.ba`
-- Stanje: Korenski OData indeks ne sadrzi licencu niti uslove; link na uslove nije nadjen.
-- Posledica: Do potvrde: ne objavljivati sirove zapise, samo agregate uz napomenu izvora; potraziti uslove na ejn.gov.ba.
+- Stanje: Procitano: korenski OData indeks i Swagger (open.ejn.gov.ba/docs) bez licence; www.ejn.gov.ba podnozje samo '2014 (c) Agencija za javne nabavke BiH'; stranica javnenabavke.gov.ba/news/378 kaze samo 'Otvoreni podaci (Open Data) predstavljaju podatke koji su dostupni siroj javnosti za koristenje i daljnju obradu' (nije licenca). next.ejn.gov.ba ima stranicu /terms-and-conditions, ali je klijentski renderovana (SPA) i tekst se ne moze procitati HTTP-om bez preglednika. Pravilnik o centralnom portalu otvorenih podataka institucija BiH (Sl. glasnik BiH 57/26, po sekundarnom izvoru) vazi za taj portal, ne za ejn.
+- Posledica: Do citanja /terms-and-conditions u pregledniku ili odgovora Agencije: ne objavljivati sirove zapise ugovora, samo agregate (gradski zbirovi) uz 'Izvor: Agencija za javne nabavke BiH, e-Nabavke OData, datum preuzimanja'. Ugovori u bazi sadrze nazive pravnih lica - ne objavljivati pojedinacno.
 
 ### RZS Srbije - podsajtovi (popis poljoprivrede, GIS, popis 2022, publikacije)
 - Host: `popispoljoprivrede.stat.gov.rs; gis.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs`
 - Stanje: Nije citana nijedna stranica ovih podsajtova; stranica autorskog prava ne pominje GIS ni popis (samo ih navodi u meniju).
 - Posledica: Do citanja podsajtova: interna/nastavna upotreba uz 'Izvor: RZS'; GIS granice (gis.stat.gov.rs) ne objavljivati kao sirove fajlove.
 
+### Federalni zavod za statistiku FBiH - publikacije (Kantoni u brojkama, Popis 2013)
+- Host: `fzs.ba; www.fzs.ba`
+- Stanje: Procitano u vlastitim preuzetim PDF-ovima: kanton-sarajevo.pdf, srednjobosanski-kanton.pdf: 'Molimo korisnike da prilikom korisenja podataka navedu izvor.'; Konacni-rezultati-Popisa-2013.pdf: 'Molimo korisnike da prilikom korisenja navedu izvor'. Naslovna stranica fzs.ba nema podnozje o autorskim pravima ni uslovima (bez stranice o ponovnoj upotrebi); u meniju su Povjerljivost podataka, Pravni propisi, Principi zvanicne statistike - nisu citani. Tabele u PDF-ovima navode i originalne izvore (FHMZ, UINO BiH) - za njih vazi uslov originalnog izvora. Stranica je u trenutku citanja imala neobicnu stavku menija koja vodi na nepovezan spoljni sajt (moguce kompromitovan sajt) - ne otvarati.
+- Posledica: Nije potvrdena licenca za ponovnu objavu. Do pisanog odgovora FZS-a: analiza i nastavna upotreba uz 'Izvor: Federalni zavod za statistiku FBiH, <publikacija, godina>'; ne ponovo objavljivati cele tabele ni PDF-ove; tabele preuzete od FHMZ/UINO navoditi sa originalnim izvorom.
+
 ## Hostovi bez zapisa - sledeci za proveru (po broju fajlova)
 
 | Host | Fajlova | KB |
 |---|---:|---:|
 | api.gdeltproject.org | 6 | 86 |
-| fzs.ba | 6 | 12621 |
 | demo.paragraf.rs | 5 | 394 |
 | opcinatravnik.com.ba | 5 | 2158 |
 | mf.ks.gov.ba | 4 | 4171 |

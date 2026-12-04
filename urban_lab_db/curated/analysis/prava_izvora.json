@@ -125,11 +125,11 @@
    "host": "open.ejn.gov.ba",
    "izvor": "e-Javne nabavke BiH (OData)",
    "licenca": "nepotvrdjeno",
-   "uslovi": "Korenski OData indeks ne sadrzi licencu niti uslove; link na uslove nije nadjen.",
-   "dokaz_url": "https://open.ejn.gov.ba/",
+   "uslovi": "Procitano: korenski OData indeks i Swagger (open.ejn.gov.ba/docs) bez licence; www.ejn.gov.ba podnozje samo '2014 (c) Agencija za javne nabavke BiH'; stranica javnenabavke.gov.ba/news/378 kaze samo 'Otvoreni podaci (Open Data) predstavljaju podatke koji su dostupni siroj javnosti za koristenje i daljnju obradu' (nije licenca). next.ejn.gov.ba ima stranicu /terms-and-conditions, ali je klijentski renderovana (SPA) i tekst se ne moze procitati HTTP-om bez preglednika. Pravilnik o centralnom portalu otvorenih podataka institucija BiH (Sl. glasnik BiH 57/26, po sekundarnom izvoru) vazi za taj portal, ne za ejn.",
+   "dokaz_url": "https://www.javnenabavke.gov.ba/bs-latn-ba/news/378/novi-javni-dio-portala-e-nabavke-i-otvoreni-podaci-u-javnim-nabavkama ; https://next.ejn.gov.ba/bs-latn-ba/open-data ; https://next.ejn.gov.ba/terms-and-conditions",
    "provereno": "2026-12-04",
    "status": "nepotvrdjeno",
-   "posledica": "Do potvrde: ne objavljivati sirove zapise, samo agregate uz napomenu izvora; potraziti uslove na ejn.gov.ba."
+   "posledica": "Do citanja /terms-and-conditions u pregledniku ili odgovora Agencije: ne objavljivati sirove zapise ugovora, samo agregate (gradski zbirovi) uz 'Izvor: Agencija za javne nabavke BiH, e-Nabavke OData, datum preuzimanja'. Ugovori u bazi sadrze nazive pravnih lica - ne objavljivati pojedinacno."
   },
   {
    "host": "opendata.stat.gov.rs; www.stat.gov.rs",
@@ -170,6 +170,16 @@
    "provereno": "2026-12-04",
    "status": "potvrdjeno",
    "posledica": "Skupovi APR u bazi (privredna drustva, RGFI; 160 MB) smeju u izvedenu bazu i objavu uz 'Agencija za privredne registre, Open Data API, datum preuzimanja, adresa'; izmene naznaciti. Opsti uslovi sajta apr.gov.rs nisu citani (starija UNDP ocena navodi nekomercijalni limit za opste uslove sajta) - vazi licenca skupa, ne sajta."
+  },
+  {
+   "host": "fzs.ba; www.fzs.ba",
+   "izvor": "Federalni zavod za statistiku FBiH - publikacije (Kantoni u brojkama, Popis 2013)",
+   "licenca": "nema izricite licence; samo zahtev za navodjenje izvora",
+   "uslovi": "Procitano u vlastitim preuzetim PDF-ovima: kanton-sarajevo.pdf, srednjobosanski-kanton.pdf: 'Molimo korisnike da prilikom korisenja podataka navedu izvor.'; Konacni-rezultati-Popisa-2013.pdf: 'Molimo korisnike da prilikom korisenja navedu izvor'. Naslovna stranica fzs.ba nema podnozje o autorskim pravima ni uslovima (bez stranice o ponovnoj upotrebi); u meniju su Povjerljivost podataka, Pravni propisi, Principi zvanicne statistike - nisu citani. Tabele u PDF-ovima navode i originalne izvore (FHMZ, UINO BiH) - za njih vazi uslov originalnog izvora. Stranica je u trenutku citanja imala neobicnu stavku menija koja vodi na nepovezan spoljni sajt (moguce kompromitovan sajt) - ne otvarati.",
+   "dokaz_url": "lokalni PDF-ovi u urban_lab_db/raw/ (sarajevo/fzs_kanton_sarajevo_2026.pdf, travnik/fzs_sbk_travnik_2025.pdf, common/fzs_popis_2013_konacni.pdf); https://fzs.ba",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "Nije potvrdena licenca za ponovnu objavu. Do pisanog odgovora FZS-a: analiza i nastavna upotreba uz 'Izvor: Federalni zavod za statistiku FBiH, <publikacija, godina>'; ne ponovo objavljivati cele tabele ni PDF-ove; tabele preuzete od FHMZ/UINO navoditi sa originalnim izvorom."
   }
  ]
 }
