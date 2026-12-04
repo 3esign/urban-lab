@@ -1,16 +1,16 @@
 {
- "napravljeno": "2026-12-04T15:25:09+00:00",
+ "napravljeno": "2026-12-04T20:30:52+00:00",
  "rezim": "pun (SHA-256)",
- "redova": 591,
+ "redova": 610,
  "neispravan_json": 0,
- "ok": 434,
- "neuspelih_redova": 157,
- "neuspelih_kasnije_uspelo": 132,
+ "ok": 448,
+ "neuspelih_redova": 162,
+ "neuspelih_kasnije_uspelo": 137,
  "neuspelih": 0,
  "stanje_ok_redova": {
-  "sha_ok": 417,
+  "sha_ok": 426,
   "tok_bez_fajla": 2,
-  "zamenjen_novijim_redom": 15
+  "zamenjen_novijim_redom": 20
  },
  "problemi": [],
  "tokovi_bez_fajla": [
@@ -27,8 +27,8 @@
    "layer": "companies_fi_raw_stream"
   }
  ],
- "isti_local_path_vise_redova": 13,
- "raw_fajlova": 511,
+ "isti_local_path_vise_redova": 17,
+ "raw_fajlova": 520,
  "raw_bez_manifesta": 97,
  "raw_bez_manifesta_po_gradu": {
   "common": 1,

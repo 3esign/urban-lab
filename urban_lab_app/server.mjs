@@ -136,6 +136,15 @@ function loadRawGeoJSON(filename) {
   return data;
 }
 
+// Prave OSM osnove zgrada (Overpass `out geom`, skripta 64): ključ je building_uid
+// (bldg:osm:way_<id>) — isti format kao xs_buildings_3d.building_uid, direktan join.
+// Kad postoji, zgrada se crta kao pravi poligon umesto bbox kvadra.
+const footprintByUid = new Map();
+for (const f of loadRawGeoJSON('osm_building_footprints_np_tr.geojson').features) {
+  const uid = f.properties && f.properties.building_uid;
+  if (uid && !footprintByUid.has(uid)) footprintByUid.set(uid, f.geometry);
+}
+
 function buildEnrichedAdminUnits() {
   const raw = loadRawGeoJSON('all_5cities_admin_units.geojson');
   const features = raw.features.map(f => {
@@ -461,11 +470,14 @@ function handleBuildings3D(url) {
 
   const rows = db.prepare(sql).all(...params);
   const features = [];
+  let pravih_osnova = 0;
   for (const r of rows) {
     if (r.min_lon == null || r.max_lon == null || r.min_lat == null || r.max_lat == null) continue;
+    const fp = footprintByUid.get(r.building_uid);
+    if (fp) pravih_osnova++;
     features.push({
       type: 'Feature',
-      geometry: bboxToPolygon(r.min_lon, r.min_lat, r.max_lon, r.max_lat),
+      geometry: fp || bboxToPolygon(r.min_lon, r.min_lat, r.max_lon, r.max_lat),
       properties: {
         building_uid: r.building_uid,
         city_id: r.city_id,
@@ -487,7 +499,7 @@ function handleBuildings3D(url) {
   }
   return {
     type: 'FeatureCollection',
-    meta: { returned: features.length, limit, tiers, city },
+    meta: { returned: features.length, limit, tiers, city, prave_osnove: pravih_osnova, osnova_ukupno: footprintByUid.size },
     features
   };
 }

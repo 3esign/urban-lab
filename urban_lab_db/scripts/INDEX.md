@@ -140,6 +140,7 @@ Vrsta je izvedena iz imena fajla. Slovo iza broja (b, c, d…) znači popravku i
 | `58_poreklo_raw_bez_manifesta.py`, `59_apr_stream_sha_check.py` | F3n: poreklo 96 raw fajlova bez reda u manifestu; provera da li se SHA APR strima menja izmedju preuzimanja |
 | `60_novi_pazar_nabavke_probe.py`, `61_ujn_oglasi_preuzmi.py` | F3n krug 27: sonda izvora nabavki Novog Pazara; preuzeti UJN oglasi 2018-2020 (data.gov.rs, sodl) u raw/common/ujn_oglasi/ |
 | `62_novi_pazar_oglasi_nabavki.py` | F3n krug 28: broji OGLASE (ne ugovore, nema vrednosti) Novog Pazara u UJN 2018-2020: 854 (368/282/204), narucioc prepoznat po nazivu ili IdOpstina 70874; izlaz curated/analysis/novi_pazar_oglasi_nabavki_2018_2020.json |
+| `63_osm_footprints_np_tr.py`, `64_osm_footprints_dovrsi.py` | F3n krug 29: PRAVE OSM osnove zgrada (Overpass `way["building"] out geom`, 2x2 podoblasti po gradu, fallback endpointi) za Novi Pazar i Travnik — 23881 way poligona (NP 17800, TR 6081); 64 kešira vec preuzete delove i dovrsava ostatak; izlaz raw + curated/boundaries/osm_building_footprints_np_tr.geojson, join sa xs_buildings_3d po building_uid (bldg:osm:way_<id>): NP 17166/17200, TR 5884/5935; server.mjs /api/layers/buildings3d sada crta prave poligone umesto bbox kvadra (meta.prave_osnove) |
 
 ## Zajedničko
 

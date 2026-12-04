@@ -1,0 +1,31 @@
+{
+  "datum": "2026-12-04",
+  "izvor": "Overpass API way[\"building\"] out geom (pravi poligoni umesto bbox kvadra)",
+  "endpointi": [
+    "https://overpass-api.de/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter"
+  ],
+  "napomena": "building_uid = bldg:osm:way_<id> — isti format kao xs_buildings_3d.building_uid, direktan join",
+  "gradovi": {
+    "novi_pazar": {
+      "way_ova_sa_geometrijom": 17800,
+      "okvir": [
+        20.46,
+        43.105,
+        20.56,
+        43.175
+      ]
+    },
+    "travnik": {
+      "way_ova_sa_geometrijom": 6081,
+      "okvir": [
+        17.61,
+        44.205,
+        17.71,
+        44.245
+      ]
+    }
+  },
+  "ukupno_footprints": 23881
+}
