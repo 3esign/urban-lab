@@ -59,8 +59,8 @@
     },
     "zagreb": {
       "xs_buildings_3d_redova": 6496,
-      "sa_pravom_osnovom": 6445,
-      "pokrivenost_pct": 99.2
+      "sa_pravom_osnovom": 6495,
+      "pokrivenost_pct": 100.0
     },
     "beograd": {
       "xs_buildings_3d_redova": 1824,
@@ -119,5 +119,276 @@
       "odbačeno>117m": 1,
       "130-140": 1
     }
+  },
+  "zagreb_nearest_join_ostak": {
+    "skripta": "70_zagreb_nearest_alias_ostak.py",
+    "prag_m": 150.0,
+    "prethodno_aliasovano": 6445,
+    "dodato_najblizi": 50,
+    "ukupno_sa_pravom_osnovom": 6495,
+    "xs_buildings_3d_redova": 6496,
+    "pokrivenost_pct": 100.0,
+    "histogram_rastojanja_m": {
+      "60-70": 20,
+      "100-110": 6,
+      "70-80": 14,
+      "80-90": 6,
+      "170-180": 1,
+      "90-100": 2,
+      "110-120": 1,
+      "130-140": 1
+    },
+    "dodati_aliasi": [
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:7278",
+        "osm_way_id": 32516311,
+        "dist_m": 60.0
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:7120",
+        "osm_way_id": 32516107,
+        "dist_m": 60.3
+      },
+      {
+        "uid": "bldg:zg3d:trnje:7390",
+        "osm_way_id": 35849966,
+        "dist_m": 60.9
+      },
+      {
+        "uid": "bldg:zg3d:trnje:116",
+        "osm_way_id": 181316838,
+        "dist_m": 61.3
+      },
+      {
+        "uid": "bldg:zg3d:trnje:5401",
+        "osm_way_id": 288608550,
+        "dist_m": 61.4
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:4057",
+        "osm_way_id": 198179115,
+        "dist_m": 62.1
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:1565",
+        "osm_way_id": 1425811316,
+        "dist_m": 62.2
+      },
+      {
+        "uid": "bldg:zg3d:trnje:9356",
+        "osm_way_id": 34356148,
+        "dist_m": 62.6
+      },
+      {
+        "uid": "bldg:zg3d:trnje:9931",
+        "osm_way_id": 289390857,
+        "dist_m": 63.7
+      },
+      {
+        "uid": "bldg:zg3d:trnje:9286",
+        "osm_way_id": 314930871,
+        "dist_m": 65.2
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:1560",
+        "osm_way_id": 1425811316,
+        "dist_m": 65.3
+      },
+      {
+        "uid": "bldg:zg3d:donji_grad:2649",
+        "osm_way_id": 29351815,
+        "dist_m": 65.4
+      },
+      {
+        "uid": "bldg:zg3d:trnje:1648",
+        "osm_way_id": 70220664,
+        "dist_m": 65.8
+      },
+      {
+        "uid": "bldg:zg3d:trnje:11273",
+        "osm_way_id": 315189067,
+        "dist_m": 66.2
+      },
+      {
+        "uid": "bldg:zg3d:trnje:1685",
+        "osm_way_id": 1049268987,
+        "dist_m": 66.5
+      },
+      {
+        "uid": "bldg:zg3d:donji_grad:5498",
+        "osm_way_id": 35867382,
+        "dist_m": 67.0
+      },
+      {
+        "uid": "bldg:zg3d:donji_grad:1745",
+        "osm_way_id": 1105003112,
+        "dist_m": 67.1
+      },
+      {
+        "uid": "bldg:zg3d:trnje:6233",
+        "osm_way_id": 1118190746,
+        "dist_m": 67.9
+      },
+      {
+        "uid": "bldg:zg3d:trnje:9932",
+        "osm_way_id": 289390857,
+        "dist_m": 68.5
+      },
+      {
+        "uid": "bldg:zg3d:donji_grad:5347",
+        "osm_way_id": 709213961,
+        "dist_m": 69.6
+      },
+      {
+        "uid": "bldg:zg3d:trnje:7393",
+        "osm_way_id": 35849966,
+        "dist_m": 70.5
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:3343",
+        "osm_way_id": 193591112,
+        "dist_m": 71.9
+      },
+      {
+        "uid": "bldg:zg3d:trnje:6228",
+        "osm_way_id": 285693933,
+        "dist_m": 72.1
+      },
+      {
+        "uid": "bldg:zg3d:trnje:2512",
+        "osm_way_id": 34750969,
+        "dist_m": 72.9
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:4064",
+        "osm_way_id": 198179115,
+        "dist_m": 73.2
+      },
+      {
+        "uid": "bldg:zg3d:trnje:6456",
+        "osm_way_id": 285693931,
+        "dist_m": 73.6
+      },
+      {
+        "uid": "bldg:zg3d:trnje:2511",
+        "osm_way_id": 34750969,
+        "dist_m": 73.8
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:7806",
+        "osm_way_id": 392441287,
+        "dist_m": 73.8
+      },
+      {
+        "uid": "bldg:zg3d:trnje:5451",
+        "osm_way_id": 1044042576,
+        "dist_m": 74.1
+      },
+      {
+        "uid": "bldg:zg3d:trnje:9995",
+        "osm_way_id": 1044042569,
+        "dist_m": 74.2
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:4678",
+        "osm_way_id": 249469569,
+        "dist_m": 74.2
+      },
+      {
+        "uid": "bldg:zg3d:trnje:2504",
+        "osm_way_id": 34750968,
+        "dist_m": 74.3
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:4679",
+        "osm_way_id": 249469570,
+        "dist_m": 74.7
+      },
+      {
+        "uid": "bldg:zg3d:trnje:9933",
+        "osm_way_id": 1044042569,
+        "dist_m": 76.8
+      },
+      {
+        "uid": "bldg:zg3d:trnje:6317",
+        "osm_way_id": 1044042582,
+        "dist_m": 80.6
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:1561",
+        "osm_way_id": 32788084,
+        "dist_m": 81.0
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:7122",
+        "osm_way_id": 32516107,
+        "dist_m": 84.4
+      },
+      {
+        "uid": "bldg:zg3d:trnje:6206",
+        "osm_way_id": 288608550,
+        "dist_m": 84.9
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:7121",
+        "osm_way_id": 32516107,
+        "dist_m": 86.4
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:7279",
+        "osm_way_id": 32516311,
+        "dist_m": 89.3
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:1562",
+        "osm_way_id": 1425811316,
+        "dist_m": 92.2
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:1566",
+        "osm_way_id": 1425811316,
+        "dist_m": 92.4
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:5741",
+        "osm_way_id": 249469570,
+        "dist_m": 102.6
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:4680",
+        "osm_way_id": 249469570,
+        "dist_m": 103.0
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:3775",
+        "osm_way_id": 404082496,
+        "dist_m": 103.4
+      },
+      {
+        "uid": "bldg:zg3d:trnje:6457",
+        "osm_way_id": 288608570,
+        "dist_m": 106.3
+      },
+      {
+        "uid": "bldg:zg3d:trnje:6201",
+        "osm_way_id": 289390857,
+        "dist_m": 107.1
+      },
+      {
+        "uid": "bldg:zg3d:trnje:6199",
+        "osm_way_id": 288608570,
+        "dist_m": 108.9
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:3770",
+        "osm_way_id": 404082496,
+        "dist_m": 117.3
+      },
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:1558",
+        "osm_way_id": 222626789,
+        "dist_m": 132.6
+      }
+    ]
   }
 }
