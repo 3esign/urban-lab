@@ -7,10 +7,10 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | Mera | Vrednost |
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
-| Zapisa u registru | 18 |
+| Zapisa u registru | 21 |
 | od toga potvrdjeno na izvoru | 15 |
-| od toga nepotvrdjeno | 3 |
-| Hostova bez ikakvog zapisa (nije proveren) | 29 |
+| od toga nepotvrdjeno | 6 |
+| Hostova bez ikakvog zapisa (nije proveren) | 26 |
 
 ## Potvrdjeno
 
@@ -136,6 +136,21 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Stanje: Procitano u vlastitim preuzetim PDF-ovima: kanton-sarajevo.pdf, srednjobosanski-kanton.pdf: 'Molimo korisnike da prilikom korisenja podataka navedu izvor.'; Konacni-rezultati-Popisa-2013.pdf: 'Molimo korisnike da prilikom korisenja navedu izvor'. Naslovna stranica fzs.ba nema podnozje o autorskim pravima ni uslovima (bez stranice o ponovnoj upotrebi); u meniju su Povjerljivost podataka, Pravni propisi, Principi zvanicne statistike - nisu citani. Tabele u PDF-ovima navode i originalne izvore (FHMZ, UINO BiH) - za njih vazi uslov originalnog izvora. Stranica je u trenutku citanja imala neobicnu stavku menija koja vodi na nepovezan spoljni sajt (moguce kompromitovan sajt) - ne otvarati.
 - Posledica: Nije potvrdena licenca za ponovnu objavu. Do pisanog odgovora FZS-a: analiza i nastavna upotreba uz 'Izvor: Federalni zavod za statistiku FBiH, <publikacija, godina>'; ne ponovo objavljivati cele tabele ni PDF-ove; tabele preuzete od FHMZ/UINO navoditi sa originalnim izvorom.
 
+### Ministarstvo finansija Kantona Sarajevo - budzet 2026 (stranice i PDF)
+- Host: `mf.ks.gov.ba`
+- Stanje: Podnozje na /pravila-o-privatnosti: '© Ministarstvo finansija Kantona Sarajevo 2023', izrada Zavod za informatiku i statistiku KS. Stranica o privatnosti (kolacici) ne sadrzi uslove ponovne upotrebe, licencu ni zahtev za navodjenje izvora. Dokument budzeta (PDF) nije posebno citan u pogledu autorskih napomena.
+- Posledica: Licenca za ponovnu objavu nije potvrdjena. Budzetski brojevi kao cinjenice: analiza i nastava uz 'Izvor: Ministarstvo finansija KS, Budzet 2026'; ne ponovo objavljivati PDF-ove ni cele tabele bez pisanog odobrenja.
+
+### Zavod za planiranje razvoja Kantona Sarajevo - Izvjestaj o razvoju KS za 2025 (PDF)
+- Host: `zpr.ks.gov.ba`
+- Stanje: Podnozje naslovne stranice: '© Zavod za planiranje razvoja Kantona Sarajevo 2025'. Nema linka na stranicu uslova ni licencu; link 'Propisi' vodi na zakonodavstvo, ne na uslove sajta. Pojedinacne PDF stranice uslova nisu citane.
+- Posledica: Licenca za ponovnu objavu nije potvrdjena. Analiza i nastava uz 'Izvor: ZPR KS, Izvjestaj o razvoju KS za 2025'; ne preobjavljivati PDF; upit ZPR-u pre javne objave.
+
+### Federalna uprava za geodetske i imovinsko-pravne poslove (FGU) - Registar cijena nekretnina, Izvjestaj 2024
+- Host: `www.katastar.ba`
+- Stanje: Podnozje naslovne: '© 2015 - Sva prava su zadržana'. Stranica /koristenje: 'Geodetska dokumentacija može se koristi samo za namjene za koje je izdata'; za podatke premjera, katastra nekretnina i zemljišta 'plaća se naknada'. Stranica izricito ne govori o autorskom pravu, ponovnoj upotrebi, navodjenju izvora ni o RCN izvestajima; nije jasno da li se odredbe odnose na javno dostupan PDF izvestaja. Geoportal RCN trazi registrovan nalog.
+- Posledica: Najstroziji uslovi u registru. Javno preuzeti PDF koristiti samo za analizu i nastavu uz 'Izvor: FGU, Registar cijena nekretnina, Izvjestaj 2024'; ne preobjavljivati izvestaj ni izvedene tabele celih serija; ne uzimati podatke iz Geoportala. Pre objave upit FGU.
+
 ## Hostovi bez zapisa - sledeci za proveru (po broju fajlova)
 
 | Host | Fajlova | KB |
@@ -143,7 +158,6 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | api.gdeltproject.org | 6 | 86 |
 | demo.paragraf.rs | 5 | 394 |
 | opcinatravnik.com.ba | 5 | 2158 |
-| mf.ks.gov.ba | 4 | 4171 |
 | www.izbori.ba | 3 | 30 |
 | raw | 2 | 10674 |
 | www.apprrr.hr | 2 | 19323 |
@@ -164,8 +178,6 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | www.biznisinfo.ba | 1 | 84 |
 | www.fokus.ba | 1 | 34 |
 | www.iusinfo.hr | 1 | 53 |
-| www.katastar.ba | 1 | 2340 |
 | www.poslovni.hr | 1 | 19 |
 | www.zagreb.hr | 1 | 899 |
 | www.zagreb.info | 1 | 151 |
-| zpr.ks.gov.ba | 1 | 4146 |

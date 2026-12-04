@@ -180,6 +180,36 @@
    "provereno": "2026-12-04",
    "status": "nepotvrdjeno",
    "posledica": "Nije potvrdena licenca za ponovnu objavu. Do pisanog odgovora FZS-a: analiza i nastavna upotreba uz 'Izvor: Federalni zavod za statistiku FBiH, <publikacija, godina>'; ne ponovo objavljivati cele tabele ni PDF-ove; tabele preuzete od FHMZ/UINO navoditi sa originalnim izvorom."
+  },
+  {
+   "host": "mf.ks.gov.ba",
+   "izvor": "Ministarstvo finansija Kantona Sarajevo - budzet 2026 (stranice i PDF)",
+   "licenca": "nema izricite licence; samo napomena o autorskom pravu",
+   "uslovi": "Podnozje na /pravila-o-privatnosti: '© Ministarstvo finansija Kantona Sarajevo 2023', izrada Zavod za informatiku i statistiku KS. Stranica o privatnosti (kolacici) ne sadrzi uslove ponovne upotrebe, licencu ni zahtev za navodjenje izvora. Dokument budzeta (PDF) nije posebno citan u pogledu autorskih napomena.",
+   "dokaz_url": "https://mf.ks.gov.ba/pravila-o-privatnosti",
+   "posledica": "Licenca za ponovnu objavu nije potvrdjena. Budzetski brojevi kao cinjenice: analiza i nastava uz 'Izvor: Ministarstvo finansija KS, Budzet 2026'; ne ponovo objavljivati PDF-ove ni cele tabele bez pisanog odobrenja.",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno"
+  },
+  {
+   "host": "zpr.ks.gov.ba",
+   "izvor": "Zavod za planiranje razvoja Kantona Sarajevo - Izvjestaj o razvoju KS za 2025 (PDF)",
+   "licenca": "nema izricite licence; samo napomena o autorskom pravu",
+   "uslovi": "Podnozje naslovne stranice: '© Zavod za planiranje razvoja Kantona Sarajevo 2025'. Nema linka na stranicu uslova ni licencu; link 'Propisi' vodi na zakonodavstvo, ne na uslove sajta. Pojedinacne PDF stranice uslova nisu citane.",
+   "dokaz_url": "https://zpr.ks.gov.ba",
+   "posledica": "Licenca za ponovnu objavu nije potvrdjena. Analiza i nastava uz 'Izvor: ZPR KS, Izvjestaj o razvoju KS za 2025'; ne preobjavljivati PDF; upit ZPR-u pre javne objave.",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno"
+  },
+  {
+   "host": "www.katastar.ba",
+   "izvor": "Federalna uprava za geodetske i imovinsko-pravne poslove (FGU) - Registar cijena nekretnina, Izvjestaj 2024",
+   "licenca": "sva prava zadrzana (naslovna), uz ogranicenje namene za geodetsku dokumentaciju",
+   "uslovi": "Podnozje naslovne: '© 2015 - Sva prava su zadržana'. Stranica /koristenje: 'Geodetska dokumentacija može se koristi samo za namjene za koje je izdata'; za podatke premjera, katastra nekretnina i zemljišta 'plaća se naknada'. Stranica izricito ne govori o autorskom pravu, ponovnoj upotrebi, navodjenju izvora ni o RCN izvestajima; nije jasno da li se odredbe odnose na javno dostupan PDF izvestaja. Geoportal RCN trazi registrovan nalog.",
+   "dokaz_url": "https://www.katastar.ba/koristenje",
+   "posledica": "Najstroziji uslovi u registru. Javno preuzeti PDF koristiti samo za analizu i nastavu uz 'Izvor: FGU, Registar cijena nekretnina, Izvjestaj 2024'; ne preobjavljivati izvestaj ni izvedene tabele celih serija; ne uzimati podatke iz Geoportala. Pre objave upit FGU.",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno"
   }
  ]
 }
