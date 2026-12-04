@@ -8,8 +8,8 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
 | Zapisa u registru | 48 |
-| od toga potvrdjeno na izvoru | 36 |
-| od toga nepotvrdjeno | 12 |
+| od toga potvrdjeno na izvoru | 37 |
+| od toga nepotvrdjeno | 11 |
 | Hostova bez ikakvog zapisa (nije proveren) | 0 |
 
 ## Potvrdjeno
@@ -259,6 +259,13 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Posledica: Nastava je nekomercijalna - dopusteno uz navodjenje RIK-a kao izvora. ND: izvedene tabele/karte oznaciti kao nasu analizu, ne kao RIK-ov proizvod; bez komercijalne upotrebe; sloj 'biracki odbori 2026' (imena osoba) ne uzimati.
 - Dokaz: https://rezultatiizbora.rs/o-sajtu.html ; https://www.rik.parlament.gov.rs/ (2026-12-04)
 
+### Geoportal gradske trznice (ArcGIS Online Grada Zagreba)
+- Host: `opendata.arcgis.com`
+- Licenca: **Otvorena dozvola (OD, RH) - po CKAN metapodacima data.zagreb.hr za skup geoportal-gradske-trznice**
+- Uslovi: ArcGIS item 55461536... (Feature Layer, vlasnik kmudronja, ArcGIS Online Grada Zagreba, access public): polja licenseInfo i accessInformation su prazna. Uslovi za www.zagreb.hr su potvrdjeni, ali nisu izricito vezani za ovaj item. [F3n7 CKAN] PROCITANO (2026-12-04, package_show ponovljen uzivo): CKAN skup 'geoportal-gradske-trznice' (Grad Zagreb, id 3e30556f-d724-40b5-b0d7-d951fda23321) ima license_id=open-license, 'Otvorena dozvola (OD)', license_url http://data.gov.hr/otvorena-dozvola, metadata_modified 2024-02-28. Svih 5 resursa tog skupa (CSV, KML, SHP, GeoJSON, FGDB) su opendata.arcgis.com/api/v3/datasets/55461536a14e46a69c81a0a67e56c53f_0/downloads URL-ovi - isti kao preuzeti fajl u manifestu. Dakle licenca izdavaoca je izricita za bas ovaj sloj; prazno licenseInfo na ArcGIS itemu je samo odsustvo kopije, ne ogranicenje. Tekst OD citan u zapisu 'Portal otvorenih podataka RH' (komercijalno i nekomercijalno, izjava o izvoru + datum izmene, naznaka izmena).
+- Posledica: Sme se koristiti i objavljivati, i komercijalno, uz izjavu o izvoru ('Grad Zagreb, Geoportal gradske trznice, izmenjeno 2024-02-28', poveznica na skup https://data.zagreb.hr/dataset/geoportal-gradske-trznice), oznaku izmena i poveznicu na dozvolu; ne nagovestavati sluzbenu podrsku Grada Zagreba. Ogranicenje: licenca je na CKAN zapisu, ne na samom ArcGIS itemu - u radu citirati CKAN zapis.
+- Dokaz: https://data.zagreb.hr/api/3/action/package_show?id=3e30556f-d724-40b5-b0d7-d951fda23321 (raw/wave2_l/ckan_zagreb_trznice.json); https://data.gov.hr/otvorena-dozvola (2026-12-04)
+
 ### Lokalne kopije gradskih odluka o zonama (Beograd, Novi Pazar) iz raw/
 - Host: `raw`
 - Licenca: **Gradski propisi nisu autorsko delo (ZASP cl. 6 st. 2 t. 1 i 2); izvor je sluzbeni list grada, kopija je preuzeta preko Paragraf demo izdanja**
@@ -307,11 +314,6 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Host: `www.novipazar.rs`
 - Stanje: Naslovna stranica: samo 'Copyright 2020 Novi Pazar', bez uslova koriscenja. Link 'Otvoreni podaci' vodi na data.gov.rs/sr/organizations/grad-novi-pazar/ (67 skupova, vidljiva 4: budzeti 2021-2024); oznaka licence se na toj stranici ne vidi. Dva sacuvana PDF-a (budzet 2026 i gradjanski vodic) nisu na data.gov.rs stranici licencirana. [F3n3 sodl] data.gov.rs API (/api/1/datasets/?organization=<id>): 67 skupova Grada Novog Pazara, svi sa license='sodl' (Srpska licenca za otvorene podatke, generic, maintainer ITE; /api/1/datasets/licenses/ ne daje url teksta). Budzeti 2019-2024 (xlsx, planirani prihodi/rashodi) imaju tu licencu; budzet 2026 (PDF sa novipazar.rs) i gradjanski vodic NISU medju skupovima. Dakle licenca postoji za ranije godine, ne za sacuvani dokument; zato ostaje nepotvrdjeno. Tekst licence 'sodl' nije procitan.
 - Posledica: Budzetski dokumenti su javni akti; licenca 'sodl' postoji za budzete 2019-2024 na data.gov.rs, ne za sacuvani budzet 2026. Za objavu navesti izvor; za licencom pokriven uporedni niz koristiti data.gov.rs xlsx 2022-2024; za 2026 upit gradu (docs/08).
-
-### Geoportal gradske trznice (ArcGIS Online Grada Zagreba)
-- Host: `opendata.arcgis.com`
-- Stanje: ArcGIS item 55461536... (Feature Layer, vlasnik kmudronja, ArcGIS Online Grada Zagreba, access public): polja licenseInfo i accessInformation su prazna. Uslovi za www.zagreb.hr su potvrdjeni, ali nisu izricito vezani za ovaj item.
-- Posledica: Koristiti u nastavi uz navodjenje Grada Zagreba kao izvora; pre javne objave potvrditi uslov kod Grada Zagreba ili na data.zagreb.hr.
 
 ### BiznisInfo.ba - RSS
 - Host: `www.biznisinfo.ba`

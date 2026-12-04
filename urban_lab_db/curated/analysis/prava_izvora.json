@@ -434,12 +434,12 @@
   {
    "host": "opendata.arcgis.com",
    "izvor": "Geoportal gradske trznice (ArcGIS Online Grada Zagreba)",
-   "licenca": "nije navedena",
-   "uslovi": "ArcGIS item 55461536... (Feature Layer, vlasnik kmudronja, ArcGIS Online Grada Zagreba, access public): polja licenseInfo i accessInformation su prazna. Uslovi za www.zagreb.hr su potvrdjeni, ali nisu izricito vezani za ovaj item.",
-   "dokaz_url": "https://www.arcgis.com/sharing/rest/content/items/55461536a14e46a69c81a0a67e56c53f?f=json",
+   "licenca": "Otvorena dozvola (OD, RH) - po CKAN metapodacima data.zagreb.hr za skup geoportal-gradske-trznice",
+   "uslovi": "ArcGIS item 55461536... (Feature Layer, vlasnik kmudronja, ArcGIS Online Grada Zagreba, access public): polja licenseInfo i accessInformation su prazna. Uslovi za www.zagreb.hr su potvrdjeni, ali nisu izricito vezani za ovaj item. [F3n7 CKAN] PROCITANO (2026-12-04, package_show ponovljen uzivo): CKAN skup 'geoportal-gradske-trznice' (Grad Zagreb, id 3e30556f-d724-40b5-b0d7-d951fda23321) ima license_id=open-license, 'Otvorena dozvola (OD)', license_url http://data.gov.hr/otvorena-dozvola, metadata_modified 2024-02-28. Svih 5 resursa tog skupa (CSV, KML, SHP, GeoJSON, FGDB) su opendata.arcgis.com/api/v3/datasets/55461536a14e46a69c81a0a67e56c53f_0/downloads URL-ovi - isti kao preuzeti fajl u manifestu. Dakle licenca izdavaoca je izricita za bas ovaj sloj; prazno licenseInfo na ArcGIS itemu je samo odsustvo kopije, ne ogranicenje. Tekst OD citan u zapisu 'Portal otvorenih podataka RH' (komercijalno i nekomercijalno, izjava o izvoru + datum izmene, naznaka izmena).",
+   "dokaz_url": "https://data.zagreb.hr/api/3/action/package_show?id=3e30556f-d724-40b5-b0d7-d951fda23321 (raw/wave2_l/ckan_zagreb_trznice.json); https://data.gov.hr/otvorena-dozvola",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno",
-   "posledica": "Koristiti u nastavi uz navodjenje Grada Zagreba kao izvora; pre javne objave potvrditi uslov kod Grada Zagreba ili na data.zagreb.hr."
+   "status": "potvrdjeno",
+   "posledica": "Sme se koristiti i objavljivati, i komercijalno, uz izjavu o izvoru ('Grad Zagreb, Geoportal gradske trznice, izmenjeno 2024-02-28', poveznica na skup https://data.zagreb.hr/dataset/geoportal-gradske-trznice), oznaku izmena i poveznicu na dozvolu; ne nagovestavati sluzbenu podrsku Grada Zagreba. Ogranicenje: licenca je na CKAN zapisu, ne na samom ArcGIS itemu - u radu citirati CKAN zapis."
   },
   {
    "host": "www.biznisinfo.ba",
