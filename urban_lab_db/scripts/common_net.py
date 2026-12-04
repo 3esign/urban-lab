@@ -83,7 +83,8 @@ def fetch_url(
     if dest is not None:
         dest = Path(dest)  # skripte ponekad prosledjuju str; ranije AttributeError: 'str' ... 'parent'
     hdrs = dict(DEFAULT_HEADERS)
-    if "overpass" in urllib.parse.urlsplit(url).netloc:
+    if any(h in urllib.parse.urlsplit(url).netloc for h in ("overpass", "openalex")):
+        # OpenAlex vraca 429 na lazni browserski UA (curl 2026-12-04: Chrome UA 429, iskren UA 200, isti kljuc/budzet)
         hdrs["User-Agent"] = OVERPASS_UA  # Overpass vraca 406 na lazni browserski User-Agent (potvrdjeno curl-om 2026-12-04)
     if headers:
         hdrs.update(headers)

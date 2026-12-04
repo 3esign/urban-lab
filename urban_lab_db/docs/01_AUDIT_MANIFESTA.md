@@ -1,70 +1,33 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-04T12:31:14+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-04T12:37:31+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
 | Mera | Vrednost |
 |---|---:|
-| Redova u manifestu | 485 |
-| Uspešnih preuzimanja (`ok`) | 367 |
-| Neuspelih redova (ukupno) | 118 |
-| od toga isti URL kasnije uspeo | 31 |
-| Neuspelih otvorenih (URL nikad nije uspeo) | 52 |
+| Redova u manifestu | 525 |
+| Uspešnih preuzimanja (`ok`) | 392 |
+| Neuspelih redova (ukupno) | 133 |
+| od toga isti URL kasnije uspeo | 86 |
+| Neuspelih otvorenih (URL nikad nije uspeo) | 27 |
 | Uspešni red: fajl_nedostaje | 2 |
-| Uspešni red: sha_ok | 356 |
-| Uspešni red: velicina_razlicita | 9 |
-| Isti `local_path` iz više redova | 8 |
-| Fajlova u `raw/` | 449 |
+| Uspešni red: sha_ok | 376 |
+| Uspešni red: velicina_razlicita | 14 |
+| Isti `local_path` iz više redova | 13 |
+| Fajlova u `raw/` | 469 |
 | Fajlova u `raw/` bez reda u manifestu | 96 |
 
 ## Otvorena neuspela preuzimanja po uzroku
 
 | Uzrok | Broj | Popravka |
 |---|---:|---|
-| HTTP 429 (ogranicenje stope) | 18 | ponoviti sporo, sa pauzom |
-| HTTP 4xx klijent (zahtev/zaglavlja) | 13 | ispitati zahtev; probati drugu adresu ili zaglavlja |
 | mrezni timeout | 12 | ponoviti sa duzim rokom |
 | HTTP 404 (adresa ne postoji) | 6 | naci novu adresu ili precrtati izvor |
+| HTTP 4xx klijent (zahtev/zaglavlja) | 3 | ispitati zahtev; probati drugu adresu ili zaglavlja |
+| HTTP 429 (ogranicenje stope) | 3 | ponoviti sporo, sa pauzom |
 | HTTP 5xx (greska servera) | 2 | ponoviti kasnije |
 | drugo | 1 | pregledati rucno |
-
-### HTTP 429 (ogranicenje stope) (18)
-
-- `beograd` · `wave4_science_openalex` · https://api.openalex.org/works?search=Belgrade+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `beograd` · `wave4_science_openalex` · https://api.openalex.org/works?search=Belgrade+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `beograd` · `wave4_science_openalex` · https://api.openalex.org/works?search=Belgrade+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22gentrification%22+OR+%22public+procurement%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `beograd` · `wave4_science_openalex` · https://api.openalex.org/works?search=Belgrade+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22gentrification%22+OR+%22public+procurement%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `novi_pazar` · `wave4_science_openalex` · https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22economy%22+OR+%22urban%22+OR+%22textile%22+OR+%22trade%22+OR+%22population%22+OR+%22migration%22+OR+%22development%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `novi_pazar` · `wave4_science_openalex` · https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22economy%22+OR+%22urban%22+OR+%22textile%22+OR+%22trade%22+OR+%22population%22+OR+%22migration%22+OR+%22development%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `novi_pazar` · `wave4_science_openalex` · https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22politics%22+OR+%22Serbia%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `sarajevo` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+pollution+OR+infrastructure+OR+investment%29&mode=artlist&maxrecords=40&timespan=3m&format=json
-- `sarajevo` · `wave4_science_openalex` · https://api.openalex.org/works?search=Sarajevo+%28%22urban%22+OR+%22economy%22+OR+%22housing%22+OR+%22planning%22+OR+%22transport%22+OR+%22tourism%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `sarajevo` · `wave4_science_openalex` · https://api.openalex.org/works?search=Sarajevo+%28%22urban%22+OR+%22economy%22+OR+%22housing%22+OR+%22planning%22+OR+%22transport%22+OR+%22tourism%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `sarajevo` · `wave4_science_openalex` · https://api.openalex.org/works?search=Sarajevo+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22heating%22+OR+%22governance%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `sarajevo` · `wave4_science_openalex` · https://api.openalex.org/works?search=Sarajevo+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22heating%22+OR+%22governance%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `travnik` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json
-- `travnik` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json
-- `zagreb` · `wave4_science_openalex` · https://api.openalex.org/works?search=Zagreb+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `zagreb` · `wave4_science_openalex` · https://api.openalex.org/works?search=Zagreb+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `zagreb` · `wave4_science_openalex` · https://api.openalex.org/works?search=Zagreb+%28%22earthquake%22+OR+%22gentrification%22+OR+%22tourism%22+OR+%22air+quality%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `zagreb` · `wave4_science_openalex` · https://api.openalex.org/works?search=Zagreb+%28%22earthquake%22+OR+%22gentrification%22+OR+%22tourism%22+OR+%22air+quality%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-
-### HTTP 4xx klijent (zahtev/zaglavlja) (13)
-
-- `beograd` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
-- `beograd` · `wave4_science_openalex` · https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cgrants.funder%3AF4320320300%7CF4320338335%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cgrants%2Cconcepts%2Clanguage&mailto=urbanlab-research%40svemir.local
-- `novi_pazar` · `wave4_science_openalex` · https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22politics%22+OR+%22Serbia%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `novi_pazar` · `wave4_science_openalex` · https://api.openalex.org/works?filter=authorships.institutions.id%3AI207056914%2Cgrants.funder%3AF4320320300%7CF4320338335%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cgrants%2Cconcepts%2Clanguage&mailto=urbanlab-research%40svemir.local
-- `sarajevo` · `wave4_science_openalex` · https://api.openalex.org/works?filter=authorships.institutions.id%3AI104817121%2Cgrants.funder%3AF4320320300%7CF4320338335%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cgrants%2Cconcepts%2Clanguage&mailto=urbanlab-research%40svemir.local
-- `travnik` · `wave4_science_openalex` · https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+OR+%22Herzegovina%22+OR+%22urban%22+OR+%22economy%22+OR+%22tourism%22+OR+%22heritage%22+OR+%22municipality%22+OR+%22industry%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `travnik` · `wave4_science_openalex` · https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+OR+%22Herzegovina%22+OR+%22urban%22+OR+%22economy%22+OR+%22tourism%22+OR+%22heritage%22+OR+%22municipality%22+OR+%22industry%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `travnik` · `wave4_science_openalex` · https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+AND+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22development%22+OR+%22Vlasic%22%29%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `travnik` · `wave4_science_openalex` · https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+AND+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22development%22+OR+%22Vlasic%22%29%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local
-- `travnik` · `wave4_science_openalex` · https://api.openalex.org/works?filter=authorships.institutions.id%3AI2802424043%2Cgrants.funder%3AF4320320300%7CF4320338335%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cgrants%2Cconcepts%2Clanguage&mailto=urbanlab-research%40svemir.local
-- `zagreb` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
-- `zagreb` · `osm_economic_pois` · https://lz4.overpass-api.de/api/interpreter
-- `zagreb` · `wave4_science_openalex` · https://api.openalex.org/works?filter=authorships.institutions.id%3AI181343428%2Cgrants.funder%3AF4320320300%7CF4320338335%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cgrants%2Cconcepts%2Clanguage&mailto=urbanlab-research%40svemir.local
 
 ### mrezni timeout (12)
 
@@ -89,6 +52,18 @@ Generisano: 2026-12-04T12:31:14+00:00 · skripta `scripts/37_audit_manifest.py` 
 - `sarajevo` · `wave4_news_rss` · https://www.indikator.ba/index.php?format=feed&type=rss
 - `travnik` · `wave2_l_fiscal` · https://sbk-ksb.gov.ba/hr/dokumenti/budzet-proracun.html
 - `zagreb` · `wave4_news_rss` · https://lidermedia.hr/rss/
+
+### HTTP 4xx klijent (zahtev/zaglavlja) (3)
+
+- `beograd` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
+- `zagreb` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
+- `zagreb` · `osm_economic_pois` · https://lz4.overpass-api.de/api/interpreter
+
+### HTTP 429 (ogranicenje stope) (3)
+
+- `sarajevo` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+pollution+OR+infrastructure+OR+investment%29&mode=artlist&maxrecords=40&timespan=3m&format=json
+- `travnik` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json
+- `travnik` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json
 
 ### HTTP 5xx (greska servera) (2)
 
@@ -128,6 +103,11 @@ Generisano: 2026-12-04T12:31:14+00:00 · skripta `scripts/37_audit_manifest.py` 
 - {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/raw/novi_pazar/apr_novi_pazar_companies.jsonl", "manifest": 0, "disk": 802856}
 - {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_ilidza_p0.json", "manifest": 85409, "disk": 85194}
 - {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/raw/wave4/procurement_bih/ejn_awards_travnik_all_p0.json", "manifest": 86884, "disk": 86666}
+- {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_top_cited.json", "manifest": 841969, "disk": 5332469}
+- {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_top_cited.json", "manifest": 871574, "disk": 3090812}
+- {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_top_cited.json", "manifest": 821769, "disk": 1352464}
+- {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_top_cited.json", "manifest": 364733, "disk": 596303}
+- {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_top_cited.json", "manifest": 613438, "disk": 649754}
 - {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/raw/wave4/science/title_sarajevo_cited_by_count_68.json", "manifest": 696377, "disk": 823001}
 - {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/raw/wave4/science/title_sarajevo_publication_date_68.json", "manifest": 469390, "disk": 525605}
 - {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/raw/wave5/procurement/ted_v3_awards_zg_srb_bih.json", "manifest": 575, "disk": 8061449}
