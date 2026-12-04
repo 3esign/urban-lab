@@ -40,6 +40,9 @@ DEFAULT_HEADERS = {
 }
 
 
+OVERPASS_UA = "UrbanLab-research/1.0 (univerzitetski kurs, Travnik; kontakt urbanlab-research@svemir.local)"
+
+
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -74,10 +77,14 @@ def fetch_url(
     data: bytes | None = None,
     retries: int = 2,
     save_manifest: bool = True,
+    log_url: str | None = None,
 ) -> dict:
+    # log_url: u manifest se upisuje ova (izvorna) adresa, a stvarno se trazi `url` (npr. ispravljen upit); audit tako zatvara red
     if dest is not None:
         dest = Path(dest)  # skripte ponekad prosledjuju str; ranije AttributeError: 'str' ... 'parent'
     hdrs = dict(DEFAULT_HEADERS)
+    if "overpass" in urllib.parse.urlsplit(url).netloc:
+        hdrs["User-Agent"] = OVERPASS_UA  # Overpass vraca 406 na lazni browserski User-Agent (potvrdjeno curl-om 2026-12-04)
     if headers:
         hdrs.update(headers)
     ctx = make_ssl_context()
@@ -100,7 +107,7 @@ def fetch_url(
                     "city": city,
                     "layer": layer,
                     "source_name": source_name,
-                    "url": url,
+                    "url": log_url or url,
                     "final_url": final_url,
                     "http_status": status,
                     "content_type": ctype,
@@ -109,6 +116,8 @@ def fetch_url(
                     "local_path": rel(dest) if dest else None,
                     "elapsed_s": round(time.time() - t0, 2),
                 }
+                if data is not None:
+                    rec["request_body"] = data.decode("utf-8", errors="replace")  # POST (Overpass): bez tela se red ne moze ponoviti
                 if save_manifest:
                     append_manifest(rec)
                 rec["_bytes"] = raw
@@ -127,12 +136,14 @@ def fetch_url(
         "city": city,
         "layer": layer,
         "source_name": source_name,
-        "url": url,
+        "url": log_url or url,
         "http_status": None,
         "error": last_err,
         "local_path": rel(dest) if dest else None,
         "elapsed_s": round(time.time() - t0, 2),
     }
+    if data is not None:
+        rec["request_body"] = data.decode("utf-8", errors="replace")
     if save_manifest:
         append_manifest(rec)
     return rec
