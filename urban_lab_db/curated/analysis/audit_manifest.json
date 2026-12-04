@@ -1,16 +1,16 @@
 {
- "napravljeno": "2026-12-04T12:37:31+00:00",
+ "napravljeno": "2026-12-04T12:46:32+00:00",
  "rezim": "pun (SHA-256)",
- "redova": 525,
+ "redova": 532,
  "neispravan_json": 0,
- "ok": 392,
- "neuspelih_redova": 133,
- "neuspelih_kasnije_uspelo": 86,
- "neuspelih": 27,
+ "ok": 393,
+ "neuspelih_redova": 139,
+ "neuspelih_kasnije_uspelo": 87,
+ "neuspelih": 26,
  "stanje_ok_redova": {
   "sha_ok": 376,
   "fajl_nedostaje": 2,
-  "velicina_razlicita": 14
+  "velicina_razlicita": 15
  },
  "problemi": [
   {
@@ -46,6 +46,12 @@
    "local_path": "urban_lab_db/raw/novi_pazar/apr_novi_pazar_companies.jsonl",
    "manifest": 0,
    "disk": 802856
+  },
+  {
+   "vrsta": "velicina_razlicita",
+   "local_path": "urban_lab_db/raw/wave2_l/rzs_popis_poljoprivrede_2023.html",
+   "manifest": 24859,
+   "disk": 21747
   },
   {
    "vrsta": "velicina_razlicita",
@@ -108,7 +114,7 @@
    "disk": 8061449
   }
  ],
- "isti_local_path_vise_redova": 13,
+ "isti_local_path_vise_redova": 14,
  "raw_fajlova": 469,
  "raw_bez_manifesta": 96,
  "raw_bez_manifesta_po_gradu": {
@@ -127,11 +133,11 @@
   ".html": 2
  },
  "neuspeli_po_uzroku": {
-  "mrezni timeout -> ponoviti sa duzim rokom": 12,
-  "HTTP 404 (adresa ne postoji) -> naci novu adresu ili precrtati izvor": 6,
-  "HTTP 4xx klijent (zahtev/zaglavlja) -> ispitati zahtev; probati drugu adresu ili zaglavlja": 3,
+  "mrezni timeout -> ponoviti sa duzim rokom": 10,
+  "HTTP 404 (adresa ne postoji) -> naci novu adresu ili precrtati izvor": 5,
+  "HTTP 5xx (greska servera) -> ponoviti kasnije": 5,
   "HTTP 429 (ogranicenje stope) -> ponoviti sporo, sa pauzom": 3,
-  "HTTP 5xx (greska servera) -> ponoviti kasnije": 2,
+  "HTTP 4xx klijent (zahtev/zaglavlja) -> ispitati zahtev; probati drugu adresu ili zaglavlja": 2,
   "drugo -> pregledati rucno": 1
  },
  "neuspeli": [
@@ -153,8 +159,8 @@
    "city": "zagreb",
    "layer": "osm_economic_pois",
    "url": "https://overpass-api.de/api/interpreter",
-   "error": "HTTP 406: Not Acceptable",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 502: Bad Gateway",
+   "uzrok": "HTTP 5xx (greska servera)"
   },
   {
    "city": "zagreb",
@@ -167,21 +173,21 @@
    "city": "sarajevo",
    "layer": "osm_economic_pois",
    "url": "https://overpass-api.de/api/interpreter",
-   "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
-   "uzrok": "mrezni timeout"
+   "error": "HTTP 502: Bad Gateway",
+   "uzrok": "HTTP 5xx (greska servera)"
   },
   {
    "city": "travnik",
    "layer": "osm_economic_pois",
    "url": "https://overpass-api.de/api/interpreter",
-   "error": "TimeoutError: The read operation timed out",
-   "uzrok": "mrezni timeout"
+   "error": "HTTP 502: Bad Gateway",
+   "uzrok": "HTTP 5xx (greska servera)"
   },
   {
    "city": "novi_pazar",
    "layer": "osm_economic_pois",
    "url": "https://overpass-api.de/api/interpreter",
-   "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
+   "error": "TimeoutError: The read operation timed out",
    "uzrok": "mrezni timeout"
   },
   {
@@ -211,13 +217,6 @@
    "url": "https://overpass.private.coffee/api/interpreter",
    "error": "TimeoutError: The read operation timed out",
    "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_l",
-   "url": "https://popispoljoprivrede.stat.gov.rs/sr-Latn/rezultati/",
-   "error": "HTTP 404: Not Found",
-   "uzrok": "HTTP 404 (adresa ne postoji)"
   },
   {
    "city": "travnik",

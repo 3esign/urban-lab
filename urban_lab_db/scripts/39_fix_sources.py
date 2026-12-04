@@ -12,6 +12,8 @@ ISPRAVKE = [
     # avia_paoa nema dimenziju `geo` (nego rep_airp + freq); stari upit je vracao 413 (asinhroni odgovor).
     # Posledica: umesto drzava HR/RS dobijaju se aerodromi Zagreb (HR_LDZA) i Beograd (RS_LYBE), godisnje, putnici.
     ("avia_paoa", EST + "?format=JSON&lang=EN&freq=A&unit=PAS&tra_meas=PAS_CRD&rep_airp=HR_LDZA&rep_airp=RS_LYBE&sinceTimePeriod=2019"),
+    # popispoljoprivrede.stat.gov.rs: staza /sr-Latn/rezultati/ ne postoji (404); stranica rezultata je sada /rezultati24/tabele-pp/
+    ("popispoljoprivrede.stat.gov.rs/sr-Latn/rezultati/", "http://popispoljoprivrede.stat.gov.rs/rezultati24/tabele-pp/"),
 ]
 redovi = [json.loads(l) for l in open(DB_DIR / "manifest.jsonl", encoding="utf-8") if l.strip()]
 uspeli = {r["url"] for r in redovi if r.get("ok")}
