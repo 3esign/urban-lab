@@ -1,12 +1,14 @@
 {
- "napravljeno": "2026-12-04T12:04:21+00:00",
+ "napravljeno": "2026-12-04T12:18:41+00:00",
  "rezim": "pun (SHA-256)",
- "redova": 442,
+ "redova": 462,
  "neispravan_json": 0,
- "ok": 355,
- "neuspelih": 87,
+ "ok": 366,
+ "neuspelih_redova": 96,
+ "neuspelih_kasnije_uspelo": 30,
+ "neuspelih": 66,
  "stanje_ok_redova": {
-  "sha_ok": 344,
+  "sha_ok": 355,
   "fajl_nedostaje": 2,
   "velicina_razlicita": 9
  },
@@ -77,7 +79,7 @@
   }
  ],
  "isti_local_path_vise_redova": 8,
- "raw_fajlova": 437,
+ "raw_fajlova": 448,
  "raw_bez_manifesta": 96,
  "raw_bez_manifesta_po_gradu": {
   "common": 1,
@@ -96,12 +98,12 @@
  },
  "neuspeli_po_uzroku": {
   "HTTP 4xx klijent (zahtev/zaglavlja) -> ispitati zahtev; probati drugu adresu ili zaglavlja": 33,
-  "mrezni timeout -> ponoviti sa duzim rokom": 19,
-  "greska u skripti (AttributeError) -> ispraviti kod, ne izvor": 17,
+  "mrezni timeout -> ponoviti sa duzim rokom": 14,
   "HTTP 404 (adresa ne postoji) -> naci novu adresu ili precrtati izvor": 6,
-  "HTTP 5xx (greska servera) -> ponoviti kasnije": 6,
-  "greska u skripti (UnicodeEncodeError) -> ispraviti kod, ne izvor": 3,
-  "HTTP 429 (ogranicenje stope) -> ponoviti sporo, sa pauzom": 3
+  "HTTP 429 (ogranicenje stope) -> ponoviti sporo, sa pauzom": 6,
+  "HTTP 5xx (greska servera) -> ponoviti kasnije": 5,
+  "greska u skripti (UnicodeEncodeError) -> ispraviti kod, ne izvor": 1,
+  "drugo -> pregledati rucno": 1
  },
  "neuspeli": [
   {
@@ -124,13 +126,6 @@
    "url": "https://overpass-api.de/api/interpreter",
    "error": "HTTP 406: Not Acceptable",
    "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
-  },
-  {
-   "city": "zagreb",
-   "layer": "osm_economic_pois",
-   "url": "https://overpass.kumi.systems/api/interpreter",
-   "error": "TimeoutError: The read operation timed out",
-   "uzrok": "mrezni timeout"
   },
   {
    "city": "zagreb",
@@ -197,52 +192,10 @@
   },
   {
    "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10r_3gdp?format=JSON&lang=EN&unit=MIO_EUR&unit=EUR_HAB&unit=PPS_EU27_2020_HAB&geo=HR050&geo=HR065&geo=HR064&geo=HR027&geo=HR028&geo=RS110&geo=RS122&geo=RS127&geo=RS215&geo=RS214&geo=RS226&sinceTimePeriod=2018",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=EN&currency=EUR&unit=KWH&nrg_cons=MWH20-499&nrg_cons=MWH_LT20&tax=X_TAX&tax=X_VAT&tax=I_TAX&geo=HR&geo=RS&geo=BA&sinceTimePeriod=2021",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_203?format=JSON&lang=EN&currency=EUR&unit=KWH&nrg_cons=GJ_LT1000&nrg_cons=GJ1000-9999&tax=X_VAT&tax=I_TAX&geo=HR&geo=RS&geo=BA&sinceTimePeriod=2021",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/urb_lpop1?format=JSON&lang=EN&cities=HR001F&cities=RS001F&cities=HR001C&cities=RS001C&sinceTimePeriod=2015",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_l_commuting",
-   "url": "https://popis2022.stat.gov.rs/media/31442/dnevne_migracije_učenika_i_studenata_po_polu_i_tipu_naselja.xlsx",
-   "error": "UnicodeEncodeError: 'ascii' codec can't encode character '\\u010d' in position 35: ordinal not in range(128)",
-   "uzrok": "greska u skripti (UnicodeEncodeError)"
-  },
-  {
-   "city": "common",
    "layer": "wave2_l",
    "url": "https://popispoljoprivrede.stat.gov.rs/sr-Latn/rezultati/",
    "error": "HTTP 404: Not Found",
    "uzrok": "HTTP 404 (adresa ne postoji)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/urb_ctour?format=JSON&lang=EN&cities=HR001C&cities=RS001C&cities=HR001F&cities=RS001F&sinceTimePeriod=2018",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
   },
   {
    "city": "travnik",
@@ -253,66 +206,10 @@
   },
   {
    "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/urb_ctran?format=JSON&lang=EN&cities=HR001C&cities=RS001C&sinceTimePeriod=2018",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_nin2?format=JSON&lang=EN&c_resid=TOTAL&c_resid=FOR&unit=NR&nace_r2=I551-I553&geo=HR05&geo=HR06&geo=RS11&geo=RS21&geo=RS12&sinceTimePeriod=2019",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_mw_cur?format=JSON&lang=EN&currency=EUR&geo=HR&geo=RS&sinceTimePeriod=2020",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoa?format=JSON&lang=EN&unit=PAS&tra_meas=PAS_CRD&schedule=TOT&tra_cov=TOTAL&rep_airp=HR_LDZA&rep_airp=RS_LYBE&sinceTimePeriod=2019",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://api.worldbank.org/v2/country/SRB;HRV;BIH/indicator/BX.TRF.PWKR.DT.GD.ZS?format=json&date=2015:2025&per_page=200",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
    "layer": "wave2_xl_eurostat",
    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoa?format=JSON&lang=EN&unit=PAS&tra_meas=PAS_CRD&geo=HR&geo=RS&sinceTimePeriod=2019",
    "error": "HTTP 413: Request Entity Too Large",
    "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://api.worldbank.org/v2/country/SRB;HRV;BIH/indicator/NE.TRD.GNFS.ZS?format=json&date=2015:2025&per_page=200",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://api.worldbank.org/v2/country/SRB;HRV;BIH/indicator/BX.KLT.DINV.WD.GD.ZS?format=json&date=2015:2025&per_page=200",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://api.worldbank.org/v2/country/SRB;HRV;BIH/indicator/NV.AGR.TOTL.ZS?format=json&date=2015:2025&per_page=200",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
   },
   {
    "city": "sarajevo",
@@ -320,41 +217,6 @@
    "url": "https://fzs.ba/Podaci/KantBr4.pdf",
    "error": "HTTP 404: Not Found",
    "uzrok": "HTTP 404 (adresa ne postoji)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://api.worldbank.org/v2/country/SRB;HRV;BIH/indicator/NV.IND.TOTL.ZS?format=json&date=2015:2025&per_page=200",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://api.worldbank.org/v2/country/SRB;HRV;BIH/indicator/NV.SRV.TOTL.ZS?format=json&date=2015:2025&per_page=200",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://api.worldbank.org/v2/country/SRB;HRV;BIH/indicator/SP.URB.TOTL.IN.ZS?format=json&date=2015:2025&per_page=200",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "wave2_xl",
-   "url": "https://api.worldbank.org/v2/country/SRB;HRV;BIH/indicator/NE.EXP.GNFS.ZS?format=json&date=2015:2025&per_page=200",
-   "error": "AttributeError: 'str' object has no attribute 'parent'",
-   "uzrok": "greska u skripti (AttributeError)"
-  },
-  {
-   "city": "common",
-   "layer": "rzs_agri2023_tables",
-   "url": "https://popispoljoprivrede.stat.gov.rs/media/31116/tabela-42_košnice_cir.xlsx",
-   "error": "UnicodeEncodeError: 'ascii' codec can't encode character '\\u0161' in position 29: ordinal not in range(128)",
-   "uzrok": "greska u skripti (UnicodeEncodeError)"
   },
   {
    "city": "common",
@@ -574,13 +436,6 @@
    "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
-   "city": "beograd",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://overpass.kumi.systems/api/interpreter",
-   "error": "TimeoutError: The read operation timed out",
-   "uzrok": "mrezni timeout"
-  },
-  {
    "city": "travnik",
    "layer": "wave4_news_gdelt",
    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
@@ -598,13 +453,6 @@
    "city": "common",
    "layer": "wave4_rzs_permits",
    "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/json",
-   "error": "TimeoutError: The read operation timed out",
-   "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "sarajevo",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://overpass.kumi.systems/api/interpreter",
    "error": "TimeoutError: The read operation timed out",
    "uzrok": "mrezni timeout"
   },
@@ -637,31 +485,10 @@
    "uzrok": "mrezni timeout"
   },
   {
-   "city": "beograd",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://overpass.kumi.systems/api/interpreter",
-   "error": "TimeoutError: The read operation timed out",
-   "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "beograd",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-   "error": "HTTP 504: Gateway Time-out",
-   "uzrok": "HTTP 5xx (greska servera)"
-  },
-  {
    "city": "sarajevo",
    "layer": "wave4_xs_3d_osm",
    "url": "https://overpass-api.de/api/interpreter",
    "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
-   "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "sarajevo",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://overpass.kumi.systems/api/interpreter",
-   "error": "TimeoutError: The read operation timed out",
    "uzrok": "mrezni timeout"
   },
   {
@@ -670,39 +497,32 @@
    "url": "https://overpass-api.de/api/interpreter",
    "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
    "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "novi_pazar",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://overpass.kumi.systems/api/interpreter",
-   "error": "TimeoutError: The read operation timed out",
-   "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "novi_pazar",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-   "error": "HTTP 504: Gateway Time-out",
-   "uzrok": "HTTP 5xx (greska servera)"
-  },
-  {
-   "city": "novi_pazar",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-   "error": "HTTP 504: Gateway Time-out",
-   "uzrok": "HTTP 5xx (greska servera)"
-  },
-  {
-   "city": "travnik",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-   "error": "HTTP 504: Gateway Time-out",
-   "uzrok": "HTTP 5xx (greska servera)"
   },
   {
    "city": "common",
    "layer": "wave5_serbia_permits",
-   "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050202IND01/1/csv",
+   "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/csv",
+   "error": "TimeoutError: The read operation timed out",
+   "uzrok": "mrezni timeout"
+  },
+  {
+   "city": "common",
+   "layer": "rzs_agri2023_tables",
+   "url": "https://popispoljoprivrede.stat.gov.rs/media/31161/табела-43-живина-по-врстама-на-дан-30-септембра-2023.xlsx",
+   "error": "HTTP 403: Forbidden",
+   "uzrok": "drugo"
+  },
+  {
+   "city": "common",
+   "layer": "wave4_elections_bih",
+   "url": "https://www.izbori.ba/api_2018/race5_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
+   "error": "HTTP 500: Internal Server Error",
+   "uzrok": "HTTP 5xx (greska servera)"
+  },
+  {
+   "city": "common",
+   "layer": "wave4_rzs_permits",
+   "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/json",
    "error": "TimeoutError: The read operation timed out",
    "uzrok": "mrezni timeout"
   },
@@ -712,6 +532,41 @@
    "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/csv",
    "error": "TimeoutError: The read operation timed out",
    "uzrok": "mrezni timeout"
+  },
+  {
+   "city": "common",
+   "layer": "wave4_elections_bih",
+   "url": "https://www.izbori.ba/api_2018/race5_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
+   "error": "HTTP 500: Internal Server Error",
+   "uzrok": "HTTP 5xx (greska servera)"
+  },
+  {
+   "city": "common",
+   "layer": "wave4_elections_bih",
+   "url": "https://www.izbori.ba/api_2018/race9_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
+   "error": "HTTP 500: Internal Server Error",
+   "uzrok": "HTTP 5xx (greska servera)"
+  },
+  {
+   "city": "sarajevo",
+   "layer": "wave4_news_gdelt",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+pollution+OR+infrastructure+OR+investment%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
+  },
+  {
+   "city": "travnik",
+   "layer": "wave4_news_gdelt",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
+  },
+  {
+   "city": "travnik",
+   "layer": "wave4_news_gdelt",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   }
  ],
  "raw_bez_manifesta_spisak": [
