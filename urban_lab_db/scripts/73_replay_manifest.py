@@ -1,0 +1,151 @@
+"""Urban Lab — ponovljivost gradnje od nule: replay manifest.jsonl.
+
+Cita manifest.jsonl (dnevnik, samo citanje), bira poslednji ok red po local_path
+(na disku je samo poslednje preuzimanje po putanji), ponovo preuzima svaki URL u
+poseban folder (--out, podrazumevano .scratch/replay — nikad ne dira raw/) i proverava
+bytes i SHA-256 prema manifestu. POST zahtevi (request_body, npr. Overpass) se salju
+ponovo istim telom. Tokovi bez local_path (strimovi) se preskacu i broje.
+
+Izlaz: JSON izvestaj (--report, podrazumevano curated/analysis/replay_manifest.json)
+i kratak .md pored njega. Pokretanje:
+
+  python 73_replay_manifest.py --dry-run                 # samo izbor ciljeva
+  python 73_replay_manifest.py --limit 20                # prvih 20 po putanji
+  python 73_replay_manifest.py --sample 12 --max-bytes 50000000   # uzorak za brzu proveru
+  python 73_replay_manifest.py                           # PUNA provera svih ciljeva
+"""
+import argparse
+import hashlib
+import json
+import random
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+from _paths import DB_DIR, SCRATCH_DIR
+from common_net import DEFAULT_HEADERS, OVERPASS_UA
+
+MANIFEST = DB_DIR / "manifest.jsonl"
+
+
+def ucitaj_ciljeve():
+    """Poslednji ok red po local_path; tokovi bez local_path idu u posebnu listu."""
+    poslednji = {}
+    tokovi = []
+    for l in open(MANIFEST, encoding="utf-8"):
+        l = l.strip()
+        if not l:
+            continue
+        r = json.loads(l)
+        if not r.get("ok"):
+            continue
+        if not r.get("local_path"):
+            tokovi.append(r)
+            continue
+        poslednji[r["local_path"]] = r  # manifest je dnevnik: poslednji red pobedjuje
+    return poslednji, tokovi
+
+
+def fetch(url, request_body, timeout):
+    headers = dict(DEFAULT_HEADERS)
+    if "overpass" in url:
+        headers["User-Agent"] = OVERPASS_UA
+    data = request_body.encode("utf-8") if request_body else None
+    req = urllib.request.Request(url, data=data, headers=headers,
+                                 method="POST" if data is not None else "GET")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.status, resp.read()
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Replay manifest.jsonl sa SHA-256 proverom")
+    ap.add_argument("--out", default=str(SCRATCH_DIR / "replay"), help="folder za ponovljena preuzimanja (van gita)")
+    ap.add_argument("--report", default=str(DB_DIR / "curated" / "analysis" / "replay_manifest.json"))
+    ap.add_argument("--limit", type=int, default=0, help="prvih N ciljeva po putanji")
+    ap.add_argument("--sample", type=int, default=0, help="nasumicni uzorak N ciljeva (seed 73)")
+    ap.add_argument("--city", default="", help="filter po gradu")
+    ap.add_argument("--layer", default="", help="filter po sloju")
+    ap.add_argument("--max-bytes", type=int, default=0, help="preskoci ciljeve vece od N bajtova (0 = bez ogranicenja)")
+    ap.add_argument("--timeout", type=int, default=60)
+    ap.add_argument("--dry-run", action="store_true", help="samo izlistaj ciljeve, bez preuzimanja")
+    args = ap.parse_args()
+
+    poslednji, tokovi = ucitaj_ciljeve()
+    ciljevi = sorted(poslednji.values(), key=lambda r: r["local_path"])
+    if args.city:
+        ciljevi = [r for r in ciljevi if r.get("city") == args.city]
+    if args.layer:
+        ciljevi = [r for r in ciljevi if r.get("layer") == args.layer]
+    if args.max_bytes:
+        ciljevi = [r for r in ciljevi if (r.get("bytes") or 0) <= args.max_bytes]
+    if args.sample:
+        ciljevi = random.Random(73).sample(ciljevi, min(args.sample, len(ciljevi)))
+    elif args.limit:
+        ciljevi = ciljevi[: args.limit]
+
+    print(f"ciljeva za replay: {len(ciljevi)} od {len(poslednji)} (tokova bez fajla: {len(tokovi)})")
+    if args.dry_run:
+        for r in ciljevi:
+            print(" ", r["local_path"], r.get("bytes"), r["url"][:100])
+        return
+
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rezultati = []
+    for i, r in enumerate(ciljevi, 1):
+        url, lp = r["url"], r["local_path"]
+        dest = out_dir / lp
+        entry = {"url": url, "local_path": lp, "city": r.get("city"), "layer": r.get("layer"),
+                 "bytes_manifest": r.get("bytes"), "sha256_manifest": r.get("sha256")}
+        try:
+            status, data = fetch(url, r.get("request_body"), args.timeout)
+            entry["http_status"] = status
+            entry["bytes_got"] = len(data)
+            entry["bytes_ok"] = (r.get("bytes") is None) or (len(data) == r["bytes"])
+            sha = hashlib.sha256(data).hexdigest()
+            entry["sha256_got"] = sha
+            entry["sha_ok"] = (sha == r.get("sha256"))
+            entry["status"] = "ok" if (entry["bytes_ok"] and entry["sha_ok"] and 200 <= status < 300) else "razlikuje_se"
+            if entry["status"] == "ok":
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(data)
+        except Exception as e:
+            entry["status"] = "greska"
+            entry["error"] = f"{type(e).__name__}: {e}"
+        rezultati.append(entry)
+        print(f"[{i}/{len(ciljevi)}] {entry['status']:>14}  {lp}  {entry.get('error','')[:80]}")
+
+    n_ok = sum(1 for x in rezultati if x["status"] == "ok")
+    izvestaj = {
+        "alat": "73_replay_manifest.py",
+        "pokrenuto": datetime.now(timezone.utc).isoformat(),
+        "rezim": ("uzorak" if args.sample else ("prvih " + str(args.limit) if args.limit else "pun")),
+        "ciljeva_ukupno": len(poslednji),
+        "tokova_bez_fajla_preskoceno": len(tokovi),
+        "ciljeva_provereno": len(rezultati),
+        "ok_sha_i_bytes": n_ok,
+        "razlikuje_se": sum(1 for x in rezultati if x["status"] == "razlikuje_se"),
+        "greska": sum(1 for x in rezultati if x["status"] == "greska"),
+        "out_dir": str(out_dir),
+        "rezultati": rezultati,
+    }
+    rep = Path(args.report)
+    rep.parent.mkdir(parents=True, exist_ok=True)
+    with open(rep, "w", encoding="utf-8") as f:
+        json.dump(izvestaj, f, ensure_ascii=False, indent=1)
+    md = rep.with_suffix(".md")
+    with open(md, "w", encoding="utf-8") as f:
+        f.write(f"# Replay manifest.jsonl — {izvestaj['rezim']}\n\n")
+        f.write(f"Pokrenuto: {izvestaj['pokrenuto']} · ciljeva provereno: {izvestaj['ciljeva_provereno']}"
+                f"/{izvestaj['ciljeva_ukupno']} · ok (SHA+bytes): {izvestaj['ok_sha_i_bytes']}"
+                f" · razlikuje se: {izvestaj['razlikuje_se']} · greska: {izvestaj['greska']}"
+                f" · tokova bez fajla preskoceno: {izvestaj['tokova_bez_fajla_preskoceno']}\n\n")
+        for x in rezultati:
+            if x["status"] != "ok":
+                f.write(f"- `{x['status']}` · {x['local_path']} · {x.get('error') or (str(x.get('http_status')) + ' sha_ok=' + str(x.get('sha_ok')) + ' bytes_ok=' + str(x.get('bytes_ok')))} · {x['url'][:120]}\n")
+    print(json.dumps({k: v for k, v in izvestaj.items() if k != "rezultati"}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -14,7 +14,7 @@ Cilj je laboratorija u kojoj se isti podaci gledaju kroz različite ekonomske mo
 | Baza v4.2 (SQLite) | 86 tabela, 28 pogleda; gradi se skriptama iz javnih izvora |
 | API server | radi; samo čita bazu, bez npm zavisnosti |
 | Web interfejs (mapa 2D/3D) | statički sajt u `docs/`, objavljen preko GitHub Pages; radi bez servera i bez baze |
-| Ponovljivost gradnje od nule | **nije proverena** — skripte su nastajale talas po talas |
+| Ponovljivost gradnje od nule | alat napisan: `scripts/73_replay_manifest.py` (replay manifest.jsonl + SHA-256 provera); uzorak 12/452 proveren — statički fajlovi bajt-identični, dinamički izvori (EJN, GDELT, OpenAlex) menjaju sadržaj ili vraćaju 429; puna provera svih 452 ciljeva još nije pokrenuta |
 
 ## Šta je u repozitorijumu
 
@@ -34,7 +34,7 @@ Cilj je laboratorija u kojoj se isti podaci gledaju kroz različite ekonomske mo
 - `urban_lab_db/raw/` — sirovi preuzeti fajlovi (437 fajlova, 488 MB).
 - `urban_lab_db/curated/*.sqlite` — baze v3 (37 MB) i v4.2 (135 MB, iznad GitHub granice od 100 MB po fajlu).
 
-Oba su u `.gitignore`. Bez baze v4.2 ne rade server i izvoz; sajt u `docs/` radi i bez nje, jer čita već izvezene fajlove. `manifest.jsonl` čuva URL i SHA-256 svakog sirovog fajla, ali alat koji bi ih ponovo preuzeo i proverio još nije napisan.
+Oba su u `.gitignore`. Bez baze v4.2 ne rade server i izvoz; sajt u `docs/` radi i bez nje, jer čita već izvezene fajlove. `manifest.jsonl` čuva URL i SHA-256 svakog sirovog fajla; alat koji ih ponovo preuzima i proverava je `urban_lab_db/scripts/73_replay_manifest.py` (izveštaj: `urban_lab_db/curated/analysis/replay_manifest.json`).
 
 ## Pokretanje
 
