@@ -8,8 +8,8 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
 | Zapisa u registru | 48 |
-| od toga potvrdjeno na izvoru | 33 |
-| od toga nepotvrdjeno | 15 |
+| od toga potvrdjeno na izvoru | 34 |
+| od toga nepotvrdjeno | 14 |
 | Hostova bez ikakvog zapisa (nije proveren) | 0 |
 
 ## Potvrdjeno
@@ -154,6 +154,13 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Posledica: RSS naslovi/sazetci za analizu OK uz navodjenje 'Danas'; ne preuzimati fotografije; kolumne i licne stavove ne reprodukovati bez odobrenja.
 - Dokaz: https://www.danas.rs/uslovi-koriscenja/ (2026-12-04)
 
+### Paragraf - demo izdanje propisa (BG/NP sluzbeni listovi)
+- Host: `demo.paragraf.rs`
+- Licenca: **sva prava zadrzana (Paragraf Lex d.o.o.); Propisi, Vesti i Obrasci samo za direktno citanje, bez kopiranja/umnozavanja**
+- Uslovi: Stranica nije dostupna iz ovog okruzenja (ECONNREFUSED 46.4.52.202:443), uslovi nisu procitani. Pet sacuvanih fajlova su 'demo' izdanja komercijalnog izdavaca pravnih propisa. [F3n3 http] Ispravka: sajt JESTE dostupan - http://demo.paragraf.rs/ vraca 302 na /WebParagrafDemo/ (200, 202 KB, 'Paragraf Lex Demo'); raniji ECONNREFUSED bio je samo za https:443 (https nema slusaoca). Stranica je ICEfaces aplikacija; 'Informacije o licenci' je popup (accountPopup) ciji se tekst ne ucitava u statickom HTML-u, pa uslovi izdavaca i dalje nisu procitani. Potrebno: pregledac sa JS-om ili pisani upit izdavacu. [F3n4 alert] PROCITANO (headless Chrome, 2026-12-04): pri ulasku na http://demo.paragraf.rs/WebParagrafDemo/ izdavac prikazuje JS upozorenje: 'Svi dokumenti koji se nalaze u Paragraf Lex Demo verziji su pod autorsko pravnom zastitom i ne smeju se, bez dozvole Paragraf Lex d.o.o, kopirati ili umnozavati, niti koristiti u bilo koje svrhe osim za direktno citanje. Paragraf Lex d.o.o. zadrzava sva autorska prava na svim dokumentima, graficka resenja i funkcionalnosti iz Paragraf Lex Demo verzije. Tipovi dokumenata: Propisi, Vesti i Obrasci se mogu citati bez naknade. Ostalim dokumentima mozete pristupiti ukoliko se pretplatite na pravnu bazu Paragraf Lex. Paragraf Lex d.o.o. zadrzava pravo promene obima pristupa dokumentima.' Popup 'Informacije o licenci' nema dodatni tekst u prikazu.
+- Posledica: Ne kopirati, ne umnozavati i ne redistribuirati tekst, HTML ni prikaz iz Paragrafa; koristiti samo za direktno citanje. Sami propisi nisu autorsko delo (ZASP cl. 6): za citiranje i objavu uzeti tekst iz sluzbenog lista (Sl. list grada Beograda / Novog Pazara), ne iz Paragrafa. Sacuvani demo fajlovi ostaju samo u raw/ (interna upotreba), van svake objave.
+- Dokaz: http://demo.paragraf.rs/ (2026-12-04)
+
 ### N1 Srbija - RSS Biznis
 - Host: `n1info.rs`
 - Licenca: **sva prava zadrzana (bez licence)**
@@ -249,7 +256,7 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 
 ### e-Javne nabavke BiH (OData)
 - Host: `open.ejn.gov.ba`
-- Stanje: Procitano: korenski OData indeks i Swagger (open.ejn.gov.ba/docs) bez licence; www.ejn.gov.ba podnozje samo '2014 (c) Agencija za javne nabavke BiH'; stranica javnenabavke.gov.ba/news/378 kaze samo 'Otvoreni podaci (Open Data) predstavljaju podatke koji su dostupni siroj javnosti za koristenje i daljnju obradu' (nije licenca). next.ejn.gov.ba ima stranicu /terms-and-conditions, ali je klijentski renderovana (SPA) i tekst se ne moze procitati HTTP-om bez preglednika. Pravilnik o centralnom portalu otvorenih podataka institucija BiH (Sl. glasnik BiH 57/26, po sekundarnom izvoru) vazi za taj portal, ne za ejn. [F3n2 CMS] /terms-and-conditions na next.ejn.gov.ba je Angular SPA (main-UN6EKBQT.js, 122 KB); statican HTML vraca samo ljusku (isti za svaku putanju, i za api.next.ejn.gov.ba/), link 'Terms and conditions' postoji u podnozju ali tekst se ucitava iz CMS-a preko API-ja bez javno dokumentovane putanje; pokusaj statickog citanja ne daje tekst. Potrebno: pregledac (JS) ili pisani odgovor Agencije za javne nabavke BiH.
+- Stanje: Procitano: korenski OData indeks i Swagger (open.ejn.gov.ba/docs) bez licence; www.ejn.gov.ba podnozje samo '2014 (c) Agencija za javne nabavke BiH'; stranica javnenabavke.gov.ba/news/378 kaze samo 'Otvoreni podaci (Open Data) predstavljaju podatke koji su dostupni siroj javnosti za koristenje i daljnju obradu' (nije licenca). next.ejn.gov.ba ima stranicu /terms-and-conditions, ali je klijentski renderovana (SPA) i tekst se ne moze procitati HTTP-om bez preglednika. Pravilnik o centralnom portalu otvorenih podataka institucija BiH (Sl. glasnik BiH 57/26, po sekundarnom izvoru) vazi za taj portal, ne za ejn. [F3n2 CMS] /terms-and-conditions na next.ejn.gov.ba je Angular SPA (main-UN6EKBQT.js, 122 KB); statican HTML vraca samo ljusku (isti za svaku putanju, i za api.next.ejn.gov.ba/), link 'Terms and conditions' postoji u podnozju ali tekst se ucitava iz CMS-a preko API-ja bez javno dokumentovane putanje; pokusaj statickog citanja ne daje tekst. Potrebno: pregledac (JS) ili pisani odgovor Agencije za javne nabavke BiH. [F3n4 chrome] Headless Chrome sa JS-om: klik na 'Terms and conditions' menja URL u /terms-and-conditions, ali telo stranice ostaje isto kao na pocetnoj (778 znakova, app-root/app-public-root); tekst uslova se ne prikazuje (isto i za /privacy-policy). CMS sadrzaj ili ne postoji ili se ne ucitava bez prijave. Ostaje: pisani upit Agenciji za javne nabavke BiH (docs/08).
 - Posledica: Do citanja /terms-and-conditions u pregledniku ili odgovora Agencije: ne objavljivati sirove zapise ugovora, samo agregate (gradski zbirovi) uz 'Izvor: Agencija za javne nabavke BiH, e-Nabavke OData, datum preuzimanja'. Ugovori u bazi sadrze nazive pravnih lica - ne objavljivati pojedinacno.
 
 ### RZS Srbije - GIS (ArcGIS REST katalog slojeva)
@@ -296,11 +303,6 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Host: `www.novipazar.rs`
 - Stanje: Naslovna stranica: samo 'Copyright 2020 Novi Pazar', bez uslova koriscenja. Link 'Otvoreni podaci' vodi na data.gov.rs/sr/organizations/grad-novi-pazar/ (67 skupova, vidljiva 4: budzeti 2021-2024); oznaka licence se na toj stranici ne vidi. Dva sacuvana PDF-a (budzet 2026 i gradjanski vodic) nisu na data.gov.rs stranici licencirana. [F3n3 sodl] data.gov.rs API (/api/1/datasets/?organization=<id>): 67 skupova Grada Novog Pazara, svi sa license='sodl' (Srpska licenca za otvorene podatke, generic, maintainer ITE; /api/1/datasets/licenses/ ne daje url teksta). Budzeti 2019-2024 (xlsx, planirani prihodi/rashodi) imaju tu licencu; budzet 2026 (PDF sa novipazar.rs) i gradjanski vodic NISU medju skupovima. Dakle licenca postoji za ranije godine, ne za sacuvani dokument; zato ostaje nepotvrdjeno. Tekst licence 'sodl' nije procitan.
 - Posledica: Budzetski dokumenti su javni akti; licenca 'sodl' postoji za budzete 2019-2024 na data.gov.rs, ne za sacuvani budzet 2026. Za objavu navesti izvor; za licencom pokriven uporedni niz koristiti data.gov.rs xlsx 2022-2024; za 2026 upit gradu (docs/08).
-
-### Paragraf - demo izdanje propisa (BG/NP sluzbeni listovi)
-- Host: `demo.paragraf.rs`
-- Stanje: Stranica nije dostupna iz ovog okruzenja (ECONNREFUSED 46.4.52.202:443), uslovi nisu procitani. Pet sacuvanih fajlova su 'demo' izdanja komercijalnog izdavaca pravnih propisa. [F3n3 http] Ispravka: sajt JESTE dostupan - http://demo.paragraf.rs/ vraca 302 na /WebParagrafDemo/ (200, 202 KB, 'Paragraf Lex Demo'); raniji ECONNREFUSED bio je samo za https:443 (https nema slusaoca). Stranica je ICEfaces aplikacija; 'Informacije o licenci' je popup (accountPopup) ciji se tekst ne ucitava u statickom HTML-u, pa uslovi izdavaca i dalje nisu procitani. Potrebno: pregledac sa JS-om ili pisani upit izdavacu.
-- Posledica: Ne objavljivati i ne redistribuirati HTML/prikaz iz Paragrafa (uslovi izdavaca nisu procitani - licencni popup je dinamicki). Sami propisi nisu autorsko delo (ZASP cl. 6), pa za citiranje navoditi sluzbeni list (Sl. list grada Beograda / Novog Pazara); vidi zapis 'raw' za brojeve.
 
 ### Geoportal gradske trznice (ArcGIS Online Grada Zagreba)
 - Host: `opendata.arcgis.com`
