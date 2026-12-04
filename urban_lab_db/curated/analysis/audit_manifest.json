@@ -1,5 +1,5 @@
 {
- "napravljeno": "2026-12-04T14:33:31+00:00",
+ "napravljeno": "2026-12-04T14:35:01+00:00",
  "rezim": "pun (SHA-256)",
  "redova": 588,
  "neispravan_json": 0,
@@ -91,6 +91,13 @@
   }
  ],
  "neuspeli": [],
+ "raw_bez_manifesta_poreklo_zabelezeno": 96,
+ "raw_bez_manifesta_poreklo_po_vrsti": {
+  "izvedeno": 36,
+  "probe": 57,
+  "preuzeto": 3
+ },
+ "raw_bez_manifesta_bez_poreklo": [],
  "raw_bez_manifesta_spisak": [
   "urban_lab_db/raw/common/apr_serbia_nace2_baseline.json",
   "urban_lab_db/raw/wave2_l/apr_bakery_supply_chain_core.json",

@@ -1,6 +1,6 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-04T14:33:31+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-04T14:35:01+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
@@ -18,6 +18,8 @@ Generisano: 2026-12-04T14:33:31+00:00 · skripta `scripts/37_audit_manifest.py` 
 | Isti `local_path` iz više redova | 13 |
 | Fajlova u `raw/` | 507 |
 | Fajlova u `raw/` bez reda u manifestu | 96 |
+| od toga poreklo zabeleženo (`provenance_raw_bez_manifesta.jsonl`, SHA se poklapa) | 96 |
+| od toga bez zabeleženog porekla | 0 |
 
 ## Otvorena neuspela preuzimanja po uzroku
 
@@ -44,6 +46,12 @@ Generisano: 2026-12-04T14:33:31+00:00 · skripta `scripts/37_audit_manifest.py` 
 | wave4 | 79 |
 | wave5 | 2 |
 
+| Vrsta (po poreklu) | Broj |
+|---|---:|
+| probe | 57 |
+| izvedeno | 36 |
+| preuzeto | 3 |
+
 | Ekstenzija | Broj |
 |---|---:|
 | .json | 47 |
@@ -55,7 +63,7 @@ Generisano: 2026-12-04T14:33:31+00:00 · skripta `scripts/37_audit_manifest.py` 
 
 ## Tokovi bez sačuvanog fajla (2)
 
-Zabeleženi samo veličina i SHA-256 (strim, bez `local_path`). Ponovljivost: ponovo preuzeti i uporediti SHA; API je živ pa se snimak može promeniti.
+Zabeleženi samo veličina i SHA-256 (strim, bez `local_path`). Ponovljivost: provereno 2026-12-04 (`59_apr_stream_sha_check.py`): oba strima danas daju DRUGAČIJI SHA (companies 57 715 910 → 57 911 375 B; financial-statements 56 946 109 → 56 962 427 B) jer APR osvežava snimak. Trajan zapis su izvedeni fajlovi u `raw/` (`apr_*_companies.jsonl`, `apr_*_hinterland*.jsonl`, presek 2026-10-31), ne sirovi strim.
 
 - `companies_raw_stream` · https://openapi.apr.gov.rs/api/opendata/companies · 57715910 B · sha256 `9e22b54254f442e0…`
 - `companies_fi_raw_stream` · https://openapi.apr.gov.rs/api/opendata/companies/financial-statements · 56946109 B · sha256 `fa0933ca595715da…`

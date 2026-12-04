@@ -97,6 +97,15 @@ vise = {k: v for k, v in duplikati.items() if len(v) > 1}
 raw_fajlovi = {f.resolve() for f in RAW.rglob("*") if f.is_file()} if RAW.exists() else set()
 bez_manifesta = sorted(raw_fajlovi - u_manifestu)
 bez_manifesta_rel = [p.relative_to(REPO_DIR.resolve()).as_posix() for p in bez_manifesta]
+# poreklo fajlova bez reda u manifestu (58_poreklo_raw_bez_manifesta.py): vazi samo ako se SHA-256 sa diska poklapa sa zapisom
+poreklo = {}
+_pf = DB_DIR / "provenance_raw_bez_manifesta.jsonl"
+if _pf.exists():
+    for l in open(_pf, encoding="utf-8"):
+        if l.strip(): _r = json.loads(l); poreklo[_r["local_path"]] = _r
+poreklo_ok = [p for p in bez_manifesta_rel if p in poreklo and (BRZO and poreklo[p]["bytes"] == (REPO_DIR / p).stat().st_size or not BRZO and poreklo[p]["sha256"] == sha256(REPO_DIR / p))]
+poreklo_vrste = Counter(poreklo[p]["vrsta"] for p in poreklo_ok)
+bez_poreklo = [p for p in bez_manifesta_rel if p not in set(poreklo_ok)]
 po_gradu = Counter(p.split("/")[2] if p.count("/") >= 2 else "?" for p in bez_manifesta_rel)
 po_ekst = Counter((("." + p.rsplit(".", 1)[1].lower()) if "." in p.rsplit("/", 1)[-1] else "(bez)") for p in bez_manifesta_rel)
 
@@ -118,6 +127,7 @@ izvestaj = {
     "precrtano_rucno": [{"city": r.get("city"), "layer": r.get("layer"), "url": r.get("url"), "razlog": PRECRTANO[r["url"]]} for r in precrtani],
     "neuspeli": [{"city": r.get("city"), "layer": r.get("layer"), "url": r.get("url"), "error": str(r.get("error"))[:160],
                   "uzrok": uzrok(r.get("error"))[0]} for r in neuspeli],
+    "raw_bez_manifesta_poreklo_zabelezeno": len(poreklo_ok), "raw_bez_manifesta_poreklo_po_vrsti": dict(poreklo_vrste), "raw_bez_manifesta_bez_poreklo": bez_poreklo,
     "raw_bez_manifesta_spisak": bez_manifesta_rel,
 }
 (DB_DIR / "curated" / "analysis").mkdir(parents=True, exist_ok=True)
@@ -128,7 +138,7 @@ L = ["# Urban Lab — audit manifesta (generisano)", "",
      "## Zbir", "", "| Mera | Vrednost |", "|---|---:|",
      f"| Redova u manifestu | {len(redovi)} |", f"| Uspešnih preuzimanja (`ok`) | {len(ok_redovi)} |", f"| Neuspelih redova (ukupno) | {len(neuspeli_svi)} |", f"| od toga isti URL ili isto odrediste kasnije uspelo | {len(kasnije_uspelo)} |", f"| Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | {len(neuspeli)} |", f"| Rucno precrtano sa razlogom | {len(precrtani)} |"]
 for k, v in sorted(stanje.items()): L.append(f"| Uspešni red: {k} | {v} |")
-L += [f"| Isti `local_path` iz više redova | {len(vise)} |", f"| Fajlova u `raw/` | {len(raw_fajlovi)} |", f"| Fajlova u `raw/` bez reda u manifestu | {len(bez_manifesta_rel)} |", "",
+L += [f"| Isti `local_path` iz više redova | {len(vise)} |", f"| Fajlova u `raw/` | {len(raw_fajlovi)} |", f"| Fajlova u `raw/` bez reda u manifestu | {len(bez_manifesta_rel)} |", f"| od toga poreklo zabeleženo (`provenance_raw_bez_manifesta.jsonl`, SHA se poklapa) | {len(poreklo_ok)} |", f"| od toga bez zabeleženog porekla | {len(bez_poreklo)} |", "",
       "## Otvorena neuspela preuzimanja po uzroku", "", "| Uzrok | Broj | Popravka |", "|---|---:|---|"]
 for (u, fix), v in sorted(grupe.items(), key=lambda kv: -len(kv[1])): L.append(f"| {u} | {len(v)} | {fix} |")
 for (u, fix), v in sorted(grupe.items(), key=lambda kv: -len(kv[1])):
@@ -141,10 +151,12 @@ if precrtani:
         L.append(f"- `{r.get('city')}` · `{r.get('layer')}` · {r.get('url')} — {PRECRTANO[r['url']]}")
 L += ["", "## Fajlovi u raw/ bez reda u manifestu", "", "| Grad (folder) | Broj |", "|---|---:|"]
 for k, v in sorted(po_gradu.items()): L.append(f"| {k} | {v} |")
+L += ["", "| Vrsta (po poreklu) | Broj |", "|---|---:|"]
+for k, v in sorted(poreklo_vrste.items(), key=lambda kv: -kv[1]): L.append(f"| {k} | {v} |")
 L += ["", "| Ekstenzija | Broj |", "|---|---:|"]
 for k, v in sorted(po_ekst.items(), key=lambda kv: -kv[1]): L.append(f"| {k} | {v} |")
 if tokovi:
-    L += ["", f"## Tokovi bez sačuvanog fajla ({len(tokovi)})", "", "Zabeleženi samo veličina i SHA-256 (strim, bez `local_path`). Ponovljivost: ponovo preuzeti i uporediti SHA; API je živ pa se snimak može promeniti.", ""]
+    L += ["", f"## Tokovi bez sačuvanog fajla ({len(tokovi)})", "", "Zabeleženi samo veličina i SHA-256 (strim, bez `local_path`). Ponovljivost: provereno 2026-12-04 (`59_apr_stream_sha_check.py`): oba strima danas daju DRUGAČIJI SHA (companies 57 715 910 → 57 911 375 B; financial-statements 56 946 109 → 56 962 427 B) jer APR osvežava snimak. Trajan zapis su izvedeni fajlovi u `raw/` (`apr_*_companies.jsonl`, `apr_*_hinterland*.jsonl`, presek 2026-10-31), ne sirovi strim.", ""]
     for t in tokovi: L.append(f"- `{t['layer']}` · {t['url']} · {t['bytes']} B · sha256 `{str(t['sha256'])[:16]}…`")
 if problemi:
     L += ["", "## Problemi uspešnih redova", ""]
