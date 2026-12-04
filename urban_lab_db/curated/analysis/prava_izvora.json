@@ -260,6 +260,46 @@
    "posledica": "Preuzeti su samo metapodaci kataloga, ne sami skupovi. Pojedinacne skupove ne preuzimati i ne objavljivati bez provere njihovog legalConstraints; vektorski podaci i studije su ogranicenog koristenja ili uz naknadu.",
    "provereno": "2026-12-04",
    "status": "nepotvrdjeno"
+  },
+  {
+   "host": "api.gdeltproject.org",
+   "izvor": "GDELT Project (DOC 2.0 API, upiti po gradovima)",
+   "licenca": "nije imenovana licenca; 'unlimited and unrestricted use' uz obavezno citiranje",
+   "uslovi": "gdeltproject.org/about.html: 'all datasets released by the GDELT Project are available for unlimited and unrestricted use ... for any academic, commercial, or governmental use of any kind without fee'; 'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form'; 'any use or redistribution of the data must include a citation to the GDELT Project and a link to this website'. Stranica ne imenuje CC ili drugu licencu (samo '(c) The GDELT Project 2013-2022'). Blog post o GDELT 2.0 nema uslova.",
+   "dokaz_url": "https://www.gdeltproject.org/about.html",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Metapodaci clanaka (naslov, URL, domen, ton) smeju u bazu i objavu uz citat 'GDELT Project' i link gdeltproject.org. Naslovi i tekstovi samih clanaka pripadaju izdavacima - ova izjava ih ne pokriva; ne objavljivati njihove tekstove."
+  },
+  {
+   "host": "www.danas.rs",
+   "izvor": "Danas (RSS rubrike ekonomija i beograd)",
+   "licenca": "dozvoljeno preuzimanje teksta uz navodjenje izvora; fotografije i kolumne uz saglasnost",
+   "uslovi": "danas.rs/uslovi-koriscenja/: tekstovi se mogu preuzimati 'uz obavezno navodjenje izvora'; izuzetak 'Kolumne' i 'Licni stavovi' (potrebno 'prethodno odobrenje redakcije'); 'Fotografije nije dozvoljeno preuzimati bez prethodne saglasnosti'. Naslovna stranica: samo 'Copyright 1995-2025, dnevni list Danas'. Citano preko sazetka alata za citanje stranica, ne direktnim tekstom stranice - pre objave dosledno proveriti formulaciju.",
+   "dokaz_url": "https://www.danas.rs/uslovi-koriscenja/",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "RSS naslovi/sazetci za analizu OK uz navodjenje 'Danas'; ne preuzimati fotografije; kolumne i licne stavove ne reprodukovati bez odobrenja."
+  },
+  {
+   "host": "www.novipazar.rs",
+   "izvor": "Grad Novi Pazar - budzet 2026 (PDF)",
+   "licenca": "nije nadjena",
+   "uslovi": "Naslovna stranica: samo 'Copyright 2020 Novi Pazar', bez uslova koriscenja. Link 'Otvoreni podaci' vodi na data.gov.rs/sr/organizations/grad-novi-pazar/ (67 skupova, vidljiva 4: budzeti 2021-2024); oznaka licence se na toj stranici ne vidi. Dva sacuvana PDF-a (budzet 2026 i gradjanski vodic) nisu na data.gov.rs stranici licencirana.",
+   "dokaz_url": "https://www.novipazar.rs/ ; https://data.gov.rs/sr/organizations/grad-novi-pazar/",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "Budzetski dokumenti su javni akti, ali licenca ponovne upotrebe nije potvrdjena. Za objavu navesti izvor; licencu proveriti na stranici pojedinacnog skupa na data.gov.rs."
+  },
+  {
+   "host": "demo.paragraf.rs",
+   "izvor": "Paragraf - demo izdanje propisa (BG/NP sluzbeni listovi)",
+   "licenca": "nije proverena",
+   "uslovi": "Stranica nije dostupna iz ovog okruzenja (ECONNREFUSED 46.4.52.202:443), uslovi nisu procitani. Pet sacuvanih fajlova su 'demo' izdanja komercijalnog izdavaca pravnih propisa.",
+   "dokaz_url": "http://demo.paragraf.rs/",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "Ne objavljivati i ne redistribuirati tekst iz Paragrafa; za citiranje propisa koristiti sluzbeno glasilo (Sl. list grada Beograda / Novog Pazara)."
   }
  ]
 }

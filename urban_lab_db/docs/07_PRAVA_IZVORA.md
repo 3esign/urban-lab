@@ -7,10 +7,10 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | Mera | Vrednost |
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
-| Zapisa u registru | 26 |
-| od toga potvrdjeno na izvoru | 17 |
-| od toga nepotvrdjeno | 9 |
-| Hostova bez ikakvog zapisa (nije proveren) | 21 |
+| Zapisa u registru | 30 |
+| od toga potvrdjeno na izvoru | 19 |
+| od toga nepotvrdjeno | 11 |
+| Hostova bez ikakvog zapisa (nije proveren) | 17 |
 
 ## Potvrdjeno
 
@@ -133,6 +133,20 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Posledica: Analiza, nastava i objava izvedenih agregata uz 'Izvor: APPRRR, Upisnik poljoprivrednika'. Nema tekstualnog zahteva za navodjenje izvora ni imenovane licence - navesti ga svejedno. Za izdanja 2021/2022 po potrebi potvrda APPRRR (info@apprrr.hr).
 - Dokaz: https://www.apprrr.hr/wp-content/uploads/2026/06/Otvoreni-podaci-APPRRR.docx (2026-12-04)
 
+### GDELT Project (DOC 2.0 API, upiti po gradovima)
+- Host: `api.gdeltproject.org`
+- Licenca: **nije imenovana licenca; 'unlimited and unrestricted use' uz obavezno citiranje**
+- Uslovi: gdeltproject.org/about.html: 'all datasets released by the GDELT Project are available for unlimited and unrestricted use ... for any academic, commercial, or governmental use of any kind without fee'; 'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form'; 'any use or redistribution of the data must include a citation to the GDELT Project and a link to this website'. Stranica ne imenuje CC ili drugu licencu (samo '(c) The GDELT Project 2013-2022'). Blog post o GDELT 2.0 nema uslova.
+- Posledica: Metapodaci clanaka (naslov, URL, domen, ton) smeju u bazu i objavu uz citat 'GDELT Project' i link gdeltproject.org. Naslovi i tekstovi samih clanaka pripadaju izdavacima - ova izjava ih ne pokriva; ne objavljivati njihove tekstove.
+- Dokaz: https://www.gdeltproject.org/about.html (2026-12-04)
+
+### Danas (RSS rubrike ekonomija i beograd)
+- Host: `www.danas.rs`
+- Licenca: **dozvoljeno preuzimanje teksta uz navodjenje izvora; fotografije i kolumne uz saglasnost**
+- Uslovi: danas.rs/uslovi-koriscenja/: tekstovi se mogu preuzimati 'uz obavezno navodjenje izvora'; izuzetak 'Kolumne' i 'Licni stavovi' (potrebno 'prethodno odobrenje redakcije'); 'Fotografije nije dozvoljeno preuzimati bez prethodne saglasnosti'. Naslovna stranica: samo 'Copyright 1995-2025, dnevni list Danas'. Citano preko sazetka alata za citanje stranica, ne direktnim tekstom stranice - pre objave dosledno proveriti formulaciju.
+- Posledica: RSS naslovi/sazetci za analizu OK uz navodjenje 'Danas'; ne preuzimati fotografije; kolumne i licne stavove ne reprodukovati bez odobrenja.
+- Dokaz: https://www.danas.rs/uslovi-koriscenja/ (2026-12-04)
+
 ## Nepotvrdjeno (zapis postoji, uslov nije procitan)
 
 ### e-Javne nabavke BiH (OData)
@@ -180,15 +194,21 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Stanje: Naslovna stranica nema uslova. Sacuvani odgovor sadrzi 100 od 404 zapisa; polje legalConstraints u njima daje 147 navoda, vecinom ogranicenja, npr. 'Vektorski podaci imaju ograničeno koristenje i izdaju se na zahtjev' (21+10+7), 'ima ogranicenja javnom pristupu' (studije), 'Upotreba podataka dozvoljena je ... uz saglasnost Ministarstva kojom ce biti utvrdjena i naknada' (4), 'izdaje se na zahtjev uz naknadu' (6). Pdf tekstualni i graficki deo planova u 31 navodu 'nema ogranicenja javnom pristupu'. Ostalih 304 zapisa nisu citani.
 - Posledica: Preuzeti su samo metapodaci kataloga, ne sami skupovi. Pojedinacne skupove ne preuzimati i ne objavljivati bez provere njihovog legalConstraints; vektorski podaci i studije su ogranicenog koristenja ili uz naknadu.
 
+### Grad Novi Pazar - budzet 2026 (PDF)
+- Host: `www.novipazar.rs`
+- Stanje: Naslovna stranica: samo 'Copyright 2020 Novi Pazar', bez uslova koriscenja. Link 'Otvoreni podaci' vodi na data.gov.rs/sr/organizations/grad-novi-pazar/ (67 skupova, vidljiva 4: budzeti 2021-2024); oznaka licence se na toj stranici ne vidi. Dva sacuvana PDF-a (budzet 2026 i gradjanski vodic) nisu na data.gov.rs stranici licencirana.
+- Posledica: Budzetski dokumenti su javni akti, ali licenca ponovne upotrebe nije potvrdjena. Za objavu navesti izvor; licencu proveriti na stranici pojedinacnog skupa na data.gov.rs.
+
+### Paragraf - demo izdanje propisa (BG/NP sluzbeni listovi)
+- Host: `demo.paragraf.rs`
+- Stanje: Stranica nije dostupna iz ovog okruzenja (ECONNREFUSED 46.4.52.202:443), uslovi nisu procitani. Pet sacuvanih fajlova su 'demo' izdanja komercijalnog izdavaca pravnih propisa.
+- Posledica: Ne objavljivati i ne redistribuirati tekst iz Paragrafa; za citiranje propisa koristiti sluzbeno glasilo (Sl. list grada Beograda / Novog Pazara).
+
 ## Hostovi bez zapisa - sledeci za proveru (po broju fajlova)
 
 | Host | Fajlova | KB |
 |---|---:|---:|
-| api.gdeltproject.org | 6 | 86 |
-| demo.paragraf.rs | 5 | 394 |
 | raw | 2 | 10674 |
-| www.danas.rs | 2 | 223 |
-| www.novipazar.rs | 2 | 2247 |
 | drukciji.ba | 1 | 40 |
 | freemedia.rs | 1 | 113 |
 | n1info.rs | 1 | 29 |
