@@ -7,10 +7,10 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | Mera | Vrednost |
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
-| Zapisa u registru | 15 |
-| od toga potvrdjeno na izvoru | 12 |
-| od toga nepotvrdjeno | 3 |
-| Hostova bez ikakvog zapisa (nije proveren) | 32 |
+| Zapisa u registru | 17 |
+| od toga potvrdjeno na izvoru | 15 |
+| od toga nepotvrdjeno | 2 |
+| Hostova bez ikakvog zapisa (nije proveren) | 30 |
 
 ## Potvrdjeno
 
@@ -27,6 +27,13 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Uslovi: Navesti izvor i naznaciti izmene; komercijalna i nekomercijalna ponovna upotreba dozvoljena; izuzeti podaci trecih strana i podaci za zemlje van EU/EFTA 'mogu ne biti za komercijalnu upotrebu'.
 - Posledica: Srpski/bosanski redovi Eurostata (zemlje van EU/EFTA) - komercijalna upotreba nije sigurna; za nastavu OK uz atribuciju.
 - Dokaz: https://ec.europa.eu/eurostat/web/main/help/copyright-notice (2026-12-04)
+
+### World Bank indikatori
+- Host: `api.worldbank.org`
+- Licenca: **CC BY 4.0 (World Development Indicators i skupovi Svetske banke po defaultu); izuzeci po skupu**
+- Uslovi: datacatalog.worldbank.org/public-licenses: Svetska banka licencira skupove podataka pod CC BY 4.0 (default za skupove koje sama proizvodi) - kopiranje, izmena i distribucija u bilo koju svrhu, ukljucujuci komercijalnu; obaveza samo da se navede izvor i naznace izmene. Izuzeci: ODbL (kad to trazi izvorni davalac), Microdata Research License, spoljne i posebne licence u metapodacima skupa. Stranica skupa WDI (0037712): 'Licensed under Creative Commons Attribution 4.0'. Svih 10 indikatora u manifestu (NY.GDP.PCAP.*, FP.CPI.TOTL.ZG, SL.UEM.TOTL.ZS, PA.NUS.FCRF, BX.*, NE.TRD.GNFS.ZS, NV.*) su WDI serije; licenca po pojedinacnom indikatoru (neki potiču od MMF/UN) nije proveravana.
+- Posledica: WDI indikatori smeju u izvedenu bazu i objavu (i komercijalno) uz atribuciju Svetske banke i oznaku izmena. Raniji URL 'terms-of-use-for-datasets' nije bio citljiv; tacna adresa je /public-licenses.
+- Dokaz: https://datacatalog.worldbank.org/public-licenses ; https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators (2026-12-04)
 
 ### Open-Meteo
 - Host: `air-quality-api.open-meteo.com; archive-api.open-meteo.com`
@@ -98,12 +105,21 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Posledica: RZS tabele u bazi smeju u izvedenu bazu i objavu (i komercijalno) uz 'Izvor: RZS', datum preuzimanja i oznaku izmena. Podsajtovi popisa i GIS nisu citani - v. sledeci zapis.
 - Dokaz: https://www.stat.gov.rs/sr-Latn/copyright ; https://opendata.stat.gov.rs/odatasdgun/?id=sr-lat (2026-12-04)
 
-## Nepotvrdjeno (zapis postoji, uslov nije procitan)
+### DZS Hrvatska (podaci.dzs.hr)
+- Host: `podaci.dzs.hr`
+- Licenca: **Otvorena dozvola (OD) - po izjavi DZS-a za sve skupove na njihovim stranicama**
+- Uslovi: dzs.gov.hr/o-zavodu/pravo-na-pristup-informacijama/otvoreni-podaci/1812: 'svi skupovi podataka objavljeni na internetskim stranicama DZS-a dostupni su bez ogranicenja i za slobodnu upotrebu uz Otvorenu dozvolu'; podaci namijenjeni ponovnoj uporabi za komercijalnu ili nekomercijalnu svrhu. Tekst OD v. zapis data.gov.hr (izjava o izvoru, datum, naznaka izmena). Sam podaci.dzs.hr (pocetna) nema licencnu izjavu osim 'Copyright 2026 Republika Hrvatska - DZS'; izjava o odricanju odgovornosti ne sadrzi uslove ponovne uporabe (datoteke za javnu uporabu 'na vlastitu odgovornost'). Pojedinacni PDF-ovi (statisticke razglednice gradova, 15 MB) nisu posebno proveravani.
+- Posledica: DZS tabele se smeju koristiti i komercijalno uz navodjenje 'Drzavni zavod za statistiku' kao izvora, datum i oznaku izmena. Pokrivenost izjave za podaci.dzs.hr domen izvedena je iz stranice dzs.gov.hr, ne sa podaci.dzs.hr.
+- Dokaz: https://dzs.gov.hr/o-zavodu/pravo-na-pristup-informacijama/otvoreni-podaci/1812 (2026-12-04)
 
-### World Bank indikatori
-- Host: `api.worldbank.org`
-- Stanje: Opsti uslovi sajta trazi atribuciju i govori o nekomercijalnoj upotrebi 'ostalih materijala'; skupovi podataka imaju poseban dokument 'Terms of Use for Datasets' koji NIJE procitan (stranica vratila samo opste uslove).
-- Posledica: Pre objave procitati stranicu Datasets terms/Data Catalog; do tada samo interna upotreba sa atribucijom.
+### APR Srbija - Open Data API (privredna drustva, finansijski izvestaji)
+- Host: `openapi.apr.gov.rs`
+- Licenca: **Srpska licenca za otvorene podatke (po data.gov.rs)**
+- Uslovi: Obe stranice skupa na data.gov.rs (API za Registar privrednih drustava; API za Registar finansijskih izvestaja), izdavac Agencija za privredne registre: polje licence 'Српска лиценца за отворене податке'; stranice upucuju na data.gov.rs/terms (Licenca za koriscenje podataka, cl. 26 Zakona o elektronskoj upravi) - tekst v. zapis data.gov.rs: komercijalna i nekomercijalna upotreba, izvor + datum + adresa, naznaka izmena. Bez PIB, ulice, osnivaca i izbrisanih drustava u otvorenom API-ju (sekundarni izvor, nije proveravano ovde).
+- Posledica: Skupovi APR u bazi (privredna drustva, RGFI; 160 MB) smeju u izvedenu bazu i objavu uz 'Agencija za privredne registre, Open Data API, datum preuzimanja, adresa'; izmene naznaciti. Opsti uslovi sajta apr.gov.rs nisu citani (starija UNDP ocena navodi nekomercijalni limit za opste uslove sajta) - vazi licenca skupa, ne sajta.
+- Dokaz: https://data.gov.rs/sr/datasets/api-za-registar-privrednikh-drushtava/ ; https://data.gov.rs/sr/datasets/api-za-registar-finansijskikh-izveshtaja-baza-fi-za-privredna-drushtva/ (2026-12-04)
+
+## Nepotvrdjeno (zapis postoji, uslov nije procitan)
 
 ### e-Javne nabavke BiH (OData)
 - Host: `open.ejn.gov.ba`
@@ -119,13 +135,11 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 
 | Host | Fajlova | KB |
 |---|---:|---:|
-| openapi.apr.gov.rs | 14 | 159882 |
 | api.gdeltproject.org | 6 | 86 |
 | fzs.ba | 6 | 12621 |
 | demo.paragraf.rs | 5 | 394 |
 | opcinatravnik.com.ba | 5 | 2158 |
 | mf.ks.gov.ba | 4 | 4171 |
-| podaci.dzs.hr | 3 | 15095 |
 | www.izbori.ba | 3 | 30 |
 | raw | 2 | 10674 |
 | www.apprrr.hr | 2 | 19323 |

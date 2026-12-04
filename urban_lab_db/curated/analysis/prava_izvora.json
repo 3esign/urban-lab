@@ -24,12 +24,12 @@
   {
    "host": "api.worldbank.org",
    "izvor": "World Bank indikatori",
-   "licenca": "nije potvrdjena",
-   "uslovi": "Opsti uslovi sajta trazi atribuciju i govori o nekomercijalnoj upotrebi 'ostalih materijala'; skupovi podataka imaju poseban dokument 'Terms of Use for Datasets' koji NIJE procitan (stranica vratila samo opste uslove).",
-   "dokaz_url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+   "licenca": "CC BY 4.0 (World Development Indicators i skupovi Svetske banke po defaultu); izuzeci po skupu",
+   "uslovi": "datacatalog.worldbank.org/public-licenses: Svetska banka licencira skupove podataka pod CC BY 4.0 (default za skupove koje sama proizvodi) - kopiranje, izmena i distribucija u bilo koju svrhu, ukljucujuci komercijalnu; obaveza samo da se navede izvor i naznace izmene. Izuzeci: ODbL (kad to trazi izvorni davalac), Microdata Research License, spoljne i posebne licence u metapodacima skupa. Stranica skupa WDI (0037712): 'Licensed under Creative Commons Attribution 4.0'. Svih 10 indikatora u manifestu (NY.GDP.PCAP.*, FP.CPI.TOTL.ZG, SL.UEM.TOTL.ZS, PA.NUS.FCRF, BX.*, NE.TRD.GNFS.ZS, NV.*) su WDI serije; licenca po pojedinacnom indikatoru (neki potiču od MMF/UN) nije proveravana.",
+   "dokaz_url": "https://datacatalog.worldbank.org/public-licenses ; https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno",
-   "posledica": "Pre objave procitati stranicu Datasets terms/Data Catalog; do tada samo interna upotreba sa atribucijom."
+   "status": "potvrdjeno",
+   "posledica": "WDI indikatori smeju u izvedenu bazu i objavu (i komercijalno) uz atribuciju Svetske banke i oznaku izmena. Raniji URL 'terms-of-use-for-datasets' nije bio citljiv; tacna adresa je /public-licenses."
   },
   {
    "host": "air-quality-api.open-meteo.com; archive-api.open-meteo.com",
@@ -150,6 +150,26 @@
    "provereno": "2026-12-04",
    "status": "nepotvrdjeno",
    "posledica": "Do citanja podsajtova: interna/nastavna upotreba uz 'Izvor: RZS'; GIS granice (gis.stat.gov.rs) ne objavljivati kao sirove fajlove."
+  },
+  {
+   "host": "podaci.dzs.hr",
+   "izvor": "DZS Hrvatska (podaci.dzs.hr)",
+   "licenca": "Otvorena dozvola (OD) - po izjavi DZS-a za sve skupove na njihovim stranicama",
+   "uslovi": "dzs.gov.hr/o-zavodu/pravo-na-pristup-informacijama/otvoreni-podaci/1812: 'svi skupovi podataka objavljeni na internetskim stranicama DZS-a dostupni su bez ogranicenja i za slobodnu upotrebu uz Otvorenu dozvolu'; podaci namijenjeni ponovnoj uporabi za komercijalnu ili nekomercijalnu svrhu. Tekst OD v. zapis data.gov.hr (izjava o izvoru, datum, naznaka izmena). Sam podaci.dzs.hr (pocetna) nema licencnu izjavu osim 'Copyright 2026 Republika Hrvatska - DZS'; izjava o odricanju odgovornosti ne sadrzi uslove ponovne uporabe (datoteke za javnu uporabu 'na vlastitu odgovornost'). Pojedinacni PDF-ovi (statisticke razglednice gradova, 15 MB) nisu posebno proveravani.",
+   "dokaz_url": "https://dzs.gov.hr/o-zavodu/pravo-na-pristup-informacijama/otvoreni-podaci/1812",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "DZS tabele se smeju koristiti i komercijalno uz navodjenje 'Drzavni zavod za statistiku' kao izvora, datum i oznaku izmena. Pokrivenost izjave za podaci.dzs.hr domen izvedena je iz stranice dzs.gov.hr, ne sa podaci.dzs.hr."
+  },
+  {
+   "host": "openapi.apr.gov.rs",
+   "izvor": "APR Srbija - Open Data API (privredna drustva, finansijski izvestaji)",
+   "licenca": "Srpska licenca za otvorene podatke (po data.gov.rs)",
+   "uslovi": "Obe stranice skupa na data.gov.rs (API za Registar privrednih drustava; API za Registar finansijskih izvestaja), izdavac Agencija za privredne registre: polje licence 'Српска лиценца за отворене податке'; stranice upucuju na data.gov.rs/terms (Licenca za koriscenje podataka, cl. 26 Zakona o elektronskoj upravi) - tekst v. zapis data.gov.rs: komercijalna i nekomercijalna upotreba, izvor + datum + adresa, naznaka izmena. Bez PIB, ulice, osnivaca i izbrisanih drustava u otvorenom API-ju (sekundarni izvor, nije proveravano ovde).",
+   "dokaz_url": "https://data.gov.rs/sr/datasets/api-za-registar-privrednikh-drushtava/ ; https://data.gov.rs/sr/datasets/api-za-registar-finansijskikh-izveshtaja-baza-fi-za-privredna-drushtva/",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Skupovi APR u bazi (privredna drustva, RGFI; 160 MB) smeju u izvedenu bazu i objavu uz 'Agencija za privredne registre, Open Data API, datum preuzimanja, adresa'; izmene naznaciti. Opsti uslovi sajta apr.gov.rs nisu citani (starija UNDP ocena navodi nekomercijalni limit za opste uslove sajta) - vazi licenca skupa, ne sajta."
   }
  ]
 }
