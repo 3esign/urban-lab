@@ -136,6 +136,10 @@ Vrsta je izvedena iz imena fajla. Slovo iza broja (b, c, d…) znači popravku i
 | `52_prava_izvora_status_f3n9.py` | F3n: trostepeni status prava (potvrdjeno / procitano-bez-licence / nepotvrdjeno); 38/10/0; idempotentno, zatim 41 |
 | `53_novi_pazar_budzeti_sodl.py` | F3n: data.gov.rs API -> 19 xlsx budzeta Novog Pazara 2019-2024 (license sodl) u raw/novi_pazar/budzet_sodl/, redovi u manifest; idempotentno |
 | `54_prava_novi_pazar_sodl_f3n10.py` | F3n: u registar prava dopisan tekst/izvor sodl (cl. 26 ZEU) za Novi Pazar i data.gov.rs; zatim 41 |
+| `55_retry_osm_pois_4gradova.py`, `56_retry_gdelt_travnik.py` | F3n: ponovni pokusaji OSM POI (4 grada) i GDELT Travnik; GDELT 429 i posle pauze 30 s -> precrtan |
+| `58_poreklo_raw_bez_manifesta.py`, `59_apr_stream_sha_check.py` | F3n: poreklo 96 raw fajlova bez reda u manifestu; provera da li se SHA APR strima menja izmedju preuzimanja |
+| `60_novi_pazar_nabavke_probe.py`, `61_ujn_oglasi_preuzmi.py` | F3n krug 27: sonda izvora nabavki Novog Pazara; preuzeti UJN oglasi 2018-2020 (data.gov.rs, sodl) u raw/common/ujn_oglasi/ |
+| `62_novi_pazar_oglasi_nabavki.py` | F3n krug 28: broji OGLASE (ne ugovore, nema vrednosti) Novog Pazara u UJN 2018-2020: 854 (368/282/204), narucioc prepoznat po nazivu ili IdOpstina 70874; izlaz curated/analysis/novi_pazar_oglasi_nabavki_2018_2020.json |
 
 ## Zajedničko
 
