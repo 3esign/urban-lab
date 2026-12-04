@@ -134,6 +134,8 @@ Vrsta je izvedena iz imena fajla. Slovo iza broja (b, c, d…) znači popravku i
 | `49_cdp_tekst_stranice.cjs`, `49_izbori_pristup_informacijama.py`, `49_prava_izvora_dopuna_f3n6.py` | F3n: opsti headless-Chrome citac stranice (CDP, samo citanje; .cjs jer paket je ESM); izbori.ba - Vodic CIK BiH o ponovnoj upotrebi (ZOSPI) procitan -> potvrdjeno |
 | `50_prava_izvora_dopuna_f3n7.py`, `51_prava_izvora_dopuna_f3n8.py` | F3n: dopune registra prava (Zagreb trznice OD licenca; PDF-ovi KS/ZPR KS/Travnik procitani - bez napomene o pravima) |
 | `52_prava_izvora_status_f3n9.py` | F3n: trostepeni status prava (potvrdjeno / procitano-bez-licence / nepotvrdjeno); 38/10/0; idempotentno, zatim 41 |
+| `53_novi_pazar_budzeti_sodl.py` | F3n: data.gov.rs API -> 19 xlsx budzeta Novog Pazara 2019-2024 (license sodl) u raw/novi_pazar/budzet_sodl/, redovi u manifest; idempotentno |
+| `54_prava_novi_pazar_sodl_f3n10.py` | F3n: u registar prava dopisan tekst/izvor sodl (cl. 26 ZEU) za Novi Pazar i data.gov.rs; zatim 41 |
 
 ## Zajedničko
 

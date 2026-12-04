@@ -99,7 +99,7 @@
    "dokaz_url": "https://data.gov.rs/terms",
    "provereno": "2026-12-04",
    "status": "potvrdjeno",
-   "posledica": "Skupovi sa data.gov.rs se smeju koristiti uz atribuciju; skupovi koji nose drugu licenciju na stranici skupa idu po njoj (nije proveravano po skupu)."
+   "posledica": "Skupovi sa data.gov.rs se smeju koristiti uz atribuciju; skupovi koji nose drugu licenciju na stranici skupa idu po njoj (nije proveravano po skupu). [F3n10 sodl] Po skupu provereno za Grad Novi Pazar: 6 budzetskih skupova 2019-2024, svi license='sodl' (API); 19 fajlova preuzeto."
   },
   {
    "host": "data.zagreb.hr",
@@ -295,11 +295,11 @@
    "host": "www.novipazar.rs",
    "izvor": "Grad Novi Pazar - budzet 2026 (PDF)",
    "licenca": "nije nadjena",
-   "uslovi": "Naslovna stranica: samo 'Copyright 2020 Novi Pazar', bez uslova koriscenja. Link 'Otvoreni podaci' vodi na data.gov.rs/sr/organizations/grad-novi-pazar/ (67 skupova, vidljiva 4: budzeti 2021-2024); oznaka licence se na toj stranici ne vidi. Dva sacuvana PDF-a (budzet 2026 i gradjanski vodic) nisu na data.gov.rs stranici licencirana. [F3n3 sodl] data.gov.rs API (/api/1/datasets/?organization=<id>): 67 skupova Grada Novog Pazara, svi sa license='sodl' (Srpska licenca za otvorene podatke, generic, maintainer ITE; /api/1/datasets/licenses/ ne daje url teksta). Budzeti 2019-2024 (xlsx, planirani prihodi/rashodi) imaju tu licencu; budzet 2026 (PDF sa novipazar.rs) i gradjanski vodic NISU medju skupovima. Dakle licenca postoji za ranije godine, ne za sacuvani dokument; zato ostaje nepotvrdjeno. Tekst licence 'sodl' nije procitan. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
+   "uslovi": "Naslovna stranica: samo 'Copyright 2020 Novi Pazar', bez uslova koriscenja. Link 'Otvoreni podaci' vodi na data.gov.rs/sr/organizations/grad-novi-pazar/ (67 skupova, vidljiva 4: budzeti 2021-2024); oznaka licence se na toj stranici ne vidi. Dva sacuvana PDF-a (budzet 2026 i gradjanski vodic) nisu na data.gov.rs stranici licencirana. [F3n3 sodl] data.gov.rs API (/api/1/datasets/?organization=<id>): 67 skupova Grada Novog Pazara, svi sa license='sodl' (Srpska licenca za otvorene podatke, generic, maintainer ITE; /api/1/datasets/licenses/ ne daje url teksta). Budzeti 2019-2024 (xlsx, planirani prihodi/rashodi) imaju tu licencu; budzet 2026 (PDF sa novipazar.rs) i gradjanski vodic NISU medju skupovima. Dakle licenca postoji za ranije godine, ne za sacuvani dokument; zato ostaje nepotvrdjeno. Tekst licence 'sodl' nije procitan. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola. [F3n10 sodl] Preuzeto 19 xlsx resursa 6 skupova 'Буџет града Новог Пазара' 2019-2024 (raw/novi_pazar/budzet_sodl/<godina>/, skripta 53; svi fajlovi otvoreni i velicinom se poklapaju sa API-jem; sva 6 skupa license='sodl' po data.gov.rs API-ju). Tekst: sodl nema vlastitu stranicu (API licenses: url=null, maintainer ITE, generic); sadrzaj 'slobodne licence' je cl. 26 Zakona o elektronskoj upravi (27/2018): komercijalna i nekomercijalna ponovna upotreba, preuzimanje/distribucija/prilagodjavanje/povezivanje/izmene, uz obavezno navodjenje organa, datuma preuzimanja, adrese i jasnu oznaku izmena; share-alike nema. Cl. 25 st. 5 t. 3 izuzima podatke sa iskljucivim pravom intelektualne svojine. Nije proveren prociscen tekst posle izmena iz 2026 (Sl. glasnik 80/2026).",
    "dokaz_url": "https://www.novipazar.rs/ ; https://data.gov.rs/sr/organizations/grad-novi-pazar/",
    "provereno": "2026-12-04",
    "status": "procitano-bez-licence",
-   "posledica": "Budzetski dokumenti su javni akti; licenca 'sodl' postoji za budzete 2019-2024 na data.gov.rs, ne za sacuvani budzet 2026. Za objavu navesti izvor; za licencom pokriven uporedni niz koristiti data.gov.rs xlsx 2022-2024; za 2026 upit gradu (docs/08)."
+   "posledica": "Sacuvani budzet 2026 (PDF) i gradjanski vodic: bez licence, upit gradu (docs/08). Budzeti 2019-2024 (xlsx, raw/novi_pazar/budzet_sodl/) su pod 'sodl': smeju u analizu i objavu, i komercijalno, uz 'Grad Novi Pazar, Portal otvorenih podataka, datum preuzimanja, adresa skupa' i oznaku izmena."
   },
   {
    "host": "demo.paragraf.rs",
