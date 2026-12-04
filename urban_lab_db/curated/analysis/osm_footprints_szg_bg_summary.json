@@ -389,6 +389,34 @@
         "osm_way_id": 222626789,
         "dist_m": 132.6
       }
+    ],
+    "nerazresen_ostak": [
+      {
+        "uid": "bldg:zg3d:novi_zagreb_istok:3980",
+        "razlog": "nije u OSM - videti zagreb_ostak_probe",
+        "pokrivenost_sa_obrazlozenim_ostakom_pct": 100.0
+      }
     ]
+  },
+  "zagreb_ostak_probe": {
+    "skripta": "71_zagreb_ostak_probe.py",
+    "uid": "bldg:zg3d:novi_zagreb_istok:3980",
+    "centroid": [
+      45.782005,
+      15.989083
+    ],
+    "footprint_area_m2": 16503.67,
+    "najblizi_prsten": {
+      "osm_way_id": 32516107,
+      "dist_centroid_m": 174.1,
+      "udeo_bboxa_unutar_pct": 0.0
+    },
+    "drugi_najblizi_m": [
+      174.9,
+      191.0,
+      201.9
+    ],
+    "zakljucak": "0% preklapanja bboxa sa najblizim prstenom; zgrada nije u OSM (lidar novogradnja, Novi Zagreb Istok)",
+    "odluka": "namerno bez aliasa - prag 150 m nije spajao; provera preklapanja potvrdila da nije lazni negativ"
   }
 }
