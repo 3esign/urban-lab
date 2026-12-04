@@ -1,14 +1,14 @@
 {
- "napravljeno": "2026-12-04T13:05:06+00:00",
+ "napravljeno": "2026-12-04T13:15:21+00:00",
  "rezim": "pun (SHA-256)",
- "redova": 543,
+ "redova": 546,
  "neispravan_json": 0,
- "ok": 396,
+ "ok": 399,
  "neuspelih_redova": 147,
- "neuspelih_kasnije_uspelo": 94,
- "neuspelih": 23,
+ "neuspelih_kasnije_uspelo": 103,
+ "neuspelih": 16,
  "stanje_ok_redova": {
-  "sha_ok": 379,
+  "sha_ok": 382,
   "fajl_nedostaje": 2,
   "velicina_razlicita": 15
  },
@@ -115,7 +115,7 @@
   }
  ],
  "isti_local_path_vise_redova": 14,
- "raw_fajlova": 472,
+ "raw_fajlova": 475,
  "raw_bez_manifesta": 96,
  "raw_bez_manifesta_po_gradu": {
   "common": 1,
@@ -133,13 +133,37 @@
   ".html": 2
  },
  "neuspeli_po_uzroku": {
-  "mrezni timeout -> ponoviti sa duzim rokom": 10,
+  "mrezni timeout -> ponoviti sa duzim rokom": 8,
   "HTTP 5xx (greska servera) -> ponoviti kasnije": 5,
-  "HTTP 404 (adresa ne postoji) -> naci novu adresu ili precrtati izvor": 4,
   "HTTP 4xx klijent (zahtev/zaglavlja) -> ispitati zahtev; probati drugu adresu ili zaglavlja": 2,
-  "drugo -> pregledati rucno": 1,
   "HTTP 429 (ogranicenje stope) -> ponoviti sporo, sa pauzom": 1
  },
+ "precrtano_rucno": [
+  {
+   "city": "travnik",
+   "layer": "wave2_l_fiscal",
+   "url": "https://sbk-ksb.gov.ba/hr/dokumenti/budzet-proracun.html",
+   "razlog": "sbk-ksb.gov.ba (2026-12-04): sajt radi (200), stranica proracuna ne postoji; naslovna nema veze na proracun/budzet; drugi izvor za fiskalne podatke Travnika je potreban"
+  },
+  {
+   "city": "common",
+   "layer": "rzs_agri2023_tables",
+   "url": "https://popispoljoprivrede.stat.gov.rs/media/31161/табела-43-живина-по-врстама-на-дан-30-септембра-2023.xlsx",
+   "razlog": "popispoljoprivrede.stat.gov.rs (2026-12-04): adresa je na stranici /sr-Cyrl/tabele/ ali server je odbija (HTTP 403, i sa Referer/UA); ostale tabele (npr. tabela-41) rade sa istim zaglavljima; zastita ne sme da se zaobilazi; zamena: trazena tabela zivine nije kriticna, vratiti se ako RZS otvori fajl"
+  },
+  {
+   "city": "sarajevo",
+   "layer": "wave4_news_rss",
+   "url": "https://www.indikator.ba/index.php?format=feed&type=rss",
+   "razlog": "indikator.ba (2026-12-04): sajt radi (200), RSS adresa i /feed, /feed/ vracaju 404, naslovna nema <link rel=alternate> feed"
+  },
+  {
+   "city": "zagreb",
+   "layer": "wave4_news_rss",
+   "url": "https://lidermedia.hr/rss/",
+   "razlog": "lidermedia.hr (2026-12-04): sajt radi (200), /rss/, /rss, /feed, /feed/, /feed/rss vracaju 404, naslovna nema feed"
+  }
+ ],
  "neuspeli": [
   {
    "city": "beograd",
@@ -212,41 +236,6 @@
    "uzrok": "mrezni timeout"
   },
   {
-   "city": "travnik",
-   "layer": "wave2_l_fiscal",
-   "url": "https://sbk-ksb.gov.ba/hr/dokumenti/budzet-proracun.html",
-   "error": "HTTP 404: Not Found",
-   "uzrok": "HTTP 404 (adresa ne postoji)"
-  },
-  {
-   "city": "sarajevo",
-   "layer": "wave2_l_hinterland",
-   "url": "https://fzs.ba/Podaci/KantBr4.pdf",
-   "error": "HTTP 404: Not Found",
-   "uzrok": "HTTP 404 (adresa ne postoji)"
-  },
-  {
-   "city": "common",
-   "layer": "rzs_agri2023_tables",
-   "url": "https://popispoljoprivrede.stat.gov.rs/media/31161/табела-43-живина-по-врстама-на-дан-30-септембра-2023.xlsx",
-   "error": "HTTP 403: Forbidden",
-   "uzrok": "drugo"
-  },
-  {
-   "city": "sarajevo",
-   "layer": "wave4_news_rss",
-   "url": "https://www.indikator.ba/index.php?format=feed&type=rss",
-   "error": "HTTP 404: Not Found",
-   "uzrok": "HTTP 404 (adresa ne postoji)"
-  },
-  {
-   "city": "zagreb",
-   "layer": "wave4_news_rss",
-   "url": "https://lidermedia.hr/rss/",
-   "error": "HTTP 404: Not Found",
-   "uzrok": "HTTP 404 (adresa ne postoji)"
-  },
-  {
    "city": "beograd",
    "layer": "wave4_xs_3d_osm",
    "url": "https://overpass-api.de/api/interpreter",
@@ -265,13 +254,6 @@
    "layer": "wave4_xs_3d_osm",
    "url": "https://overpass-api.de/api/interpreter",
    "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
-   "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "common",
-   "layer": "wave4_rzs_permits",
-   "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/json",
-   "error": "TimeoutError: The read operation timed out",
    "uzrok": "mrezni timeout"
   },
   {
@@ -294,13 +276,6 @@
    "url": "https://www.izbori.ba/api_2018/race9_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
    "error": "HTTP 500: Internal Server Error",
    "uzrok": "HTTP 5xx (greska servera)"
-  },
-  {
-   "city": "common",
-   "layer": "wave5_serbia_permits",
-   "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/csv",
-   "error": "TimeoutError: The read operation timed out",
-   "uzrok": "mrezni timeout"
   }
  ],
  "raw_bez_manifesta_spisak": [

@@ -13,6 +13,16 @@ BRZO = "--brzo" in sys.argv
 RAW = DB_DIR / "raw"
 
 
+# Izvori precrtani rucno, svaki sa razlogom i datumom provere. Izlaze iz "otvorenih" ali ostaju vidljivi u posebnom odeljku izvestaja.
+# Dodati red samo posle provere: sajt radi, a adresa i njene uobicajene zamene (/feed, /rss) vracaju 404, bez novog feeda na naslovnoj.
+PRECRTANO = {
+    "https://www.indikator.ba/index.php?format=feed&type=rss": "indikator.ba (2026-12-04): sajt radi (200), RSS adresa i /feed, /feed/ vracaju 404, naslovna nema <link rel=alternate> feed",
+    "https://lidermedia.hr/rss/": "lidermedia.hr (2026-12-04): sajt radi (200), /rss/, /rss, /feed, /feed/, /feed/rss vracaju 404, naslovna nema feed",
+    "https://sbk-ksb.gov.ba/hr/dokumenti/budzet-proracun.html": "sbk-ksb.gov.ba (2026-12-04): sajt radi (200), stranica proracuna ne postoji; naslovna nema veze na proracun/budzet; drugi izvor za fiskalne podatke Travnika je potreban",
+    "https://popispoljoprivrede.stat.gov.rs/media/31161/табела-43-живина-по-врстама-на-дан-30-септембра-2023.xlsx": "popispoljoprivrede.stat.gov.rs (2026-12-04): adresa je na stranici /sr-Cyrl/tabele/ ali server je odbija (HTTP 403, i sa Referer/UA); ostale tabele (npr. tabela-41) rade sa istim zaglavljima; zastita ne sme da se zaobilazi; zamena: trazena tabela zivine nije kriticna, vratiti se ako RZS otvori fajl",
+}
+
+
 def uzrok(err):
     """Svodi tekst greske na uzrok i vrstu popravke."""
     e = str(err or "")
@@ -48,7 +58,8 @@ kasnije_uspelo = [r for r in neuspeli_svi if r.get("url") in uspeli_url]   # ist
 _otv = {}
 for r in neuspeli_svi:                                                     # otvoreni: URL nikad nije uspeo; jedan red po URL-u (poslednji pokusaj, da ponovljeni pokusaji ne naduvaju broj)
     if r.get("url") not in uspeli_url: _otv[(r.get("url"), r.get("local_path"))] = r
-neuspeli = list(_otv.values())
+precrtani = [r for r in _otv.values() if r.get("url") in PRECRTANO]
+neuspeli = [r for r in _otv.values() if r.get("url") not in PRECRTANO]
 
 stanje = Counter(); problemi = []
 u_manifestu = set()
@@ -93,6 +104,7 @@ izvestaj = {
     "raw_fajlova": len(raw_fajlovi), "raw_bez_manifesta": len(bez_manifesta_rel),
     "raw_bez_manifesta_po_gradu": dict(po_gradu), "raw_bez_manifesta_po_ekstenziji": dict(po_ekst),
     "neuspeli_po_uzroku": {f"{u} -> {fix}": len(v) for (u, fix), v in sorted(grupe.items(), key=lambda kv: -len(kv[1]))},
+    "precrtano_rucno": [{"city": r.get("city"), "layer": r.get("layer"), "url": r.get("url"), "razlog": PRECRTANO[r["url"]]} for r in precrtani],
     "neuspeli": [{"city": r.get("city"), "layer": r.get("layer"), "url": r.get("url"), "error": str(r.get("error"))[:160],
                   "uzrok": uzrok(r.get("error"))[0]} for r in neuspeli],
     "raw_bez_manifesta_spisak": bez_manifesta_rel,
@@ -103,7 +115,7 @@ izvestaj = {
 L = ["# Urban Lab — audit manifesta (generisano)", "",
      f"Generisano: {izvestaj['napravljeno']} · skripta `scripts/37_audit_manifest.py` · režim: {izvestaj['rezim']}. Samo čita; ne uređuje se ručno.", "",
      "## Zbir", "", "| Mera | Vrednost |", "|---|---:|",
-     f"| Redova u manifestu | {len(redovi)} |", f"| Uspešnih preuzimanja (`ok`) | {len(ok_redovi)} |", f"| Neuspelih redova (ukupno) | {len(neuspeli_svi)} |", f"| od toga isti URL kasnije uspeo | {len(kasnije_uspelo)} |", f"| Neuspelih otvorenih (URL nikad nije uspeo) | {len(neuspeli)} |"]
+     f"| Redova u manifestu | {len(redovi)} |", f"| Uspešnih preuzimanja (`ok`) | {len(ok_redovi)} |", f"| Neuspelih redova (ukupno) | {len(neuspeli_svi)} |", f"| od toga isti URL kasnije uspeo | {len(kasnije_uspelo)} |", f"| Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | {len(neuspeli)} |", f"| Rucno precrtano sa razlogom | {len(precrtani)} |"]
 for k, v in sorted(stanje.items()): L.append(f"| Uspešni red: {k} | {v} |")
 L += [f"| Isti `local_path` iz više redova | {len(vise)} |", f"| Fajlova u `raw/` | {len(raw_fajlovi)} |", f"| Fajlova u `raw/` bez reda u manifestu | {len(bez_manifesta_rel)} |", "",
       "## Otvorena neuspela preuzimanja po uzroku", "", "| Uzrok | Broj | Popravka |", "|---|---:|---|"]
@@ -112,6 +124,10 @@ for (u, fix), v in sorted(grupe.items(), key=lambda kv: -len(kv[1])):
     L += ["", f"### {u} ({len(v)})", ""]
     for r in sorted(v, key=lambda r: (r.get("city") or "", r.get("layer") or "")):
         L.append(f"- `{r.get('city')}` · `{r.get('layer')}` · {r.get('url')}")
+if precrtani:
+    L += ["", f"## Rucno precrtano ({len(precrtani)})", ""]
+    for r in sorted(precrtani, key=lambda r: (r.get("city") or "", r.get("layer") or "")):
+        L.append(f"- `{r.get('city')}` · `{r.get('layer')}` · {r.get('url')} — {PRECRTANO[r['url']]}")
 L += ["", "## Fajlovi u raw/ bez reda u manifestu", "", "| Grad (folder) | Broj |", "|---|---:|"]
 for k, v in sorted(po_gradu.items()): L.append(f"| {k} | {v} |")
 L += ["", "| Ekstenzija | Broj |", "|---|---:|"]

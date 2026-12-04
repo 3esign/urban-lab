@@ -1,39 +1,36 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-04T13:05:06+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-04T13:15:21+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
 | Mera | Vrednost |
 |---|---:|
-| Redova u manifestu | 543 |
-| Uspešnih preuzimanja (`ok`) | 396 |
+| Redova u manifestu | 546 |
+| Uspešnih preuzimanja (`ok`) | 399 |
 | Neuspelih redova (ukupno) | 147 |
-| od toga isti URL kasnije uspeo | 94 |
-| Neuspelih otvorenih (URL nikad nije uspeo) | 23 |
+| od toga isti URL kasnije uspeo | 103 |
+| Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | 16 |
+| Rucno precrtano sa razlogom | 4 |
 | Uspešni red: fajl_nedostaje | 2 |
-| Uspešni red: sha_ok | 379 |
+| Uspešni red: sha_ok | 382 |
 | Uspešni red: velicina_razlicita | 15 |
 | Isti `local_path` iz više redova | 14 |
-| Fajlova u `raw/` | 472 |
+| Fajlova u `raw/` | 475 |
 | Fajlova u `raw/` bez reda u manifestu | 96 |
 
 ## Otvorena neuspela preuzimanja po uzroku
 
 | Uzrok | Broj | Popravka |
 |---|---:|---|
-| mrezni timeout | 10 | ponoviti sa duzim rokom |
+| mrezni timeout | 8 | ponoviti sa duzim rokom |
 | HTTP 5xx (greska servera) | 5 | ponoviti kasnije |
-| HTTP 404 (adresa ne postoji) | 4 | naci novu adresu ili precrtati izvor |
 | HTTP 4xx klijent (zahtev/zaglavlja) | 2 | ispitati zahtev; probati drugu adresu ili zaglavlja |
-| drugo | 1 | pregledati rucno |
 | HTTP 429 (ogranicenje stope) | 1 | ponoviti sporo, sa pauzom |
 
-### mrezni timeout (10)
+### mrezni timeout (8)
 
 - `beograd` · `wave4_xs_3d_osm` · https://overpass-api.de/api/interpreter
-- `common` · `wave4_rzs_permits` · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/json
-- `common` · `wave5_serbia_permits` · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/csv
 - `novi_pazar` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
 - `novi_pazar` · `osm_economic_pois` · https://overpass.private.coffee/api/interpreter
 - `novi_pazar` · `wave4_xs_3d_osm` · https://overpass-api.de/api/interpreter
@@ -50,25 +47,21 @@ Generisano: 2026-12-04T13:05:06+00:00 · skripta `scripts/37_audit_manifest.py` 
 - `travnik` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
 - `zagreb` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
 
-### HTTP 404 (adresa ne postoji) (4)
-
-- `sarajevo` · `wave2_l_hinterland` · https://fzs.ba/Podaci/KantBr4.pdf
-- `sarajevo` · `wave4_news_rss` · https://www.indikator.ba/index.php?format=feed&type=rss
-- `travnik` · `wave2_l_fiscal` · https://sbk-ksb.gov.ba/hr/dokumenti/budzet-proracun.html
-- `zagreb` · `wave4_news_rss` · https://lidermedia.hr/rss/
-
 ### HTTP 4xx klijent (zahtev/zaglavlja) (2)
 
 - `beograd` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
 - `zagreb` · `osm_economic_pois` · https://lz4.overpass-api.de/api/interpreter
 
-### drugo (1)
-
-- `common` · `rzs_agri2023_tables` · https://popispoljoprivrede.stat.gov.rs/media/31161/табела-43-живина-по-врстама-на-дан-30-септембра-2023.xlsx
-
 ### HTTP 429 (ogranicenje stope) (1)
 
 - `travnik` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json
+
+## Rucno precrtano (4)
+
+- `common` · `rzs_agri2023_tables` · https://popispoljoprivrede.stat.gov.rs/media/31161/табела-43-живина-по-врстама-на-дан-30-септембра-2023.xlsx — popispoljoprivrede.stat.gov.rs (2026-12-04): adresa je na stranici /sr-Cyrl/tabele/ ali server je odbija (HTTP 403, i sa Referer/UA); ostale tabele (npr. tabela-41) rade sa istim zaglavljima; zastita ne sme da se zaobilazi; zamena: trazena tabela zivine nije kriticna, vratiti se ako RZS otvori fajl
+- `sarajevo` · `wave4_news_rss` · https://www.indikator.ba/index.php?format=feed&type=rss — indikator.ba (2026-12-04): sajt radi (200), RSS adresa i /feed, /feed/ vracaju 404, naslovna nema <link rel=alternate> feed
+- `travnik` · `wave2_l_fiscal` · https://sbk-ksb.gov.ba/hr/dokumenti/budzet-proracun.html — sbk-ksb.gov.ba (2026-12-04): sajt radi (200), stranica proracuna ne postoji; naslovna nema veze na proracun/budzet; drugi izvor za fiskalne podatke Travnika je potreban
+- `zagreb` · `wave4_news_rss` · https://lidermedia.hr/rss/ — lidermedia.hr (2026-12-04): sajt radi (200), /rss/, /rss, /feed, /feed/, /feed/rss vracaju 404, naslovna nema feed
 
 ## Fajlovi u raw/ bez reda u manifestu
 

@@ -14,6 +14,9 @@ ISPRAVKE = [
     ("avia_paoa", EST + "?format=JSON&lang=EN&freq=A&unit=PAS&tra_meas=PAS_CRD&rep_airp=HR_LDZA&rep_airp=RS_LYBE&sinceTimePeriod=2019"),
     # popispoljoprivrede.stat.gov.rs: staza /sr-Latn/rezultati/ ne postoji (404); stranica rezultata je sada /rezultati24/tabele-pp/
     ("popispoljoprivrede.stat.gov.rs/sr-Latn/rezultati/", "http://popispoljoprivrede.stat.gov.rs/rezultati24/tabele-pp/"),
+    # fzs.ba/Podaci/KantBr4.pdf (404): FZS je preselio publikaciju "Kantoni u brojkama" (fzs.ba/index.php/2021/06/30/kantoni-u-brojkama/);
+    # KantBr4 = Zenicko-dobojski kanton; najnovije izdanje je upload iz 2026/03
+    ("fzs.ba/Podaci/KantBr4.pdf", "https://fzs.ba/wp-content/uploads/2026/03/zenicko-dobojski-kanton.pdf"),
 ]
 redovi = [json.loads(l) for l in open(DB_DIR / "manifest.jsonl", encoding="utf-8") if l.strip()]
 uspeli = {r["url"] for r in redovi if r.get("ok")}

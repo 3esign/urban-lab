@@ -119,6 +119,10 @@ Vrsta je izvedena iz imena fajla. Slovo iza broja (b, c, d…) znači popravku i
 | Skripta | Vrsta |
 |---|---|
 | `36_build_inventory.py` | analiza |
+| `37_audit_manifest.py` | analiza (audit manifesta, spisak precrtanih izvora) |
+| `38_retry_failed.py` | ponovno preuzimanje po uzroku |
+| `39_fix_sources.py`, `39_ippfbih_fix.py` | ispravljene adrese izvora |
+| `40_rzs_permits_long.py` | sporo preuzimanje (RZS 050204IND01, rok 400 s) |
 
 ## Zajedničko
 
