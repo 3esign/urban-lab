@@ -1,12 +1,12 @@
 {
- "napravljeno": "2026-12-04T13:15:21+00:00",
+ "napravljeno": "2026-12-04T13:18:10+00:00",
  "rezim": "pun (SHA-256)",
- "redova": 546,
+ "redova": 547,
  "neispravan_json": 0,
  "ok": 399,
- "neuspelih_redova": 147,
+ "neuspelih_redova": 148,
  "neuspelih_kasnije_uspelo": 103,
- "neuspelih": 16,
+ "neuspelih": 14,
  "stanje_ok_redova": {
   "sha_ok": 382,
   "fajl_nedostaje": 2,
@@ -134,7 +134,7 @@
  },
  "neuspeli_po_uzroku": {
   "mrezni timeout -> ponoviti sa duzim rokom": 8,
-  "HTTP 5xx (greska servera) -> ponoviti kasnije": 5,
+  "HTTP 5xx (greska servera) -> ponoviti kasnije": 3,
   "HTTP 4xx klijent (zahtev/zaglavlja) -> ispitati zahtev; probati drugu adresu ili zaglavlja": 2,
   "HTTP 429 (ogranicenje stope) -> ponoviti sporo, sa pauzom": 1
  },
@@ -162,6 +162,18 @@
    "layer": "wave4_news_rss",
    "url": "https://lidermedia.hr/rss/",
    "razlog": "lidermedia.hr (2026-12-04): sajt radi (200), /rss/, /rss, /feed, /feed/, /feed/rss vracaju 404, naslovna nema feed"
+  },
+  {
+   "city": "common",
+   "layer": "wave4_elections_bih",
+   "url": "https://www.izbori.ba/api_2018/race5_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
+   "razlog": "izbori.ba (2026-12-04): server vraca SQL gresku 'Invalid object name ...Race_5.ElectoralUnit' - snimak MUNIP1_2026_2_11 vise ne postoji; i u konacnom snimku MUNI_2024_9_19 race5 daje isti 500, a race9 radi (15991 B, ok u manifestu)"
+  },
+  {
+   "city": "common",
+   "layer": "wave4_elections_bih",
+   "url": "https://www.izbori.ba/api_2018/race9_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
+   "razlog": "izbori.ba (2026-12-04): stari snimak MUNIP1_2026_2_11 ne postoji (SQL 'Invalid object name'); isti race9 u konacnom snimku MUNI_2024_9_19 uspeo (15991 B)"
   }
  ],
  "neuspeli": [
@@ -262,20 +274,6 @@
    "url": "https://overpass-api.de/api/interpreter",
    "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
    "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "common",
-   "layer": "wave4_elections_bih",
-   "url": "https://www.izbori.ba/api_2018/race5_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
-   "error": "HTTP 500: Internal Server Error",
-   "uzrok": "HTTP 5xx (greska servera)"
-  },
-  {
-   "city": "common",
-   "layer": "wave4_elections_bih",
-   "url": "https://www.izbori.ba/api_2018/race9_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
-   "error": "HTTP 500: Internal Server Error",
-   "uzrok": "HTTP 5xx (greska servera)"
   }
  ],
  "raw_bez_manifesta_spisak": [

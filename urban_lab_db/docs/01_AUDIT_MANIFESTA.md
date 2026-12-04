@@ -1,17 +1,17 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-04T13:15:21+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-04T13:18:10+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
 | Mera | Vrednost |
 |---|---:|
-| Redova u manifestu | 546 |
+| Redova u manifestu | 547 |
 | Uspešnih preuzimanja (`ok`) | 399 |
-| Neuspelih redova (ukupno) | 147 |
+| Neuspelih redova (ukupno) | 148 |
 | od toga isti URL kasnije uspeo | 103 |
-| Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | 16 |
-| Rucno precrtano sa razlogom | 4 |
+| Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | 14 |
+| Rucno precrtano sa razlogom | 6 |
 | Uspešni red: fajl_nedostaje | 2 |
 | Uspešni red: sha_ok | 382 |
 | Uspešni red: velicina_razlicita | 15 |
@@ -24,7 +24,7 @@ Generisano: 2026-12-04T13:15:21+00:00 · skripta `scripts/37_audit_manifest.py` 
 | Uzrok | Broj | Popravka |
 |---|---:|---|
 | mrezni timeout | 8 | ponoviti sa duzim rokom |
-| HTTP 5xx (greska servera) | 5 | ponoviti kasnije |
+| HTTP 5xx (greska servera) | 3 | ponoviti kasnije |
 | HTTP 4xx klijent (zahtev/zaglavlja) | 2 | ispitati zahtev; probati drugu adresu ili zaglavlja |
 | HTTP 429 (ogranicenje stope) | 1 | ponoviti sporo, sa pauzom |
 
@@ -39,10 +39,8 @@ Generisano: 2026-12-04T13:15:21+00:00 · skripta `scripts/37_audit_manifest.py` 
 - `travnik` · `osm_economic_pois` · https://overpass.private.coffee/api/interpreter
 - `zagreb` · `osm_economic_pois` · https://overpass.private.coffee/api/interpreter
 
-### HTTP 5xx (greska servera) (5)
+### HTTP 5xx (greska servera) (3)
 
-- `common` · `wave4_elections_bih` · https://www.izbori.ba/api_2018/race5_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1
-- `common` · `wave4_elections_bih` · https://www.izbori.ba/api_2018/race9_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1
 - `sarajevo` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
 - `travnik` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
 - `zagreb` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
@@ -56,9 +54,11 @@ Generisano: 2026-12-04T13:15:21+00:00 · skripta `scripts/37_audit_manifest.py` 
 
 - `travnik` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json
 
-## Rucno precrtano (4)
+## Rucno precrtano (6)
 
 - `common` · `rzs_agri2023_tables` · https://popispoljoprivrede.stat.gov.rs/media/31161/табела-43-живина-по-врстама-на-дан-30-септембра-2023.xlsx — popispoljoprivrede.stat.gov.rs (2026-12-04): adresa je na stranici /sr-Cyrl/tabele/ ali server je odbija (HTTP 403, i sa Referer/UA); ostale tabele (npr. tabela-41) rade sa istim zaglavljima; zastita ne sme da se zaobilazi; zamena: trazena tabela zivine nije kriticna, vratiti se ako RZS otvori fajl
+- `common` · `wave4_elections_bih` · https://www.izbori.ba/api_2018/race5_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1 — izbori.ba (2026-12-04): server vraca SQL gresku 'Invalid object name ...Race_5.ElectoralUnit' - snimak MUNIP1_2026_2_11 vise ne postoji; i u konacnom snimku MUNI_2024_9_19 race5 daje isti 500, a race9 radi (15991 B, ok u manifestu)
+- `common` · `wave4_elections_bih` · https://www.izbori.ba/api_2018/race9_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1 — izbori.ba (2026-12-04): stari snimak MUNIP1_2026_2_11 ne postoji (SQL 'Invalid object name'); isti race9 u konacnom snimku MUNI_2024_9_19 uspeo (15991 B)
 - `sarajevo` · `wave4_news_rss` · https://www.indikator.ba/index.php?format=feed&type=rss — indikator.ba (2026-12-04): sajt radi (200), RSS adresa i /feed, /feed/ vracaju 404, naslovna nema <link rel=alternate> feed
 - `travnik` · `wave2_l_fiscal` · https://sbk-ksb.gov.ba/hr/dokumenti/budzet-proracun.html — sbk-ksb.gov.ba (2026-12-04): sajt radi (200), stranica proracuna ne postoji; naslovna nema veze na proracun/budzet; drugi izvor za fiskalne podatke Travnika je potreban
 - `zagreb` · `wave4_news_rss` · https://lidermedia.hr/rss/ — lidermedia.hr (2026-12-04): sajt radi (200), /rss/, /rss, /feed, /feed/, /feed/rss vracaju 404, naslovna nema feed
