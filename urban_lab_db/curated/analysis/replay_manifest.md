@@ -1,13 +1,294 @@
-# Replay manifest.jsonl — uzorak
+# Replay manifest.jsonl — pun replay po isečcima
 
-Pokrenuto: 2026-12-04T22:46:18.949614+00:00 · ciljeva provereno: 12/452 · ok (SHA+bytes): 3 · razlikuje se: 4 · greska: 5 · tokova bez fajla preskoceno: 2
+Spojeno: 2026-12-04T23:15:08.262688+00:00 · isečaka: 10 · provereno: 452/452 · ok (SHA+bytes): 193 · razlikuje se: 122 · greska: 137 · tokova bez fajla preskoceno: 2
 
-- `greska` · urban_lab_db/raw/wave4/science/collab_zagreb_novi_pazar.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI181343428%2Cauthorships.institutions.id%3AI20705691
-- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_travnik_all_p1.json · 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27TRAVNIK%27%29%20and%20ContractDate
-- `greska` · urban_lab_db/raw/wave4/science/title_travnik_publication_date_0.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3ATravnik%2Cpublication_year%3A%3E2010&sort=publication_date%3Adesc&p
-- `razlikuje_se` · urban_lab_db/raw/travnik/opcina_travnik_budzet_page.html · 200 sha_ok=False bytes_ok=False · https://opcinatravnik.com.ba/ba/dokumenti/budzet-2
-- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_ilidza_p2.json · 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27ILID%27%29%20and%20ContractDate%20
-- `greska` · urban_lab_db/raw/wave2_xl/wb_forest_area_pct.json · TimeoutError: The read operation timed out · https://api.worldbank.org/v2/country/SRB;HRV;BIH/indicator/AG.LND.FRST.ZS?format=json&date=2015:2025&per_page=200
-- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22politi
-- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_travnik_all_p5.json · 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27TRAVNIK%27%29%20and%20ContractDate
-- `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+pollution+OR+infrastructure+OR+
+## Isečci
+
+- `beograd.json`: 48 provereno, ok 5, greska 26
+- `common_big.json`: 11 provereno, ok 6, greska 5
+- `common_mid.json`: 20 provereno, ok 7, greska 2
+- `common_rest.json`: 106 provereno, ok 83, greska 14
+- `novi_pazar.json`: 69 provereno, ok 25, greska 24
+- `sarajevo.json`: 60 provereno, ok 4, greska 23
+- `travnik.json`: 41 provereno, ok 5, greska 16
+- `zagreb_a.json`: 49 provereno, ok 23, greska 26
+- `zagreb_b.json`: 48 provereno, ok 33, greska 3
+- `zz_unicode_fix.json`: 21 provereno, ok 21, greska 0
+
+## Po gradu
+
+| grad | ok | razlikuje_se | greska |
+|---|---|---|---|
+| beograd | 5 | 17 | 26 |
+| common | 98 | 20 | 19 |
+| novi_pazar | 25 | 20 | 24 |
+| sarajevo | 4 | 33 | 23 |
+| travnik | 5 | 20 | 16 |
+| zagreb | 56 | 12 | 29 |
+
+## Greške po tipu
+
+- HTTPError: 118
+- TimeoutError: 19
+
+## Nepoklapanja i greške (svi ne-ok zapisi)
+
+- `razlikuje_se` · urban_lab_db/curated/boundaries/all_5cities_osm_landuse.geojson · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/
+- `razlikuje_se` · urban_lab_db/curated/boundaries/beograd_poreske_zone_2026.geojson · http None sha_ok=False bytes_ok=False · file://raw/beograd/beograd_odluka_zone_granice.htm
+- `razlikuje_se` · urban_lab_db/curated/boundaries/novi_pazar_poreske_zone_2026.geojson · http None sha_ok=False bytes_ok=False · file://raw/novi_pazar/novi_pazar_odluka_zone_granice.htm
+- `razlikuje_se` · urban_lab_db/raw/beograd/apr_beograd_companies.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
+- `greska` · urban_lab_db/raw/beograd/osm_economic_pois_beograd.json · HTTPError: HTTP Error 400: Bad Request · https://overpass.kumi.systems/api/interpreter
+- `razlikuje_se` · urban_lab_db/raw/beograd/rzs_beograd_17_opstina.geojson · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Opstine_dashboard/FeatureServer/0
+- `razlikuje_se` · urban_lab_db/raw/beograd/rzs_popis2022_grid_1km_beograd.geojson · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Indikatori_Popis_stanovistva_grid_4/FeatureServer/0
+- `razlikuje_se` · urban_lab_db/raw/common/geoboundaries_BIH_ADM2_meta.json · http 200 sha_ok=False bytes_ok=False · https://www.geoboundaries.org/api/current/gbOpen/BIH/ADM2/
+- `razlikuje_se` · urban_lab_db/raw/common/geoboundaries_BIH_ADM3_meta.json · http 200 sha_ok=False bytes_ok=False · https://www.geoboundaries.org/api/current/gbOpen/BIH/ADM3/
+- `razlikuje_se` · urban_lab_db/raw/common/geoboundaries_HRV_ADM2_meta.json · http 200 sha_ok=False bytes_ok=False · https://www.geoboundaries.org/api/current/gbOpen/HRV/ADM2/
+- `razlikuje_se` · urban_lab_db/raw/common/geoboundaries_SRB_ADM2_meta.json · http 200 sha_ok=False bytes_ok=False · https://www.geoboundaries.org/api/current/gbOpen/SRB/ADM2/
+- `razlikuje_se` · urban_lab_db/raw/common/izbori_ba/izbori_pristup_informacijama.html · http 200 sha_ok=False bytes_ok=True · https://www.izbori.ba/Default.aspx?CategoryID=65&Lang=3&Mod=4
+- `razlikuje_se` · urban_lab_db/raw/common/rzs_popis2022_ind1_bg_np_ops.geojson · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Indikatori_popis_stanivnistva_2022_1/FeatureServer/24
+- `razlikuje_se` · urban_lab_db/raw/novi_pazar/apr_novi_pazar_companies.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
+- `greska` · urban_lab_db/raw/novi_pazar/osm_economic_pois_novi_pazar.json · HTTPError: HTTP Error 502: Bad Gateway · https://overpass-api.de/api/interpreter
+- `razlikuje_se` · urban_lab_db/raw/novi_pazar/rzs_novi_pazar_naselja_popis2022.geojson · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Indikatori_popis_stanivnistva_2022_1/FeatureServer/29/quer
+- `razlikuje_se` · urban_lab_db/raw/novi_pazar/rzs_novi_pazar_opstina.geojson · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Opstine_dashboard/FeatureServer/0
+- `razlikuje_se` · urban_lab_db/raw/novi_pazar/rzs_popis2022_grid_1km_novi_pazar.geojson · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Indikatori_Popis_stanovistva_grid_4/FeatureServer/0
+- `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_2018_2021_all.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?filter=%5B%5B%22CAIdentificationNumber%
+- `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_all.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?filter=%5B%5B%22CAIdentificationNumber%
+- `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0001.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?take=500&skip=100&userToken=%3Cguid%3E&
+- `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0002.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?take=500&skip=200&userToken=%3Cguid%3E&
+- `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0003.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?take=500&skip=300&userToken=%3Cguid%3E&
+- `razlikuje_se` · urban_lab_db/raw/novi_pazar/ugovori_sonda2/jnportal_ugovori_narucilac=Novi+Pazar.html · http 200 sha_ok=False bytes_ok=True · https://jnportal.ujn.gov.rs/ugovori?narucilac=Novi+Pazar
+- `razlikuje_se` · urban_lab_db/raw/novi_pazar/ugovori_sonda2/jnportal_ugovori_search=Novi+Pazar.html · http 200 sha_ok=False bytes_ok=True · https://jnportal.ujn.gov.rs/ugovori?search=Novi+Pazar
+- `greska` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo.json · HTTPError: HTTP Error 404:  · https://metapodaci.ippfbih.gov.ba/srv/api/records?any=Sarajevo
+- `razlikuje_se` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo_001_200.json · http 200 sha_ok=False bytes_ok=False · https://metapodaci.ippfbih.gov.ba/srv/eng/q?any=Sarajevo&_content_type=json&fast=index&from=1&to=200
+- `razlikuje_se` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo_201_400.json · http 200 sha_ok=False bytes_ok=False · https://metapodaci.ippfbih.gov.ba/srv/eng/q?any=Sarajevo&_content_type=json&fast=index&from=201&to=400
+- `razlikuje_se` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo_401_500.json · http 200 sha_ok=False bytes_ok=True · https://metapodaci.ippfbih.gov.ba/srv/eng/q?any=Sarajevo&_content_type=json&fast=index&from=401&to=500
+- `razlikuje_se` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo_str_101_200.json · http 200 sha_ok=False bytes_ok=False · https://metapodaci.ippfbih.gov.ba/srv/eng/q?any=Sarajevo&_content_type=json&fast=index&from=101&to=200
+- `razlikuje_se` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo_str_301_400.json · http 200 sha_ok=False bytes_ok=False · https://metapodaci.ippfbih.gov.ba/srv/eng/q?any=Sarajevo&_content_type=json&fast=index&from=301&to=400
+- `razlikuje_se` · urban_lab_db/raw/sarajevo/mf_ks_budzet_2026_4675.html · http 200 sha_ok=False bytes_ok=True · https://mf.ks.gov.ba/node/4675
+- `razlikuje_se` · urban_lab_db/raw/sarajevo/mf_ks_budzet_2026_node.html · http 200 sha_ok=False bytes_ok=True · https://mf.ks.gov.ba/node/4673
+- `razlikuje_se` · urban_lab_db/raw/sarajevo/mf_ks_budzet_page.html · http 200 sha_ok=False bytes_ok=True · https://mf.ks.gov.ba/preuzimanja/budzet
+- `razlikuje_se` · urban_lab_db/raw/sarajevo/osm_economic_pois_sarajevo.json · http 200 sha_ok=False bytes_ok=True · https://maps.mail.ru/osm/tools/overpass/api/interpreter
+- `razlikuje_se` · urban_lab_db/raw/travnik/opcina_travnik_budzet_page.html · http 200 sha_ok=False bytes_ok=False · https://opcinatravnik.com.ba/ba/dokumenti/budzet-2
+- `razlikuje_se` · urban_lab_db/raw/travnik/osm_economic_pois_travnik.json · http 200 sha_ok=False bytes_ok=True · https://overpass-api.de/api/interpreter
+- `razlikuje_se` · urban_lab_db/raw/wave2_l/apr_beograd_hinterland.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
+- `razlikuje_se` · urban_lab_db/raw/wave2_l/apr_novi_pazar_hinterland.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
+- `greska` · urban_lab_db/raw/wave2_l/ckan_dl_geoportal-gradske-trznice_a24500.csv · HTTPError: HTTP Error 404: Not Found · https://opendata.arcgis.com/api/v3/datasets/55461536a14e46a69c81a0a67e56c53f_0/downloads/data?format=csv&spati
+- `razlikuje_se` · urban_lab_db/raw/wave2_l/fzs_kantoni_index.html · http 200 sha_ok=False bytes_ok=True · https://fzs.ba/index.php/publikacije/godisnji-bilteni/kantoni-u-brojkama/
+- `greska` · urban_lab_db/raw/wave2_l/fzs_zdk_kantbr4.pdf · HTTPError: HTTP Error 404: Not Found · https://fzs.ba/Podaci/KantBr4.pdf
+- `greska` · urban_lab_db/raw/wave2_l/rzs_popis_poljoprivrede_2023.html · HTTPError: HTTP Error 404: Not Found · https://popispoljoprivrede.stat.gov.rs/sr-Latn/rezultati/
+- `razlikuje_se` · urban_lab_db/raw/wave2_osm/geofabrik_osm_pois_beograd.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/serbia-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave2_osm/geofabrik_osm_pois_novi_pazar.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/serbia-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave2_osm/geofabrik_osm_pois_sarajevo.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/bosnia-herzegovina-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave2_osm/geofabrik_osm_pois_travnik.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/bosnia-herzegovina-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave2_osm/geofabrik_osm_pois_zagreb.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/croatia-latest-free.shp.zip
+- `greska` · urban_lab_db/raw/wave2_xl/eurostat_avia_paoa.json · HTTPError: HTTP Error 413: Request Entity Too Large · https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoa?format=JSON&lang=EN&unit=PAS&tra
+- `razlikuje_se` · urban_lab_db/raw/wave3/apr_beograd_hinterland_v3.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
+- `razlikuje_se` · urban_lab_db/raw/wave3/apr_novi_pazar_hinterland_v3.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
+- `razlikuje_se` · urban_lab_db/raw/wave3/apr_pancevo_companies.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
+- `razlikuje_se` · urban_lab_db/raw/wave3/apr_serbia_supply_chain_all.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
+- `razlikuje_se` · urban_lab_db/raw/wave3/rzs_agri2023/page_baza_pp.html · http 200 sha_ok=False bytes_ok=False · https://popispoljoprivrede.stat.gov.rs/rezultati24/bazapodatakapp/
+- `razlikuje_se` · urban_lab_db/raw/wave3/rzs_agri2023/rzs_arcgis_pp2023_opstine.json · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Popis_poljoprivrede_2023_Opstine/FeatureServer/0/query?whe
+- `razlikuje_se` · urban_lab_db/raw/wave3/rzs_beograd_naselja_popis2022.geojson · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Indikatori_popis_stanivnistva_2022_1/FeatureServer/29
+- `razlikuje_se` · urban_lab_db/raw/wave3/rzs_srbija_sve_opstine.geojson · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Opstine_dashboard/FeatureServer/0
+- `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_beograd.geojson · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/serbia-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_novi_pazar.geojson · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/serbia-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_sarajevo.geojson · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/bosnia-herzegovina-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_summary_beograd.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/serbia-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_summary_novi_pazar.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/serbia-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_summary_sarajevo.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/bosnia-herzegovina-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_summary_travnik.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/bosnia-herzegovina-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_summary_zagreb.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/croatia-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_travnik.geojson · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/bosnia-herzegovina-latest-free.shp.zip
+- `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_zagreb.geojson · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/croatia-latest-free.shp.zip
+- `greska` · urban_lab_db/raw/wave4/mobility_and_permits/rzs_permits_buildings.json · TimeoutError: The read operation timed out · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050202IND01/1/json
+- `greska` · urban_lab_db/raw/wave4/mobility_and_permits/rzs_permits_dwellings.json · TimeoutError: The read operation timed out · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/json
+- `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_beograd.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Belgrade+%28economy+OR+urban+OR+housing+OR+protest+OR+infras
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_novi_pazar.json · http 200 sha_ok=False bytes_ok=False · https://api.gdeltproject.org/api/v2/doc/doc?query=%22Novi+Pazar%22+%28Serbia+OR+economy+OR+protest+OR+road+OR+
+- `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+pollution+OR+infrastr
+- `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo_retry.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+infrastructure+OR+inv
+- `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_travnik_retry.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+touris
+- `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_zagreb.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Zagreb+%28economy+OR+urban+OR+housing+OR+transport+OR+infras
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_biznisinfo.xml · http 200 sha_ok=False bytes_ok=False · https://www.biznisinfo.ba/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_danas_bg.xml · http 200 sha_ok=False bytes_ok=False · https://www.danas.rs/rubrika/beograd/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_danas_ekon.xml · http 200 sha_ok=False bytes_ok=False · https://www.danas.rs/rubrika/ekonomija/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_drukciji.xml · http 200 sha_ok=False bytes_ok=False · https://drukciji.ba/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_fokus_ekon.xml · http 200 sha_ok=False bytes_ok=False · https://www.fokus.ba/biznis/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_freemedia.xml · http 200 sha_ok=False bytes_ok=False · https://freemedia.rs/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_n1_biznis.xml · http 200 sha_ok=False bytes_ok=False · https://n1info.rs/biznis/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_novaekon.xml · http 200 sha_ok=False bytes_ok=False · https://novaekonomija.rs/feed
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_poslovni.xml · http 200 sha_ok=False bytes_ok=False · https://www.poslovni.hr/feed
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_rtvnp.xml · http 200 sha_ok=False bytes_ok=False · https://rtvnp.rs/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_sandzakpress.xml · http 200 sha_ok=False bytes_ok=False · https://sandzakpress.net/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_stoplus.xml · http 200 sha_ok=False bytes_ok=False · https://radiostoplus.com/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_tntportal.xml · http 200 sha_ok=False bytes_ok=False · https://tntportal.ba/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_travnikgrad.xml · http 200 sha_ok=False bytes_ok=False · https://travnik-grad.info/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_zagreb_info.xml · http 200 sha_ok=False bytes_ok=False · https://www.zagreb.info/feed/
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_centar_p0.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27SARAJEVO%27%29%20and%20C
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_core_p0.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27SARAJEVO%27%29%20and%20C
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_core_p1.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27SARAJEVO%27%29%20and%20C
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_core_p2.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27SARAJEVO%27%29%20and%20C
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_core_p3.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27SARAJEVO%27%29%20and%20C
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_core_p4.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27SARAJEVO%27%29%20and%20C
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_core_p5.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27SARAJEVO%27%29%20and%20C
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_core_p6.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27SARAJEVO%27%29%20and%20C
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_core_p7.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27SARAJEVO%27%29%20and%20C
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_ilidza_p0.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27ILID%27%29%20and%20Contr
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_ilidza_p1.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27ILID%27%29%20and%20Contr
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_ilidza_p2.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27ILID%27%29%20and%20Contr
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_ilidza_p3.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27ILID%27%29%20and%20Contr
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_ilidza_p4.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27ILID%27%29%20and%20Contr
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_outer_ks_p0.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=%28contains%28ContractingAuthorityCityName%2C%27VOGO%27%29%20or%20con
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_outer_ks_p1.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=%28contains%28ContractingAuthorityCityName%2C%27VOGO%27%29%20or%20con
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_outer_ks_p2.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=%28contains%28ContractingAuthorityCityName%2C%27VOGO%27%29%20or%20con
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_outer_ks_p3.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=%28contains%28ContractingAuthorityCityName%2C%27VOGO%27%29%20or%20con
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_sarajevo_vogosca_hadzici_ilijas_p0.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=%28contains%28ContractingAuthorityCityName%2C%27VOGO%27%29%20or%20con
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_travnik_all_p0.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27TRAVNIK%27%29%20and%20Co
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_travnik_all_p1.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27TRAVNIK%27%29%20and%20Co
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_travnik_all_p2.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27TRAVNIK%27%29%20and%20Co
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_travnik_all_p3.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27TRAVNIK%27%29%20and%20Co
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_travnik_all_p4.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27TRAVNIK%27%29%20and%20Co
+- `razlikuje_se` · urban_lab_db/raw/wave4/procurement_bih/ejn_awards_travnik_all_p5.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27TRAVNIK%27%29%20and%20Co
+- `greska` · urban_lab_db/raw/wave4/science/collab_beograd_novi_pazar.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cauthorships.institutions.id%3AI
+- `greska` · urban_lab_db/raw/wave4/science/collab_beograd_sarajevo.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cauthorships.institutions.id%3AI
+- `greska` · urban_lab_db/raw/wave4/science/collab_beograd_travnik.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cauthorships.institutions.id%3AI
+- `greska` · urban_lab_db/raw/wave4/science/collab_beograd_zagreb.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cauthorships.institutions.id%3AI
+- `greska` · urban_lab_db/raw/wave4/science/collab_novi_pazar_travnik.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI207056914%2Cauthorships.institutions.id%3
+- `greska` · urban_lab_db/raw/wave4/science/collab_sarajevo_novi_pazar.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI104817121%2Cauthorships.institutions.id%3
+- `greska` · urban_lab_db/raw/wave4/science/collab_sarajevo_travnik.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI104817121%2Cauthorships.institutions.id%3
+- `greska` · urban_lab_db/raw/wave4/science/collab_zagreb_novi_pazar.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI181343428%2Cauthorships.institutions.id%3
+- `greska` · urban_lab_db/raw/wave4/science/collab_zagreb_sarajevo.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI181343428%2Cauthorships.institutions.id%3
+- `greska` · urban_lab_db/raw/wave4/science/collab_zagreb_travnik.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI181343428%2Cauthorships.institutions.id%3
+- `greska` · urban_lab_db/raw/wave4/science/eu_funded_beograd.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cgrants.funder%3AF4320320300%7CF
+- `greska` · urban_lab_db/raw/wave4/science/eu_funded_novi_pazar.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI207056914%2Cgrants.funder%3AF4320320300%7
+- `greska` · urban_lab_db/raw/wave4/science/eu_funded_sarajevo.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI104817121%2Cgrants.funder%3AF4320320300%7
+- `greska` · urban_lab_db/raw/wave4/science/eu_funded_travnik.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI2802424043%2Cgrants.funder%3AF4320320300%
+- `greska` · urban_lab_db/raw/wave4/science/eu_funded_zagreb.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=authorships.institutions.id%3AI181343428%2Cgrants.funder%3AF4320320300%7
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_beograd_institute_of_economic_sciences_belgrade.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=Institute+of+Economic+Sciences+Belgrade&per-page=5&mailto=urbanla
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_beograd_institute_of_physics_belgrade.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=Institute+of+Physics+Belgrade&per-page=5&mailto=urbanlab-research
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_beograd_singidunum_university.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=Singidunum+University&per-page=5&mailto=urbanlab-research%40svemi
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_beograd_university_of_belgrade.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=University+of+Belgrade&per-page=5&mailto=urbanlab-research%40svem
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_novi_pazar_international_university_of_novi_pazar.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=International+University+of+Novi+Pazar&per-page=5&mailto=urbanlab
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_novi_pazar_state_university_of_novi_pazar.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=State+University+of+Novi+Pazar&per-page=5&mailto=urbanlab-researc
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_sarajevo_international_burch_university.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=International+Burch+University&per-page=5&mailto=urbanlab-researc
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_sarajevo_sarajevo_school_of_science_and_technology.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=Sarajevo+School+of+Science+and+Technology&per-page=5&mailto=urban
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_sarajevo_university_of_sarajevo.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=University+of+Sarajevo&per-page=5&mailto=urbanlab-research%40svem
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_travnik_international_university_travnik.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=International+University+Travnik&per-page=5&mailto=urbanlab-resea
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_travnik_university_of_travnik.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=University+of+Travnik&per-page=5&mailto=urbanlab-research%40svemi
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_zagreb_institute_of_economics__zagreb.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=Institute+of+Economics%2C+Zagreb&per-page=5&mailto=urbanlab-resea
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_zagreb_rudjer_boskovic_institute.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=Rudjer+Boskovic+Institute&per-page=5&mailto=urbanlab-research%40s
+- `greska` · urban_lab_db/raw/wave4/science/inst_search_zagreb_university_of_zagreb.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/institutions?search=University+of+Zagreb&per-page=5&mailto=urbanlab-research%40svemir
+- `greska` · urban_lab_db/raw/wave4/science/title_beograd_cited_by_count_60.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2018&sort=cited_by_count
+- `greska` · urban_lab_db/raw/wave4/science/title_beograd_cited_by_count_68.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2015&sort=cited_by_count
+- `greska` · urban_lab_db/raw/wave4/science/title_beograd_publication_date_60.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2018&sort=publication_da
+- `greska` · urban_lab_db/raw/wave4/science/title_beograd_publication_date_68.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2015&sort=publication_da
+- `greska` · urban_lab_db/raw/wave4/science/title_novi_pazar_cited_by_count_0.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3A%22Novi+Pazar%22%2Cpublication_year%3A%3E2010&sort=cited_
+- `greska` · urban_lab_db/raw/wave4/science/title_novi_pazar_publication_date_0.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3A%22Novi+Pazar%22%2Cpublication_year%3A%3E2010&sort=public
+- `greska` · urban_lab_db/raw/wave4/science/title_sarajevo_cited_by_count_68.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3ASarajevo%2Cpublication_year%3A%3E2018&sort=cited_by_count
+- `greska` · urban_lab_db/raw/wave4/science/title_sarajevo_publication_date_68.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3ASarajevo%2Cpublication_year%3A%3E2018&sort=publication_da
+- `greska` · urban_lab_db/raw/wave4/science/title_travnik_cited_by_count_0.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3ATravnik%2Cpublication_year%3A%3E2010&sort=cited_by_count%
+- `greska` · urban_lab_db/raw/wave4/science/title_travnik_publication_date_0.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3ATravnik%2Cpublication_year%3A%3E2010&sort=publication_dat
+- `greska` · urban_lab_db/raw/wave4/science/title_zagreb_cited_by_count_62.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2018&sort=cited_by_count%3
+- `greska` · urban_lab_db/raw/wave4/science/title_zagreb_cited_by_count_72.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2015&sort=cited_by_count%3
+- `greska` · urban_lab_db/raw/wave4/science/title_zagreb_publication_date_62.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2018&sort=publication_date
+- `greska` · urban_lab_db/raw/wave4/science/title_zagreb_publication_date_72.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2015&sort=publication_date
+- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Belgrade+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22gentrification%22+O
+- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_env_gov_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Belgrade+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22gentrification%22+O
+- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_env_transport_recent.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Belgrade+air+pollution+transport+urban+planning&filter=publication_year%
+- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_env_transport_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Belgrade+air+pollution+transport+urban+planning&filter=publication_year%
+- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_recent.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Belgrade+urban+economy+housing+real+estate&filter=publication_year%3A%3E
+- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Belgrade+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22econ
+- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Belgrade+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22econ
+- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR
+- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_gov_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR
+- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_transport_recent.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Novi+Pazar+Serbia+development+environment+education&filter=publication_y
+- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_transport_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Novi+Pazar+Serbia+development+environment+education&filter=publication_y
+- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_recent.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Novi+Pazar+economy+urban+textile+population+migration&filter=publication
+- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22economy%22+OR+%22urban%22+OR+%22textile%22+OR+%22
+- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22economy%22+OR+%22urban%22+OR+%22textile%22+OR+%22
+- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Sarajevo+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22heating%22+OR+%22go
+- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_gov_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Sarajevo+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22heating%22+OR+%22go
+- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_transport_recent.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Sarajevo+air+pollution+PM2.5+heating+governance&filter=publication_year%
+- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_transport_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Sarajevo+air+pollution+PM2.5+heating+governance&filter=publication_year%
+- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_recent.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Sarajevo+urban+economy+housing+planning+tourism&filter=publication_year%
+- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Sarajevo+%28%22urban%22+OR+%22economy%22+OR+%22housing%22+OR+%22planning
+- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Sarajevo+%28%22urban%22+OR+%22economy%22+OR+%22housing%22+OR+%22planning
+- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+AND+%28%22air%22+OR+%22environment%22+OR+%22educ
+- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_env_gov_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+AND+%28%22air%22+OR+%22environment%22+OR+%22educ
+- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_env_transport_recent.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Travnik+Bosnia+environment+municipality+development&filter=publication_y
+- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_env_transport_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Travnik+Bosnia+environment+municipality+development&filter=publication_y
+- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_recent.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Travnik+Bosnia+economy+urban+tourism+heritage&filter=publication_year%3A
+- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+OR+%22Herzegovina%22+OR+%22urban%22+OR+%22econom
+- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+OR+%22Herzegovina%22+OR+%22urban%22+OR+%22econom
+- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Zagreb+%28%22earthquake%22+OR+%22gentrification%22+OR+%22tourism%22+OR+%
+- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_gov_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Zagreb+%28%22earthquake%22+OR+%22gentrification%22+OR+%22tourism%22+OR+%
+- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_transport_recent.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Zagreb+earthquake+tourism+urban+planning+transport&filter=publication_ye
+- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_transport_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Zagreb+earthquake+tourism+urban+planning+transport&filter=publication_ye
+- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_recent.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Zagreb+urban+economy+housing+real+estate&filter=publication_year%3A%3E20
+- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Zagreb+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22econom
+- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_top_cited.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=Zagreb+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22econom
+- `greska` · urban_lab_db/raw/wave4/science/works_in_beograd.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter
+- `greska` · urban_lab_db/raw/wave4/science/works_in_novi_pazar.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter
+- `greska` · urban_lab_db/raw/wave4/science/works_in_sarajevo.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter
+- `greska` · urban_lab_db/raw/wave4/science/works_in_travnik.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter
+- `greska` · urban_lab_db/raw/wave4/science/works_in_zagreb.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_aq_beograd_cbd.json · http 200 sha_ok=False bytes_ok=True · https://air-quality-api.open-meteo.com/v1/air-quality?latitude=44.8125&longitude=20.4612&hourly=pm10,pm2_5,nit
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_aq_istocno_sarajevo_control.json · http 200 sha_ok=False bytes_ok=False · https://air-quality-api.open-meteo.com/v1/air-quality?latitude=43.822&longitude=18.368&hourly=pm10,pm2_5,nitro
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_aq_novi_pazar_cbd.json · http 200 sha_ok=False bytes_ok=False · https://air-quality-api.open-meteo.com/v1/air-quality?latitude=43.1367&longitude=20.5122&hourly=pm10,pm2_5,nit
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_aq_sarajevo_centar.json · http 200 sha_ok=False bytes_ok=False · https://air-quality-api.open-meteo.com/v1/air-quality?latitude=43.8563&longitude=18.4131&hourly=pm10,pm2_5,nit
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_aq_sarajevo_ilidza.json · http 200 sha_ok=False bytes_ok=False · https://air-quality-api.open-meteo.com/v1/air-quality?latitude=43.8294&longitude=18.309&hourly=pm10,pm2_5,nitr
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_aq_travnik_cbd.json · http 200 sha_ok=False bytes_ok=False · https://air-quality-api.open-meteo.com/v1/air-quality?latitude=44.2264&longitude=17.6658&hourly=pm10,pm2_5,nit
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_aq_zagreb_cbd.json · http 200 sha_ok=False bytes_ok=False · https://air-quality-api.open-meteo.com/v1/air-quality?latitude=45.8131&longitude=15.9775&hourly=pm10,pm2_5,nit
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_wx_beograd_cbd.json · http 200 sha_ok=False bytes_ok=True · https://archive-api.open-meteo.com/v1/archive?latitude=44.8125&longitude=20.4612&daily=temperature_2m_mean,tem
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_wx_novi_pazar_cbd.json · http 200 sha_ok=False bytes_ok=False · https://archive-api.open-meteo.com/v1/archive?latitude=43.1367&longitude=20.5122&daily=temperature_2m_mean,tem
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_wx_sarajevo_centar.json · http 200 sha_ok=False bytes_ok=True · https://archive-api.open-meteo.com/v1/archive?latitude=43.8563&longitude=18.4131&daily=temperature_2m_mean,tem
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_wx_travnik_cbd.json · http 200 sha_ok=False bytes_ok=False · https://archive-api.open-meteo.com/v1/archive?latitude=44.2264&longitude=17.6658&daily=temperature_2m_mean,tem
+- `razlikuje_se` · urban_lab_db/raw/wave4/sensors/openmeteo_wx_zagreb_cbd.json · http 200 sha_ok=False bytes_ok=True · https://archive-api.open-meteo.com/v1/archive?latitude=45.8131&longitude=15.9775&daily=temperature_2m_mean,tem
+- `greska` · urban_lab_db/raw/wave4/xs_3d/osm_3d_bg_nbg_usce.json · HTTPError: HTTP Error 504: Gateway Time-out · https://maps.mail.ru/osm/tools/overpass/api/interpreter
+- `greska` · urban_lab_db/raw/wave4/xs_3d/osm_3d_bg_stari_grad.json · HTTPError: HTTP Error 504: Gateway Time-out · https://maps.mail.ru/osm/tools/overpass/api/interpreter
+- `greska` · urban_lab_db/raw/wave4/xs_3d/osm_3d_novi_pazar_cbd.json · HTTPError: HTTP Error 400: Bad Request · https://maps.mail.ru/osm/tools/overpass/api/interpreter
+- `greska` · urban_lab_db/raw/wave4/xs_3d/osm_3d_sarajevo.json · HTTPError: HTTP Error 400: Bad Request · https://maps.mail.ru/osm/tools/overpass/api/interpreter
+- `greska` · urban_lab_db/raw/wave4/xs_3d/osm_3d_travnik_cbd.json · HTTPError: HTTP Error 504: Gateway Time-out · https://maps.mail.ru/osm/tools/overpass/api/interpreter
+- `greska` · urban_lab_db/raw/wave5/cordis/cordis_beograd.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Belgrade%27%20OR%20%27Beograd%2
+- `greska` · urban_lab_db/raw/wave5/cordis/cordis_novi_pazar.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Novi%20Pazar%27%29&p=1&num=40&s
+- `greska` · urban_lab_db/raw/wave5/cordis/cordis_sarajevo.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Sarajevo%27%29&p=1&num=40&srt=R
+- `greska` · urban_lab_db/raw/wave5/cordis/cordis_travnik.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Travnik%27%20OR%20%27Central%20
+- `greska` · urban_lab_db/raw/wave5/cordis/cordis_zagreb.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Zagreb%27%29&p=1&num=40&srt=Rel
+- `razlikuje_se` · urban_lab_db/raw/wave5/ookla/ookla_fixed_2025q4_5cities.json · http 200 sha_ok=False bytes_ok=False · https://ookla-open-data.s3.amazonaws.com/shapefiles/performance/type=fixed/year=2025/quarter=4/2025-10-01_perf
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/osm_building_footprints_np_tr.geojson · HTTPError: HTTP Error 502: Bad Gateway · https://overpass-api.de/api/interpreter POST way["building"](NP,TR);out geom
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/osm_buildings_np_tr_wave5.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/osm_transit_stops_sa_np_tr.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part1.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.793000,20.405000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part2.json · HTTPError: HTTP Error 502: Bad Gateway · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.793000,20.444500,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part3.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.816000,20.405000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part4.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.816000,20.444500,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_novi_pazar_part1.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](43.105000,20.460000,
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_novi_pazar_part2.json · http 200 sha_ok=False bytes_ok=True · https://maps.mail.ru/osm/tools/overpass/api/interpreter POST data=[out:json][timeout:120];way["building"](43.1
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_novi_pazar_part3.json · HTTPError: HTTP Error 429: Too Many Requests · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](43.140000,20.460000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_novi_pazar_part4.json · HTTPError: HTTP Error 504: Gateway Time-out · https://maps.mail.ru/osm/tools/overpass/api/interpreter POST data=[out:json][timeout:120];way["building"](43.1
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part1.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](43.830000,18.363000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part2.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](43.830000,18.407000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part3.json · HTTPError: HTTP Error 504: Gateway Timeout · https://maps.mail.ru/osm/tools/overpass/api/interpreter POST data=[out:json][timeout:120];way["building"](43.8
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part4.json · TimeoutError: The read operation timed out · https://lz4.overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](43.854500,18.407
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_travnik_part1.json · http 200 sha_ok=False bytes_ok=True · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.205000,17.610000,
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_travnik_part2.json · http 200 sha_ok=False bytes_ok=True · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.205000,17.660000,
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_travnik_part3.json · http 200 sha_ok=False bytes_ok=True · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.225000,17.610000,
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_travnik_part4.json · http 200 sha_ok=False bytes_ok=True · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.225000,17.660000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part1.json · HTTPError: HTTP Error 502: Bad Gateway · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](45.718000,15.939000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part2.json · HTTPError: HTTP Error 502: Bad Gateway · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](45.718000,15.973000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part3.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](45.718000,16.007000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part4.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](45.755333,15.939000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part5.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](45.755333,15.973000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part6.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](45.755333,16.007000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part7.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](45.792667,15.939000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part8.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](45.792667,15.973000,
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part9.json · TimeoutError: The read operation timed out · https://lz4.overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](45.792667,16.007
+- `razlikuje_se` · urban_lab_db/raw/wave5/procurement/ejn_bih_lotcontracts_suppliers.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/LotContracts
+- `greska` · urban_lab_db/raw/wave5/procurement/ted_v3_awards_zg_srb_bih.json · HTTPError: HTTP Error 405: Method Not Allowed · https://api.ted.europa.eu/v3/notices/search
+- `greska` · urban_lab_db/raw/wave5/serbia_permits/rzs_permits_buildings.csv · TimeoutError: The read operation timed out · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050202IND01/1/csv
+- `greska` · urban_lab_db/raw/wave5/serbia_permits/rzs_permits_dwellings.csv · TimeoutError: The read operation timed out · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/csv
+- `razlikuje_se` · urban_lab_db/raw/zagreb/ckan_search_gradske_cetvrti.json · http 200 sha_ok=False bytes_ok=False · https://data.zagreb.hr/api/3/action/package_search?q=gradske%20%C4%8Detvrti&rows=50
+- `razlikuje_se` · urban_lab_db/raw/zagreb/ckan_search_mjesni_odbori.json · http 200 sha_ok=False bytes_ok=False · https://data.zagreb.hr/api/3/action/package_search?q=mjesni%20odbori&rows=50
+- `razlikuje_se` · urban_lab_db/raw/zagreb/ckan_search_proracun.json · http 200 sha_ok=False bytes_ok=False · https://data.zagreb.hr/api/3/action/package_search?q=prora%C4%8Dun&rows=50
+- `razlikuje_se` · urban_lab_db/raw/zagreb/ckan_search_zg3d.json · http 200 sha_ok=False bytes_ok=True · https://data.zagreb.hr/api/3/action/package_search?q=zg3d&rows=50
+- `greska` · urban_lab_db/raw/zagreb/osm_economic_pois_zagreb.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter
+- `razlikuje_se` · urban_lab_db/raw/zagreb/zagreb_proracun_2026_info.html · http 200 sha_ok=False bytes_ok=False · https://www.iusinfo.hr/aktualno/dnevne-novosti/gradska-skupstina-usvojila-proracun-grada-zagreba-od-3-15-milij

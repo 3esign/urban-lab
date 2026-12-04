@@ -63,6 +63,11 @@ def normalizuj(url, request_body):
         return ("lokalno", None), request_body
     if url.startswith("/"):
         url = "https://overpass-api.de" + url
+    if any(ord(c) > 127 for c in url):
+        p0 = urlsplit(url)
+        url = urlunsplit((p0.scheme, p0.netloc,
+                          quote(p0.path, safe="/%:"),
+                          quote(p0.query, safe="=&?/:;,@+$"), p0.fragment))
     parts = urlsplit(url)
     if parts.query and "overpass" in parts.netloc and "data=" in parts.query:
         query = urlencode(parse_qsl(parts.query, keep_blank_values=True))
