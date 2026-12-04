@@ -1,0 +1,59 @@
+{
+ "datum": "2026-12-04",
+ "datagov_pretrage": {
+  "уговор": {
+   "greska": "api neuspesan"
+  },
+  "уговори": {
+   "greska": "api neuspesan"
+  },
+  "закључени уговори": {
+   "greska": "api neuspesan"
+  },
+  "javne nabavke ugovori": {
+   "greska": "api neuspesan"
+  },
+  "novi pazar": {
+   "greska": "api neuspesan"
+  },
+  "регистар уговора": {
+   "greska": "api neuspesan"
+  },
+  "registar ugovora": {
+   "greska": "api neuspesan"
+  }
+ },
+ "datagov_org": [],
+ "grad_np": {
+  "naslovna": {
+   "base": "http://gradnovipazar.rs.ba",
+   "status": null
+  }
+ },
+ "jnportal_get": {
+  "https://jnportal.ujn.gov.rs/ugovori?search=Novi+Pazar": {
+   "status": 200,
+   "bytes": 86860
+  },
+  "https://jnportal.ujn.gov.rs/ugovori?narucilac=Novi+Pazar": {
+   "status": 200,
+   "bytes": 86863
+  },
+  "https://jnportal.ujn.gov.rs/pretraga-ugovora": {
+   "status": 404,
+   "bytes": 0
+  },
+  "https://jnportal.ujn.gov.rs/api/ugovori?narucilac=Novi+Pazar": {
+   "status": 401,
+   "bytes": 0
+  },
+  "https://jnportal.ujn.gov.rs/izvestaji": {
+   "status": 404,
+   "bytes": 0
+  },
+  "https://jnportal.ujn.gov.rs/opendata": {
+   "status": 404,
+   "bytes": 0
+  }
+ }
+}
