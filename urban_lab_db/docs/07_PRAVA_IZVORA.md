@@ -7,10 +7,10 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | Mera | Vrednost |
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
-| Zapisa u registru | 21 |
-| od toga potvrdjeno na izvoru | 15 |
-| od toga nepotvrdjeno | 6 |
-| Hostova bez ikakvog zapisa (nije proveren) | 26 |
+| Zapisa u registru | 26 |
+| od toga potvrdjeno na izvoru | 17 |
+| od toga nepotvrdjeno | 9 |
+| Hostova bez ikakvog zapisa (nije proveren) | 21 |
 
 ## Potvrdjeno
 
@@ -119,6 +119,20 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Posledica: Skupovi APR u bazi (privredna drustva, RGFI; 160 MB) smeju u izvedenu bazu i objavu uz 'Agencija za privredne registre, Open Data API, datum preuzimanja, adresa'; izmene naznaciti. Opsti uslovi sajta apr.gov.rs nisu citani (starija UNDP ocena navodi nekomercijalni limit za opste uslove sajta) - vazi licenca skupa, ne sajta.
 - Dokaz: https://data.gov.rs/sr/datasets/api-za-registar-privrednikh-drushtava/ ; https://data.gov.rs/sr/datasets/api-za-registar-finansijskikh-izveshtaja-baza-fi-za-privredna-drushtva/ (2026-12-04)
 
+### Grad Zagreb - Popis 2021 konacni rezultati (PDF, Gradski ured za gospodarstvo)
+- Host: `www.zagreb.hr`
+- Licenca: **Uvjeti koristenja www.zagreb.hr: ponovna upotreba uz navodjenje izvora (bez imenovane licence)**
+- Uslovi: Stranica /uvjeti-koristenja/2048 (29.12.2020): dokumenti 'mogu se preuzimati bez ogranicenja, uz obvezno navodjenje izvora s linkom na www.zagreb.hr'; 'Ponovna upotreba podataka dopustena je, dakle, uz uvjet navodjenja njihova izvora.' Iskljuceni su sluzbene oznake Grada Zagreba i sadrzaj preuzet iz drugih izvora; korisnicima se savjetuje provjera obavijesti o autorskim pravima pojedinih dokumenata. Podnozje: 'Copyright 2026. Grad Zagreb, sva prava pridrzana.' PDF (popis 2021) nosi oznaku 'Izvor: DZS; obrada: GUGEOSP' i nema posebne obavijesti o autorskom pravu (pdftotext, trazeno izvor/autorsk/copyright/prava).
+- Posledica: Sme se koristiti i prenositi uz 'Izvor: Grad Zagreb (GUGEOSP, obrada DZS Popis 2021), www.zagreb.hr' i link. Brojevi izvorno poticu od DZS - uz to navesti DZS; DZS Otvorena dozvola je potvrdjena u zapisu podaci.dzs.hr. Ostale dokumente sa www.zagreb.hr proveriti pojedinacno.
+- Dokaz: https://www.zagreb.hr/uvjeti-koristenja/2048 (2026-12-04)
+
+### APPRRR - Upisnik poljoprivrednika, broj PG-a 31.12.2021 i 2022 (XLSX)
+- Host: `www.apprrr.hr`
+- Licenca: **Otvoreni podaci APPRRR (Zakon o pravu na pristup informacijama) - slobodan pristup, ponovna uporaba komercijalna i nekomercijalna; imenovana licenca nije navedena**
+- Uslovi: Dokument 'Otvoreni-podaci-APPRRR.docx' (stranica Pristup informacijama): 'Otvoreni podaci su podaci koji su javno i besplatno dostupni, a namijenjeni su ponovnoj uporabi u komercijalnu ili nekomercijalnu svrhu'; 'Pristup podacima: slobodan'; ucestalost godisnja. Dokument nabraja izdanje 'Upisnik_poljoprivrednika_broj_PG-a_31.12.2025.'; preuzeta izdanja 2021 i 2022 u dokumentu nisu imenovana - da vaze i za starija izdanja iste serije je zakljucak, ne citat. Podnozje: 'Copyright 2026. Agencija za placanja u poljoprivredi, ribarstvu i ruralnom razvoju'. Stranica Upisnik poljoprivrednika nema posebnu izjavu o licenci.
+- Posledica: Analiza, nastava i objava izvedenih agregata uz 'Izvor: APPRRR, Upisnik poljoprivrednika'. Nema tekstualnog zahteva za navodjenje izvora ni imenovane licence - navesti ga svejedno. Za izdanja 2021/2022 po potrebi potvrda APPRRR (info@apprrr.hr).
+- Dokaz: https://www.apprrr.hr/wp-content/uploads/2026/06/Otvoreni-podaci-APPRRR.docx (2026-12-04)
+
 ## Nepotvrdjeno (zapis postoji, uslov nije procitan)
 
 ### e-Javne nabavke BiH (OData)
@@ -151,21 +165,32 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Stanje: Podnozje naslovne: '© 2015 - Sva prava su zadržana'. Stranica /koristenje: 'Geodetska dokumentacija može se koristi samo za namjene za koje je izdata'; za podatke premjera, katastra nekretnina i zemljišta 'plaća se naknada'. Stranica izricito ne govori o autorskom pravu, ponovnoj upotrebi, navodjenju izvora ni o RCN izvestajima; nije jasno da li se odredbe odnose na javno dostupan PDF izvestaja. Geoportal RCN trazi registrovan nalog.
 - Posledica: Najstroziji uslovi u registru. Javno preuzeti PDF koristiti samo za analizu i nastavu uz 'Izvor: FGU, Registar cijena nekretnina, Izvjestaj 2024'; ne preobjavljivati izvestaj ni izvedene tabele celih serija; ne uzimati podatke iz Geoportala. Pre objave upit FGU.
 
+### Opcina Travnik - budzet 2026, rebalans, izvrsenje 2025, podaci o dugu (PDF/XLS/XLSX)
+- Host: `opcinatravnik.com.ba`
+- Stanje: Podnozje naslovne stranice: '(c) 2026 Opcina Travnik'. Nema uslova koristenja ni licence. Stranica Pristup informacijama (vodic) spominje samo temu naknada za trazene informacije, bez iznosa i bez uslova ponovne upotrebe. Stranica /ba/dokumenti/budzet-2 i pojedinacni dokumenti nisu citani radi obavestenja o pravima. Politika kolacica i zastita licnih podataka nisu uslovi ponovne upotrebe.
+- Posledica: Licenca za ponovnu objavu nije potvrdjena. Budzetski dokumenti su javni akt; analiza i nastava uz 'Izvor: Opcina Travnik, naziv dokumenta'; ne preobjavljivati fajlove; upit Opcini pre javne objave.
+
+### CIK BiH - rezultati lokalnih izbora 2024 (API JSON)
+- Host: `www.izbori.ba`
+- Stanje: Naslovna stranica ima samo izbor jezika (bosanski, hrvatski, srpski, engleski); nema podnozja, uslova koristenja ni obavestenja o autorskom pravu. Stranica /Documents/ vraca 'This Web Page is suspended'. Uslovi nisu nadjeni - to nije dokaz da ih nema.
+- Posledica: Licenca nije potvrdjena. Izborni rezultati su javni, ali uslovi ponovne upotrebe nisu procitani; analiza i nastava uz 'Izvor: CIK BiH, www.izbori.ba'; pre objave upit CIK-u.
+
+### IPP FBiH - katalog metapodataka (GeoNetwork), upit 'Sarajevo'
+- Host: `metapodaci.ippfbih.gov.ba`
+- Stanje: Naslovna stranica nema uslova. Sacuvani odgovor sadrzi 100 od 404 zapisa; polje legalConstraints u njima daje 147 navoda, vecinom ogranicenja, npr. 'Vektorski podaci imaju ograničeno koristenje i izdaju se na zahtjev' (21+10+7), 'ima ogranicenja javnom pristupu' (studije), 'Upotreba podataka dozvoljena je ... uz saglasnost Ministarstva kojom ce biti utvrdjena i naknada' (4), 'izdaje se na zahtjev uz naknadu' (6). Pdf tekstualni i graficki deo planova u 31 navodu 'nema ogranicenja javnom pristupu'. Ostalih 304 zapisa nisu citani.
+- Posledica: Preuzeti su samo metapodaci kataloga, ne sami skupovi. Pojedinacne skupove ne preuzimati i ne objavljivati bez provere njihovog legalConstraints; vektorski podaci i studije su ogranicenog koristenja ili uz naknadu.
+
 ## Hostovi bez zapisa - sledeci za proveru (po broju fajlova)
 
 | Host | Fajlova | KB |
 |---|---:|---:|
 | api.gdeltproject.org | 6 | 86 |
 | demo.paragraf.rs | 5 | 394 |
-| opcinatravnik.com.ba | 5 | 2158 |
-| www.izbori.ba | 3 | 30 |
 | raw | 2 | 10674 |
-| www.apprrr.hr | 2 | 19323 |
 | www.danas.rs | 2 | 223 |
 | www.novipazar.rs | 2 | 2247 |
 | drukciji.ba | 1 | 40 |
 | freemedia.rs | 1 | 113 |
-| metapodaci.ippfbih.gov.ba | 1 | 795 |
 | n1info.rs | 1 | 29 |
 | novaekonomija.rs | 1 | 137 |
 | opendata.arcgis.com | 1 | 6 |
@@ -179,5 +204,4 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | www.fokus.ba | 1 | 34 |
 | www.iusinfo.hr | 1 | 53 |
 | www.poslovni.hr | 1 | 19 |
-| www.zagreb.hr | 1 | 899 |
 | www.zagreb.info | 1 | 151 |
