@@ -45,7 +45,10 @@ ok_redovi = [r for r in redovi if r.get("ok")]
 neuspeli_svi = [r for r in redovi if not r.get("ok")]
 uspeli_url = {r.get("url") for r in ok_redovi}
 kasnije_uspelo = [r for r in neuspeli_svi if r.get("url") in uspeli_url]   # isti URL je posle (ili ranije) presao
-neuspeli = [r for r in neuspeli_svi if r.get("url") not in uspeli_url]     # otvoreni: URL nikad nije uspeo
+_otv = {}
+for r in neuspeli_svi:                                                     # otvoreni: URL nikad nije uspeo; jedan red po URL-u (poslednji pokusaj, da ponovljeni pokusaji ne naduvaju broj)
+    if r.get("url") not in uspeli_url: _otv[(r.get("url"), r.get("local_path"))] = r
+neuspeli = list(_otv.values())
 
 stanje = Counter(); problemi = []
 u_manifestu = set()

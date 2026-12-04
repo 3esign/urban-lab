@@ -1,14 +1,14 @@
 {
- "napravljeno": "2026-12-04T12:18:41+00:00",
+ "napravljeno": "2026-12-04T12:31:14+00:00",
  "rezim": "pun (SHA-256)",
- "redova": 462,
+ "redova": 485,
  "neispravan_json": 0,
- "ok": 366,
- "neuspelih_redova": 96,
- "neuspelih_kasnije_uspelo": 30,
- "neuspelih": 66,
+ "ok": 367,
+ "neuspelih_redova": 118,
+ "neuspelih_kasnije_uspelo": 31,
+ "neuspelih": 52,
  "stanje_ok_redova": {
-  "sha_ok": 355,
+  "sha_ok": 356,
   "fajl_nedostaje": 2,
   "velicina_razlicita": 9
  },
@@ -79,7 +79,7 @@
   }
  ],
  "isti_local_path_vise_redova": 8,
- "raw_fajlova": 448,
+ "raw_fajlova": 449,
  "raw_bez_manifesta": 96,
  "raw_bez_manifesta_po_gradu": {
   "common": 1,
@@ -97,12 +97,11 @@
   ".html": 2
  },
  "neuspeli_po_uzroku": {
-  "HTTP 4xx klijent (zahtev/zaglavlja) -> ispitati zahtev; probati drugu adresu ili zaglavlja": 33,
-  "mrezni timeout -> ponoviti sa duzim rokom": 14,
+  "HTTP 429 (ogranicenje stope) -> ponoviti sporo, sa pauzom": 18,
+  "HTTP 4xx klijent (zahtev/zaglavlja) -> ispitati zahtev; probati drugu adresu ili zaglavlja": 13,
+  "mrezni timeout -> ponoviti sa duzim rokom": 12,
   "HTTP 404 (adresa ne postoji) -> naci novu adresu ili precrtati izvor": 6,
-  "HTTP 429 (ogranicenje stope) -> ponoviti sporo, sa pauzom": 6,
-  "HTTP 5xx (greska servera) -> ponoviti kasnije": 5,
-  "greska u skripti (UnicodeEncodeError) -> ispraviti kod, ne izvor": 1,
+  "HTTP 5xx (greska servera) -> ponoviti kasnije": 2,
   "drugo -> pregledati rucno": 1
  },
  "neuspeli": [
@@ -138,25 +137,18 @@
    "city": "sarajevo",
    "layer": "osm_economic_pois",
    "url": "https://overpass-api.de/api/interpreter",
-   "error": "HTTP 406: Not Acceptable",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
+   "uzrok": "mrezni timeout"
   },
   {
    "city": "travnik",
    "layer": "osm_economic_pois",
    "url": "https://overpass-api.de/api/interpreter",
-   "error": "HTTP 406: Not Acceptable",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
-  },
-  {
-   "city": "novi_pazar",
-   "layer": "osm_economic_pois",
-   "url": "https://overpass-api.de/api/interpreter",
-   "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
+   "error": "TimeoutError: The read operation timed out",
    "uzrok": "mrezni timeout"
   },
   {
-   "city": "sarajevo",
+   "city": "novi_pazar",
    "layer": "osm_economic_pois",
    "url": "https://overpass-api.de/api/interpreter",
    "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
@@ -205,13 +197,6 @@
    "uzrok": "HTTP 404 (adresa ne postoji)"
   },
   {
-   "city": "common",
-   "layer": "wave2_xl_eurostat",
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoa?format=JSON&lang=EN&unit=PAS&tra_meas=PAS_CRD&geo=HR&geo=RS&sinceTimePeriod=2019",
-   "error": "HTTP 413: Request Entity Too Large",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
-  },
-  {
    "city": "sarajevo",
    "layer": "wave2_l_hinterland",
    "url": "https://fzs.ba/Podaci/KantBr4.pdf",
@@ -222,113 +207,113 @@
    "city": "common",
    "layer": "rzs_agri2023_tables",
    "url": "https://popispoljoprivrede.stat.gov.rs/media/31161/табела-43-живина-по-врстама-на-дан-30-септембра-2023.xlsx",
-   "error": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 17-22: ordinal not in range(128)",
-   "uzrok": "greska u skripti (UnicodeEncodeError)"
+   "error": "HTTP 403: Forbidden",
+   "uzrok": "drugo"
   },
   {
    "city": "beograd",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Belgrade+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "beograd",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Belgrade+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "beograd",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Belgrade+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22gentrification%22+OR+%22public+procurement%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "beograd",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Belgrade+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22gentrification%22+OR+%22public+procurement%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "zagreb",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Zagreb+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "zagreb",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Zagreb+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "zagreb",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Zagreb+%28%22earthquake%22+OR+%22gentrification%22+OR+%22tourism%22+OR+%22air+quality%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "zagreb",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Zagreb+%28%22earthquake%22+OR+%22gentrification%22+OR+%22tourism%22+OR+%22air+quality%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "sarajevo",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Sarajevo+%28%22urban%22+OR+%22economy%22+OR+%22housing%22+OR+%22planning%22+OR+%22transport%22+OR+%22tourism%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "sarajevo",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Sarajevo+%28%22urban%22+OR+%22economy%22+OR+%22housing%22+OR+%22planning%22+OR+%22transport%22+OR+%22tourism%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "sarajevo",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Sarajevo+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22heating%22+OR+%22governance%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "sarajevo",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=Sarajevo+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22heating%22+OR+%22governance%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "novi_pazar",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22economy%22+OR+%22urban%22+OR+%22textile%22+OR+%22trade%22+OR+%22population%22+OR+%22migration%22+OR+%22development%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "novi_pazar",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22economy%22+OR+%22urban%22+OR+%22textile%22+OR+%22trade%22+OR+%22population%22+OR+%22migration%22+OR+%22development%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "novi_pazar",
    "layer": "wave4_science_openalex",
    "url": "https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22politics%22+OR+%22Serbia%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
-   "error": "HTTP 400: Bad Request",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "HTTP 429: Too Many Requests",
+   "uzrok": "HTTP 429 (ogranicenje stope)"
   },
   {
    "city": "novi_pazar",
@@ -425,8 +410,8 @@
    "city": "beograd",
    "layer": "wave4_xs_3d_osm",
    "url": "https://overpass-api.de/api/interpreter",
-   "error": "HTTP 406: Not Acceptable",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
+   "uzrok": "mrezni timeout"
   },
   {
    "city": "travnik",
@@ -446,8 +431,8 @@
    "city": "sarajevo",
    "layer": "wave4_xs_3d_osm",
    "url": "https://overpass-api.de/api/interpreter",
-   "error": "HTTP 406: Not Acceptable",
-   "uzrok": "HTTP 4xx klijent (zahtev/zaglavlja)"
+   "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
+   "uzrok": "mrezni timeout"
   },
   {
    "city": "common",
@@ -478,95 +463,11 @@
    "uzrok": "HTTP 5xx (greska servera)"
   },
   {
-   "city": "beograd",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://overpass-api.de/api/interpreter",
-   "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
-   "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "sarajevo",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://overpass-api.de/api/interpreter",
-   "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
-   "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "novi_pazar",
-   "layer": "wave4_xs_3d_osm",
-   "url": "https://overpass-api.de/api/interpreter",
-   "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or establishe",
-   "uzrok": "mrezni timeout"
-  },
-  {
    "city": "common",
    "layer": "wave5_serbia_permits",
    "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/csv",
    "error": "TimeoutError: The read operation timed out",
    "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "common",
-   "layer": "rzs_agri2023_tables",
-   "url": "https://popispoljoprivrede.stat.gov.rs/media/31161/табела-43-живина-по-врстама-на-дан-30-септембра-2023.xlsx",
-   "error": "HTTP 403: Forbidden",
-   "uzrok": "drugo"
-  },
-  {
-   "city": "common",
-   "layer": "wave4_elections_bih",
-   "url": "https://www.izbori.ba/api_2018/race5_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
-   "error": "HTTP 500: Internal Server Error",
-   "uzrok": "HTTP 5xx (greska servera)"
-  },
-  {
-   "city": "common",
-   "layer": "wave4_rzs_permits",
-   "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/json",
-   "error": "TimeoutError: The read operation timed out",
-   "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "common",
-   "layer": "wave5_serbia_permits",
-   "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/csv",
-   "error": "TimeoutError: The read operation timed out",
-   "uzrok": "mrezni timeout"
-  },
-  {
-   "city": "common",
-   "layer": "wave4_elections_bih",
-   "url": "https://www.izbori.ba/api_2018/race5_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
-   "error": "HTTP 500: Internal Server Error",
-   "uzrok": "HTTP 5xx (greska servera)"
-  },
-  {
-   "city": "common",
-   "layer": "wave4_elections_bih",
-   "url": "https://www.izbori.ba/api_2018/race9_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
-   "error": "HTTP 500: Internal Server Error",
-   "uzrok": "HTTP 5xx (greska servera)"
-  },
-  {
-   "city": "sarajevo",
-   "layer": "wave4_news_gdelt",
-   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+pollution+OR+infrastructure+OR+investment%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
-   "error": "HTTP 429: Too Many Requests",
-   "uzrok": "HTTP 429 (ogranicenje stope)"
-  },
-  {
-   "city": "travnik",
-   "layer": "wave4_news_gdelt",
-   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
-   "error": "HTTP 429: Too Many Requests",
-   "uzrok": "HTTP 429 (ogranicenje stope)"
-  },
-  {
-   "city": "travnik",
-   "layer": "wave4_news_gdelt",
-   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
-   "error": "HTTP 429: Too Many Requests",
-   "uzrok": "HTTP 429 (ogranicenje stope)"
   }
  ],
  "raw_bez_manifesta_spisak": [
