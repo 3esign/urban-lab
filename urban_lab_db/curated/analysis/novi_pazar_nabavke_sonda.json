@@ -1,0 +1,717 @@
+{
+ "datum": "2026-12-04",
+ "pretrage": {
+  "javne nabavke": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "javnim nabavkama": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "nabavke": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "набавке": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "јавне набавке": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "јавних набавки": {
+   "ukupno": 2,
+   "prvih": [
+    "Подаци из Огласа јавних набавки са Портала јавних набавки",
+    "12.7.1 Број земаља које спроводе политике и акционе планове одрживих јавних набавки"
+   ]
+  },
+  "ugovori o javnim nabavkama": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "plan javnih nabavki": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "portal javnih nabavki": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "Novi Pazar nabavke": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "Нови Пазар набавке": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "public procurement Serbia": {
+   "ukupno": 0,
+   "prvih": []
+  }
+ },
+ "org_np": [
+  {
+   "id": "65bb4bb49bb1b76f0bb9ea67",
+   "title": "Буџет града Новог Пазара за 2024. годину ",
+   "license": "sodl",
+   "formati": [
+    "xlsx"
+   ]
+  },
+  {
+   "id": "65bb4a34a90224f6475baa23",
+   "title": "Буџет града Новог Пазара за 2023. годину ",
+   "license": "sodl",
+   "formati": [
+    "xlsx"
+   ]
+  },
+  {
+   "id": "627521a17de272bfe15fb08f",
+   "title": "ОДЛУКЕ-РЕШЕЊА ИЗ ОБЛАСТИ ЈАВНОГ ИНТЕРЕСА",
+   "license": "sodl",
+   "formati": [
+    "xlsx"
+   ]
+  },
+  {
+   "id": "61c59b817de272d06c862336",
+   "title": "Знаменитости",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c58cc97de272d06c862335",
+   "title": "Здравствени објекти",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c5868f7de2724909767ad1",
+   "title": "Водоводна мрежа",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c585da7de2724909767ad0",
+   "title": "Водови, прикључци и улични одводници комуналне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c585477de27293f237a72f",
+   "title": "Водови нафтоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c580007de272516c0e5ddc",
+   "title": "Водови и прикључци телекомуникационе мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c57f347de27279fd7d9413",
+   "title": "Водови и прикључци електроенергетске мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c57eaf7de27279fd7d9412",
+   "title": "Водови гасоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c579f17de27279fd7d9411",
+   "title": "Урбанистичко технички услови",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c573f97de27279fd7d9410",
+   "title": "Траса гасоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c5734f7de27279fd7d940f",
+   "title": "Трафо станице",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c572c67de2727e0f1411f5",
+   "title": "Топловод",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c572237de27279fd7d940e",
+   "title": "Тачке водоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c570387de2727e0f1411f4",
+   "title": "Тачке телекомуникационе мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c56c407de2725df7ffb001",
+   "title": "Тачке нафтоводе мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c56ba27de2725df7ffb000",
+   "title": "Тачке комуналне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c56afd7de2725df7ffafff",
+   "title": "Тачке гасоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c56a5a7de272aaece79691",
+   "title": "Тачке електро мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c5697f7de272aaece79690",
+   "title": "Сеизмолошке станице",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c568d67de2727e0f1411f3",
+   "title": "Регулациона линија",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c566737de2725df7ffaffd",
+   "title": "Прикључци на трасу",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c565c27de27293f237a72e",
+   "title": "Површине за спорт и рекреацију",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c564f67de272aaece7968f",
+   "title": "Површине водоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c511577de272be8908efd6",
+   "title": "Површине телекомуникационе мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c510307de272be8908efd5",
+   "title": "Површине нафтоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c50e607de2726308832e69",
+   "title": "Површине комуналне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4f5f07de27225fb6ffb47",
+   "title": "Површине гасоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4f5717de2729236b8fca1",
+   "title": "Површине електро мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4f4b87de2729236b8fca0",
+   "title": "Посебни делови објеката у јавној својини",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4f4117de272f453e7d309",
+   "title": "Попречни профил",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4eb4d7de27225fb6ffb46",
+   "title": "План генералне регулације - ПГР",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4ea927de2726a397c9d8f",
+   "title": " Општина",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4e9d87de2729236b8fc9f",
+   "title": "Окна, поклопци и затварачи топловодне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4e38d7de2729236b8fc9e",
+   "title": "Образовни објекти",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4e2a17de2726a397c9d8e",
+   "title": "Објекти у јавној својини",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4e1fe7de27222fec5c5fd",
+   "title": "Објекти културе",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4bfc87de272061d5072c2",
+   "title": "Објекти дечије социјалне заштите",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4ad1a7de27289e81519a9",
+   "title": "Насеља",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4a9f47de2727e618c0307",
+   "title": "Минералне воде",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4a9527de2721b57edf74c",
+   "title": "Линије вододне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4a8cd7de2721b57edf74b",
+   "title": "Линије топловоде мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4a2667de27219e252f002",
+   "title": "Граница грађевинског подручја",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c494af7de2725c0e177115",
+   "title": "Грађевинске линије",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4942e7de2725c0e177114",
+   "title": "Геотермалне воде",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4938f7de2727e618c0306",
+   "title": "Генерални урбанистички план - ГУП",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c492e27de2725c0e177113",
+   "title": "Флаширање воде",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c492417de2725c0e177112",
+   "title": "Фактичко стање депонија",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c467e97de2727f37089c39",
+   "title": "Експлоатација воде",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c4609f7de272cbebce4d07",
+   "title": "Детаљне тачке водоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c1403c7de272e6060176d9",
+   "title": "Детаљне тачке топловодне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c13f3a7de272c79cb8e29a",
+   "title": "Детаљне тачке телекомуникационе мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c13e147de272c79cb8e299",
+   "title": "Детаљне тачке нафтоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c0fd4d7de272e6e5c469ca",
+   "title": "Детаљне тачке комуналне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c0fc777de2720ddbb101ff",
+   "title": "Детаљне тачке гасоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c0f7217de272e6e5c469c9",
+   "title": "Детаљне тачке електроенергетске мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c0eac67de27282b4c3d389",
+   "title": "Депонија",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c0e9127de2720ddbb101fe",
+   "title": "Деоница водоводне мреже",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c0e7597de27282b4c3d388",
+   "title": "Далеководи",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c0e6e47de2720ddbb101fd",
+   "title": "Антиерозивне преграде",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c0e6617de27282b4c3d387",
+   "title": "Административни и управни објекти",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "geojson"
+   ]
+  },
+  {
+   "id": "61c0790b7de2729824ed5084",
+   "title": "Буџет града Новог Пазара за 2022. годину",
+   "license": "sodl",
+   "formati": [
+    "xlsx"
+   ]
+  },
+  {
+   "id": "5fea07957de2726ddea8bf4e",
+   "title": "Буџет града Новог Пазара за 2021. годину",
+   "license": "sodl",
+   "formati": [
+    "xlsx"
+   ]
+  },
+  {
+   "id": "5fb4fa3f7de272bbbde53c88",
+   "title": "Буџет града Новог Пазара за 2020. годину",
+   "license": "sodl",
+   "formati": [
+    "xlsx"
+   ]
+  },
+  {
+   "id": "5c8213c6cbe3c8656e50603e",
+   "title": "Буџет града Новог Пазара за 2019. годину",
+   "license": "sodl",
+   "formati": [
+    "xlsx"
+   ]
+  }
+ ],
+ "ujn": {
+  "https://jnportal.ujn.gov.rs/": {
+   "status": 200,
+   "ct": "text/html; charset=utf-8",
+   "pocetak": "\r\n\r\n<!DOCTYPE html>\r\n\r\n<html lang=\"en\">\r\n<head><title>\r\n\tPortal javnih nabavki\r\n</title>\r\n    <script async src=\"https://www.googletagmanager.com/gtag/js?id=GA_"
+  },
+  "https://jnportal.ujn.gov.rs/open-data": {
+   "status": 404,
+   "ct": "text/html",
+   "pocetak": ""
+  },
+  "https://portal.ujn.gov.rs/": {
+   "status": null,
+   "ct": "URLError: <urlopen error [WinError 10060] A connection attempt failed because th",
+   "pocetak": ""
+  },
+  "https://jnportal.ujn.gov.rs/api/": {
+   "status": 401,
+   "ct": "text/html",
+   "pocetak": ""
+  },
+  "https://data.gov.rs/sr/organizations/uprava-za-javne-nabavke/": {
+   "status": 200,
+   "ct": "text/html; charset=utf-8",
+   "pocetak": "<!DOCTYPE html><html lang=\"sr\" data-fr-scheme=\"light\" data-fr-theme=\"light\">\n\n<head>\n    \n    \n    \n\n\n\n\n\n<meta charset=\"utf-8\" />\n<title>Канцеларија "
+  },
+  "https://data.gov.rs/api/1/organizations/?q=javne+nabavke": {
+   "status": 200,
+   "ct": "application/json",
+   "pocetak": "{\"data\": [], \"next_page\": null, \"page\": 1, \"page_size\": 20, \"previous_page\": null, \"total\": 0}"
+  },
+  "https://ujn.gov.rs/": {
+   "status": 403,
+   "ct": "text/html",
+   "pocetak": ""
+  }
+ },
+ "org_np_nabavke": [],
+ "pogodaka_nabavke_u_pretragama": [
+  {
+   "id": "58ac73dbcbe3c810aa69cd4d",
+   "title": "Подаци из Огласа јавних набавки са Портала јавних набавки",
+   "org": "Канцеларија за јавне набавке",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "xlsx",
+    "zip"
+   ],
+   "n_res": 9
+  },
+  {
+   "id": "67ae37ab94e265ebd622792b",
+   "title": "12.7.1 Број земаља које спроводе политике и акционе планове одрживих јавних набавки",
+   "org": "Циљеви одрживог развоја (ЦОР) - Републички завод за статистику ",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "json"
+   ],
+   "n_res": 2
+  }
+ ]
+}
