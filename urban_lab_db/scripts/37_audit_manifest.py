@@ -56,10 +56,11 @@ for l in open(DB_DIR / "manifest.jsonl", encoding="utf-8"):
 ok_redovi = [r for r in redovi if r.get("ok")]
 neuspeli_svi = [r for r in redovi if not r.get("ok")]
 uspeli_url = {r.get("url") for r in ok_redovi}
-kasnije_uspelo = [r for r in neuspeli_svi if r.get("url") in uspeli_url]   # isti URL je posle (ili ranije) presao
+uspeli_lp = {r.get("local_path") for r in ok_redovi if r.get("local_path")}   # isto odrediste dobijeno preko drugog URL-a (npr. drugo Overpass ogledalo)
+kasnije_uspelo = [r for r in neuspeli_svi if r.get("url") in uspeli_url or (r.get("local_path") and r.get("local_path") in uspeli_lp)]   # isti URL je posle (ili ranije) presao
 _otv = {}
 for r in neuspeli_svi:                                                     # otvoreni: URL nikad nije uspeo; jedan red po URL-u (poslednji pokusaj, da ponovljeni pokusaji ne naduvaju broj)
-    if r.get("url") not in uspeli_url: _otv[(r.get("url"), r.get("local_path"))] = r
+    if r.get("url") not in uspeli_url and not (r.get("local_path") and r.get("local_path") in uspeli_lp): _otv[(r.get("url"), r.get("local_path"))] = r
 precrtani = [r for r in _otv.values() if r.get("url") in PRECRTANO]
 neuspeli = [r for r in _otv.values() if r.get("url") not in PRECRTANO]
 
@@ -117,7 +118,7 @@ izvestaj = {
 L = ["# Urban Lab — audit manifesta (generisano)", "",
      f"Generisano: {izvestaj['napravljeno']} · skripta `scripts/37_audit_manifest.py` · režim: {izvestaj['rezim']}. Samo čita; ne uređuje se ručno.", "",
      "## Zbir", "", "| Mera | Vrednost |", "|---|---:|",
-     f"| Redova u manifestu | {len(redovi)} |", f"| Uspešnih preuzimanja (`ok`) | {len(ok_redovi)} |", f"| Neuspelih redova (ukupno) | {len(neuspeli_svi)} |", f"| od toga isti URL kasnije uspeo | {len(kasnije_uspelo)} |", f"| Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | {len(neuspeli)} |", f"| Rucno precrtano sa razlogom | {len(precrtani)} |"]
+     f"| Redova u manifestu | {len(redovi)} |", f"| Uspešnih preuzimanja (`ok`) | {len(ok_redovi)} |", f"| Neuspelih redova (ukupno) | {len(neuspeli_svi)} |", f"| od toga isti URL ili isto odrediste kasnije uspelo | {len(kasnije_uspelo)} |", f"| Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | {len(neuspeli)} |", f"| Rucno precrtano sa razlogom | {len(precrtani)} |"]
 for k, v in sorted(stanje.items()): L.append(f"| Uspešni red: {k} | {v} |")
 L += [f"| Isti `local_path` iz više redova | {len(vise)} |", f"| Fajlova u `raw/` | {len(raw_fajlovi)} |", f"| Fajlova u `raw/` bez reda u manifestu | {len(bez_manifesta_rel)} |", "",
       "## Otvorena neuspela preuzimanja po uzroku", "", "| Uzrok | Broj | Popravka |", "|---|---:|---|"]

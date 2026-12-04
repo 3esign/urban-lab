@@ -1,54 +1,29 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-04T14:17:40+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-04T14:27:55+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
 | Mera | Vrednost |
 |---|---:|
-| Redova u manifestu | 575 |
-| Uspešnih preuzimanja (`ok`) | 427 |
-| Neuspelih redova (ukupno) | 148 |
-| od toga isti URL kasnije uspeo | 103 |
-| Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | 14 |
+| Redova u manifestu | 587 |
+| Uspešnih preuzimanja (`ok`) | 431 |
+| Neuspelih redova (ukupno) | 156 |
+| od toga isti URL ili isto odrediste kasnije uspelo | 132 |
+| Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | 1 |
 | Rucno precrtano sa razlogom | 6 |
 | Uspešni red: fajl_nedostaje | 2 |
-| Uspešni red: sha_ok | 410 |
+| Uspešni red: sha_ok | 414 |
 | Uspešni red: velicina_razlicita | 15 |
 | Isti `local_path` iz više redova | 14 |
-| Fajlova u `raw/` | 503 |
+| Fajlova u `raw/` | 507 |
 | Fajlova u `raw/` bez reda u manifestu | 96 |
 
 ## Otvorena neuspela preuzimanja po uzroku
 
 | Uzrok | Broj | Popravka |
 |---|---:|---|
-| mrezni timeout | 8 | ponoviti sa duzim rokom |
-| HTTP 5xx (greska servera) | 3 | ponoviti kasnije |
-| HTTP 4xx klijent (zahtev/zaglavlja) | 2 | ispitati zahtev; probati drugu adresu ili zaglavlja |
 | HTTP 429 (ogranicenje stope) | 1 | ponoviti sporo, sa pauzom |
-
-### mrezni timeout (8)
-
-- `beograd` · `wave4_xs_3d_osm` · https://overpass-api.de/api/interpreter
-- `novi_pazar` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
-- `novi_pazar` · `osm_economic_pois` · https://overpass.private.coffee/api/interpreter
-- `novi_pazar` · `wave4_xs_3d_osm` · https://overpass-api.de/api/interpreter
-- `sarajevo` · `osm_economic_pois` · https://overpass.private.coffee/api/interpreter
-- `sarajevo` · `wave4_xs_3d_osm` · https://overpass-api.de/api/interpreter
-- `travnik` · `osm_economic_pois` · https://overpass.private.coffee/api/interpreter
-- `zagreb` · `osm_economic_pois` · https://overpass.private.coffee/api/interpreter
-
-### HTTP 5xx (greska servera) (3)
-
-- `sarajevo` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
-- `travnik` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
-- `zagreb` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
-
-### HTTP 4xx klijent (zahtev/zaglavlja) (2)
-
-- `beograd` · `osm_economic_pois` · https://overpass-api.de/api/interpreter
-- `zagreb` · `osm_economic_pois` · https://lz4.overpass-api.de/api/interpreter
 
 ### HTTP 429 (ogranicenje stope) (1)
 

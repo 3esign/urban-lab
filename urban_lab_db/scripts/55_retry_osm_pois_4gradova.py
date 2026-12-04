@@ -38,6 +38,7 @@ for cid, cname, lat, lon, rad in TARGETS:
                 for k in ("bytes", "sha256", "final_url", "content_type"): r.pop(k, None)
         if r.get("ok") and n is not None:
             dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(raw)
+            r["local_path"] = rel(dest)
             append_manifest(r)
             print(f"OK   {cid} {n} POI ({len(raw):,} B) {ep}", flush=True); break
         r["local_path"] = rel(dest); r["url"] = ep
