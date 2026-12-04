@@ -8,8 +8,8 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
 | Zapisa u registru | 48 |
-| od toga potvrdjeno na izvoru | 35 |
-| od toga nepotvrdjeno | 13 |
+| od toga potvrdjeno na izvoru | 36 |
+| od toga nepotvrdjeno | 12 |
 | Hostova bez ikakvog zapisa (nije proveren) | 0 |
 
 ## Potvrdjeno
@@ -139,6 +139,13 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Uslovi: Dokument 'Otvoreni-podaci-APPRRR.docx' (stranica Pristup informacijama): 'Otvoreni podaci su podaci koji su javno i besplatno dostupni, a namijenjeni su ponovnoj uporabi u komercijalnu ili nekomercijalnu svrhu'; 'Pristup podacima: slobodan'; ucestalost godisnja. Dokument nabraja izdanje 'Upisnik_poljoprivrednika_broj_PG-a_31.12.2025.'; preuzeta izdanja 2021 i 2022 u dokumentu nisu imenovana - da vaze i za starija izdanja iste serije je zakljucak, ne citat. Podnozje: 'Copyright 2026. Agencija za placanja u poljoprivredi, ribarstvu i ruralnom razvoju'. Stranica Upisnik poljoprivrednika nema posebnu izjavu o licenci.
 - Posledica: Analiza, nastava i objava izvedenih agregata uz 'Izvor: APPRRR, Upisnik poljoprivrednika'. Nema tekstualnog zahteva za navodjenje izvora ni imenovane licence - navesti ga svejedno. Za izdanja 2021/2022 po potrebi potvrda APPRRR (info@apprrr.hr).
 - Dokaz: https://www.apprrr.hr/wp-content/uploads/2026/06/Otvoreni-podaci-APPRRR.docx (2026-12-04)
+
+### CIK BiH - rezultati lokalnih izbora 2024 (API JSON)
+- Host: `www.izbori.ba`
+- Licenca: **nema licence na stranici; pravo ponovne upotrebe po ZOSPI BiH (Vodic CIK BiH pogl. 5): komercijalno i nekomercijalno, bez takse/naknade za objavljene dokumente**
+- Uslovi: Naslovna stranica ima samo izbor jezika (bosanski, hrvatski, srpski, engleski); nema podnozja, uslova koristenja ni obavestenja o autorskom pravu. Stranica /Documents/ vraca 'This Web Page is suspended'. Uslovi nisu nadjeni - to nije dokaz da ih nema. [F3n6 vodic] PROCITANO (2026-12-04): stranica nema uslove koristenja ni oznaku autorskog prava (podnozje samo adresa CIK-a). Naslovna ima samo izbor jezika; nakon izbora jezika (/?Lang=3) stoji meni 'Pristup informacijama' (Default.aspx?CategoryID=65) sa Vodicem, Odlukom o visini naknade, Obrascem 2 'Zahtjev za ponovnu upotrebu dokumenata'. Vodic (pogl. 5, str. 16-18): 'Pravo na ponovnu upotrebu dokumenata u komercijalne ili nekomercijalne svrhe ... ima svaki korisnik prava na slobodan pristup informacijama' (ZOSPI); 'Institucija BiH ne naplacuje administrativnu taksu i naknadu za ponovnu upotrebu dokumenata kad dokumente objavljuje na sluzbenoj internet stranici'; zahtjev na Obrascu 2 podnosi se za dokumente koji nisu objavljeni, rjesenje u roku 15 dana; institucija 'daje podatke ... bez ogranicenja, za slobodnu upotrebu i u otvorenom formatu', uslove moze odrediti samo u opravdanim slucajevima i ne smiju biti diskriminirajuci; podaci zasticeni Zakonom o zastiti licnih podataka nisu otvoreni podaci. Odluka o visini naknade je skenirani PDF (bez tekstualnog sloja, nije procitana). Ogranicenje dokaza: Vodic je opsti propis o ponovnoj upotrebi, ne licenca za konkretan API; da li je JSON API (izbori.ba) 'sluzbena objava' nije izricito navedeno.
+- Posledica: Rezultati izbora koje CIK BiH objavljuje na sluzbenoj stranici mogu se koristiti i u nastavi i u objavi (ZOSPI, komercijalno i nekomercijalno, bez naknade) uz navodjenje 'Izvor: CIK BiH, www.izbori.ba'; ne uzimati licne podatke osim imena kandidata iz objavljenih rezultata. Za dokumente koji nisu objavljeni: Obrazac 2. Pre objave sadrzaja iz API-ja koji nema stranicu na sajtu, nepotvrdjeno da je 'sluzbena objava' - u radu navesti da je preuzeto sa sluzbenog API-ja i drzati uz objavljene 'Potvrdjene rezultate'.
+- Dokaz: https://www.izbori.ba/Documents/press/pristup_informacijama/vodic_za_pristup_informacijama-bos.pdf (raw/common/izbori_ba/izbori_vodic_pristup_informacijama.pdf) (2026-12-04)
 
 ### IPP FBiH - katalog metapodataka (GeoNetwork), upit 'Sarajevo'
 - Host: `metapodaci.ippfbih.gov.ba`
@@ -295,11 +302,6 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Host: `opcinatravnik.com.ba`
 - Stanje: Podnozje naslovne stranice: '(c) 2026 Opcina Travnik'. Nema uslova koristenja ni licence. Stranica Pristup informacijama (vodic) spominje samo temu naknada za trazene informacije, bez iznosa i bez uslova ponovne upotrebe. Stranica /ba/dokumenti/budzet-2 i pojedinacni dokumenti nisu citani radi obavestenja o pravima. Politika kolacica i zastita licnih podataka nisu uslovi ponovne upotrebe.
 - Posledica: Licenca za ponovnu objavu nije potvrdjena. Budzetski dokumenti su javni akt; analiza i nastava uz 'Izvor: Opcina Travnik, naziv dokumenta'; ne preobjavljivati fajlove; upit Opcini pre javne objave.
-
-### CIK BiH - rezultati lokalnih izbora 2024 (API JSON)
-- Host: `www.izbori.ba`
-- Stanje: Naslovna stranica ima samo izbor jezika (bosanski, hrvatski, srpski, engleski); nema podnozja, uslova koristenja ni obavestenja o autorskom pravu. Stranica /Documents/ vraca 'This Web Page is suspended'. Uslovi nisu nadjeni - to nije dokaz da ih nema.
-- Posledica: Licenca nije potvrdjena. Izborni rezultati su javni, ali uslovi ponovne upotrebe nisu procitani; analiza i nastava uz 'Izvor: CIK BiH, www.izbori.ba'; pre objave upit CIK-u.
 
 ### Grad Novi Pazar - budzet 2026 (PDF)
 - Host: `www.novipazar.rs`

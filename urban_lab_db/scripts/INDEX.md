@@ -129,8 +129,9 @@ Vrsta je izvedena iz imena fajla. Slovo iza broja (b, c, d…) znači popravku i
 | `44_prava_izvora_dopuna_f3n.py` | F3n: podela zapisa RZS podsajtova, poreklo raw/ iz manifesta (ZASP cl. 6), Paragraf; idempotentno |
 | `45_prava_izvora_dopuna_f3n2.py` | F3n: gis.stat.gov.rs copyrightText prazan u 21/21 usluga; open.ejn.gov.ba terms su CMS/SPA; idempotentno |
 | `46_prava_izvora_dopuna_f3n3.py` | F3n: demo.paragraf.rs dostupan preko http (uslovi u JS popupu); novipazar.rs data.gov.rs licenca sodl za budzete 2019-2024, 2026 nije pokriven; idempotentno |
-| `47_prava_izvora_dopuna_f3n4.py`, `47_cdp_paragraf_dijalog.js` | F3n: Paragraf uslovi procitani preko headless Chrome-a (JS alert, sva prava zadrzana) -> potvrdjeno; ejn terms ruta u Chrome-u prikazuje samo ljusku |
+| `47_prava_izvora_dopuna_f3n4.py`, `47_cdp_paragraf_dijalog.cjs` | F3n: Paragraf uslovi procitani preko headless Chrome-a (JS alert, sva prava zadrzana) -> potvrdjeno; ejn terms ruta u Chrome-u prikazuje samo ljusku |
 | `48_ippfbih_svi_zapisi.py`, `48_prava_izvora_dopuna_f3n5.py` | F3n: IPP FBiH katalog - preuzeto svih 404 zapisa (strane po 100), legalConstraints razvrstan po zapisu; potvrdjeno |
+| `49_cdp_tekst_stranice.cjs`, `49_izbori_pristup_informacijama.py`, `49_prava_izvora_dopuna_f3n6.py` | F3n: opsti headless-Chrome citac stranice (CDP, samo citanje; .cjs jer paket je ESM); izbori.ba - Vodic CIK BiH o ponovnoj upotrebi (ZOSPI) procitan -> potvrdjeno |
 
 ## Zajedničko
 

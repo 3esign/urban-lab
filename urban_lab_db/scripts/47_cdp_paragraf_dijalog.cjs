@@ -1,5 +1,5 @@
 // 47 - F3n: headless Chrome (CDP, samo citanje) otvara demo.paragraf.rs; hvata JS alert() sa uslovima i klikom otvara popup "Informacije o licenci".
-// Pokretanje: node 47_cdp_paragraf_dijalog.js http://demo.paragraf.rs/WebParagrafDemo/  (Chrome profil u privremenom folderu van projekta; vidi USER-DATA-DIR ispod)
+// Pokretanje: node 47_cdp_paragraf_dijalog.cjs http://demo.paragraf.rs/WebParagrafDemo/  (Chrome profil u privremenom folderu van projekta; vidi USER-DATA-DIR ispod)
 // Isti okvir (bez klika) sa "terms-and-conditions" na next.ejn.gov.ba: ruta se otvara ali prikazuje istu ljusku portala (778 znakova) - uslovi se ne prikazuju.
 // F3n: ucitaj SPA, klikni "Terms and conditions", ispisi tekst. Samo citanje.
 const { spawn } = require('child_process');

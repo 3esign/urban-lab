@@ -1,4 +1,4 @@
-"""47 - F3n dopuna 4 (2026-12-04): demo.paragraf.rs - uslovi PROCITANI (JS alert pri ulasku, uhvacen headless Chrome-om, vidi 47_cdp_paragraf_dijalog.js);
+"""47 - F3n dopuna 4 (2026-12-04): demo.paragraf.rs - uslovi PROCITANI (JS alert pri ulasku, uhvacen headless Chrome-om, vidi 47_cdp_paragraf_dijalog.cjs);
 open.ejn.gov.ba - /terms-and-conditions otvoren u Chrome-u sa JS-om: ruta se menja ali stranica prikazuje istu ljusku portala (778 znakova), tekst uslova se ne prikazuje.
 Menja curated/analysis/prava_izvora.json (idempotentno po oznaci u 'uslovi'); zatim pokrenuti 41_prava_izvora.py."""
 import json
