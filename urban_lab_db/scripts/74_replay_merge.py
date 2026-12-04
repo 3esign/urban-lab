@@ -1,4 +1,4 @@
-"""Urban Lab — spaja replay isečke (curated/analysis/replay_slices/*.json) u jedan
+"""Urban Lab — spaja replay isečke (curated/raw/replay_slices/*.json, van gita) u jedan
 pun izveštaj replay_manifest.json/.md (isti šema kao 73_replay_manifest.py).
 
 Puni replay 452 cilja traje dugo, pa se 73_replay_manifest.py pušta po isečcima
@@ -16,7 +16,10 @@ from pathlib import Path
 
 from _paths import DB_DIR
 
-SLICES = DB_DIR / "curated" / "analysis" / "replay_slices"
+# Sirovi replay isečci žive van gita (pravilo mase); .md rezimi ostaju u analysis/
+SLICES_RAW = DB_DIR / "curated" / "raw" / "replay_slices"
+SLICES_OLD = DB_DIR / "curated" / "analysis" / "replay_slices"
+SLICES = SLICES_RAW if SLICES_RAW.exists() else SLICES_OLD
 OUT_JSON = DB_DIR / "curated" / "analysis" / "replay_manifest.json"
 MANIFEST = DB_DIR / "manifest.jsonl"
 

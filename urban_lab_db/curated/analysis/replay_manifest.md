@@ -1,6 +1,6 @@
 # Replay manifest.jsonl — pun replay po isečcima
 
-Spojeno: 2026-12-04T23:15:08.262688+00:00 · isečaka: 10 · provereno: 452/452 · ok (SHA+bytes): 193 · razlikuje se: 122 · greska: 137 · tokova bez fajla preskoceno: 2
+Spojeno: 2026-12-04T23:52:27.194641+00:00 · isečaka: 10 · provereno: 452/452 · ok (SHA+bytes): 193 · razlikuje se: 122 · greska: 137 · tokova bez fajla preskoceno: 2
 
 ## Isečci
 

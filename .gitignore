@@ -1,5 +1,6 @@
 # Podaci koji ne idu u git (videti docs/PODACI.md)
 urban_lab_db/raw/
+urban_lab_db/curated/raw/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
