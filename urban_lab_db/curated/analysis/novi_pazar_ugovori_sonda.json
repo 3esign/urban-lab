@@ -1,0 +1,182 @@
+{
+ "datum": "2026-12-04",
+ "org": {
+  "id": "58590bf3cbe3c816ac018e69",
+  "name": "Канцеларија за јавне набавке",
+  "title": null
+ },
+ "skupovi_org": [
+  {
+   "id": "58ac73dbcbe3c810aa69cd4d",
+   "title": "Подаци из Огласа јавних набавки са Портала јавних набавки",
+   "license": "sodl",
+   "formati": [
+    "csv",
+    "xlsx",
+    "zip"
+   ],
+   "n_res": 9,
+   "resursi": [
+    {
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112607/opendata-2013.zip",
+     "format": "zip",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112605/opendata-2014.zip",
+     "format": "zip",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112601/opendata-2015.zip",
+     "format": "zip",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112559/opendata-2016.zip",
+     "format": "zip",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112557/opendata-2017.zip",
+     "format": "zip",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112555/opendata-2018.csv",
+     "format": "csv",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112425/opendata-2019.xlsx",
+     "format": "xlsx",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112423/opendata-2020.xlsx",
+     "format": "xlsx",
+     "name": ""
+    },
+    {
+     "url": "https://portal.ujn.gov.rs/OpenD/OpenData_2020.xlsx",
+     "format": "xlsx",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "id": "58ac43d3cbe3c810aa69cd4c",
+   "title": "Шифарници",
+   "license": "sodl",
+   "formati": [
+    "csv"
+   ],
+   "n_res": 8,
+   "resursi": [
+    {
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113729/opstina-ujn-2015.csv",
+     "format": "csv",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113729/obliksvojine-ujn-2015.csv",
+     "format": "csv",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113728/mesto-ujn-2015.csv",
+     "format": "csv",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113728/vrstapostupka-ujn-2015.csv",
+     "format": "csv",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113728/vrstapostupka-ujn-2015-1-.csv",
+     "format": "csv",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113728/organizovanje-ujn-2015.csv",
+     "format": "csv",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113728/kategorija-ujn-2015.csv",
+     "format": "csv",
+     "name": ""
+    },
+    {
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113727/delatnost-ujn-2015.csv",
+     "format": "csv",
+     "name": ""
+    }
+   ]
+  }
+ ],
+ "pretrage": {
+  "podaci iz ugovora o javnim nabavkama": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "уговора о javним набавкама": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "ugovori javnih nabavki portal": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "уговори javних набавки": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "OpenData ugovori": {
+   "ukupno": 0,
+   "prvih": []
+  },
+  "opendata ugovori": {
+   "ukupno": 0,
+   "prvih": []
+  }
+ },
+ "jnportal": {
+  "https://jnportal.ujn.gov.rs/OpenD/": {
+   "status": 404,
+   "ct": "text/html",
+   "pocetak": ""
+  },
+  "https://jnportal.ujn.gov.rs/open-data/": {
+   "status": 404,
+   "ct": "text/html",
+   "pocetak": ""
+  },
+  "https://jnportal.ujn.gov.rs/api/public/": {
+   "status": 401,
+   "ct": "text/html",
+   "pocetak": ""
+  },
+  "https://jnportal.ujn.gov.rs/api/opendata": {
+   "status": 401,
+   "ct": "text/html",
+   "pocetak": ""
+  },
+  "https://jnportal.ujn.gov.rs/OpenData/": {
+   "status": 404,
+   "ct": "text/html",
+   "pocetak": ""
+  },
+  "https://jnportal.ujn.gov.rs/ugovori": {
+   "status": 200,
+   "ct": "text/html; charset=utf-8",
+   "pocetak": "\r\n\r\n<!DOCTYPE html>\r\n\r\n<html lang=\"en\">\r\n<head><title>\r\n\tУговори\r\n</title>\r\n    <script async src=\"https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID\"></script>\r\n    <script>\r\n      "
+  },
+  "https://jnportal.ujn.gov.rs/sr/open-data": {
+   "status": 404,
+   "ct": "text/html",
+   "pocetak": ""
+  }
+ }
+}
