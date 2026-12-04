@@ -300,6 +300,176 @@
    "provereno": "2026-12-04",
    "status": "nepotvrdjeno",
    "posledica": "Ne objavljivati i ne redistribuirati tekst iz Paragrafa; za citiranje propisa koristiti sluzbeno glasilo (Sl. list grada Beograda / Novog Pazara)."
+  },
+  {
+   "host": "n1info.rs",
+   "izvor": "N1 Srbija - RSS Biznis",
+   "licenca": "sva prava zadrzana (bez licence)",
+   "uslovi": "Pravila koriscenja: sadrzaj se ne sme reprodukovati, distribuirati ni koristiti u komercijalne svrhe bez izricitog pristanka N1 portala.",
+   "dokaz_url": "https://n1info.rs/pravila-koriscenja/",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; u radu navoditi samo naslov, datum i link uz izvor; ne prenositi tekst; redistribucija nije dozvoljena."
+  },
+  {
+   "host": "freemedia.rs",
+   "izvor": "Free Media (Novi Pazar) - RSS",
+   "licenca": "autorska prava portala; uslovi preuzimanja navedeni",
+   "uslovi": "Internet sajtovi smeju bez saglasnosti preuzeti najvise prvih 200 karaktera, kompletan naslov i jednu fotografiju do 120x120 px, uz vidljiv izvor (Freemedia.rs) i pun URL bez nofollow.",
+   "dokaz_url": "https://freemedia.rs/uslovi-koriscenja/",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; citirati naslov + do 200 znakova + link; ne objavljivati cele tekstove."
+  },
+  {
+   "host": "novaekonomija.rs",
+   "izvor": "Nova ekonomija - RSS",
+   "licenca": "sva prava zadrzana (Business Info group d.o.o.)",
+   "uslovi": "Pravila koriscenja (sablon internet prodavnice): sadrzaj je vlasnistvo Business Info group; informacije su informativne i ne smeju se koristiti u komercijalne svrhe niti distribuirati trecim licima.",
+   "dokaz_url": "https://novaekonomija.rs/pravila-koriscenja",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; bez redistribucije."
+  },
+  {
+   "host": "drukciji.ba",
+   "izvor": "Drukciji radio 94.7 (Novi Travnik) - RSS",
+   "licenca": "autorska prava portala; pravila prenosenja sadrzaja",
+   "uslovi": "Dozvoljeno prenositi informacije iz clanaka samo bez prenosa delova originalnog teksta, uz obavezan izvor i link na originalni clanak; krsenje vodi pravnom postupku.",
+   "dokaz_url": "https://drukciji.ba/pravila-prenosenja-sadrzaja/",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; prepricavati cinjenice uz izvor i link; ne prenositi recenice iz teksta (lokalni izvor za Travnik)."
+  },
+  {
+   "host": "www.fokus.ba",
+   "izvor": "Fokus.ba - RSS biznis",
+   "licenca": "autorska prava (Zakon o autorskom i srodnim pravima BiH, Sl. glasnik BiH 63/2010)",
+   "uslovi": "Uslovi koristenja: tekstualni, vizuelni i audio sadrzaji zasticeni; neovlasteno koristenje bez dozvole je krsenje; sadrzaj samo za licnu upotrebu.",
+   "dokaz_url": "https://www.fokus.ba/uslovi-koristenja/",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; bez redistribucije teksta."
+  },
+  {
+   "host": "www.poslovni.hr",
+   "izvor": "Poslovni dnevnik - RSS",
+   "licenca": "sva prava pridrzana (Vecernji list d.o.o. / Styria)",
+   "uslovi": "Uvjeti koristenja: clanci o tekucim politickim, gospodarskim ili vjerskim pitanjima smeju se prenositi samo do 600 znakova, uz integritet izvora, ime izvora/autora i direktan link na originalni clanak.",
+   "dokaz_url": "https://www.poslovni.hr/uvjeti-koristenja",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; citat do 600 znakova uz izvor, autora i link."
+  },
+  {
+   "host": "www.zagreb.info",
+   "izvor": "Zagreb.info - RSS",
+   "licenca": "sva prava zadrzana (Motus Media d.o.o.)",
+   "uslovi": "Uvjeti koristenja: zabranjeno javno prikazivanje, objavljivanje, prenosenje, reproduciranje, distribucija i izrada kopija sadrzaja ili dela bez izricitog pismenog dopustenja portala; sadrzaj samo za individualne potrebe.",
+   "dokaz_url": "https://www.zagreb.info/uvjeti-koristenja",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; najstroziji medij u registru: u radu samo naslov + link uz izvor; ne prenositi tekst."
+  },
+  {
+   "host": "rtvnp.rs",
+   "izvor": "RTV Novi Pazar - RSS",
+   "licenca": "sva prava zadrzana",
+   "uslovi": "Uslovi koriscenja i politika privatnosti: RTV Novi Pazar ima autorska prava na sav sadrzaj (tekst, vizuelni, audio, baze, kod); neovlasceno koriscenje bilo kog dela je krsenje autorskih prava.",
+   "dokaz_url": "https://rtvnp.rs/politika-privatnosti-privacy-policy",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; dozvole za prenos nema."
+  },
+  {
+   "host": "sandzakpress.net",
+   "izvor": "SandzakPRESS - RSS",
+   "licenca": "dozvoljeno kopiranje uz navodjenje linka (rec izdavaca, bez imenovane licence)",
+   "uslovi": "Podnozje sajta: 'Dozvoljeno kopiranje uz navodjenje linka.' Nema zasebne stranice uslova; obim kopiranja nije definisan.",
+   "dokaz_url": "https://www.sandzakpress.net/",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; uz link na originalni clanak sme se citirati; autorski tekstovi/kolumne (/AutorskiRadovi/) pripadaju autorima - ne kopirati u celosti."
+  },
+  {
+   "host": "radiostoplus.com",
+   "izvor": "Radio Sto plus (Novi Pazar) - RSS",
+   "licenca": "autorska prava portala; uslovi preuzimanja navedeni",
+   "uslovi": "Internet sajtovi smeju bez saglasnosti preuzeti najvise prvih 200 karaktera, naslov i jednu fotografiju do 120x120 px, uz vidljiv izvor (Sto plus) i pun URL bez nofollow; radio/stampa celu vest uz izvor u prvim recenicama.",
+   "dokaz_url": "https://www.radiostoplus.com/uslovi-koriscenja/",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; citirati naslov + do 200 znakova + link."
+  },
+  {
+   "host": "www.iusinfo.hr",
+   "izvor": "IUS-INFO - clanak o proracunu Zagreba",
+   "licenca": "sva prava zadrzana (baze zasticene autorskim pravom)",
+   "uslovi": "Uvjeti koristenja: baze i pojedinacni clanci samo za vlastite potrebe; distribucija, objava na internet stranicama i reproduciranje u knjizi izricito zabranjeni.",
+   "dokaz_url": "https://www.iusinfo.hr/o-tvrtki/uvjeti-koristenja",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Ne objavljivati i ne redistribuirati tekst clanka; za proracun grada Zagreba koristiti sluzbeni izvor (zagreb.hr / Sluzbeni glasnik)."
+  },
+  {
+   "host": "rezultatiizbora.rs; rik.parlament.gov.rs",
+   "izvor": "Rezultati izbora RS 2023 po birackim mestima (rezultatiizbora.rs, podaci RIK)",
+   "licenca": "CC BY-NC-ND 3.0 RS (izvor RIK); kod agregatora MIT",
+   "uslovi": "rezultatiizbora.rs: podaci su sluzbeni podaci RIK-a, JSON je javan, kod MIT. RIK (rik.parlament.gov.rs, podnozje): veb prezentacija je licencirana CC Autorstvo-Nekomercijalno-Bez prerada 3.0 Srbija; komercijalna upotreba trazi dozvolu RIK-a. Geokodiranje preko OSM/Nominatim.",
+   "dokaz_url": "https://rezultatiizbora.rs/o-sajtu.html ; https://www.rik.parlament.gov.rs/",
+   "provereno": "2026-12-04",
+   "status": "potvrdjeno",
+   "posledica": "Nastava je nekomercijalna - dopusteno uz navodjenje RIK-a kao izvora. ND: izvedene tabele/karte oznaciti kao nasu analizu, ne kao RIK-ov proizvod; bez komercijalne upotrebe; sloj 'biracki odbori 2026' (imena osoba) ne uzimati."
+  },
+  {
+   "host": "opendata.arcgis.com",
+   "izvor": "Geoportal gradske trznice (ArcGIS Online Grada Zagreba)",
+   "licenca": "nije navedena",
+   "uslovi": "ArcGIS item 55461536... (Feature Layer, vlasnik kmudronja, ArcGIS Online Grada Zagreba, access public): polja licenseInfo i accessInformation su prazna. Uslovi za www.zagreb.hr su potvrdjeni, ali nisu izricito vezani za ovaj item.",
+   "dokaz_url": "https://www.arcgis.com/sharing/rest/content/items/55461536a14e46a69c81a0a67e56c53f?f=json",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "Koristiti u nastavi uz navodjenje Grada Zagreba kao izvora; pre javne objave potvrditi uslov kod Grada Zagreba ili na data.zagreb.hr."
+  },
+  {
+   "host": "www.biznisinfo.ba",
+   "izvor": "BiznisInfo.ba - RSS",
+   "licenca": "sva prava pridrzana (Agencija Number One, Sarajevo)",
+   "uslovi": "Podnozje: 'Sva prava pridrzana'; stranica uslova koristenja nije nadjena u navigaciji.",
+   "dokaz_url": "https://www.biznisinfo.ba/",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; bez redistribucije."
+  },
+  {
+   "host": "tntportal.ba",
+   "izvor": "TNT Portal (Travnik) - RSS",
+   "licenca": "nije navedena",
+   "uslovi": "Procitan je samo Impressum (izdavac TNT d.o.o. Travnik); uslovi prenosa sadrzaja nisu nadjeni.",
+   "dokaz_url": "https://tntportal.ba/impressum/",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; za duzi prenos pitati TNT d.o.o. Travnik."
+  },
+  {
+   "host": "travnik-grad.info",
+   "izvor": "Travnik-grad.info - RSS",
+   "licenca": "sva prava zadrzana (podnozje)",
+   "uslovi": "Podnozje: 'Copyright 2026 Travnik-grad.info. All rights reserved.'; stranica uslova nije nadjena.",
+   "dokaz_url": "https://travnik-grad.info/",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; za duzi prenos pitati izdavaca."
+  },
+  {
+   "host": "raw",
+   "izvor": "Lokalne kopije gradskih odluka o zonama (Beograd, Novi Pazar) iz raw/",
+   "licenca": "nije proverena",
+   "uslovi": "Dva lokalna .htm fajla ('file://raw/...') sa gradskim odlukama o zonama; sluzbeni listovi nisu ponovo otvoreni u ovom koraku, pa tacan izvor preuzimanja i uslovi nisu potvrdjeni (moguce preko Paragraf demo izdanja - vidi zapis demo.paragraf.rs).",
+   "dokaz_url": "(lokalno) urban_lab_db/raw/beograd/, raw/novi_pazar/",
+   "provereno": "2026-12-04",
+   "status": "nepotvrdjeno",
+   "posledica": "Izvedeni GeoJSON poreskih zona (curated/boundaries) ne predstavljati kao 'sluzbeni' sloj dok se ne navede sluzbeni list; raw/ je van repa."
   }
  ]
 }

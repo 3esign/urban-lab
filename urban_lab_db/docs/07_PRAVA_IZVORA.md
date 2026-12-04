@@ -7,10 +7,10 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 | Mera | Vrednost |
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
-| Zapisa u registru | 30 |
-| od toga potvrdjeno na izvoru | 19 |
-| od toga nepotvrdjeno | 11 |
-| Hostova bez ikakvog zapisa (nije proveren) | 17 |
+| Zapisa u registru | 47 |
+| od toga potvrdjeno na izvoru | 31 |
+| od toga nepotvrdjeno | 16 |
+| Hostova bez ikakvog zapisa (nije proveren) | 0 |
 
 ## Potvrdjeno
 
@@ -147,6 +147,90 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Posledica: RSS naslovi/sazetci za analizu OK uz navodjenje 'Danas'; ne preuzimati fotografije; kolumne i licne stavove ne reprodukovati bez odobrenja.
 - Dokaz: https://www.danas.rs/uslovi-koriscenja/ (2026-12-04)
 
+### N1 Srbija - RSS Biznis
+- Host: `n1info.rs`
+- Licenca: **sva prava zadrzana (bez licence)**
+- Uslovi: Pravila koriscenja: sadrzaj se ne sme reprodukovati, distribuirati ni koristiti u komercijalne svrhe bez izricitog pristanka N1 portala.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; u radu navoditi samo naslov, datum i link uz izvor; ne prenositi tekst; redistribucija nije dozvoljena.
+- Dokaz: https://n1info.rs/pravila-koriscenja/ (2026-12-04)
+
+### Free Media (Novi Pazar) - RSS
+- Host: `freemedia.rs`
+- Licenca: **autorska prava portala; uslovi preuzimanja navedeni**
+- Uslovi: Internet sajtovi smeju bez saglasnosti preuzeti najvise prvih 200 karaktera, kompletan naslov i jednu fotografiju do 120x120 px, uz vidljiv izvor (Freemedia.rs) i pun URL bez nofollow.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; citirati naslov + do 200 znakova + link; ne objavljivati cele tekstove.
+- Dokaz: https://freemedia.rs/uslovi-koriscenja/ (2026-12-04)
+
+### Nova ekonomija - RSS
+- Host: `novaekonomija.rs`
+- Licenca: **sva prava zadrzana (Business Info group d.o.o.)**
+- Uslovi: Pravila koriscenja (sablon internet prodavnice): sadrzaj je vlasnistvo Business Info group; informacije su informativne i ne smeju se koristiti u komercijalne svrhe niti distribuirati trecim licima.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; bez redistribucije.
+- Dokaz: https://novaekonomija.rs/pravila-koriscenja (2026-12-04)
+
+### Drukciji radio 94.7 (Novi Travnik) - RSS
+- Host: `drukciji.ba`
+- Licenca: **autorska prava portala; pravila prenosenja sadrzaja**
+- Uslovi: Dozvoljeno prenositi informacije iz clanaka samo bez prenosa delova originalnog teksta, uz obavezan izvor i link na originalni clanak; krsenje vodi pravnom postupku.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; prepricavati cinjenice uz izvor i link; ne prenositi recenice iz teksta (lokalni izvor za Travnik).
+- Dokaz: https://drukciji.ba/pravila-prenosenja-sadrzaja/ (2026-12-04)
+
+### Fokus.ba - RSS biznis
+- Host: `www.fokus.ba`
+- Licenca: **autorska prava (Zakon o autorskom i srodnim pravima BiH, Sl. glasnik BiH 63/2010)**
+- Uslovi: Uslovi koristenja: tekstualni, vizuelni i audio sadrzaji zasticeni; neovlasteno koristenje bez dozvole je krsenje; sadrzaj samo za licnu upotrebu.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; bez redistribucije teksta.
+- Dokaz: https://www.fokus.ba/uslovi-koristenja/ (2026-12-04)
+
+### Poslovni dnevnik - RSS
+- Host: `www.poslovni.hr`
+- Licenca: **sva prava pridrzana (Vecernji list d.o.o. / Styria)**
+- Uslovi: Uvjeti koristenja: clanci o tekucim politickim, gospodarskim ili vjerskim pitanjima smeju se prenositi samo do 600 znakova, uz integritet izvora, ime izvora/autora i direktan link na originalni clanak.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; citat do 600 znakova uz izvor, autora i link.
+- Dokaz: https://www.poslovni.hr/uvjeti-koristenja (2026-12-04)
+
+### Zagreb.info - RSS
+- Host: `www.zagreb.info`
+- Licenca: **sva prava zadrzana (Motus Media d.o.o.)**
+- Uslovi: Uvjeti koristenja: zabranjeno javno prikazivanje, objavljivanje, prenosenje, reproduciranje, distribucija i izrada kopija sadrzaja ili dela bez izricitog pismenog dopustenja portala; sadrzaj samo za individualne potrebe.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; najstroziji medij u registru: u radu samo naslov + link uz izvor; ne prenositi tekst.
+- Dokaz: https://www.zagreb.info/uvjeti-koristenja (2026-12-04)
+
+### RTV Novi Pazar - RSS
+- Host: `rtvnp.rs`
+- Licenca: **sva prava zadrzana**
+- Uslovi: Uslovi koriscenja i politika privatnosti: RTV Novi Pazar ima autorska prava na sav sadrzaj (tekst, vizuelni, audio, baze, kod); neovlasceno koriscenje bilo kog dela je krsenje autorskih prava.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; dozvole za prenos nema.
+- Dokaz: https://rtvnp.rs/politika-privatnosti-privacy-policy (2026-12-04)
+
+### SandzakPRESS - RSS
+- Host: `sandzakpress.net`
+- Licenca: **dozvoljeno kopiranje uz navodjenje linka (rec izdavaca, bez imenovane licence)**
+- Uslovi: Podnozje sajta: 'Dozvoljeno kopiranje uz navodjenje linka.' Nema zasebne stranice uslova; obim kopiranja nije definisan.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; uz link na originalni clanak sme se citirati; autorski tekstovi/kolumne (/AutorskiRadovi/) pripadaju autorima - ne kopirati u celosti.
+- Dokaz: https://www.sandzakpress.net/ (2026-12-04)
+
+### Radio Sto plus (Novi Pazar) - RSS
+- Host: `radiostoplus.com`
+- Licenca: **autorska prava portala; uslovi preuzimanja navedeni**
+- Uslovi: Internet sajtovi smeju bez saglasnosti preuzeti najvise prvih 200 karaktera, naslov i jednu fotografiju do 120x120 px, uz vidljiv izvor (Sto plus) i pun URL bez nofollow; radio/stampa celu vest uz izvor u prvim recenicama.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; citirati naslov + do 200 znakova + link.
+- Dokaz: https://www.radiostoplus.com/uslovi-koriscenja/ (2026-12-04)
+
+### IUS-INFO - clanak o proracunu Zagreba
+- Host: `www.iusinfo.hr`
+- Licenca: **sva prava zadrzana (baze zasticene autorskim pravom)**
+- Uslovi: Uvjeti koristenja: baze i pojedinacni clanci samo za vlastite potrebe; distribucija, objava na internet stranicama i reproduciranje u knjizi izricito zabranjeni.
+- Posledica: Ne objavljivati i ne redistribuirati tekst clanka; za proracun grada Zagreba koristiti sluzbeni izvor (zagreb.hr / Sluzbeni glasnik).
+- Dokaz: https://www.iusinfo.hr/o-tvrtki/uvjeti-koristenja (2026-12-04)
+
+### Rezultati izbora RS 2023 po birackim mestima (rezultatiizbora.rs, podaci RIK)
+- Host: `rezultatiizbora.rs; rik.parlament.gov.rs`
+- Licenca: **CC BY-NC-ND 3.0 RS (izvor RIK); kod agregatora MIT**
+- Uslovi: rezultatiizbora.rs: podaci su sluzbeni podaci RIK-a, JSON je javan, kod MIT. RIK (rik.parlament.gov.rs, podnozje): veb prezentacija je licencirana CC Autorstvo-Nekomercijalno-Bez prerada 3.0 Srbija; komercijalna upotreba trazi dozvolu RIK-a. Geokodiranje preko OSM/Nominatim.
+- Posledica: Nastava je nekomercijalna - dopusteno uz navodjenje RIK-a kao izvora. ND: izvedene tabele/karte oznaciti kao nasu analizu, ne kao RIK-ov proizvod; bez komercijalne upotrebe; sloj 'biracki odbori 2026' (imena osoba) ne uzimati.
+- Dokaz: https://rezultatiizbora.rs/o-sajtu.html ; https://www.rik.parlament.gov.rs/ (2026-12-04)
+
 ## Nepotvrdjeno (zapis postoji, uslov nije procitan)
 
 ### e-Javne nabavke BiH (OData)
@@ -204,24 +288,32 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Stanje: Stranica nije dostupna iz ovog okruzenja (ECONNREFUSED 46.4.52.202:443), uslovi nisu procitani. Pet sacuvanih fajlova su 'demo' izdanja komercijalnog izdavaca pravnih propisa.
 - Posledica: Ne objavljivati i ne redistribuirati tekst iz Paragrafa; za citiranje propisa koristiti sluzbeno glasilo (Sl. list grada Beograda / Novog Pazara).
 
+### Geoportal gradske trznice (ArcGIS Online Grada Zagreba)
+- Host: `opendata.arcgis.com`
+- Stanje: ArcGIS item 55461536... (Feature Layer, vlasnik kmudronja, ArcGIS Online Grada Zagreba, access public): polja licenseInfo i accessInformation su prazna. Uslovi za www.zagreb.hr su potvrdjeni, ali nisu izricito vezani za ovaj item.
+- Posledica: Koristiti u nastavi uz navodjenje Grada Zagreba kao izvora; pre javne objave potvrditi uslov kod Grada Zagreba ili na data.zagreb.hr.
+
+### BiznisInfo.ba - RSS
+- Host: `www.biznisinfo.ba`
+- Stanje: Podnozje: 'Sva prava pridrzana'; stranica uslova koristenja nije nadjena u navigaciji.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; bez redistribucije.
+
+### TNT Portal (Travnik) - RSS
+- Host: `tntportal.ba`
+- Stanje: Procitan je samo Impressum (izdavac TNT d.o.o. Travnik); uslovi prenosa sadrzaja nisu nadjeni.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; za duzi prenos pitati TNT d.o.o. Travnik.
+
+### Travnik-grad.info - RSS
+- Host: `travnik-grad.info`
+- Stanje: Podnozje: 'Copyright 2026 Travnik-grad.info. All rights reserved.'; stranica uslova nije nadjena.
+- Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; za duzi prenos pitati izdavaca.
+
+### Lokalne kopije gradskih odluka o zonama (Beograd, Novi Pazar) iz raw/
+- Host: `raw`
+- Stanje: Dva lokalna .htm fajla ('file://raw/...') sa gradskim odlukama o zonama; sluzbeni listovi nisu ponovo otvoreni u ovom koraku, pa tacan izvor preuzimanja i uslovi nisu potvrdjeni (moguce preko Paragraf demo izdanja - vidi zapis demo.paragraf.rs).
+- Posledica: Izvedeni GeoJSON poreskih zona (curated/boundaries) ne predstavljati kao 'sluzbeni' sloj dok se ne navede sluzbeni list; raw/ je van repa.
+
 ## Hostovi bez zapisa - sledeci za proveru (po broju fajlova)
 
 | Host | Fajlova | KB |
 |---|---:|---:|
-| raw | 2 | 10674 |
-| drukciji.ba | 1 | 40 |
-| freemedia.rs | 1 | 113 |
-| n1info.rs | 1 | 29 |
-| novaekonomija.rs | 1 | 137 |
-| opendata.arcgis.com | 1 | 6 |
-| radiostoplus.com | 1 | 11 |
-| rezultatiizbora.rs | 1 | 50180 |
-| rtvnp.rs | 1 | 50 |
-| sandzakpress.net | 1 | 50 |
-| tntportal.ba | 1 | 98 |
-| travnik-grad.info | 1 | 38 |
-| www.biznisinfo.ba | 1 | 84 |
-| www.fokus.ba | 1 | 34 |
-| www.iusinfo.hr | 1 | 53 |
-| www.poslovni.hr | 1 | 19 |
-| www.zagreb.info | 1 | 151 |
