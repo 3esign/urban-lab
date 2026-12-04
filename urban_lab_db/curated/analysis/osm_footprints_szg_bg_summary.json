@@ -1,0 +1,72 @@
+{
+  "datum": "2026-12-04",
+  "izvor": [
+    "https://overpass-api.de/api/interpreter",
+    "https://lz4.overpass-api.de/api/interpreter",
+    "https://z.overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter"
+  ],
+  "napomena": "building_uid = bldg:osm:[<grad>:]way_<id> prema formatu xs_buildings_3d po gradu (sarajevo/beograd imaju city-scoped uid); zagreb xs_buildings_3d nema osm uid pa se radi prostorni join (centroid u poligonu) i uid-ovi idu kao alias_uids; okviri = xs obuhvat + margina 0.015",
+  "gradovi": {
+    "sarajevo": {
+      "way_ova_sa_geometrijom": 27751,
+      "okvir": [
+        18.363,
+        43.83,
+        18.451,
+        43.879
+      ],
+      "grid": [
+        2,
+        2
+      ]
+    },
+    "zagreb": {
+      "way_ova_sa_geometrijom": 40124,
+      "okvir": [
+        15.939,
+        45.718,
+        16.041,
+        45.83
+      ],
+      "grid": [
+        3,
+        3
+      ],
+      "prostorni_join_aliasa": 5768
+    },
+    "beograd": {
+      "way_ova_sa_geometrijom": 14873,
+      "okvir": [
+        20.405,
+        44.793,
+        20.484,
+        44.839
+      ],
+      "grid": [
+        2,
+        2
+      ]
+    }
+  },
+  "join_sa_xs_buildings_3d": {
+    "sarajevo": {
+      "xs_buildings_3d_redova": 930,
+      "sa_pravom_osnovom": 930,
+      "pokrivenost_pct": 100.0
+    },
+    "zagreb": {
+      "xs_buildings_3d_redova": 6496,
+      "sa_pravom_osnovom": 5768,
+      "pokrivenost_pct": 88.8
+    },
+    "beograd": {
+      "xs_buildings_3d_redova": 1824,
+      "sa_pravom_osnovom": 1824,
+      "pokrivenost_pct": 100.0
+    }
+  },
+  "ukupno_footprints": 82748
+}

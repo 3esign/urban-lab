@@ -136,13 +136,21 @@ function loadRawGeoJSON(filename) {
   return data;
 }
 
-// Prave OSM osnove zgrada (Overpass `out geom`, skripta 64): ključ je building_uid
-// (bldg:osm:way_<id>) — isti format kao xs_buildings_3d.building_uid, direktan join.
+// Prave OSM osnove zgrada (Overpass `out geom`, skripte 63-65): ključ je building_uid
+// (bldg:osm:[<grad>:]way_<id>) — isti format kao xs_buildings_3d.building_uid, direktan join.
+// Za gradove bez osm uid-a u bazi (zagreb: bldg:zgNd:...) skripta 65 je prostornim joinom
+// (centroid u poligonu) zapisala alias_uids na feature — i oni ulaze u mapu.
+// Ucitavaju se SVI osm_building_footprints_*.geojson iz boundaries/ (np_tr + szg_bg).
 // Kad postoji, zgrada se crta kao pravi poligon umesto bbox kvadra.
 const footprintByUid = new Map();
-for (const f of loadRawGeoJSON('osm_building_footprints_np_tr.geojson').features) {
-  const uid = f.properties && f.properties.building_uid;
-  if (uid && !footprintByUid.has(uid)) footprintByUid.set(uid, f.geometry);
+for (const fn of fs.readdirSync(BOUNDARIES_DIR).filter(f => /^osm_building_footprints_.*\.geojson$/.test(f))) {
+  for (const f of loadRawGeoJSON(fn).features) {
+    const p = f.properties || {};
+    if (p.building_uid && !footprintByUid.has(p.building_uid)) footprintByUid.set(p.building_uid, f.geometry);
+    for (const a of p.alias_uids || []) {
+      if (!footprintByUid.has(a)) footprintByUid.set(a, f.geometry);
+    }
+  }
 }
 
 function buildEnrichedAdminUnits() {
