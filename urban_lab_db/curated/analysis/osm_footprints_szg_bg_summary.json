@@ -59,8 +59,8 @@
     },
     "zagreb": {
       "xs_buildings_3d_redova": 6496,
-      "sa_pravom_osnovom": 5768,
-      "pokrivenost_pct": 88.8
+      "sa_pravom_osnovom": 6445,
+      "pokrivenost_pct": 99.2
     },
     "beograd": {
       "xs_buildings_3d_redova": 1824,
@@ -68,5 +68,56 @@
       "pokrivenost_pct": 100.0
     }
   },
-  "ukupno_footprints": 82748
+  "ukupno_footprints": 82748,
+  "zagreb_nearest_join": {
+    "skripta": "67_zagreb_nearest_alias.py",
+    "prag_m": 60.0,
+    "prethodno_centroid_u_poligonu": 5768,
+    "dodato_najblizi": 677,
+    "ukupno_sa_pravom_osnovom": 6445,
+    "xs_buildings_3d_redova": 6496,
+    "pokrivenost_pct": 99.2,
+    "histogram_rastojanja_m": {
+      "50-60": 23,
+      "10-20": 87,
+      "20-30": 71,
+      "40-50": 41,
+      "60-70": 20,
+      "odbačeno>66m": 3,
+      "0-10": 402,
+      "30-40": 53,
+      "odbačeno>69m": 1,
+      "odbačeno>67m": 2,
+      "odbačeno>65m": 4,
+      "100-110": 6,
+      "odbačeno>107m": 1,
+      "70-80": 14,
+      "odbačeno>74m": 5,
+      "odbačeno>106m": 1,
+      "odbačeno>70m": 1,
+      "odbačeno>73m": 4,
+      "odbačeno>72m": 2,
+      "odbačeno>60m": 3,
+      "odbačeno>61m": 2,
+      "odbačeno>62m": 3,
+      "80-90": 6,
+      "odbačeno>80m": 2,
+      "odbačeno>76m": 1,
+      "odbačeno>63m": 1,
+      "odbačeno>68m": 1,
+      "odbačeno>108m": 1,
+      "odbačeno>84m": 2,
+      "170-180": 1,
+      "odbačeno>86m": 1,
+      "odbačeno>89m": 1,
+      "90-100": 2,
+      "odbačeno>92m": 2,
+      "odbačeno>71m": 1,
+      "odbačeno>103m": 1,
+      "odbačeno>102m": 2,
+      "110-120": 1,
+      "odbačeno>117m": 1,
+      "130-140": 1
+    }
+  }
 }

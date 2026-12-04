@@ -106,8 +106,8 @@ def main():
         ys = [p[1] for p in ring_m]
         prep = {"f": f, "ring": ring_m, "minx": min(xs), "maxx": max(xs), "miny": min(ys), "maxy": max(ys)}
         prepared.append(prep)
-        for gx in range(int(minx // (CELL * M_LON)), int(maxx // (CELL * M_LON)) + 1):
-            for gy in range(int(miny // (CELL * M_LAT)), int(maxy // (CELL * M_LAT)) + 1):
+        for gx in range(int(prep["minx"] // (CELL * M_LON)), int(prep["maxx"] // (CELL * M_LON)) + 1):
+            for gy in range(int(prep["miny"] // (CELL * M_LAT)), int(prep["maxy"] // (CELL * M_LAT)) + 1):
                 grid.setdefault((gx, gy), []).append(prep)
     print(f"grid spreman: {len(grid)} celija", flush=True)
 
