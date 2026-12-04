@@ -22,6 +22,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 from _paths import DB_DIR, SCRATCH_DIR
 from common_net import DEFAULT_HEADERS, OVERPASS_UA
@@ -47,6 +48,31 @@ def ucitaj_ciljeve():
     return poslednji, tokovi
 
 
+def normalizuj(url, request_body):
+    """Manifest ponekad cuva upit unutar url-a ('... POST data=...'); request_body
+    polje je merodavno kad postoji. file:// i 'lokalno:' pseudo-url-ovi se razdvajaju."""
+    if " POST data=" in url:
+        url, rep = url.split(" POST data=", 1)
+        if not request_body:
+            request_body = rep
+    elif " POST " in url and not request_body:
+        url, request_body = url.split(" POST ", 1)
+    if url.startswith("file://"):
+        return ("file", url[len("file://"):]), request_body
+    if url.startswith("lokalno:"):
+        return ("lokalno", None), request_body
+    if url.startswith("/"):
+        url = "https://overpass-api.de" + url
+    parts = urlsplit(url)
+    if parts.query and "overpass" in parts.netloc and "data=" in parts.query:
+        query = urlencode(parse_qsl(parts.query, keep_blank_values=True))
+        url = urlunsplit((parts.scheme, parts.netloc, parts.path, query, parts.fragment))
+    elif parts.query:
+        url = urlunsplit((parts.scheme, parts.netloc, parts.path,
+                          quote(parts.query, safe="=&?/:;,@+$"), parts.fragment))
+    return ("http", url), request_body
+
+
 def fetch(url, request_body, timeout):
     headers = dict(DEFAULT_HEADERS)
     if "overpass" in url:
@@ -64,8 +90,9 @@ def main():
     ap.add_argument("--report", default=str(DB_DIR / "curated" / "analysis" / "replay_manifest.json"))
     ap.add_argument("--limit", type=int, default=0, help="prvih N ciljeva po putanji")
     ap.add_argument("--sample", type=int, default=0, help="nasumicni uzorak N ciljeva (seed 73)")
-    ap.add_argument("--city", default="", help="filter po gradu")
-    ap.add_argument("--layer", default="", help="filter po sloju")
+    ap.add_argument("--city", default="", help="filter po gradu (zarez za vise)")
+    ap.add_argument("--layer", default="", help="filter po sloju (zarez za vise)")
+    ap.add_argument("--skip-layer", default="", help="preskoci slojeve (zarez za vise)")
     ap.add_argument("--max-bytes", type=int, default=0, help="preskoci ciljeve vece od N bajtova (0 = bez ogranicenja)")
     ap.add_argument("--timeout", type=int, default=60)
     ap.add_argument("--dry-run", action="store_true", help="samo izlistaj ciljeve, bez preuzimanja")
@@ -74,9 +101,14 @@ def main():
     poslednji, tokovi = ucitaj_ciljeve()
     ciljevi = sorted(poslednji.values(), key=lambda r: r["local_path"])
     if args.city:
-        ciljevi = [r for r in ciljevi if r.get("city") == args.city]
+        gradovi = set(args.city.split(","))
+        ciljevi = [r for r in ciljevi if r.get("city") in gradovi]
     if args.layer:
-        ciljevi = [r for r in ciljevi if r.get("layer") == args.layer]
+        slojevi = set(args.layer.split(","))
+        ciljevi = [r for r in ciljevi if r.get("layer") in slojevi]
+    if args.skip_layer:
+        preskoci = set(args.skip_layer.split(","))
+        ciljevi = [r for r in ciljevi if r.get("layer") not in preskoci]
     if args.max_bytes:
         ciljevi = [r for r in ciljevi if (r.get("bytes") or 0) <= args.max_bytes]
     if args.sample:
@@ -94,20 +126,39 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     rezultati = []
     for i, r in enumerate(ciljevi, 1):
-        url, lp = r["url"], r["local_path"]
+        (kind, url), request_body = normalizuj(r["url"], r.get("request_body"))
+        lp = r["local_path"]
         dest = out_dir / lp
-        entry = {"url": url, "local_path": lp, "city": r.get("city"), "layer": r.get("layer"),
+        entry = {"url": r["url"], "local_path": lp, "city": r.get("city"), "layer": r.get("layer"),
                  "bytes_manifest": r.get("bytes"), "sha256_manifest": r.get("sha256")}
         try:
-            status, data = fetch(url, r.get("request_body"), args.timeout)
-            entry["http_status"] = status
+            if kind == "lokalno":
+                # izvedeno lokalno iz drugih ulaza — proveri samo postojanje i SHA na disku
+                src = DB_DIR.parent / lp
+                if not src.exists():
+                    raise FileNotFoundError(f"nema fajla na disku: {src}")
+                data = src.read_bytes()
+                entry["status"] = "ok_lokalno"
+            elif kind == "file":
+                src = DB_DIR / url
+                if not src.exists():
+                    raise FileNotFoundError(f"nema fajla na disku: {src}")
+                data = src.read_bytes()
+                entry["status"] = "ok_file"
+            else:
+                status, data = fetch(url, request_body, args.timeout)
+                entry["http_status"] = status
+                entry["status"] = "ok"
             entry["bytes_got"] = len(data)
             entry["bytes_ok"] = (r.get("bytes") is None) or (len(data) == r["bytes"])
             sha = hashlib.sha256(data).hexdigest()
             entry["sha256_got"] = sha
             entry["sha_ok"] = (sha == r.get("sha256"))
-            entry["status"] = "ok" if (entry["bytes_ok"] and entry["sha_ok"] and 200 <= status < 300) else "razlikuje_se"
-            if entry["status"] == "ok":
+            if entry["status"] not in ("ok_lokalno", "ok_file"):
+                entry["status"] = "ok" if (entry["bytes_ok"] and entry["sha_ok"] and 200 <= entry.get("http_status", 0) < 300) else "razlikuje_se"
+            elif not (entry["bytes_ok"] and entry["sha_ok"]):
+                entry["status"] = "razlikuje_se"
+            if entry["status"] in ("ok", "ok_lokalno", "ok_file") and kind == "http":
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(data)
         except Exception as e:
@@ -116,7 +167,7 @@ def main():
         rezultati.append(entry)
         print(f"[{i}/{len(ciljevi)}] {entry['status']:>14}  {lp}  {entry.get('error','')[:80]}")
 
-    n_ok = sum(1 for x in rezultati if x["status"] == "ok")
+    n_ok = sum(1 for x in rezultati if x["status"] in ("ok", "ok_lokalno", "ok_file"))
     izvestaj = {
         "alat": "73_replay_manifest.py",
         "pokrenuto": datetime.now(timezone.utc).isoformat(),
