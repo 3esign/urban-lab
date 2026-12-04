@@ -58,6 +58,11 @@ def append_manifest(entry: dict):
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
+def ascii_url(url: str) -> str:
+    """IRI -> URI: procentno kodira samo ne-ASCII i nedozvoljene znakove (c, s, cirilica); postojece %XX ostaje."""
+    return urllib.parse.quote(url, safe="%/:?&=#+,;@!$'()*~[]-._")
+
+
 def fetch_url(
     url: str,
     dest: Path | None = None,
@@ -70,6 +75,8 @@ def fetch_url(
     retries: int = 2,
     save_manifest: bool = True,
 ) -> dict:
+    if dest is not None:
+        dest = Path(dest)  # skripte ponekad prosledjuju str; ranije AttributeError: 'str' ... 'parent'
     hdrs = dict(DEFAULT_HEADERS)
     if headers:
         hdrs.update(headers)
@@ -78,7 +85,7 @@ def fetch_url(
     last_err = None
     for attempt in range(retries + 1):
         try:
-            req = urllib.request.Request(url, data=data, headers=hdrs)
+            req = urllib.request.Request(ascii_url(url), data=data, headers=hdrs)
             with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
                 raw = resp.read()
                 status = getattr(resp, "status", 200)

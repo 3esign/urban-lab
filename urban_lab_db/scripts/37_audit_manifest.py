@@ -42,7 +42,10 @@ for l in open(DB_DIR / "manifest.jsonl", encoding="utf-8"):
     except json.JSONDecodeError: losi_json += 1
 
 ok_redovi = [r for r in redovi if r.get("ok")]
-neuspeli = [r for r in redovi if not r.get("ok")]
+neuspeli_svi = [r for r in redovi if not r.get("ok")]
+uspeli_url = {r.get("url") for r in ok_redovi}
+kasnije_uspelo = [r for r in neuspeli_svi if r.get("url") in uspeli_url]   # isti URL je posle (ili ranije) presao
+neuspeli = [r for r in neuspeli_svi if r.get("url") not in uspeli_url]     # otvoreni: URL nikad nije uspeo
 
 stanje = Counter(); problemi = []
 u_manifestu = set()
@@ -80,7 +83,8 @@ for r in neuspeli:
 izvestaj = {
     "napravljeno": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     "rezim": "brzo (bez SHA)" if BRZO else "pun (SHA-256)",
-    "redova": len(redovi), "neispravan_json": losi_json, "ok": len(ok_redovi), "neuspelih": len(neuspeli),
+    "redova": len(redovi), "neispravan_json": losi_json, "ok": len(ok_redovi), "neuspelih_redova": len(neuspeli_svi),
+    "neuspelih_kasnije_uspelo": len(kasnije_uspelo), "neuspelih": len(neuspeli),
     "stanje_ok_redova": dict(stanje), "problemi": problemi,
     "isti_local_path_vise_redova": len(vise),
     "raw_fajlova": len(raw_fajlovi), "raw_bez_manifesta": len(bez_manifesta_rel),
@@ -96,10 +100,10 @@ izvestaj = {
 L = ["# Urban Lab — audit manifesta (generisano)", "",
      f"Generisano: {izvestaj['napravljeno']} · skripta `scripts/37_audit_manifest.py` · režim: {izvestaj['rezim']}. Samo čita; ne uređuje se ručno.", "",
      "## Zbir", "", "| Mera | Vrednost |", "|---|---:|",
-     f"| Redova u manifestu | {len(redovi)} |", f"| Uspešnih preuzimanja (`ok`) | {len(ok_redovi)} |", f"| Neuspelih | {len(neuspeli)} |"]
+     f"| Redova u manifestu | {len(redovi)} |", f"| Uspešnih preuzimanja (`ok`) | {len(ok_redovi)} |", f"| Neuspelih redova (ukupno) | {len(neuspeli_svi)} |", f"| od toga isti URL kasnije uspeo | {len(kasnije_uspelo)} |", f"| Neuspelih otvorenih (URL nikad nije uspeo) | {len(neuspeli)} |"]
 for k, v in sorted(stanje.items()): L.append(f"| Uspešni red: {k} | {v} |")
 L += [f"| Isti `local_path` iz više redova | {len(vise)} |", f"| Fajlova u `raw/` | {len(raw_fajlovi)} |", f"| Fajlova u `raw/` bez reda u manifestu | {len(bez_manifesta_rel)} |", "",
-      "## Neuspela preuzimanja po uzroku", "", "| Uzrok | Broj | Popravka |", "|---|---:|---|"]
+      "## Otvorena neuspela preuzimanja po uzroku", "", "| Uzrok | Broj | Popravka |", "|---|---:|---|"]
 for (u, fix), v in sorted(grupe.items(), key=lambda kv: -len(kv[1])): L.append(f"| {u} | {len(v)} | {fix} |")
 for (u, fix), v in sorted(grupe.items(), key=lambda kv: -len(kv[1])):
     L += ["", f"### {u} ({len(v)})", ""]
