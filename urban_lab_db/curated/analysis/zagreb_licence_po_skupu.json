@@ -1,0 +1,1175 @@
+{
+ "provereno": "2026-12-04",
+ "skupova": 15,
+ "skupovi": [
+  {
+   "id": "cf8a14a5-de8c-4938-8a6e-4b3bceb13329",
+   "naslov": "Vijeća gradskih četvrti i Mjesni odbori grada Zagreba",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 1,
+   "fajlovi": [
+    "kvartovi-tablica.xlsx"
+   ]
+  },
+  {
+   "id": "9c52e229-09bf-4569-8e01-37f338070d02",
+   "naslov": "Gradske četvrti - prostorna jedinica mjesne samouprave za područje Grada Zagreba",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 2,
+   "fajlovi": [
+    "rpj_gc.zip",
+    "rpj_gc.zip"
+   ]
+  },
+  {
+   "id": "37fa6630-0a87-4084-b62d-ff5edab3610b",
+   "naslov": "Mjesni odbori - prostorna jedinica mjesne samouprave za područje Grada Zagreba",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 1,
+   "fajlovi": [
+    "rpj_mo.zip"
+   ]
+  },
+  {
+   "id": "4dc300c3-ab50-454d-98d1-47cd739b1132",
+   "naslov": "Mjesni odbori",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 2,
+   "fajlovi": [
+    "mjesniodborii.xlsx",
+    "mjesniodborii.csv"
+   ]
+  },
+  {
+   "id": "8e77f94c-863d-4053-a6c1-88b45a5f2d11",
+   "naslov": "Proračun Grada Zagreba 2026.",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 12,
+   "fajlovi": [
+    "konsolidirani-plan-prihodi-2026.xlsx",
+    "konsolidirani-plan-prihodi-2026-csv.csv",
+    "konsolidirani-plan-rashodi-2026.xlsx",
+    "konsolidirani-plan-rashodi-2026-csv.csv",
+    "projekcija-prihodi-2027.xlsx",
+    "projekcija-prihodi-2027-csv.xlsx",
+    "projekcija-rashodi-2027.xlsx",
+    "projekcija-rashodi-2027-csv.csv",
+    "projekcija-prihodi-2028.xlsx",
+    "projekcija-prihodi-2028-csv.csv",
+    "projekcija-rashodi-2028.xlsx",
+    "projekcija-rashodi-2028-csv.csv"
+   ]
+  },
+  {
+   "id": "e1403dd7-898d-465b-9fc1-2adb3f143400",
+   "naslov": "Proračun Grada Zagreba 2022. - 2025.",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 8,
+   "fajlovi": [
+    "konsolidirani-plan-prihodi.xlsx",
+    "konsolidirani-planrashodi.xlsx",
+    "konsolidirani-plan-prihodicsv.csv",
+    "konsolidirani-planrashodicsv.csv",
+    "zgprihodi202320242025.xlsx",
+    "zgrashodi202320242025.xlsx",
+    "zgprihodi202320242025csv.csv",
+    "zgrashodi202320242025csv.csv"
+   ]
+  },
+  {
+   "id": "685407fb-e836-462b-9bdd-26325150cfe1",
+   "naslov": "ZG3D Gradska četvrt Donji Grad 2022",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 2,
+   "fajlovi": [
+    "zg3d_gc_donji_grad_2022__4757631103636639003.csv",
+    "zg3d_gc_donji_grad_2022__737364196556937077.geojson"
+   ]
+  },
+  {
+   "id": "d39f0574-d2b7-442b-bd04-d75e4958ace2",
+   "naslov": "O/D matrica putovanja",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 1,
+   "fajlovi": [
+    "zagreb.csv"
+   ]
+  },
+  {
+   "id": "ca5d3f1b-75cc-4a49-8e92-f0e050ba8a41",
+   "naslov": "Prazni poslovni prostori",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 1,
+   "fajlovi": [
+    "prazna-garano-parkirna-mjesta-2024.xlsx"
+   ]
+  },
+  {
+   "id": "bcd9d552-b296-4d68-a2d3-1594cf311dc2",
+   "naslov": "Registar ugovora o zakupu / korištenju poslovnih prostora",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 1,
+   "fajlovi": [
+    "ugovori-o-zakupu_koritenju-poslovnih-prostora_-2024.xlsx"
+   ]
+  },
+  {
+   "id": "0e2a16af-c993-477c-93fb-3d9a7114d064",
+   "naslov": "ZG3D Gradska četvrt Trnje 2022",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 1,
+   "fajlovi": [
+    "zg3d_gc_trnje_2022_-5402852497803139915.geojson"
+   ]
+  },
+  {
+   "id": "456a13c7-c888-48d7-bf8f-7a77eb4fd99e",
+   "naslov": "ZG3D Gradska četvrt Novi Zagreb istok 2022",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 1,
+   "fajlovi": [
+    "zg3d_gc_novi_zagreb_istok_2022_-3108577300901486921.geojson"
+   ]
+  },
+  {
+   "id": "6b9455e8-ac67-4dbc-b1ec-58266a9f7495",
+   "naslov": "Izvješće o tržištu nekretnina Grada Zagreba",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 3,
+   "fajlovi": [
+    "ukupan-promet-nekretnina-2024.csv",
+    "ukupan-promet-nekretnina-2023.csv",
+    "ukupan-promet-nekretnina-2022.csv"
+   ]
+  },
+  {
+   "id": "cf3efb54-bec8-4c5c-a6e0-72aac0dc756d",
+   "naslov": "Ugovori o najmu stanova",
+   "license_id": "open-license",
+   "license_title": "Otvorena dozvola (OD)",
+   "license_url": "http://data.gov.hr/otvorena-dozvola",
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 2,
+   "fajlovi": [
+    "ugovori-o-najmu-stanova_2024.csv",
+    "ugovori-o-najmu-stanova-2023.csv"
+   ]
+  },
+  {
+   "id": "8b8bc69a-d52e-4f1e-806e-c719b8e3d11a",
+   "naslov": "Katastarska općina - katastarska prostorna jedinica za područje Grada Zagreba",
+   "license_id": "",
+   "license_title": "",
+   "license_url": null,
+   "organizacija": "Grad Zagreb",
+   "fajlova_u_manifestu": 1,
+   "fajlovi": [
+    "dkp_k_opcina.csv"
+   ]
+  }
+ ],
+ "greske": [],
+ "license_list_zagreb": [
+  {
+   "id": "notspecified",
+   "title": "License not specified",
+   "url": ""
+  },
+  {
+   "id": "odc-pddl",
+   "title": "Open Data Commons Public Domain Dedication and License (PDDL)",
+   "url": "http://www.opendefinition.org/licenses/odc-pddl"
+  },
+  {
+   "id": "odc-odbl",
+   "title": "Open Data Commons Open Database License (ODbL)",
+   "url": "http://www.opendefinition.org/licenses/odc-odbl"
+  },
+  {
+   "id": "odc-by",
+   "title": "Open Data Commons Attribution License",
+   "url": "http://www.opendefinition.org/licenses/odc-by"
+  },
+  {
+   "id": "cc-zero",
+   "title": "Creative Commons CCZero",
+   "url": "http://www.opendefinition.org/licenses/cc-zero"
+  },
+  {
+   "id": "cc-by",
+   "title": "Creative Commons Attribution",
+   "url": "http://www.opendefinition.org/licenses/cc-by"
+  },
+  {
+   "id": "cc-by-sa",
+   "title": "Creative Commons Attribution Share-Alike",
+   "url": "http://www.opendefinition.org/licenses/cc-by-sa"
+  },
+  {
+   "id": "gfdl",
+   "title": "GNU Free Documentation License",
+   "url": "http://www.opendefinition.org/licenses/gfdl"
+  },
+  {
+   "id": "other-open",
+   "title": "Other (Open)",
+   "url": ""
+  },
+  {
+   "id": "other-pd",
+   "title": "Other (Public Domain)",
+   "url": ""
+  },
+  {
+   "id": "other-at",
+   "title": "Other (Attribution)",
+   "url": ""
+  },
+  {
+   "id": "uk-ogl",
+   "title": "UK Open Government Licence (OGL)",
+   "url": "http://reference.data.gov.uk/id/open-government-licence"
+  },
+  {
+   "id": "cc-nc",
+   "title": "Creative Commons Non-Commercial (Any)",
+   "url": "http://creativecommons.org/licenses/by-nc/2.0/"
+  },
+  {
+   "id": "other-nc",
+   "title": "Other (Non-Commercial)",
+   "url": ""
+  },
+  {
+   "id": "other-closed",
+   "title": "Other (Not Open)",
+   "url": ""
+  },
+  {
+   "id": "open-license",
+   "title": "Otvorena dozvola (OD)",
+   "url": "http://data.gov.hr/otvorena-dozvola"
+  }
+ ],
+ "license_list_gov_hr": [
+  {
+   "id": "notspecified",
+   "title": "License not specified",
+   "url": ""
+  },
+  {
+   "id": "odc-pddl",
+   "title": "Open Data Commons Public Domain Dedication and License 1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/ODC_PDDL"
+  },
+  {
+   "id": "odc-odbl",
+   "title": "Open Data Commons Open Database License v1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/ODC_BL"
+  },
+  {
+   "id": "odc-by",
+   "title": "Open Data Commons Attribution License v1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/ODC_BY"
+  },
+  {
+   "id": "cc-zero",
+   "title": "Creative Commons CC0 1.0 Univerzalno",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC0"
+  },
+  {
+   "id": "cc-by",
+   "title": "Creative Commons Imenovanje 4.0 međunarodna",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+  },
+  {
+   "id": "cc-by-sa",
+   "title": "Creative Commons Imenovanje–Dijeli pod istim uvjetima 4.0 međunarodna",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYSA_4_0"
+  },
+  {
+   "id": "gfdl",
+   "title": "GNU Free Documentation License v1.3 only",
+   "url": "http://publications.europa.eu/resource/authority/licence/GNU_FDL_1_3"
+  },
+  {
+   "id": "other-open",
+   "title": "Other (Open)",
+   "url": ""
+  },
+  {
+   "id": "other-pd",
+   "title": "Other (Public Domain)",
+   "url": ""
+  },
+  {
+   "id": "other-at",
+   "title": "Other (Attribution)",
+   "url": ""
+  },
+  {
+   "id": "uk-ogl",
+   "title": "Open Government Licence v3.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/OGL_3_0"
+  },
+  {
+   "id": "cc-nc",
+   "title": "Creative Commons Imenovanje–Nekomercijalno 4.0 međunarodna",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNC_4_0"
+  },
+  {
+   "id": "other-nc",
+   "title": "Other (Non-Commercial)",
+   "url": ""
+  },
+  {
+   "id": "other-closed",
+   "title": "Other (Not Open)",
+   "url": ""
+  },
+  {
+   "id": "open-license",
+   "title": "Otvorena dozvola (OD)",
+   "url": "https://data.gov.hr/id/licence/otvorena-dozvola-rh"
+  },
+  {
+   "id": "bsd-2-clause",
+   "title": "2-Clause BSD License",
+   "url": "http://publications.europa.eu/resource/authority/licence/BSD_2_CLAUSE"
+  },
+  {
+   "id": "bsd-3-clause",
+   "title": "3-Clause BSD License",
+   "url": "http://publications.europa.eu/resource/authority/licence/BSD_3_CLAUSE"
+  },
+  {
+   "id": "afl-3-0",
+   "title": "Academic Free License v3.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/AFL_3_0"
+  },
+  {
+   "id": "apl-1-0",
+   "title": "Adaptive Public License 1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/APL_1_0"
+  },
+  {
+   "id": "apache-2-0",
+   "title": "Apache License, Version 2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/APACHE_2_0"
+  },
+  {
+   "id": "apache-1-1",
+   "title": "Apache Software License, version 1.1 (Apache-1.1)",
+   "url": "http://publications.europa.eu/resource/authority/licence/APACHE_1_1"
+  },
+  {
+   "id": "apsl-2-0",
+   "title": "Apple Public Source License 2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/APSL_2_0"
+  },
+  {
+   "id": "artistic-1-0",
+   "title": "Artistic License 1.0 (Artistic-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/ARTISTIC_1_0"
+  },
+  {
+   "id": "artistic-2-0",
+   "title": "Artistic License 2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/ARTISTIC_2_0"
+  },
+  {
+   "id": "bsl-1-0",
+   "title": "Boost Software License 1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/BSL_1_0"
+  },
+  {
+   "id": "bsd-3-clauseclear",
+   "title": "BSD 3-Clause Clear License",
+   "url": "http://publications.europa.eu/resource/authority/licence/BSD_3_CLAUSECLEAR"
+  },
+  {
+   "id": "bsd-plus-patent",
+   "title": "BSD+Patent",
+   "url": "http://publications.europa.eu/resource/authority/licence/BSD_PLUS_PATENT"
+  },
+  {
+   "id": "cecill-2-1",
+   "title": "CEA CNRS Inria Free Software License Agreement, v2.1 (CECILL-2.1)",
+   "url": "http://publications.europa.eu/resource/authority/licence/CECILL_2_1"
+  },
+  {
+   "id": "cecill-b-1-0",
+   "title": "CeCILL-B Free Software License Agreement",
+   "url": "http://publications.europa.eu/resource/authority/licence/CECILL_B_1_0"
+  },
+  {
+   "id": "cecill-c-1-0",
+   "title": "CeCILL-C Free Software License Agreement",
+   "url": "http://publications.europa.eu/resource/authority/licence/CECILL_C_1_0"
+  },
+  {
+   "id": "clarin-aca-1-0",
+   "title": "Clarin Academic End-User Licence (ACA) 1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/CLARIN_ACA_1_0"
+  },
+  {
+   "id": "cddl-1-0",
+   "title": "Common Development and Distribution License 1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/CDDL_1_0"
+  },
+  {
+   "id": "cpal-1-0",
+   "title": "Common Public Attribution License Version 1.0 (CPAL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/CPAL_1_0"
+  },
+  {
+   "id": "cpl-1-0",
+   "title": "Common Public License, version 1.0 (CPL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/CPL_1_0"
+  },
+  {
+   "id": "catosl-1-1",
+   "title": "Computer Associates Trusted Open Source License 1.1 (CATOSL-1.1)",
+   "url": "http://publications.europa.eu/resource/authority/licence/CATOSL_1_1"
+  },
+  {
+   "id": "cc-by-1-0",
+   "title": "Creative Commons Imenovanje 1.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BY_1_0"
+  },
+  {
+   "id": "cc-by-2-0",
+   "title": "Creative Commons Imenovanje 2.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BY_2_0"
+  },
+  {
+   "id": "cc-by-2-5",
+   "title": "Creative Commons Imenovanje 2.5 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BY_2_5"
+  },
+  {
+   "id": "cc-by-3-0-at",
+   "title": "Creative Commons Imenovanje 3.0 Austrija",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BY_3_0_AT"
+  },
+  {
+   "id": "cc-by-3-0",
+   "title": "Creative Commons Imenovanje 3.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BY_3_0"
+  },
+  {
+   "id": "cc-by-3-0-nl",
+   "title": "Creative Commons Imenovanje 3.0 Nizozemska",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BY_3_0_NL"
+  },
+  {
+   "id": "cc-bynd-1-0",
+   "title": "Creative Commons Imenovanje–Bez prerada 1.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYND_1_0"
+  },
+  {
+   "id": "cc-bynd-2-0",
+   "title": "Creative Commons Imenovanje–Bez prerada 2.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYND_2_0"
+  },
+  {
+   "id": "cc-bynd-2-5",
+   "title": "Creative Commons Imenovanje–Bez prerada 2.5 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYND_2_5"
+  },
+  {
+   "id": "cc-bynd-3-0",
+   "title": "Creative Commons Imenovanje–Bez prerada 3.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYND_3_0"
+  },
+  {
+   "id": "cc-bynd-4-0",
+   "title": "Creative Commons Imenovanje–Bez prerada 4.0 međunarodna",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYND_4_0"
+  },
+  {
+   "id": "cc-byncnd-1-0",
+   "title": "Creative Commons Imenovanje–Bez prerada–Nekomercijalno 1.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNCND_1_0"
+  },
+  {
+   "id": "cc-bysa-1-0",
+   "title": "Creative Commons Imenovanje–Dijeli pod istim uvjetima 1.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYSA_1_0"
+  },
+  {
+   "id": "cc-bysa-2-0",
+   "title": "Creative Commons Imenovanje–Dijeli pod istim uvjetima 2.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYSA_2_0"
+  },
+  {
+   "id": "cc-bysa-2-5",
+   "title": "Creative Commons Imenovanje–Dijeli pod istim uvjetima 2.5 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYSA_2_5"
+  },
+  {
+   "id": "cc-bysa-3-0",
+   "title": "Creative Commons Imenovanje–Dijeli pod istim uvjetima 3.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYSA_3_0"
+  },
+  {
+   "id": "cc-bysa-3-0-nl",
+   "title": "Creative Commons Imenovanje–Dijeli pod istim uvjetima 3.0 Nizozemska",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYSA_3_0_NL"
+  },
+  {
+   "id": "cc-bync-1-0",
+   "title": "Creative Commons Imenovanje–Nekomercijalno 1.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNC_1_0"
+  },
+  {
+   "id": "cc-bync-2-0",
+   "title": "Creative Commons Imenovanje–Nekomercijalno 2.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNC_2_0"
+  },
+  {
+   "id": "cc-bync-2-5",
+   "title": "Creative Commons Imenovanje–Nekomercijalno 2.5 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNC_2_5"
+  },
+  {
+   "id": "cc-bync-3-0",
+   "title": "Creative Commons Imenovanje–Nekomercijalno 3.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNC_3_0"
+  },
+  {
+   "id": "cc-byncnd-2-0",
+   "title": "Creative Commons Imenovanje–Nekomercijalno–Bez prerada 2.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNCND_2_0"
+  },
+  {
+   "id": "cc-byncnd-2-5",
+   "title": "Creative Commons Imenovanje–Nekomercijalno–Bez prerada 2.5 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNCND_2_5"
+  },
+  {
+   "id": "cc-byncnd-3-0",
+   "title": "Creative Commons Imenovanje–Nekomercijalno–Bez prerada 3.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNCND_3_0"
+  },
+  {
+   "id": "cc-byncnd-4-0",
+   "title": "Creative Commons Imenovanje–Nekomercijalno–Bez prerada 4.0 međunarodna",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNCND_4_0"
+  },
+  {
+   "id": "cc-byncsa-1-0",
+   "title": "Creative Commons Imenovanje–Nekomercijalno–Dijeli pod istim uvjetima 1.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNCSA_1_0"
+  },
+  {
+   "id": "cc-byncsa-2-0",
+   "title": "Creative Commons Imenovanje–Nekomercijalno–Dijeli pod istim uvjetima 2.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNCSA_2_0"
+  },
+  {
+   "id": "cc-byncsa-2-5",
+   "title": "Creative Commons Imenovanje–Nekomercijalno–Dijeli pod istim uvjetima 2.5 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNCSA_2_5"
+  },
+  {
+   "id": "cc-byncsa-3-0",
+   "title": "Creative Commons Imenovanje–Nekomercijalno–Dijeli pod istim uvjetima 3.0 nelokalizirana licenca",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNCSA_3_0"
+  },
+  {
+   "id": "cc-byncsa-4-0",
+   "title": "Creative Commons Imenovanje–Nekomercijalno–Dijeli pod istim uvjetima 4.0 međunarodna",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_BYNCSA_4_0"
+  },
+  {
+   "id": "cc-pdm-1-0",
+   "title": "Creative Commons Oznaka javnog dobra 1.0 Univerzalno",
+   "url": "http://publications.europa.eu/resource/authority/licence/CC_PDM_1_0"
+  },
+  {
+   "id": "dlde-bync-1-0",
+   "title": "Data licence Germany – attribution – non-commercial – Version 1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/DLDE_BYNC_1_0"
+  },
+  {
+   "id": "dlde-by-1-0",
+   "title": "Data licence Germany – attribution – Version 1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/DLDE_BY_1_0"
+  },
+  {
+   "id": "dlde-by-2-0",
+   "title": "Data licence Germany – attribution – Version 2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/DLDE_BY_2_0"
+  },
+  {
+   "id": "dlde-zero-2-0",
+   "title": "Data licence Germany – Zero – Version 2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/DLDE_ZERO_2_0"
+  },
+  {
+   "id": "sodl-1-0",
+   "title": "Data License - Serbian Open Data Portal",
+   "url": "http://publications.europa.eu/resource/authority/licence/SODL_1_0"
+  },
+  {
+   "id": "epl-1-0",
+   "title": "Eclipse Public License 1.0 (EPL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/EPL_1_0"
+  },
+  {
+   "id": "epl-2-0",
+   "title": "Eclipse Public License version 2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/EPL_2_0"
+  },
+  {
+   "id": "ecos-2-0",
+   "title": "eCos License version 2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/ECOS_2_0"
+  },
+  {
+   "id": "ecl-1-0",
+   "title": "Educational Community License version 1.0 (ECL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/ECL_1_0"
+  },
+  {
+   "id": "ecl-2-0",
+   "title": "Educational Community License version 2.0 (ECL-2.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/ECL_2_0"
+  },
+  {
+   "id": "efl-2",
+   "title": "Eiffel Forum License, version 2",
+   "url": "http://publications.europa.eu/resource/authority/licence/EFL_2"
+  },
+  {
+   "id": "entessa",
+   "title": "Entessa Public License Version 1.0 (Entessa)",
+   "url": "http://publications.europa.eu/resource/authority/licence/ENTESSA"
+  },
+  {
+   "id": "etalab-2-0",
+   "title": "Etalab Open Licence V 2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/ETALAB_2_0"
+  },
+  {
+   "id": "eu-datagrid",
+   "title": "EU DataGrid Software License (EUDatagrid)",
+   "url": "http://publications.europa.eu/resource/authority/licence/EU_DATAGRID"
+  },
+  {
+   "id": "pseul",
+   "title": "EU INSPIRE End User Licence",
+   "url": "http://publications.europa.eu/resource/authority/licence/PSEUL"
+  },
+  {
+   "id": "eurogeo-2022",
+   "title": "EuroGeographics Open Data Licence v.2022",
+   "url": "http://publications.europa.eu/resource/authority/licence/EUROGEO_2022"
+  },
+  {
+   "id": "eurogeo-2024",
+   "title": "EuroGeographics Open Data Licence v.2024",
+   "url": "http://publications.europa.eu/resource/authority/licence/EUROGEO_2024"
+  },
+  {
+   "id": "com-reuse",
+   "title": "European Commission reuse notice",
+   "url": "http://publications.europa.eu/resource/authority/licence/COM_REUSE"
+  },
+  {
+   "id": "fair",
+   "title": "Fair License (Fair)",
+   "url": "http://publications.europa.eu/resource/authority/licence/FAIR"
+  },
+  {
+   "id": "frameworx-1-0",
+   "title": "Frameworx License 1.0 (Frameworx-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/FRAMEWORX_1_0"
+  },
+  {
+   "id": "dfsl-1-0",
+   "title": "German Free Software License",
+   "url": "http://publications.europa.eu/resource/authority/licence/DFSL_1_0"
+  },
+  {
+   "id": "agpl-3-0",
+   "title": "GNU Affero General Public License v3.0 only",
+   "url": "http://publications.europa.eu/resource/authority/licence/AGPL_3_0"
+  },
+  {
+   "id": "agpl-3-0-or-later",
+   "title": "GNU Affero General Public License v3.0 or later",
+   "url": "http://publications.europa.eu/resource/authority/licence/AGPL_3_0_OR_LATER"
+  },
+  {
+   "id": "gnu-fdl",
+   "title": "GNU Free Documentation License",
+   "url": "http://publications.europa.eu/resource/authority/licence/GNU_FDL"
+  },
+  {
+   "id": "gnu-fdl-1-1",
+   "title": "GNU Free Documentation License 1.1",
+   "url": "http://publications.europa.eu/resource/authority/licence/GNU_FDL_1_1"
+  },
+  {
+   "id": "gnu-fdl-1-2",
+   "title": "GNU Free Documentation License 1.2",
+   "url": "http://publications.europa.eu/resource/authority/licence/GNU_FDL_1_2"
+  },
+  {
+   "id": "gnu-fdl-1-3-or-later",
+   "title": "GNU Free Documentation License v1.3 or later",
+   "url": "http://publications.europa.eu/resource/authority/licence/GNU_FDL_1_3_OR_LATER"
+  },
+  {
+   "id": "gpl-2-0",
+   "title": "GNU General Public License v2.0 only",
+   "url": "http://publications.europa.eu/resource/authority/licence/GPL_2_0"
+  },
+  {
+   "id": "gpl-2-0-or-later",
+   "title": "GNU General Public License v2.0 or later",
+   "url": "http://publications.europa.eu/resource/authority/licence/GPL_2_0_OR_LATER"
+  },
+  {
+   "id": "gpl-3-0",
+   "title": "GNU General Public License v3.0 only",
+   "url": "http://publications.europa.eu/resource/authority/licence/GPL_3_0"
+  },
+  {
+   "id": "gpl-3-0-or-later",
+   "title": "GNU General Public License v3.0 or later",
+   "url": "http://publications.europa.eu/resource/authority/licence/GPL_3_0_OR_LATER"
+  },
+  {
+   "id": "lgpl-2-1",
+   "title": "GNU Lesser General Public License v2.1 only",
+   "url": "http://publications.europa.eu/resource/authority/licence/LGPL_2_1"
+  },
+  {
+   "id": "lgpl-2-1-or-later",
+   "title": "GNU Lesser General Public License v2.1 or later",
+   "url": "http://publications.europa.eu/resource/authority/licence/LGPL_2_1_OR_LATER"
+  },
+  {
+   "id": "lgpl-3-0",
+   "title": "GNU Lesser General Public License v3.0 only",
+   "url": "http://publications.europa.eu/resource/authority/licence/LGPL_3_0"
+  },
+  {
+   "id": "lgpl-3-0-or-later",
+   "title": "GNU Lesser General Public License v3.0 or later",
+   "url": "http://publications.europa.eu/resource/authority/licence/LGPL_3_0_OR_LATER"
+  },
+  {
+   "id": "hpnd",
+   "title": "Historical Permission Notice and Disclaimer (HPND)",
+   "url": "http://publications.europa.eu/resource/authority/licence/HPND"
+  },
+  {
+   "id": "ipl-1-0",
+   "title": "IBM Public License Version 1.0 (IPL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/IPL_1_0"
+  },
+  {
+   "id": "ipa",
+   "title": "IPA Font License (IPA)",
+   "url": "http://publications.europa.eu/resource/authority/licence/IPA"
+  },
+  {
+   "id": "isa-oml",
+   "title": "ISA Open Metadata Licence 1.1",
+   "url": "http://publications.europa.eu/resource/authority/licence/ISA_OML"
+  },
+  {
+   "id": "isa-oml-1-1",
+   "title": "ISA Open Metadata Licence 1.1",
+   "url": "http://publications.europa.eu/resource/authority/licence/ISA_OML_1_1"
+  },
+  {
+   "id": "isc",
+   "title": "ISC License (ISC)",
+   "url": "http://publications.europa.eu/resource/authority/licence/ISC"
+  },
+  {
+   "id": "iodl-1-0",
+   "title": "Italian Open Data License v1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/IODL_1_0"
+  },
+  {
+   "id": "iodl-2-0",
+   "title": "Italian Open Data License v2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/IODL_2_0"
+  },
+  {
+   "id": "eupl-1-0",
+   "title": "Javna licencija Europske unije v. 1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/EUPL_1_0"
+  },
+  {
+   "id": "eupl-1-1",
+   "title": "Javna licencija Europske unije v. 1.1",
+   "url": "http://publications.europa.eu/resource/authority/licence/EUPL_1_1"
+  },
+  {
+   "id": "eupl-1-2",
+   "title": "Javna licencija Europske unije v. 1.2",
+   "url": "http://publications.europa.eu/resource/authority/licence/EUPL_1_2"
+  },
+  {
+   "id": "lppl-1-3c",
+   "title": "LaTeX Project Public License v1.3c (LPPL-1.3c)",
+   "url": "http://publications.europa.eu/resource/authority/licence/LPPL_1_3C"
+  },
+  {
+   "id": "bsd-3-clause-lbnl",
+   "title": "Lawrence Berkeley National Labs BSD Variant License (BSD-3-Clause-LBNL)",
+   "url": "http://publications.europa.eu/resource/authority/licence/BSD_3_CLAUSE_LBNL"
+  },
+  {
+   "id": "lpl-1-02",
+   "title": "Lucent Public License Version 1.02 (LPL-1.02)",
+   "url": "http://publications.europa.eu/resource/authority/licence/LPL_1_02"
+  },
+  {
+   "id": "lpl-1-0",
+   "title": "Lucent Public License, Plan 9, version 1.0 (LPL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/LPL_1_0"
+  },
+  {
+   "id": "ms-pl",
+   "title": "Microsoft Public License (MS-PL)",
+   "url": "http://publications.europa.eu/resource/authority/licence/MS_PL"
+  },
+  {
+   "id": "ms-rl",
+   "title": "Microsoft Reciprocal License (MS-RL)",
+   "url": "http://publications.europa.eu/resource/authority/licence/MS_RL"
+  },
+  {
+   "id": "miros",
+   "title": "MirOS License (MirOS)",
+   "url": "http://publications.europa.eu/resource/authority/licence/MIROS"
+  },
+  {
+   "id": "motosoto",
+   "title": "Motosoto Open Source License – Version 0.9.1 (Motosoto)",
+   "url": "http://publications.europa.eu/resource/authority/licence/MOTOSOTO"
+  },
+  {
+   "id": "mpl-1-1",
+   "title": "Mozilla Public License (MPL), version 1.1 (MPL-1.1)",
+   "url": "http://publications.europa.eu/resource/authority/licence/MPL_1_1"
+  },
+  {
+   "id": "mpl-2-0",
+   "title": "Mozilla Public License (MPL), version 2.0 (MPL-2.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/MPL_2_0"
+  },
+  {
+   "id": "multics",
+   "title": "Multics License (Multics)",
+   "url": "http://publications.europa.eu/resource/authority/licence/MULTICS"
+  },
+  {
+   "id": "nasa-1-3",
+   "title": "NASA Open Source Agreement v1.3 (NASA-1.3)",
+   "url": "http://publications.europa.eu/resource/authority/licence/NASA_1_3"
+  },
+  {
+   "id": "naumen",
+   "title": "NAUMEN Public License (Naumen)",
+   "url": "http://publications.europa.eu/resource/authority/licence/NAUMEN"
+  },
+  {
+   "id": "nokia",
+   "title": "Nokia Open Source License Version 1.0a (NOKIA)",
+   "url": "http://publications.europa.eu/resource/authority/licence/NOKIA"
+  },
+  {
+   "id": "ogl-nc",
+   "title": "Non-Commercial Government Licence 1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/OGL_NC"
+  },
+  {
+   "id": "ogl-nc-2-0",
+   "title": "Non-Commercial Government Licence 2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/OGL_NC_2_0"
+  },
+  {
+   "id": "nlod-2-0",
+   "title": "Norwegian Licence for Open Government Data (NLOD) 2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/NLOD_2_0"
+  },
+  {
+   "id": "nlod-1-0",
+   "title": "Norwegian Licence for Open Government Data 1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/NLOD_1_0"
+  },
+  {
+   "id": "ntp",
+   "title": "NTP License (NTP)",
+   "url": "http://publications.europa.eu/resource/authority/licence/NTP"
+  },
+  {
+   "id": "hrod",
+   "title": "Objavljena hrvatska dozvola (licenca)",
+   "url": "http://publications.europa.eu/resource/authority/licence/HROD"
+  },
+  {
+   "id": "ogl-1-0",
+   "title": "Open Government Licence v1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/OGL_1_0"
+  },
+  {
+   "id": "ogl-rou-1-0",
+   "title": "Open Government Licence v1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/OGL_ROU_1_0"
+  },
+  {
+   "id": "ogl-2-0",
+   "title": "Open Government Licence v2.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/OGL_2_0"
+  },
+  {
+   "id": "osl-1-0",
+   "title": "Open Software License, version 1.0 (OSL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/OSL_1_0"
+  },
+  {
+   "id": "osl-3-0",
+   "title": "Open Software License, version 3.0 (OSL-3.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/OSL_3_0"
+  },
+  {
+   "id": "opl-2-1",
+   "title": "OSET Public License version 2.1",
+   "url": "http://publications.europa.eu/resource/authority/licence/OPL_2_1"
+  },
+  {
+   "id": "op-datpro",
+   "title": "Privremeni podaci",
+   "url": "http://publications.europa.eu/resource/authority/licence/OP_DATPRO"
+  },
+  {
+   "id": "python-2-0",
+   "title": "Python License (Python-2.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/PYTHON_2_0"
+  },
+  {
+   "id": "liliq-p-1-1",
+   "title": "Québec Free and Open-Source Licence – Permissive (LiLiQ-P) version 1.1",
+   "url": "http://publications.europa.eu/resource/authority/licence/LILIQ_P_1_1"
+  },
+  {
+   "id": "liliq-r-1-1",
+   "title": "Québec Free and Open-Source Licence – Reciprocity (LiLiQ-R) version 1.1",
+   "url": "http://publications.europa.eu/resource/authority/licence/LILIQ_R_1_1"
+  },
+  {
+   "id": "liliq-rplus-1-1",
+   "title": "Québec Free and Open-Source Licence – Strong Reciprocity (LiLiQ-R+) version 1.1",
+   "url": "http://publications.europa.eu/resource/authority/licence/LILIQ_RPLUS_1_1"
+  },
+  {
+   "id": "rpsl-1-0",
+   "title": "RealNetworks Public Source License Version 1.0 (RPSL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/RPSL_1_0"
+  },
+  {
+   "id": "rpl-1-5",
+   "title": "Reciprocal Public License 1.5 (RPL-1.5)",
+   "url": "http://publications.europa.eu/resource/authority/licence/RPL_1_5"
+  },
+  {
+   "id": "rpl-1-1",
+   "title": "Reciprocal Public License, version 1.1",
+   "url": "http://publications.europa.eu/resource/authority/licence/RPL_1_1"
+  },
+  {
+   "id": "ofl-1-1",
+   "title": "SIL Open Font License (OFL-1.1)",
+   "url": "http://publications.europa.eu/resource/authority/licence/OFL_1_1"
+  },
+  {
+   "id": "simpl-2-0",
+   "title": "Simple Public License (SimPL-2.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/SIMPL_2_0"
+  },
+  {
+   "id": "spl-1-0",
+   "title": "Sun Public License Version 1.0 (SPL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/SPL_1_0"
+  },
+  {
+   "id": "cnri-python",
+   "title": "The CNRI portion of the multi-part Python License (CNRI-Python)",
+   "url": "http://publications.europa.eu/resource/authority/licence/CNRI_PYTHON"
+  },
+  {
+   "id": "efl-1-0",
+   "title": "The Eiffel Forum License, version 1 (EFL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/EFL_1_0"
+  },
+  {
+   "id": "mit",
+   "title": "The MIT License",
+   "url": "http://publications.europa.eu/resource/authority/licence/MIT"
+  },
+  {
+   "id": "mpl-1-0",
+   "title": "The Mozilla Public License (MPL), version 1.0 (MPL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/MPL_1_0"
+  },
+  {
+   "id": "ngpl",
+   "title": "The Nethack General Public License (NGPL)",
+   "url": "http://publications.europa.eu/resource/authority/licence/NGPL"
+  },
+  {
+   "id": "nposl-3-0",
+   "title": "The Non-Profit Open Software License version 3.0 (NPOSL-3.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/NPOSL_3_0"
+  },
+  {
+   "id": "oclc-2-0",
+   "title": "The OCLC Research Public License 2.0 License (OCLC-2.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/OCLC_2_0"
+  },
+  {
+   "id": "ogtsl",
+   "title": "The Open Group Test Suite License (OGTSL)",
+   "url": "http://publications.europa.eu/resource/authority/licence/OGTSL"
+  },
+  {
+   "id": "osl-2-1",
+   "title": "The Open Software License, version 2.1 (OSL-2.1)",
+   "url": "http://publications.europa.eu/resource/authority/licence/OSL_2_1"
+  },
+  {
+   "id": "php-3-0",
+   "title": "The PHP License 3.0 (PHP-3.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/PHP_3_0"
+  },
+  {
+   "id": "postgre-sql",
+   "title": "The PostgreSQL Licence (PostgreSQL)",
+   "url": "http://publications.europa.eu/resource/authority/licence/POSTGRE_SQL"
+  },
+  {
+   "id": "qpl-1-0",
+   "title": "The Q Public License Version (QPL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/QPL_1_0"
+  },
+  {
+   "id": "rscpl",
+   "title": "The Ricoh Source Code Public License (RSCPL)",
+   "url": "http://publications.europa.eu/resource/authority/licence/RSCPL"
+  },
+  {
+   "id": "sleepycat",
+   "title": "The Sleepycat License (Sleepycat)",
+   "url": "http://publications.europa.eu/resource/authority/licence/SLEEPYCAT"
+  },
+  {
+   "id": "watcom-1-0",
+   "title": "The Sybase Open Source Licence (Watcom-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/WATCOM_1_0"
+  },
+  {
+   "id": "upl-1-0",
+   "title": "The Universal Permissive License (UPL), Version 1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/UPL_1_0"
+  },
+  {
+   "id": "ncsa",
+   "title": "The University of Illinois/NCSA Open Source License (NCSA)",
+   "url": "http://publications.europa.eu/resource/authority/licence/NCSA"
+  },
+  {
+   "id": "unlicence",
+   "title": "The Unlicense",
+   "url": "http://publications.europa.eu/resource/authority/licence/UNLICENCE"
+  },
+  {
+   "id": "vsl-1-0",
+   "title": "The Vovida Software License v. 1.0 (VSL-1.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/VSL_1_0"
+  },
+  {
+   "id": "w3c",
+   "title": "The W3C Software Notice and License (W3C)",
+   "url": "http://publications.europa.eu/resource/authority/licence/W3C"
+  },
+  {
+   "id": "wxwindows",
+   "title": "The wxWindows Library Licence (wxWindows)",
+   "url": "http://publications.europa.eu/resource/authority/licence/WXWINDOWS"
+  },
+  {
+   "id": "xnet",
+   "title": "The X.Net, Inc. License (Xnet)",
+   "url": "http://publications.europa.eu/resource/authority/licence/XNET"
+  },
+  {
+   "id": "zlib",
+   "title": "The zlib/libpng License (Zlib)",
+   "url": "http://publications.europa.eu/resource/authority/licence/ZLIB"
+  },
+  {
+   "id": "zpl-2-0",
+   "title": "The Zope Public License Version 2.0 (ZPL-2.0)",
+   "url": "http://publications.europa.eu/resource/authority/licence/ZPL_2_0"
+  },
+  {
+   "id": "ucl-1-0",
+   "title": "Upstream Compatibility License v1.0",
+   "url": "http://publications.europa.eu/resource/authority/licence/UCL_1_0"
+  },
+  {
+   "id": "0bsd",
+   "title": "Zero-Clause BSD / Free Public License 1.0.0 (0BSD)",
+   "url": "http://publications.europa.eu/resource/authority/licence/0BSD"
+  }
+ ]
+}

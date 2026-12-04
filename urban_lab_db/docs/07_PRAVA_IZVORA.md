@@ -8,8 +8,8 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 |---|---:|
 | Hostova sa uspesnim preuzimanjem | 54 |
 | Zapisa u registru | 13 |
-| od toga potvrdjeno na izvoru | 9 |
-| od toga nepotvrdjeno | 4 |
+| od toga potvrdjeno na izvoru | 11 |
+| od toga nepotvrdjeno | 2 |
 | Hostova bez ikakvog zapisa (nije proveren) | 37 |
 
 ## Potvrdjeno
@@ -77,22 +77,26 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Posledica: Skupovi sa data.gov.rs se smeju koristiti uz atribuciju; skupovi koji nose drugu licenciju na stranici skupa idu po njoj (nije proveravano po skupu).
 - Dokaz: https://data.gov.rs/terms (2026-12-04)
 
+### Otvoreni podaci Grada Zagreba (CKAN)
+- Host: `data.zagreb.hr`
+- Licenca: **Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima**
+- Uslovi: package_show za svih 15 skupova iz manifesta (39 fajlova u manifestu po skupovima; 38 u 14 skupova + 1 fajl): 14 nose license_id open-license ('Otvorena dozvola (OD)'). Skup 8b8bc69a (Katastarska opcina - dkp_k_opcina.csv, 1 fajl) ima prazno polje licence. Tekst OD v. zapis data.gov.hr.
+- Posledica: 14 skupova se sme koristiti i komercijalno uz izjavu o izvoru (Grad Zagreb, poveznica, datum izmene), oznaku izmena i poveznicu na dozvolu. Katastarska opcina (dkp_k_opcina.csv): licenca NIJE potvrdjena - ne objavljivati dok se ne potvrdi; upit Gradu Zagrebu ili DGU.
+- Dokaz: curated/analysis/zagreb_licence_po_skupu.json (skripta 42_zagreb_licence_po_skupu.py, CKAN package_show po skupu) (2026-12-04)
+
+### Portal otvorenih podataka RH
+- Host: `data.gov.hr`
+- Licenca: **Otvorena dozvola RH (Pravilnik MU, 29.6.2017, Prilog I.)**
+- Uslovi: Tekst Prilog I citan iz PDF-a Pravilnika (kopija na sudovi.hr; sama stranica data.gov.hr je JS aplikacija bez teksta u paketu). Prostorno i vremenski neogranicena, besplatna, neiskljuciva uporaba; komercijalna i nekomercijalna; obaveze: izjava o izvoru + datum zadnje izmene (ili 'Sadrzi informacije tijela javne vlasti u skladu s Otvorenom dozvolom' uz poveznicu), poveznica na skup (URI), izmene moraju biti naznacene; zabranjeno nagovestavati sluzbenu podrsku pruzatelja. Cl. 4(4): podaci na portalu objavljuju se uz OD; metapodaci uvek uz OD. Cl. 6(3): dodatni uslovi ne mogu zabraniti komercijalnu uporabu. Broj NN (67/17) potice iz pretrage, nije u procitanom PDF-u.
+- Posledica: OD se po sadrzaju priblizava CC BY. Za sve skupove sa license_id open-license navesti izvor, datum izmene, poveznicu na dozvolu; naznaciti izmene.
+- Dokaz: https://sudovi.hr/sites/default/files/dokumenti/2023-02/Pravilnik%20o%20vrstama%20i%20sadr%C5%BEaju%20dozvola%20kojima%20se%20ure%C4%91uju%20uvjeti%20ponovne%20uporabe%20informacija.pdf; CKAN license_list data.gov.hr -> open-license = https://data.gov.hr/id/licence/otvorena-dozvola-rh (2026-12-04)
+
 ## Nepotvrdjeno (zapis postoji, uslov nije procitan)
 
 ### World Bank indikatori
 - Host: `api.worldbank.org`
 - Stanje: Opsti uslovi sajta trazi atribuciju i govori o nekomercijalnoj upotrebi 'ostalih materijala'; skupovi podataka imaju poseban dokument 'Terms of Use for Datasets' koji NIJE procitan (stranica vratila samo opste uslove).
 - Posledica: Pre objave procitati stranicu Datasets terms/Data Catalog; do tada samo interna upotreba sa atribucijom.
-
-### Otvoreni podaci Grada Zagreba (CKAN)
-- Host: `data.zagreb.hr`
-- Stanje: Naslovna ne navodi licencu. package_show za 'proracun' vraca license_id open-license, license_url data.gov.hr/otvorena-dozvola. Tekst dozvole NIJE citan (stranica nije vratila sadrzaj), ostalih skupova nema provere.
-- Posledica: Sledece: package_show za svaki od preuzetih skupova (49 fajlova) pa tekst Otvorene dozvole sa data.gov.hr.
-
-### Portal otvorenih podataka RH
-- Host: `data.gov.hr`
-- Stanje: Naslovna i /otvorena-dozvola nisu vratile tekst licence kroz alat za citanje (verovatno JS stranica).
-- Posledica: Procitati tekst dozvole drugim putem (CKAN license_list ili PDF).
 
 ### e-Javne nabavke BiH (OData)
 - Host: `open.ejn.gov.ba`

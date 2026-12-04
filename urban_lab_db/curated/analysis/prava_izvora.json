@@ -104,22 +104,22 @@
   {
    "host": "data.zagreb.hr",
    "izvor": "Otvoreni podaci Grada Zagreba (CKAN)",
-   "licenca": "nepotvrdjeno za sve skupove; API za 1 skup ('proracun') javlja 'Otvorena dozvola (OD)'",
-   "uslovi": "Naslovna ne navodi licencu. package_show za 'proracun' vraca license_id open-license, license_url data.gov.hr/otvorena-dozvola. Tekst dozvole NIJE citan (stranica nije vratila sadrzaj), ostalih skupova nema provere.",
-   "dokaz_url": "https://data.zagreb.hr/api/3/action/package_show?id=proracun",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima",
+   "uslovi": "package_show za svih 15 skupova iz manifesta (39 fajlova u manifestu po skupovima; 38 u 14 skupova + 1 fajl): 14 nose license_id open-license ('Otvorena dozvola (OD)'). Skup 8b8bc69a (Katastarska opcina - dkp_k_opcina.csv, 1 fajl) ima prazno polje licence. Tekst OD v. zapis data.gov.hr.",
+   "dokaz_url": "curated/analysis/zagreb_licence_po_skupu.json (skripta 42_zagreb_licence_po_skupu.py, CKAN package_show po skupu)",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno",
-   "posledica": "Sledece: package_show za svaki od preuzetih skupova (49 fajlova) pa tekst Otvorene dozvole sa data.gov.hr."
+   "status": "potvrdjeno",
+   "posledica": "14 skupova se sme koristiti i komercijalno uz izjavu o izvoru (Grad Zagreb, poveznica, datum izmene), oznaku izmena i poveznicu na dozvolu. Katastarska opcina (dkp_k_opcina.csv): licenca NIJE potvrdjena - ne objavljivati dok se ne potvrdi; upit Gradu Zagrebu ili DGU."
   },
   {
    "host": "data.gov.hr",
    "izvor": "Portal otvorenih podataka RH",
-   "licenca": "nepotvrdjeno (portal upucuje na 'Otvorenu dozvolu')",
-   "uslovi": "Naslovna i /otvorena-dozvola nisu vratile tekst licence kroz alat za citanje (verovatno JS stranica).",
-   "dokaz_url": "https://data.gov.hr/otvorena-dozvola",
+   "licenca": "Otvorena dozvola RH (Pravilnik MU, 29.6.2017, Prilog I.)",
+   "uslovi": "Tekst Prilog I citan iz PDF-a Pravilnika (kopija na sudovi.hr; sama stranica data.gov.hr je JS aplikacija bez teksta u paketu). Prostorno i vremenski neogranicena, besplatna, neiskljuciva uporaba; komercijalna i nekomercijalna; obaveze: izjava o izvoru + datum zadnje izmene (ili 'Sadrzi informacije tijela javne vlasti u skladu s Otvorenom dozvolom' uz poveznicu), poveznica na skup (URI), izmene moraju biti naznacene; zabranjeno nagovestavati sluzbenu podrsku pruzatelja. Cl. 4(4): podaci na portalu objavljuju se uz OD; metapodaci uvek uz OD. Cl. 6(3): dodatni uslovi ne mogu zabraniti komercijalnu uporabu. Broj NN (67/17) potice iz pretrage, nije u procitanom PDF-u.",
+   "dokaz_url": "https://sudovi.hr/sites/default/files/dokumenti/2023-02/Pravilnik%20o%20vrstama%20i%20sadr%C5%BEaju%20dozvola%20kojima%20se%20ure%C4%91uju%20uvjeti%20ponovne%20uporabe%20informacija.pdf; CKAN license_list data.gov.hr -> open-license = https://data.gov.hr/id/licence/otvorena-dozvola-rh",
    "provereno": "2026-12-04",
-   "status": "nepotvrdjeno",
-   "posledica": "Procitati tekst dozvole drugim putem (CKAN license_list ili PDF)."
+   "status": "potvrdjeno",
+   "posledica": "OD se po sadrzaju priblizava CC BY. Za sve skupove sa license_id open-license navesti izvor, datum izmene, poveznicu na dozvolu; naznaciti izmene."
   },
   {
    "host": "open.ejn.gov.ba",
