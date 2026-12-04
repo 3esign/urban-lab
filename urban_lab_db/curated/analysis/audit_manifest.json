@@ -1,16 +1,16 @@
 {
- "napravljeno": "2026-12-04T22:20:10+00:00",
+ "napravljeno": "2026-12-04T22:30:12+00:00",
  "rezim": "pun (SHA-256)",
- "redova": 644,
+ "redova": 645,
  "neispravan_json": 0,
- "ok": 477,
+ "ok": 478,
  "neuspelih_redova": 167,
  "neuspelih_kasnije_uspelo": 142,
  "neuspelih": 0,
  "stanje_ok_redova": {
   "sha_ok": 451,
   "tok_bez_fajla": 2,
-  "zamenjen_novijim_redom": 24
+  "zamenjen_novijim_redom": 25
  },
  "problemi": [],
  "tokovi_bez_fajla": [
