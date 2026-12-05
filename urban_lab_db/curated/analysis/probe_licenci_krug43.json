@@ -1,0 +1,282 @@
+{
+ "generisano": "2026-12-05T02:02:42.409799+00:00",
+ "krug": "F3n43",
+ "bez_mreze": false,
+ "sonde": [
+  {
+   "host": "open.ejn.gov.ba",
+   "label": "dgrs-datasets-q",
+   "url": "https://data.gov.rs/api/1/datasets/?q=javne%20nabavke&page_size=30",
+   "status": 200,
+   "bytes": 94
+  },
+  {
+   "host": "open.ejn.gov.ba",
+   "label": "swagger-info",
+   "url": "https://open.ejn.gov.ba/docs",
+   "status": 200,
+   "bytes": 735
+  },
+  {
+   "host": "gis.stat.gov.rs",
+   "label": "opendata-korijen",
+   "url": "https://opendata.stat.gov.rs/",
+   "status": 200,
+   "bytes": 703
+  },
+  {
+   "host": "gis.stat.gov.rs",
+   "label": "gis-rest-katalog",
+   "url": "https://gis.stat.gov.rs/server/rest/services?f=json",
+   "status": 200,
+   "bytes": 308
+  },
+  {
+   "host": "gis.stat.gov.rs",
+   "label": "stat-korijen",
+   "url": "https://www.stat.gov.rs/sr-Latn/",
+   "status": 200,
+   "bytes": 62457
+  },
+  {
+   "host": "fzs.ba; www.fzs.ba",
+   "label": "dgrs-datasets-q",
+   "url": "https://data.gov.rs/api/1/datasets/?q=zavod%20za%20statistiku&page_size=30",
+   "status": 200,
+   "bytes": 94
+  },
+  {
+   "host": "fzs.ba; www.fzs.ba",
+   "label": "otvoreni-podaci",
+   "url": "https://www.fzs.ba/otvoreni-podaci",
+   "status": 404,
+   "bytes": 196
+  },
+  {
+   "host": "fzs.ba; www.fzs.ba",
+   "label": "korijen",
+   "url": "https://www.fzs.ba/",
+   "status": 200,
+   "bytes": 126505
+  },
+  {
+   "host": "mf.ks.gov.ba",
+   "label": "dgrs-datasets-q",
+   "url": "https://data.gov.rs/api/1/datasets/?q=kanton%20sarajevo&page_size=30",
+   "status": 200,
+   "bytes": 94
+  },
+  {
+   "host": "mf.ks.gov.ba",
+   "label": "otvoreni-podaci",
+   "url": "https://mf.ks.gov.ba/otvoreni-podaci",
+   "status": 404,
+   "bytes": 2000
+  },
+  {
+   "host": "mf.ks.gov.ba",
+   "label": "korijen",
+   "url": "https://mf.ks.gov.ba/",
+   "status": 200,
+   "bytes": 69782
+  },
+  {
+   "host": "zpr.ks.gov.ba",
+   "label": "dgrs-datasets-q",
+   "url": "https://data.gov.rs/api/1/datasets/?q=kanton%20sarajevo&page_size=30",
+   "status": 200,
+   "bytes": 94
+  },
+  {
+   "host": "zpr.ks.gov.ba",
+   "label": "otvoreni-podaci",
+   "url": "https://zpr.ks.gov.ba/otvoreni-podaci",
+   "status": 404,
+   "bytes": 2000
+  },
+  {
+   "host": "zpr.ks.gov.ba",
+   "label": "korijen",
+   "url": "https://zpr.ks.gov.ba/",
+   "status": 200,
+   "bytes": 125610
+  },
+  {
+   "host": "opcinatravnik.com.ba",
+   "label": "dgrs-datasets-q",
+   "url": "https://data.gov.rs/api/1/datasets/?q=travnik&page_size=30",
+   "status": 200,
+   "bytes": 94
+  },
+  {
+   "host": "opcinatravnik.com.ba",
+   "label": "otvoreni-podaci",
+   "url": "https://opcinatravnik.com.ba/otvoreni-podaci",
+   "status": 302,
+   "bytes": 0
+  },
+  {
+   "host": "opcinatravnik.com.ba",
+   "label": "uslovi",
+   "url": "https://opcinatravnik.com.ba/uslovi-koristenja",
+   "status": 302,
+   "bytes": 0
+  },
+  {
+   "host": "opcinatravnik.com.ba",
+   "label": "korijen",
+   "url": "https://opcinatravnik.com.ba/",
+   "status": 200,
+   "bytes": 72487
+  },
+  {
+   "host": "www.novipazar.rs",
+   "label": "dgrs-datasets-q",
+   "url": "https://data.gov.rs/api/1/datasets/?q=novi%20pazar&page_size=100",
+   "status": 200,
+   "bytes": 95
+  },
+  {
+   "host": "www.novipazar.rs",
+   "label": "dgrs-org-slug",
+   "url": "https://data.gov.rs/api/1/organizations/grad-novi-pazar/",
+   "status": 200,
+   "bytes": 5361
+  },
+  {
+   "host": "www.novipazar.rs",
+   "label": "dgrs-datasets-org",
+   "url": "https://data.gov.rs/api/1/datasets/?organization=grad-novi-pazar&page_size=100",
+   "status": 400,
+   "bytes": 53
+  },
+  {
+   "host": "www.novipazar.rs",
+   "label": "dgrs-datasets-orgid",
+   "url": "https://data.gov.rs/api/1/datasets/?organization=5c8124e3cbe3c8656e50603d&page_size=100",
+   "status": 200,
+   "bytes": 379214,
+   "skupova": 67,
+   "licence": {
+    "sodl": 67
+   },
+   "organizacije": "Град Нови Пазар (67)"
+  },
+  {
+   "host": "www.biznisinfo.ba",
+   "label": "uslovi",
+   "url": "https://www.biznisinfo.ba/uslovi-koristenja",
+   "status": 404,
+   "bytes": 2000
+  },
+  {
+   "host": "www.biznisinfo.ba",
+   "label": "o-nama",
+   "url": "https://www.biznisinfo.ba/o-nama",
+   "status": 404,
+   "bytes": 2000
+  },
+  {
+   "host": "www.biznisinfo.ba",
+   "label": "korijen",
+   "url": "https://www.biznisinfo.ba/",
+   "status": 200,
+   "bytes": 172342
+  },
+  {
+   "host": "tntportal.ba",
+   "label": "impressum",
+   "url": "https://tntportal.ba/impressum",
+   "status": 200,
+   "bytes": 77193
+  },
+  {
+   "host": "tntportal.ba",
+   "label": "uslovi",
+   "url": "https://tntportal.ba/uslovi-koristenja",
+   "status": 200,
+   "bytes": 123539
+  },
+  {
+   "host": "tntportal.ba",
+   "label": "korijen",
+   "url": "https://tntportal.ba/",
+   "status": 200,
+   "bytes": 118075
+  },
+  {
+   "host": "travnik-grad.info",
+   "label": "impressum",
+   "url": "https://travnik-grad.info/impressum",
+   "status": 404,
+   "bytes": 2000
+  },
+  {
+   "host": "travnik-grad.info",
+   "label": "uslovi",
+   "url": "https://travnik-grad.info/uslovi",
+   "status": 404,
+   "bytes": 2000
+  },
+  {
+   "host": "travnik-grad.info",
+   "label": "korijen",
+   "url": "https://travnik-grad.info/",
+   "status": 200,
+   "bytes": 179954,
+   "neg": "tle=\"Travnik-grad.info\"><span>Travnik-grad.info</span></a>. All rights reserved.<br>Theme: <a href=\"https://themegrill.com/themes/colormag\" target=\"_blank\" title=\"ColorMag\" rel=\"nofollow\"><span>ColorM"
+  }
+ ],
+ "promene": [
+  {
+   "host": "open.ejn.gov.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nepotvrdjeno"
+  },
+  {
+   "host": "gis.stat.gov.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "nepotvrdjeno"
+  },
+  {
+   "host": "fzs.ba; www.fzs.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo zahtev za navodjenje izvora"
+  },
+  {
+   "host": "mf.ks.gov.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo napomena o autorskom pravu"
+  },
+  {
+   "host": "zpr.ks.gov.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo napomena o autorskom pravu"
+  },
+  {
+   "host": "opcinatravnik.com.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nije navedena"
+  },
+  {
+   "host": "www.novipazar.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "nije nadjena na sajtu; budzeti 2019-2024 jesu na data.gov.rs pod licencom portala (sodl), budzet 2026 PDF nije"
+  },
+  {
+   "host": "www.biznisinfo.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "sva prava pridrzana (Agencija Number One, Sarajevo)"
+  },
+  {
+   "host": "tntportal.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nije navedena"
+  },
+  {
+   "host": "travnik-grad.info",
+   "status": "procitano-bez-licence",
+   "licenca": "sva prava zadrzana (podnozje)"
+  }
+ ]
+}

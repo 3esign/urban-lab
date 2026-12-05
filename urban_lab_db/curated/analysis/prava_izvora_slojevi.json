@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generisano": "2026-12-05T01:51:08.099420+00:00",
+  "generisano": "2026-12-05T02:02:58.980969+00:00",
   "izvor": "manifest.jsonl (ok redovi) + curated/analysis/prava_izvora.json",
   "napomena": "Redovi bez http(s) url (file://, lokalno:) mapirani su na zapis 'raw' (lokalno izvedeni fajlovi). Status sloja je najlosiji status njegovih hostova; 'nepokriveno' = neki host bez zapisa u registru - nikad se ne pretpostavlja licenca.",
   "slojeva_ukupno": 98,
@@ -117,7 +117,7 @@
    },
    "registar_host": "www.novipazar.rs",
    "status": "procitano-bez-licence",
-   "licenca": "nije nadjena"
+   "licenca": "nije nadjena na sajtu; budzeti 2019-2024 jesu na data.gov.rs pod licencom portala (sodl), budzet 2026 PDF nije"
   },
   {
    "sloj": "budget_ks_2026",
