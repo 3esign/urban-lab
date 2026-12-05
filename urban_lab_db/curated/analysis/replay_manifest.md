@@ -1,8 +1,10 @@
 # Replay manifest.jsonl — pun replay po isečcima
 
-Spojeno: 2026-12-04T23:52:27.194641+00:00 · isečaka: 10 · provereno: 452/452 · ok (SHA+bytes): 197 · razlikuje se: 245 · greska: 10 · tokova bez fajla preskoceno: 2
+Spojeno: 2026-12-04T23:52:27.194641+00:00 · isečaka: 10 · provereno: 452/452 · ok (SHA+bytes): 197 · razlikuje se: 245 · greska otvorenih: 0 · permanentno precrtano: 10 · tokova bez fajla preskoceno: 2
 
 Poslednji retry (75_replay_retry.py, 2026-12-05T01:32:57.034239+00:00): 25 palih ciljeva ponovljeno · ok 3 · razlikuje se 12 · jos uvek greska 10
+
+Poslednja provera permanentnih (76_replay_permanentne.py, 2026-12-05T01:41:44+00:00): 10 permanentno precrtano · 0 jos otvorenih — vidi odeljak ispod i `replay_permanentne.md`
 
 ## Isečci
 
@@ -19,19 +21,54 @@ Poslednji retry (75_replay_retry.py, 2026-12-05T01:32:57.034239+00:00): 25 palih
 
 ## Po gradu
 
-| grad | ok | razlikuje_se | greska |
-|---|---|---|---|
-| beograd | 5 | 43 | 0 |
-| common | 99 | 33 | 5 |
-| novi_pazar | 26 | 39 | 4 |
-| sarajevo | 4 | 55 | 1 |
-| travnik | 6 | 35 | 0 |
-| zagreb | 57 | 40 | 0 |
+| grad | ok | razlikuje_se | greska | permanentno |
+|---|---|---|---|---|
+| beograd | 5 | 43 | 0 | 0 |
+| common | 99 | 33 | 0 | 5 |
+| novi_pazar | 26 | 39 | 0 | 4 |
+| sarajevo | 4 | 55 | 0 | 1 |
+| travnik | 6 | 35 | 0 | 0 |
+| zagreb | 57 | 40 | 0 | 0 |
 
 ## Greške po tipu
 
 - HTTPError: 9
 - TimeoutError: 1
+
+## Permanentne greške — precrtano, dokazano sondom (10)
+
+Svaki fajl je vec u `raw/` iz ranijeg ok preuzimanja (SHA-256 u manifest.jsonl); permanentno znaci da endpoint vise ne odgovara kao nekad, ne gubitak podatka. Ovi ciljevi vise ne ulaze u retry.
+
+- `greska_permanentna` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_2018_2021_all.json · prethodno: HTTPError: HTTP Error 401: Unauthorized
+    - sonda 2026-12-05T01:41:22+00:00: {"http": 401} · origin {"http": 200}
+    - razlog: jnportal.ujn.gov.rs (2026-12-05): searchgrid API zahteva vazeci userToken (sesiju prijavljenog korisnika); placeholder <guid> vraca 401 Unauthorized pri svakom pokusaju (krug 40 retry, ponovljeno i ovom sondom). Anonimni replay nije moguc; podaci su vec u raw/ (ok red u manifestu).
+- `greska_permanentna` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0001.json · prethodno: HTTPError: HTTP Error 401: Unauthorized
+    - sonda 2026-12-05T01:41:23+00:00: {"http": 401} · origin {"http": 200}
+    - razlog: jnportal.ujn.gov.rs (2026-12-05): isti 401 kao gornji — API trazi vazeci userToken; bez prijave nema replay-a. Stranice p0001-p0003 su vec u raw/ (ok redovi).
+- `greska_permanentna` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0002.json · prethodno: HTTPError: HTTP Error 401: Unauthorized
+    - sonda 2026-12-05T01:41:23+00:00: {"http": 401} · origin {"http": 200}
+    - razlog: jnportal.ujn.gov.rs (2026-12-05): isti 401 kao gornji — API trazi vazeci userToken; bez prijave nema replay-a. Stranica p0002 je vec u raw/ (ok red).
+- `greska_permanentna` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0003.json · prethodno: HTTPError: HTTP Error 401: Unauthorized
+    - sonda 2026-12-05T01:41:24+00:00: {"http": 401} · origin {"http": 200}
+    - razlog: jnportal.ujn.gov.rs (2026-12-05): isti 401 kao gornji — API trazi vazeci userToken; bez prijave nema replay-a. Stranica p0003 je vec u raw/ (ok red).
+- `greska_permanentna` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo.json · prethodno: HTTPError: HTTP Error 404: 
+    - sonda 2026-12-05T01:41:25+00:00: {"http": 404} · origin {"http": 200}
+    - razlog: metapodaci.ippfbih.gov.ba (2026-12-05): /srv/api/records?any=Sarajevo sada vraca 404 — putanja kataloga je promenjena na serveru. Alternativni /srv/eng/q?... vec postoji u manifestu (ok red, 200); fajl je sacuvan u raw/.
+- `greska_permanentna` · urban_lab_db/raw/wave2_l/fzs_zdk_kantbr4.pdf · prethodno: HTTPError: HTTP Error 404: Not Found
+    - sonda 2026-12-05T01:41:26+00:00: {"http": 404} · origin {"http": 200}
+    - razlog: fzs.ba (2026-12-05): /Podaci/KantBr4.pdf vraca 404 Not Found — fajl je uklonjen ili premesten (sajt radi, root 200). PDF je vec u raw/ (ok red u manifestu, SHA zapisan).
+- `greska_permanentna` · urban_lab_db/raw/wave2_l/rzs_popis_poljoprivrede_2023.html · prethodno: HTTPError: HTTP Error 404: Not Found
+    - sonda 2026-12-05T01:41:27+00:00: {"http": 404} · origin {"http": 200}
+    - razlog: popispoljoprivrede.stat.gov.rs (2026-12-05): stranica /sr-Latn/rezultati/ vraca 404. Rezultati popisa su vec preuzeti (2 ok reda u manifestu za ovaj skup); HTML stranica je kesirana u raw/.
+- `greska_permanentna` · urban_lab_db/raw/wave2_xl/eurostat_avia_paoa.json · prethodno: HTTPError: HTTP Error 413: Request Entity Too Large
+    - sonda 2026-12-05T01:41:28+00:00: {"http": 413} · origin {"http": 200}
+    - razlog: Eurostat dissemination API (2026-12-05): zahtev sa vise geo + celim periodom prelazi limit servera — u replayu (krug 40) 413 Request Entity Too Large, sonda 2026-12-05 takodje ne uspeva (timeout pri citanju). Fajl je vec u raw/ (ok red); manji upit prolazi ali daje drugi sadrzaj.
+- `greska_permanentna` · urban_lab_db/raw/wave5/procurement/ted_v3_awards_zg_srb_bih.json · prethodno: HTTPError: HTTP Error 405: Method Not Allowed
+    - sonda 2026-12-05T01:41:29+00:00: {"http": 405} · origin {"http": 200}
+    - razlog: api.ted.europa.eu (2026-12-05): /v3/notices/search odbija replay zahtev sa 405 Method Not Allowed (endpoint je POST-only sa JSON telom; GET varijanta koju replay bez tela salje je neispravna). Nalogi su vec preuzeti POST-om (ok redovi u manifestu) i sacuvani u raw/.
+- `greska_permanentna` · urban_lab_db/raw/wave5/serbia_permits/rzs_permits_dwellings.csv · prethodno: TimeoutError: The read operation timed out
+    - sonda 2026-12-05T01:41:44+00:00: {"greska": "TimeoutError: The read operation timed out"}
+    - razlog: opendata.stat.gov.rs (2026-12-05): WCF dataset 050204IND01 (csv) ne odgovara — timeout i sa duzim rokom (krug 40 retry + ova sonda). Drugi dataseti istog servisa odgovaraju (npr. 050202IND01), pa je u pitanju taj dataset, ne ceo servis. CSV je vec u raw/ (ok red).
 
 ## Nepoklapanja i greške (svi ne-ok zapisi)
 
@@ -53,13 +90,13 @@ Poslednji retry (75_replay_retry.py, 2026-12-05T01:32:57.034239+00:00): 25 palih
 - `razlikuje_se` · urban_lab_db/raw/novi_pazar/rzs_novi_pazar_naselja_popis2022.geojson · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Indikatori_popis_stanivnistva_2022_1/FeatureServer/29/quer
 - `razlikuje_se` · urban_lab_db/raw/novi_pazar/rzs_novi_pazar_opstina.geojson · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Opstine_dashboard/FeatureServer/0
 - `razlikuje_se` · urban_lab_db/raw/novi_pazar/rzs_popis2022_grid_1km_novi_pazar.geojson · http 200 sha_ok=False bytes_ok=False · https://gis.stat.gov.rs/server/rest/services/Hosted/Indikatori_Popis_stanovistva_grid_4/FeatureServer/0
-- `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_2018_2021_all.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?filter=%5B%5B%22CAIdentificationNumber%
-- `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0001.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?take=500&skip=100&userToken=%3Cguid%3E&
-- `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0002.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?take=500&skip=200&userToken=%3Cguid%3E&
-- `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0003.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?take=500&skip=300&userToken=%3Cguid%3E&
+- `greska_permanentna` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_2018_2021_all.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?filter=%5B%5B%22CAIdentificationNumber%
+- `greska_permanentna` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0001.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?take=500&skip=100&userToken=%3Cguid%3E&
+- `greska_permanentna` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0002.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?take=500&skip=200&userToken=%3Cguid%3E&
+- `greska_permanentna` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0003.json · HTTPError: HTTP Error 401: Unauthorized · https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?take=500&skip=300&userToken=%3Cguid%3E&
 - `razlikuje_se` · urban_lab_db/raw/novi_pazar/ugovori_sonda2/jnportal_ugovori_narucilac=Novi+Pazar.html · http 200 sha_ok=False bytes_ok=True · https://jnportal.ujn.gov.rs/ugovori?narucilac=Novi+Pazar
 - `razlikuje_se` · urban_lab_db/raw/novi_pazar/ugovori_sonda2/jnportal_ugovori_search=Novi+Pazar.html · http 200 sha_ok=False bytes_ok=True · https://jnportal.ujn.gov.rs/ugovori?search=Novi+Pazar
-- `greska` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo.json · HTTPError: HTTP Error 404:  · https://metapodaci.ippfbih.gov.ba/srv/api/records?any=Sarajevo
+- `greska_permanentna` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo.json · HTTPError: HTTP Error 404:  · https://metapodaci.ippfbih.gov.ba/srv/api/records?any=Sarajevo
 - `razlikuje_se` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo_001_200.json · http 200 sha_ok=False bytes_ok=False · https://metapodaci.ippfbih.gov.ba/srv/eng/q?any=Sarajevo&_content_type=json&fast=index&from=1&to=200
 - `razlikuje_se` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo_201_400.json · http 200 sha_ok=False bytes_ok=False · https://metapodaci.ippfbih.gov.ba/srv/eng/q?any=Sarajevo&_content_type=json&fast=index&from=201&to=400
 - `razlikuje_se` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo_401_500.json · http 200 sha_ok=False bytes_ok=True · https://metapodaci.ippfbih.gov.ba/srv/eng/q?any=Sarajevo&_content_type=json&fast=index&from=401&to=500
@@ -74,14 +111,14 @@ Poslednji retry (75_replay_retry.py, 2026-12-05T01:32:57.034239+00:00): 25 palih
 - `razlikuje_se` · urban_lab_db/raw/wave2_l/apr_beograd_hinterland.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
 - `razlikuje_se` · urban_lab_db/raw/wave2_l/apr_novi_pazar_hinterland.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
 - `razlikuje_se` · urban_lab_db/raw/wave2_l/fzs_kantoni_index.html · http 200 sha_ok=False bytes_ok=True · https://fzs.ba/index.php/publikacije/godisnji-bilteni/kantoni-u-brojkama/
-- `greska` · urban_lab_db/raw/wave2_l/fzs_zdk_kantbr4.pdf · HTTPError: HTTP Error 404: Not Found · https://fzs.ba/Podaci/KantBr4.pdf
-- `greska` · urban_lab_db/raw/wave2_l/rzs_popis_poljoprivrede_2023.html · HTTPError: HTTP Error 404: Not Found · https://popispoljoprivrede.stat.gov.rs/sr-Latn/rezultati/
+- `greska_permanentna` · urban_lab_db/raw/wave2_l/fzs_zdk_kantbr4.pdf · HTTPError: HTTP Error 404: Not Found · https://fzs.ba/Podaci/KantBr4.pdf
+- `greska_permanentna` · urban_lab_db/raw/wave2_l/rzs_popis_poljoprivrede_2023.html · HTTPError: HTTP Error 404: Not Found · https://popispoljoprivrede.stat.gov.rs/sr-Latn/rezultati/
 - `razlikuje_se` · urban_lab_db/raw/wave2_osm/geofabrik_osm_pois_beograd.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/serbia-latest-free.shp.zip
 - `razlikuje_se` · urban_lab_db/raw/wave2_osm/geofabrik_osm_pois_novi_pazar.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/serbia-latest-free.shp.zip
 - `razlikuje_se` · urban_lab_db/raw/wave2_osm/geofabrik_osm_pois_sarajevo.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/bosnia-herzegovina-latest-free.shp.zip
 - `razlikuje_se` · urban_lab_db/raw/wave2_osm/geofabrik_osm_pois_travnik.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/bosnia-herzegovina-latest-free.shp.zip
 - `razlikuje_se` · urban_lab_db/raw/wave2_osm/geofabrik_osm_pois_zagreb.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/croatia-latest-free.shp.zip
-- `greska` · urban_lab_db/raw/wave2_xl/eurostat_avia_paoa.json · HTTPError: HTTP Error 413: Request Entity Too Large · https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoa?format=JSON&lang=EN&unit=PAS&tra
+- `greska_permanentna` · urban_lab_db/raw/wave2_xl/eurostat_avia_paoa.json · HTTPError: HTTP Error 413: Request Entity Too Large · https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoa?format=JSON&lang=EN&unit=PAS&tra
 - `razlikuje_se` · urban_lab_db/raw/wave3/apr_beograd_hinterland_v3.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
 - `razlikuje_se` · urban_lab_db/raw/wave3/apr_novi_pazar_hinterland_v3.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
 - `razlikuje_se` · urban_lab_db/raw/wave3/apr_pancevo_companies.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
@@ -281,9 +318,9 @@ Poslednji retry (75_replay_retry.py, 2026-12-05T01:32:57.034239+00:00): 25 palih
 - `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part8.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](45.792667,15.973000,
 - `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part9.json · TimeoutError: The read operation timed out · https://lz4.overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](45.792667,16.007
 - `razlikuje_se` · urban_lab_db/raw/wave5/procurement/ejn_bih_lotcontracts_suppliers.json · http 200 sha_ok=False bytes_ok=False · https://open.ejn.gov.ba/LotContracts
-- `greska` · urban_lab_db/raw/wave5/procurement/ted_v3_awards_zg_srb_bih.json · HTTPError: HTTP Error 405: Method Not Allowed · https://api.ted.europa.eu/v3/notices/search
+- `greska_permanentna` · urban_lab_db/raw/wave5/procurement/ted_v3_awards_zg_srb_bih.json · HTTPError: HTTP Error 405: Method Not Allowed · https://api.ted.europa.eu/v3/notices/search
 - `razlikuje_se` · urban_lab_db/raw/wave5/serbia_permits/rzs_permits_buildings.csv · TimeoutError: The read operation timed out · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050202IND01/1/csv
-- `greska` · urban_lab_db/raw/wave5/serbia_permits/rzs_permits_dwellings.csv · TimeoutError: The read operation timed out · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/csv
+- `greska_permanentna` · urban_lab_db/raw/wave5/serbia_permits/rzs_permits_dwellings.csv · TimeoutError: The read operation timed out · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/csv
 - `razlikuje_se` · urban_lab_db/raw/zagreb/ckan_search_gradske_cetvrti.json · http 200 sha_ok=False bytes_ok=False · https://data.zagreb.hr/api/3/action/package_search?q=gradske%20%C4%8Detvrti&rows=50
 - `razlikuje_se` · urban_lab_db/raw/zagreb/ckan_search_mjesni_odbori.json · http 200 sha_ok=False bytes_ok=False · https://data.zagreb.hr/api/3/action/package_search?q=mjesni%20odbori&rows=50
 - `razlikuje_se` · urban_lab_db/raw/zagreb/ckan_search_proracun.json · http 200 sha_ok=False bytes_ok=False · https://data.zagreb.hr/api/3/action/package_search?q=prora%C4%8Dun&rows=50
