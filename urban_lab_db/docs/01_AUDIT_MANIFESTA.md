@@ -1,20 +1,20 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-05T03:47:50+00:00 · skripta `scripts/37_audit_manifest.py` · režim: brzo (bez SHA). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-05T03:56:32+00:00 · skripta `scripts/37_audit_manifest.py` · režim: brzo (bez SHA). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
 | Mera | Vrednost |
 |---|---:|
-| Redova u manifestu | 731 |
-| Uspešnih preuzimanja (`ok`) | 555 |
+| Redova u manifestu | 732 |
+| Uspešnih preuzimanja (`ok`) | 556 |
 | Neuspelih redova (ukupno) | 176 |
 | od toga isti URL ili isto odrediste kasnije uspelo | 142 |
 | Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | 0 |
 | Rucno precrtano sa razlogom | 10 |
 | Uspešni red: tok_bez_fajla | 62 |
 | Uspešni red: velicina_ok | 457 |
-| Uspešni red: zamenjen_novijim_redom | 36 |
+| Uspešni red: zamenjen_novijim_redom | 37 |
 | Isti `local_path` iz više redova | 29 |
 | Fajlova u `raw/` | 546 |
 | Fajlova u `raw/` bez reda u manifestu | 97 |
