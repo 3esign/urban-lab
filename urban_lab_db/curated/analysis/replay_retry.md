@@ -1,8 +1,7 @@
 # Replay retry — ponovljeni pali ciljevi
 
-Pokrenuto: 2026-12-05T00:11:26.643996+00:00 · retried: 116/137 palih · ok (SHA+bytes): 0 · razlikuje se: 11 · greska: 105
+Pokrenuto: 2026-12-05T00:40:42.953956+00:00 · retried: 137/126 palih · ok (SHA+bytes): 0 · razlikuje se: 68 · greska: 69
 
-- `greska` · urban_lab_db/raw/beograd/osm_economic_pois_beograd.json · HTTPError: HTTP Error 400: Bad Request
 - `razlikuje_se` · urban_lab_db/raw/novi_pazar/osm_economic_pois_novi_pazar.json · [3/137]         greska  urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_2018_2021_all.json  HTTPError: HTTP Er
 - `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_all.json · HTTPError: HTTP Error 401: Unauthorized
 - `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0001.json · HTTPError: HTTP Error 401: Unauthorized
@@ -50,64 +49,6 @@ Pokrenuto: 2026-12-05T00:11:26.643996+00:00 · retried: 116/137 palih · ok (SHA
 - `razlikuje_se` · urban_lab_db/raw/wave4/science/inst_search_zagreb_institute_of_economics__zagreb.json · 
 - `razlikuje_se` · urban_lab_db/raw/wave4/science/inst_search_zagreb_rudjer_boskovic_institute.json · 
 - `razlikuje_se` · urban_lab_db/raw/wave4/science/inst_search_zagreb_university_of_zagreb.json · 
-- `greska` · urban_lab_db/raw/wave4/science/title_beograd_cited_by_count_60.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_beograd_cited_by_count_68.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_beograd_publication_date_60.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_beograd_publication_date_68.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_novi_pazar_cited_by_count_0.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_novi_pazar_publication_date_0.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_sarajevo_cited_by_count_68.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_sarajevo_publication_date_68.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_travnik_cited_by_count_0.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_travnik_publication_date_0.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_zagreb_cited_by_count_62.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_zagreb_cited_by_count_72.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_zagreb_publication_date_62.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/title_zagreb_publication_date_72.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_env_gov_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_env_transport_recent.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_env_transport_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_recent.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_gov_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_transport_recent.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_transport_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_recent.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_gov_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_transport_recent.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_transport_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_recent.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_env_gov_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_env_transport_recent.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_env_transport_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_recent.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_gov_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_transport_recent.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_transport_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_recent.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_top_cited.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_in_beograd.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_in_novi_pazar.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_in_sarajevo.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_in_travnik.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/science/works_in_zagreb.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/xs_3d/osm_3d_bg_nbg_usce.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/xs_3d/osm_3d_bg_stari_grad.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/xs_3d/osm_3d_novi_pazar_cbd.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/xs_3d/osm_3d_sarajevo.json · HTTPError: HTTP Error 400: Bad Request
-- `greska` · urban_lab_db/raw/wave4/xs_3d/osm_3d_travnik_cbd.json · HTTPError: HTTP Error 400: Bad Request
 - `greska` · urban_lab_db/raw/wave5/cordis/cordis_beograd.json · HTTPError: HTTP Error 500: Internal Server Error
 - `greska` · urban_lab_db/raw/wave5/cordis/cordis_novi_pazar.json · HTTPError: HTTP Error 500: Internal Server Error
 - `greska` · urban_lab_db/raw/wave5/cordis/cordis_sarajevo.json · HTTPError: HTTP Error 500: Internal Server Error
@@ -118,3 +59,83 @@ Pokrenuto: 2026-12-05T00:11:26.643996+00:00 · retried: 116/137 palih · ok (SHA
 - `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_novi_pazar_part3.json · 
 - `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part1.json · 
 - `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part2.json · 
+- `razlikuje_se` · urban_lab_db/raw/beograd/osm_economic_pois_beograd.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_beograd_cited_by_count_60.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_beograd_cited_by_count_68.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_beograd_publication_date_60.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_beograd_publication_date_68.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_novi_pazar_cited_by_count_0.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_novi_pazar_publication_date_0.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_sarajevo_cited_by_count_68.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_sarajevo_publication_date_68.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_travnik_cited_by_count_0.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_travnik_publication_date_0.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_zagreb_cited_by_count_62.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_zagreb_cited_by_count_72.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_zagreb_publication_date_62.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_zagreb_publication_date_72.json · 
+- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_env_gov_top_cited.json · HTTPError: HTTP Error 400: Bad Request
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_beograd_env_transport_recent.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_beograd_env_transport_top_cited.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_recent.json · 
+- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_top_cited.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_gov_top_cited.json · HTTPError: HTTP Error 400: Bad Request
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_transport_recent.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_transport_top_cited.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_recent.json · 
+- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_top_cited.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_gov_top_cited.json · HTTPError: HTTP Error 400: Bad Request
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_transport_recent.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_transport_top_cited.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_recent.json · 
+- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_top_cited.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_env_gov_top_cited.json · HTTPError: HTTP Error 400: Bad Request
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_travnik_env_transport_recent.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_travnik_env_transport_top_cited.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_recent.json · 
+- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_top_cited.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_gov_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_gov_top_cited.json · HTTPError: HTTP Error 400: Bad Request
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_transport_recent.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_transport_top_cited.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_recent.json · 
+- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_recent_2022_2026.json · HTTPError: HTTP Error 400: Bad Request
+- `greska` · urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_top_cited.json · HTTPError: HTTP Error 400: Bad Request
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_in_beograd.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_in_novi_pazar.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_in_sarajevo.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_in_travnik.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_in_zagreb.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_bg_nbg_usce.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_bg_stari_grad.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_novi_pazar_cbd.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_sarajevo.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_travnik_cbd.json · 
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/osm_building_footprints_np_tr.geojson · HTTPError: HTTP Error 400: Bad Request
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part2.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part4.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_novi_pazar_part1.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_novi_pazar_part4.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part1.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part2.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part3.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part4.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part3.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part4.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part5.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part6.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part7.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part8.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part9.json · 
+- `greska` · urban_lab_db/raw/wave5/procurement/ted_v3_awards_zg_srb_bih.json · HTTPError: HTTP Error 405: Method Not Allowed
+- `razlikuje_se` · urban_lab_db/raw/wave5/serbia_permits/rzs_permits_buildings.csv · 
+- `greska` · urban_lab_db/raw/wave5/serbia_permits/rzs_permits_dwellings.csv · TimeoutError: The read operation timed out
+- `razlikuje_se` · urban_lab_db/raw/zagreb/osm_economic_pois_zagreb.json · 

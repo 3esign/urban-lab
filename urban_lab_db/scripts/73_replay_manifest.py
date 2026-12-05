@@ -57,6 +57,9 @@ def normalizuj(url, request_body):
             request_body = rep
     elif " POST " in url and not request_body:
         url, request_body = url.split(" POST ", 1)
+        if not request_body.startswith("data="):
+            # Overpass ocekuje form-polje data= (ili sirovi upit); bez prefiksa mirrori vracaju 400
+            request_body = "data=" + quote(request_body, safe="")
     if url.startswith("file://"):
         return ("file", url[len("file://"):]), request_body
     if url.startswith("lokalno:"):
@@ -67,14 +70,24 @@ def normalizuj(url, request_body):
         p0 = urlsplit(url)
         url = urlunsplit((p0.scheme, p0.netloc,
                           quote(p0.path, safe="/%:"),
-                          quote(p0.query, safe="=&?/:;,@+$"), p0.fragment))
+                          quote(p0.query, safe="=&?/:;,@+$%"), p0.fragment))
     parts = urlsplit(url)
+    if parts.query and parts.netloc == "api.openalex.org":
+        # OpenAlex je uklonio `grants` iz select polja (HTTP 400); bez njega upit prolazi,
+        # a odgovor se razlikuje od manifest SHA -> status razlikuje_se
+        q = parse_qsl(parts.query, keep_blank_values=True)
+        q2 = [(k, v.replace("grants,", "").replace(",grants", "").replace("grants", "")
+               if k == "select" and "grants" in v else v) for k, v in q]
+        if q2 != q:
+            url = urlunsplit((parts.scheme, parts.netloc, parts.path,
+                              urlencode(q2), parts.fragment))
+            parts = urlsplit(url)
     if parts.query and "overpass" in parts.netloc and "data=" in parts.query:
         query = urlencode(parse_qsl(parts.query, keep_blank_values=True))
         url = urlunsplit((parts.scheme, parts.netloc, parts.path, query, parts.fragment))
     elif parts.query:
         url = urlunsplit((parts.scheme, parts.netloc, parts.path,
-                          quote(parts.query, safe="=&?/:;,@+$"), parts.fragment))
+                          quote(parts.query, safe="=&?/:;,@+$%"), parts.fragment))
     return ("http", url), request_body
 
 

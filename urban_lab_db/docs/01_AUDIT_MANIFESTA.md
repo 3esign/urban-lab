@@ -1,21 +1,21 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-04T23:53:25+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-05T00:44:06+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
 | Mera | Vrednost |
 |---|---:|
-| Redova u manifestu | 646 |
-| Uspešnih preuzimanja (`ok`) | 479 |
+| Redova u manifestu | 652 |
+| Uspešnih preuzimanja (`ok`) | 485 |
 | Neuspelih redova (ukupno) | 167 |
 | od toga isti URL ili isto odrediste kasnije uspelo | 142 |
 | Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | 0 |
 | Rucno precrtano sa razlogom | 7 |
 | Uspešni red: sha_ok | 452 |
 | Uspešni red: tok_bez_fajla | 2 |
-| Uspešni red: zamenjen_novijim_redom | 25 |
-| Isti `local_path` iz više redova | 20 |
+| Uspešni red: zamenjen_novijim_redom | 31 |
+| Isti `local_path` iz više redova | 26 |
 | Fajlova u `raw/` | 545 |
 | Fajlova u `raw/` bez reda u manifestu | 97 |
 | od toga poreklo zabeleženo (`provenance_raw_bez_manifesta.jsonl`, SHA se poklapa) | 97 |
@@ -68,7 +68,3 @@ Zabeleženi samo veličina i SHA-256 (strim, bez `local_path`). Ponovljivost: pr
 
 - `companies_raw_stream` · https://openapi.apr.gov.rs/api/opendata/companies · 57715910 B · sha256 `9e22b54254f442e0…`
 - `companies_fi_raw_stream` · https://openapi.apr.gov.rs/api/opendata/companies/financial-statements · 56946109 B · sha256 `fa0933ca595715da…`
-
-## Ponovljivost (replay) — stanje 2026-12-05T00:11Z
-
-Puni replay `manifest.jsonl` (452 cilja, alat `73_replay_manifest.py` + `74_replay_merge.py`): 193 ok (SHA+bytes), 133 razlikuje se (dinamički izvori: OSM/Overpass, senzori, procurement BIH, RSS/GDELT, APR strim), 126 greska. Sirovi replay isečci (`*.json`) više nisu u gitu — premešteni u `urban_lab_db/curated/raw/replay_slices/` (pravilo mase); `.md` rezimi ostaju u `curated/analysis/replay_slices/`. Retry (`75_replay_retry.py`, resumable preko `.scratch/retry75_progress.json`, `--samo-merge` primenjuje progress kad krug preseče): 116/137 palih ponovljeno, 11 prešlo u razlikuje_se, 126 ostaje greska (80 OpenAlex: 53x HTTP 400 posle normalizacije, 26x jos 429, 3 uspesna; ostatak Overpass/TED/RZS/CORDIS/UJN/GDELT, uglavnom veliki fajlovi ili trajni 4xx/5xx). Detalji: `curated/analysis/replay_manifest.md` i `replay_retry.md`.
