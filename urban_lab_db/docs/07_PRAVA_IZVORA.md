@@ -6,21 +6,21 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 
 | Mera | Vrednost |
 |---|---:|
-| Hostova sa uspesnim preuzimanjem | 54 |
-| Zapisa u registru | 48 |
+| Hostova sa uspesnim preuzimanjem | 58 |
+| Zapisa u registru | 49 |
 | od toga potvrdjeno na izvoru | 38 |
-| od toga procitano, bez licence (podrazumevano autorsko pravo) | 10 |
+| od toga procitano, bez licence (podrazumevano autorsko pravo) | 11 |
 | od toga nepotvrdjeno (nije citano) | 0 |
 | Hostova bez ikakvog zapisa (nije proveren) | 0 |
 
 ## Potvrdjeno
 
 ### OpenStreetMap (Geofabrik izvodi), takodje maps.mail.ru/overpass zrcala
-- Host: `download.geofabrik.de`
+- Host: `download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru`
 - Licenca: **ODbL**
-- Uslovi: Navesti OpenStreetMap kao izvor; izvedena baza ide pod istom licencom (share-alike).
+- Uslovi: Navesti OpenStreetMap kao izvor; izvedena baza ide pod istom licencom (share-alike). Overpass zrcala (overpass-api.de, lz4.overpass-api.de, overpass.kumi.systems, overpass.private.coffee, maps.mail.ru) poslužuju iste OSM podatke pod ODbL; njihov usage policy uređuje opterećenje servera, ne licencu podataka (provereno 2026-12-05: overpass-api.de/api/status odgovara).
 - Posledica: Izvedeni OSM slojevi (zgrade, landuse, POI) objavljivati pod ODbL uz atribuciju.
-- Dokaz: https://www.openstreetmap.org/copyright (2026-12-04)
+- Dokaz: https://www.openstreetmap.org/copyright (2026-12-04; zrcala 2026-12-05)
 
 ### Eurostat
 - Host: `ec.europa.eu`
@@ -333,9 +333,119 @@ Generisano skriptom `scripts/41_prava_izvora.py` iz `curated/analysis/prava_izvo
 - Stanje: Podnozje: 'Copyright 2026 Travnik-grad.info. All rights reserved.'; stranica uslova nije nadjena. [F3n9 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.
 - Posledica: raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; za duzi prenos pitati izdavaca.
 
+### Portal javnih nabavki RS - Uprava za javne nabavke Republike Srpske (registar ugovora, oglasi)
+- Host: `jnportal.ujn.gov.rs`
+- Stanje: Procitano 2026-12-05: naslovna https://jnportal.ujn.gov.rs/ (200, navigacija bez stavke o uslovima/licenci); robots.txt kaze 'Disallow: /' za sve agente; /legal-base (200) daje listu pravnih osnova ali bez teksta o ponovnoj upotrebi u statickom HTML; /uslovi-koristenja, /uslovi, /pravila-privatnosti, /o-portalu vracaju 404; UJN nije izdavac ni na jednom skupu na data.gov.rs (organizations/?q=Uprava za javne nabavke -> 0). Registar ugovora je javan po Zakonu o javnim nabavkama RS, ali portal ne daje licencu za ponovnu upotrebu. [F3n42 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.
+- Posledica: Podaci iz registra ugovora su javni akt (ZJN RS); analiza i agregati uz 'Izvor: Portal javnih nabavki RS (UJN), jnportal.ujn.gov.rs, datum preuzimanja'; masovna redistribucija sirovih zapisa (npr. svi ugovori jednog narucioca) bez pisanog odgovora UJN - ne; nacrt upita: docs/08.
+
 ## Nepotvrdjeno (zapis postoji, uslov nije procitan)
 
 ## Hostovi bez zapisa - sledeci za proveru (po broju fajlova)
 
 | Host | Fajlova | KB |
 |---|---:|---:|
+
+## Pokrovnost po slojevima (manifest.jsonl, ok redovi)
+
+Generisano skriptom `scripts/77_prava_izvora_slojevi.py` (2026-12-05): **98/98 slojeva pokriveno** zapisom u registru iznad. Status sloja je najlosiji status njegovih hostova; 'nepokriveno' znaci da bar jedan host nema zapis - licenca se nikad ne pretpostavlja. Redovi bez http(s) url (file://, lokalno:) idu na zapis `raw`.
+
+| Sloj | Fajlova | KB | Hostovi | Status | Licenca (kratko) |
+|---|---:|---:|---|---|---|
+| admin_boundaries_geojson | 4 | 3547 | `github.com` | potvrdjeno | CC BY 4.0 / ODbL |
+| admin_boundaries_meta | 4 | 6 | `www.geoboundaries.org` | potvrdjeno | CC BY 4.0 / ODbL |
+| admin_boundaries_rzs | 2 | 508 | `gis.stat.gov.rs` | procitano-bez-licence | nepotvrdjeno |
+| admin_boundaries_srb_all_rzs | 1 | 7591 | `gis.stat.gov.rs` | procitano-bez-licence | nepotvrdjeno |
+| boundaries_gc_zip | 1 | 239 | `data.zagreb.hr` | potvrdjeno | Otvorena dozvola |
+| budget | 2 | 1786 | `demo.paragraf.rs`, `www.novipazar.rs` | procitano-bez-licence | sva prava zadrzana |
+| budget_2026_news | 1 | 53 | `www.iusinfo.hr` | potvrdjeno | sva prava zadrzana |
+| budget_2026_pdf | 1 | 594 | `opcinatravnik.com.ba` | procitano-bez-licence | nije navedena |
+| budget_exec_2025_xls | 1 | 583 | `opcinatravnik.com.ba` | procitano-bez-licence | nije navedena |
+| budget_guide | 1 | 735 | `www.novipazar.rs` | procitano-bez-licence | nije nadjena |
+| budget_ks_2026 | 1 | 40 | `mf.ks.gov.ba` | procitano-bez-licence | nema izricite licence; samo napomena o autorskom pravu |
+| budget_ks_2026_node | 1 | 48 | `mf.ks.gov.ba` | procitano-bez-licence | nema izricite licence; samo napomena o autorskom pravu |
+| budget_ks_2026_pdf | 1 | 4028 | `mf.ks.gov.ba` | procitano-bez-licence | nema izricite licence; samo napomena o autorskom pravu |
+| budget_ks_page | 1 | 53 | `mf.ks.gov.ba` | procitano-bez-licence | nema izricite licence; samo napomena o autorskom pravu |
+| budget_page | 1 | 43 | `opcinatravnik.com.ba` | procitano-bez-licence | nije navedena |
+| budget_rebalans_2026_pdf | 1 | 892 | `opcinatravnik.com.ba` | procitano-bez-licence | nije navedena |
+| budget_sodl | 19 | 494 | `data.gov.rs` | potvrdjeno | Licenca za koriscenje podataka |
+| census_2021_pdf | 1 | 899 | `www.zagreb.hr` | potvrdjeno | Uvjeti koristenja www.zagreb.hr: ponovna upotreba uz navo... |
+| census_2022_grid_1km | 2 | 1625 | `gis.stat.gov.rs` | procitano-bez-licence | nepotvrdjeno |
+| census_2022_ops_rzs | 1 | 3156 | `gis.stat.gov.rs` | procitano-bez-licence | nepotvrdjeno |
+| ckan_catalog | 6 | 237 | `data.zagreb.hr` | potvrdjeno | Otvorena dozvola |
+| ckan_csv | 11 | 12083 | `data.zagreb.hr` | potvrdjeno | Otvorena dozvola |
+| ckan_shp | 2 | 1035 | `data.zagreb.hr` | potvrdjeno | Otvorena dozvola |
+| ckan_xlsx | 12 | 2720 | `data.zagreb.hr` | potvrdjeno | Otvorena dozvola |
+| companies_apr_rgfi | 6 | 38903 | `openapi.apr.gov.rs` | potvrdjeno | Srpska licenca za otvorene podatke |
+| companies_fi_raw_stream | 1 | 55611 | `openapi.apr.gov.rs` | potvrdjeno | Srpska licenca za otvorene podatke |
+| companies_raw_stream | 1 | 56363 | `openapi.apr.gov.rs` | potvrdjeno | Srpska licenca za otvorene podatke |
+| data_gov_hr_sudreg | 1 | 5 | `data.gov.hr` | potvrdjeno | Otvorena dozvola RH |
+| debt_2026_xlsx | 1 | 44 | `opcinatravnik.com.ba` | procitano-bez-licence | nije navedena |
+| dzs_2026_121605 | 1 | 99 | `podaci.dzs.hr` | potvrdjeno | Otvorena dozvola |
+| dzs_cities_pdf | 1 | 14906 | `podaci.dzs.hr` | potvrdjeno | Otvorena dozvola |
+| dzs_wages_2025 | 1 | 90 | `podaci.dzs.hr` | potvrdjeno | Otvorena dozvola |
+| eurostat_urb_clivcon | 1 | 9 | `ec.europa.eu` | potvrdjeno | CC BY 4.0 |
+| eurostat_urb_clma | 1 | 11 | `ec.europa.eu` | potvrdjeno | CC BY 4.0 |
+| eurostat_urb_cpop1 | 1 | 15 | `ec.europa.eu` | potvrdjeno | CC BY 4.0 |
+| fbih_popis_2013_pdf | 1 | 3552 | `fzs.ba` | procitano-bez-licence | nema izricite licence; samo zahtev za navodjenje izvora |
+| fbih_rcn_2024_pdf | 1 | 2340 | `www.katastar.ba` | potvrdjeno | sva prava zadrzana |
+| fzs_stats_2026_pdf | 1 | 1857 | `fzs.ba` | procitano-bez-licence | nema izricite licence; samo zahtev za navodjenje izvora |
+| fzs_stats_sbk_2025_pdf | 1 | 1791 | `fzs.ba` | procitano-bez-licence | nema izricite licence; samo zahtev za navodjenje izvora |
+| gis_catalog | 4 | 1 | `gis.stat.gov.rs` | procitano-bez-licence | nepotvrdjeno |
+| hinterland_apr_pancevo | 1 | 34 | `openapi.apr.gov.rs` | potvrdjeno | Srpska licenca za otvorene podatke |
+| hinterland_apr_rgfi | 2 | 3783 | `openapi.apr.gov.rs` | potvrdjeno | Srpska licenca za otvorene podatke |
+| hinterland_apr_rgfi_v3_verified | 2 | 3792 | `openapi.apr.gov.rs` | potvrdjeno | Srpska licenca za otvorene podatke |
+| ippfbih_meta | 6 | 3963 | `metapodaci.ippfbih.gov.ba` | potvrdjeno | nema licence na nivou kataloga; po zapisu: 370/404 ograni... |
+| izbori_pravo | 4 | 712 | `www.izbori.ba` | potvrdjeno | nema licence na stranici; pravo ponovne upotrebe po ZOSPI... |
+| macro_worldbank | 5 | 28 | `api.worldbank.org` | potvrdjeno | CC BY 4.0 |
+| nabavke_ugovori_jnportal | 6 | 1121 | `jnportal.ujn.gov.rs` | procitano-bez-licence | Nije nadjena |
+| nabavke_ugovori_sonda2 | 2 | 169 | `jnportal.ujn.gov.rs` | procitano-bez-licence | Nije nadjena |
+| o-d-matrica-putovanja | 1 | 217 | `data.zagreb.hr` | potvrdjeno | Otvorena dozvola |
+| osm_economic_pois | 6 | 12459 | `overpass.kumi.systems`, `overpass-api.de`, `maps.mail.ru` | potvrdjeno | ODbL |
+| osm_geofabrik_landuse_geojson | 5 | 8826 | `download.geofabrik.de` | potvrdjeno | ODbL |
+| osm_geofabrik_landuse_summary | 5 | 84 | `download.geofabrik.de` | potvrdjeno | ODbL |
+| osm_geofabrik_pois_transport | 5 | 10572 | `download.geofabrik.de` | potvrdjeno | ODbL |
+| osm_landuse_5cities_curated_geojson | 1 | 4398 | `download.geofabrik.de` | potvrdjeno | ODbL |
+| procurement_rs_ujn_oglasi | 3 | 60620 | `data.gov.rs` | potvrdjeno | Licenca za koriscenje podataka |
+| property_tax_zone_boundaries_decision | 2 | 93 | `demo.paragraf.rs` | potvrdjeno | sva prava zadrzana |
+| property_tax_zones | 2 | 26 | `demo.paragraf.rs` | potvrdjeno | sva prava zadrzana |
+| property_tax_zones_geojson | 2 | 10674 | `raw` | potvrdjeno | Gradski propisi nisu autorsko delo |
+| rzs_agri2023_arcgis_ops | 1 | 48 | `gis.stat.gov.rs` | procitano-bez-licence | nepotvrdjeno |
+| rzs_agri2023_index | 4 | 1001 | `popispoljoprivrede.stat.gov.rs` | potvrdjeno | Uslovi RZS: preuzimanje, umnozavanje, distribucija i upot... |
+| rzs_agri2023_tables | 15 | 449 | `popispoljoprivrede.stat.gov.rs` | potvrdjeno | Uslovi RZS: preuzimanje, umnozavanje, distribucija i upot... |
+| rzs_municipalities_stats | 1 | 7775 | `publikacije.stat.gov.rs` | potvrdjeno | Uslovi RZS: preuzimanje, umnozavanje, distribucija i upot... |
+| rzs_prices_newbuild_html | 1 | 171 | `publikacije.stat.gov.rs` | potvrdjeno | Uslovi RZS: preuzimanje, umnozavanje, distribucija i upot... |
+| rzs_wages_html | 1 | 195 | `publikacije.stat.gov.rs` | potvrdjeno | Uslovi RZS: preuzimanje, umnozavanje, distribucija i upot... |
+| serbia_national_supply_chain_apr | 1 | 1394 | `openapi.apr.gov.rs` | potvrdjeno | Srpska licenca za otvorene podatke |
+| settlements_popis2022 | 1 | 2294 | `gis.stat.gov.rs` | procitano-bez-licence | nepotvrdjeno |
+| settlements_popis2022_rzs | 1 | 8229 | `gis.stat.gov.rs` | procitano-bez-licence | nepotvrdjeno |
+| wave2_ckan | 6 | 152 | `data.zagreb.hr`, `data.gov.hr` | potvrdjeno | Otvorena dozvola |
+| wave2_ckan_data | 8 | 41120 | `data.zagreb.hr`, `opendata.arcgis.com`, `data.gov.hr`, `www.apprrr.hr` | potvrdjeno | Otvorena dozvola |
+| wave2_l | 4 | 174 | `popis2022.stat.gov.rs`, `popispoljoprivrede.stat.gov.rs`, `fzs.ba` | procitano-bez-licence | Uslovi RZS: preuzimanje, umnozavanje, distribucija i upot... |
+| wave2_l_commuting | 6 | 1264 | `popis2022.stat.gov.rs` | potvrdjeno | Uslovi RZS: preuzimanje, umnozavanje, distribucija i upot... |
+| wave2_l_hinterland | 2 | 5341 | `fzs.ba` | procitano-bez-licence | nema izricite licence; samo zahtev za navodjenje izvora |
+| wave2_xl | 8 | 51 | `ec.europa.eu` | potvrdjeno | CC BY 4.0 |
+| wave2_xl_eurostat | 9 | 80 | `ec.europa.eu` | potvrdjeno | CC BY 4.0 |
+| wave2_xl_wb | 11 | 84 | `api.worldbank.org` | potvrdjeno | CC BY 4.0 |
+| wave4_elections_bih | 3 | 30 | `www.izbori.ba` | potvrdjeno | nema licence na stranici; pravo ponovne upotrebe po ZOSPI... |
+| wave4_elections_srb | 1 | 50180 | `rezultatiizbora.rs` | potvrdjeno | CC BY-NC-ND 3.0 RS |
+| wave4_gtfs | 2 | 23101 | `data.gov.rs` | potvrdjeno | Licenca za koriscenje podataka |
+| wave4_news_gdelt | 6 | 86 | `api.gdeltproject.org` | potvrdjeno | nije imenovana licenca; 'unlimited and unrestricted use' ... |
+| wave4_news_rss | 15 | 1081 | `radiostoplus.com`, `freemedia.rs`, `rtvnp.rs`, `sandzakpress.net`, `travnik-grad.info`, `drukciji.ba`, `tntportal.ba`, `www.biznisinfo.ba`, `www.fokus.ba`, `www.poslovni.hr`, `www.zagreb.info`, `www.danas.rs`, `novaekonomija.rs`, `n1info.rs` | procitano-bez-licence | autorska prava portala; uslovi preuzimanja navedeni |
+| wave4_official_extra | 2 | 312 | `data.gov.rs` | potvrdjeno | Licenca za koriscenje podataka |
+| wave4_procurement_bih | 27 | 2270 | `open.ejn.gov.ba` | procitano-bez-licence | nepotvrdjeno |
+| wave4_rzs_permits | 2 | 73682 | `opendata.stat.gov.rs` | potvrdjeno | Slobodna ponovna upotreba uz izvor |
+| wave4_science_openalex | 90 | 58618 | `api.openalex.org` | potvrdjeno | CC0 |
+| wave4_sensors | 21 | 6991 | `air-quality-api.open-meteo.com`, `archive-api.open-meteo.com`, `api.worldbank.org` | potvrdjeno | CC BY 4.0 |
+| wave4_xs_3d_osm | 10 | 5360 | `maps.mail.ru` | potvrdjeno | ODbL |
+| wave4_xs_3d_zg | 2 | 12208 | `data.zagreb.hr` | potvrdjeno | Otvorena dozvola |
+| wave5_macro_nuts3 | 3 | 10 | `ec.europa.eu` | potvrdjeno | CC BY 4.0 |
+| wave5_ookla | 1 | 1170 | `ookla-open-data.s3.amazonaws.com` | potvrdjeno | CC BY-NC-SA 4.0 |
+| wave5_procurement | 3 | 7989 | `api.ted.europa.eu`, `open.ejn.gov.ba` | procitano-bez-licence | Slobodna ponovna upotreba |
+| wave5_science_eu | 5 | 8520 | `cordis.europa.eu` | potvrdjeno | CC BY 4.0 |
+| wave5_serbia_permits | 2 | 47693 | `opendata.stat.gov.rs` | potvrdjeno | Slobodna ponovna upotreba uz izvor |
+| wave5_transit | 1 | 211 | `download.geofabrik.de` | potvrdjeno | ODbL |
+| wave5_xs_3d | 1 | 10794 | `download.geofabrik.de` | potvrdjeno | ODbL |
+| wave5_xs_3d_footprints | 37 | 210163 | `overpass.private.coffee`, `overpass-api.de`, `maps.mail.ru`, `lz4.overpass-api.de`, `raw` | potvrdjeno | ODbL |
+| wave5_zagreb_market | 6 | 234 | `data.zagreb.hr` | potvrdjeno | Otvorena dozvola |
+| zg3d-gradska-cetvrt-donji-grad-2022 | 2 | 5914 | `data.zagreb.hr` | potvrdjeno | Otvorena dozvola |
+| zpr_dev_report_2025_pdf | 1 | 4146 | `zpr.ks.gov.ba` | procitano-bez-licence | nema izricite licence; samo napomena o autorskom pravu |

@@ -43,6 +43,7 @@ Izvor stanja: `07_PRAVA_IZVORA.md` (generisano iz `curated/analysis/prava_izvora
 | 10 | **Agencija za javne nabavke BiH** (open.ejn.gov.ba) | OData e-Nabavke (ugovori) | Tekst "Terms and conditions" i licenca OData-e; smemo li objaviti agregate po gradu i pojedinacne ugovore | Terms su JS/CMS stranica, staticki nedostupna |
 | 11 | **RZS Srbije - GIS** (gis.stat.gov.rs) | Hosted slojevi popisa 2022 i poljoprivrede 2023 (REST) | Da li opsti uslovi RZS vaze i za GIS servise; smemo li objaviti izvedene GeoJSON | `copyrightText` prazan u 21/21 usluga; bez podnozja |
 | 12 | **TNT d.o.o.** (tntportal.ba), **BiznisInfo.ba**, **Travnik-grad.info** | RSS naslovi i linkovi | Dozvola za indeksiranje naslova + link; kratak sazetak u nastavnoj bazi | Samo "Sva prava pridrzana" / impressum |
+| 13 | **Uprava za javne nabavke RS** (jnportal.ujn.gov.rs) | Registar ugovora (javni deo portala, API searchgrid) za narucioca Grad Novi Pazar 2018-2020 | Da li registar ugovora kao javni akt (ZJN RS) podrazumeva slobodnu ponovnu upotrebu u strukturisanom obliku; koji su uslovi portala; da li postoji licenca skupa na data.gov.rs | Naslovna bez licence, robots.txt 'Disallow: /', /legal-base bez teksta o ponovnoj upotrebi, /uslovi-koristenja 404; nije na data.gov.rs (procitano 2026-12-05) |
 
 ## Dodatni sadrzaj - zahtev Opcini Travnik (nabavke)
 

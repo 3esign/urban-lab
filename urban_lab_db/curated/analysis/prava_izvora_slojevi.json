@@ -1,0 +1,1119 @@
+{
+ "meta": {
+  "generisano": "2026-12-05T01:51:08.099420+00:00",
+  "izvor": "manifest.jsonl (ok redovi) + curated/analysis/prava_izvora.json",
+  "napomena": "Redovi bez http(s) url (file://, lokalno:) mapirani su na zapis 'raw' (lokalno izvedeni fajlovi). Status sloja je najlosiji status njegovih hostova; 'nepokriveno' = neki host bez zapisa u registru - nikad se ne pretpostavlja licenca.",
+  "slojeva_ukupno": 98,
+  "slojeva_pokriveno": 98,
+  "slojeva_nepokriveno": 0
+ },
+ "slojevi": [
+  {
+   "sloj": "admin_boundaries_geojson",
+   "fajlova": 4,
+   "bajtova": 3632176,
+   "hostovi": {
+    "github.com": 4
+   },
+   "registar_host": "www.geoboundaries.org; github.com (geoBoundaries)",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0 / ODbL (po granici, zapis svake granice ima svoju licencu)"
+  },
+  {
+   "sloj": "admin_boundaries_meta",
+   "fajlova": 4,
+   "bajtova": 6877,
+   "hostovi": {
+    "www.geoboundaries.org": 4
+   },
+   "registar_host": "www.geoboundaries.org; github.com (geoBoundaries)",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0 / ODbL (po granici, zapis svake granice ima svoju licencu)"
+  },
+  {
+   "sloj": "admin_boundaries_rzs",
+   "fajlova": 2,
+   "bajtova": 520285,
+   "hostovi": {
+    "gis.stat.gov.rs": 2
+   },
+   "registar_host": "gis.stat.gov.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "nepotvrdjeno"
+  },
+  {
+   "sloj": "admin_boundaries_srb_all_rzs",
+   "fajlova": 1,
+   "bajtova": 7773889,
+   "hostovi": {
+    "gis.stat.gov.rs": 1
+   },
+   "registar_host": "gis.stat.gov.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "nepotvrdjeno"
+  },
+  {
+   "sloj": "boundaries_gc_zip",
+   "fajlova": 1,
+   "bajtova": 245497,
+   "hostovi": {
+    "data.zagreb.hr": 1
+   },
+   "registar_host": "data.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima"
+  },
+  {
+   "sloj": "budget",
+   "fajlova": 2,
+   "bajtova": 1829319,
+   "hostovi": {
+    "demo.paragraf.rs": 1,
+    "www.novipazar.rs": 1
+   },
+   "registar_host": "www.novipazar.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "sva prava zadrzana (Paragraf Lex d.o.o.); Propisi, Vesti i Obrasci samo za direktno citanje, bez kopiranja/umnozavanja"
+  },
+  {
+   "sloj": "budget_2026_news",
+   "fajlova": 1,
+   "bajtova": 54401,
+   "hostovi": {
+    "www.iusinfo.hr": 1
+   },
+   "registar_host": "www.iusinfo.hr",
+   "status": "potvrdjeno",
+   "licenca": "sva prava zadrzana (baze zasticene autorskim pravom)"
+  },
+  {
+   "sloj": "budget_2026_pdf",
+   "fajlova": 1,
+   "bajtova": 609133,
+   "hostovi": {
+    "opcinatravnik.com.ba": 1
+   },
+   "registar_host": "opcinatravnik.com.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nije navedena"
+  },
+  {
+   "sloj": "budget_exec_2025_xls",
+   "fajlova": 1,
+   "bajtova": 596992,
+   "hostovi": {
+    "opcinatravnik.com.ba": 1
+   },
+   "registar_host": "opcinatravnik.com.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nije navedena"
+  },
+  {
+   "sloj": "budget_guide",
+   "fajlova": 1,
+   "bajtova": 752778,
+   "hostovi": {
+    "www.novipazar.rs": 1
+   },
+   "registar_host": "www.novipazar.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "nije nadjena"
+  },
+  {
+   "sloj": "budget_ks_2026",
+   "fajlova": 1,
+   "bajtova": 41806,
+   "hostovi": {
+    "mf.ks.gov.ba": 1
+   },
+   "registar_host": "mf.ks.gov.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo napomena o autorskom pravu"
+  },
+  {
+   "sloj": "budget_ks_2026_node",
+   "fajlova": 1,
+   "bajtova": 49901,
+   "hostovi": {
+    "mf.ks.gov.ba": 1
+   },
+   "registar_host": "mf.ks.gov.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo napomena o autorskom pravu"
+  },
+  {
+   "sloj": "budget_ks_2026_pdf",
+   "fajlova": 1,
+   "bajtova": 4124956,
+   "hostovi": {
+    "mf.ks.gov.ba": 1
+   },
+   "registar_host": "mf.ks.gov.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo napomena o autorskom pravu"
+  },
+  {
+   "sloj": "budget_ks_page",
+   "fajlova": 1,
+   "bajtova": 54961,
+   "hostovi": {
+    "mf.ks.gov.ba": 1
+   },
+   "registar_host": "mf.ks.gov.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo napomena o autorskom pravu"
+  },
+  {
+   "sloj": "budget_page",
+   "fajlova": 1,
+   "bajtova": 44828,
+   "hostovi": {
+    "opcinatravnik.com.ba": 1
+   },
+   "registar_host": "opcinatravnik.com.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nije navedena"
+  },
+  {
+   "sloj": "budget_rebalans_2026_pdf",
+   "fajlova": 1,
+   "bajtova": 913765,
+   "hostovi": {
+    "opcinatravnik.com.ba": 1
+   },
+   "registar_host": "opcinatravnik.com.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nije navedena"
+  },
+  {
+   "sloj": "budget_sodl",
+   "fajlova": 19,
+   "bajtova": 506521,
+   "hostovi": {
+    "data.gov.rs": 19
+   },
+   "registar_host": "data.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Licenca za koriscenje podataka (cl. 26 Zakona o elektronskoj upravi, Sl. glasnik 27/2018)"
+  },
+  {
+   "sloj": "census_2021_pdf",
+   "fajlova": 1,
+   "bajtova": 920951,
+   "hostovi": {
+    "www.zagreb.hr": 1
+   },
+   "registar_host": "www.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Uvjeti koristenja www.zagreb.hr: ponovna upotreba uz navodjenje izvora (bez imenovane licence)"
+  },
+  {
+   "sloj": "census_2022_grid_1km",
+   "fajlova": 2,
+   "bajtova": 1664247,
+   "hostovi": {
+    "gis.stat.gov.rs": 2
+   },
+   "registar_host": "gis.stat.gov.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "nepotvrdjeno"
+  },
+  {
+   "sloj": "census_2022_ops_rzs",
+   "fajlova": 1,
+   "bajtova": 3232416,
+   "hostovi": {
+    "gis.stat.gov.rs": 1
+   },
+   "registar_host": "gis.stat.gov.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "nepotvrdjeno"
+  },
+  {
+   "sloj": "ckan_catalog",
+   "fajlova": 6,
+   "bajtova": 242740,
+   "hostovi": {
+    "data.zagreb.hr": 6
+   },
+   "registar_host": "data.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima"
+  },
+  {
+   "sloj": "ckan_csv",
+   "fajlova": 11,
+   "bajtova": 12373265,
+   "hostovi": {
+    "data.zagreb.hr": 11
+   },
+   "registar_host": "data.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima"
+  },
+  {
+   "sloj": "ckan_shp",
+   "fajlova": 2,
+   "bajtova": 1060723,
+   "hostovi": {
+    "data.zagreb.hr": 2
+   },
+   "registar_host": "data.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima"
+  },
+  {
+   "sloj": "ckan_xlsx",
+   "fajlova": 12,
+   "bajtova": 2785397,
+   "hostovi": {
+    "data.zagreb.hr": 12
+   },
+   "registar_host": "data.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima"
+  },
+  {
+   "sloj": "companies_apr_rgfi",
+   "fajlova": 6,
+   "bajtova": 39836824,
+   "hostovi": {
+    "openapi.apr.gov.rs": 6
+   },
+   "registar_host": "openapi.apr.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Srpska licenca za otvorene podatke (po data.gov.rs)"
+  },
+  {
+   "sloj": "companies_fi_raw_stream",
+   "fajlova": 1,
+   "bajtova": 56946109,
+   "hostovi": {
+    "openapi.apr.gov.rs": 1
+   },
+   "registar_host": "openapi.apr.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Srpska licenca za otvorene podatke (po data.gov.rs)"
+  },
+  {
+   "sloj": "companies_raw_stream",
+   "fajlova": 1,
+   "bajtova": 57715910,
+   "hostovi": {
+    "openapi.apr.gov.rs": 1
+   },
+   "registar_host": "openapi.apr.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Srpska licenca za otvorene podatke (po data.gov.rs)"
+  },
+  {
+   "sloj": "data_gov_hr_sudreg",
+   "fajlova": 1,
+   "bajtova": 5599,
+   "hostovi": {
+    "data.gov.hr": 1
+   },
+   "registar_host": "data.gov.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola RH (Pravilnik MU, 29.6.2017, Prilog I.)"
+  },
+  {
+   "sloj": "debt_2026_xlsx",
+   "fajlova": 1,
+   "bajtova": 45110,
+   "hostovi": {
+    "opcinatravnik.com.ba": 1
+   },
+   "registar_host": "opcinatravnik.com.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nije navedena"
+  },
+  {
+   "sloj": "dzs_2026_121605",
+   "fajlova": 1,
+   "bajtova": 101738,
+   "hostovi": {
+    "podaci.dzs.hr": 1
+   },
+   "registar_host": "podaci.dzs.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - po izjavi DZS-a za sve skupove na njihovim stranicama"
+  },
+  {
+   "sloj": "dzs_cities_pdf",
+   "fajlova": 1,
+   "bajtova": 15264344,
+   "hostovi": {
+    "podaci.dzs.hr": 1
+   },
+   "registar_host": "podaci.dzs.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - po izjavi DZS-a za sve skupove na njihovim stranicama"
+  },
+  {
+   "sloj": "dzs_wages_2025",
+   "fajlova": 1,
+   "bajtova": 92177,
+   "hostovi": {
+    "podaci.dzs.hr": 1
+   },
+   "registar_host": "podaci.dzs.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - po izjavi DZS-a za sve skupove na njihovim stranicama"
+  },
+  {
+   "sloj": "eurostat_urb_clivcon",
+   "fajlova": 1,
+   "bajtova": 9818,
+   "hostovi": {
+    "ec.europa.eu": 1
+   },
+   "registar_host": "ec.europa.eu",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0"
+  },
+  {
+   "sloj": "eurostat_urb_clma",
+   "fajlova": 1,
+   "bajtova": 11882,
+   "hostovi": {
+    "ec.europa.eu": 1
+   },
+   "registar_host": "ec.europa.eu",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0"
+  },
+  {
+   "sloj": "eurostat_urb_cpop1",
+   "fajlova": 1,
+   "bajtova": 15882,
+   "hostovi": {
+    "ec.europa.eu": 1
+   },
+   "registar_host": "ec.europa.eu",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0"
+  },
+  {
+   "sloj": "fbih_popis_2013_pdf",
+   "fajlova": 1,
+   "bajtova": 3637807,
+   "hostovi": {
+    "fzs.ba": 1
+   },
+   "registar_host": "fzs.ba; www.fzs.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo zahtev za navodjenje izvora"
+  },
+  {
+   "sloj": "fbih_rcn_2024_pdf",
+   "fajlova": 1,
+   "bajtova": 2396870,
+   "hostovi": {
+    "www.katastar.ba": 1
+   },
+   "registar_host": "www.katastar.ba",
+   "status": "potvrdjeno",
+   "licenca": "sva prava zadrzana (naslovna), uz ogranicenje namene za geodetsku dokumentaciju"
+  },
+  {
+   "sloj": "fzs_stats_2026_pdf",
+   "fajlova": 1,
+   "bajtova": 1901919,
+   "hostovi": {
+    "fzs.ba": 1
+   },
+   "registar_host": "fzs.ba; www.fzs.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo zahtev za navodjenje izvora"
+  },
+  {
+   "sloj": "fzs_stats_sbk_2025_pdf",
+   "fajlova": 1,
+   "bajtova": 1834879,
+   "hostovi": {
+    "fzs.ba": 1
+   },
+   "registar_host": "fzs.ba; www.fzs.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo zahtev za navodjenje izvora"
+  },
+  {
+   "sloj": "gis_catalog",
+   "fajlova": 4,
+   "bajtova": 1519,
+   "hostovi": {
+    "gis.stat.gov.rs": 4
+   },
+   "registar_host": "gis.stat.gov.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "nepotvrdjeno"
+  },
+  {
+   "sloj": "hinterland_apr_pancevo",
+   "fajlova": 1,
+   "bajtova": 35137,
+   "hostovi": {
+    "openapi.apr.gov.rs": 1
+   },
+   "registar_host": "openapi.apr.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Srpska licenca za otvorene podatke (po data.gov.rs)"
+  },
+  {
+   "sloj": "hinterland_apr_rgfi",
+   "fajlova": 2,
+   "bajtova": 3874672,
+   "hostovi": {
+    "openapi.apr.gov.rs": 2
+   },
+   "registar_host": "openapi.apr.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Srpska licenca za otvorene podatke (po data.gov.rs)"
+  },
+  {
+   "sloj": "hinterland_apr_rgfi_v3_verified",
+   "fajlova": 2,
+   "bajtova": 3883845,
+   "hostovi": {
+    "openapi.apr.gov.rs": 2
+   },
+   "registar_host": "openapi.apr.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Srpska licenca za otvorene podatke (po data.gov.rs)"
+  },
+  {
+   "sloj": "ippfbih_meta",
+   "fajlova": 6,
+   "bajtova": 4058226,
+   "hostovi": {
+    "metapodaci.ippfbih.gov.ba": 6
+   },
+   "registar_host": "metapodaci.ippfbih.gov.ba",
+   "status": "potvrdjeno",
+   "licenca": "nema licence na nivou kataloga; po zapisu: 370/404 ograniceno ili na zahtjev, 8 uz naknadu, 3 tajnost; otvorena licenca ni u jednom"
+  },
+  {
+   "sloj": "izbori_pravo",
+   "fajlova": 4,
+   "bajtova": 729337,
+   "hostovi": {
+    "www.izbori.ba": 4
+   },
+   "registar_host": "www.izbori.ba",
+   "status": "potvrdjeno",
+   "licenca": "nema licence na stranici; pravo ponovne upotrebe po ZOSPI BiH (Vodic CIK BiH pogl. 5): komercijalno i nekomercijalno, bez takse/naknade za objavljene dokumente"
+  },
+  {
+   "sloj": "macro_worldbank",
+   "fajlova": 5,
+   "bajtova": 29015,
+   "hostovi": {
+    "api.worldbank.org": 5
+   },
+   "registar_host": "api.worldbank.org",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0 (World Development Indicators i skupovi Svetske banke po defaultu); izuzeci po skupu"
+  },
+  {
+   "sloj": "nabavke_ugovori_jnportal",
+   "fajlova": 6,
+   "bajtova": 1148816,
+   "hostovi": {
+    "jnportal.ujn.gov.rs": 6
+   },
+   "registar_host": "jnportal.ujn.gov.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "Nije nadjena (nema izjave o licenci na portalu)"
+  },
+  {
+   "sloj": "nabavke_ugovori_sonda2",
+   "fajlova": 2,
+   "bajtova": 173723,
+   "hostovi": {
+    "jnportal.ujn.gov.rs": 2
+   },
+   "registar_host": "jnportal.ujn.gov.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "Nije nadjena (nema izjave o licenci na portalu)"
+  },
+  {
+   "sloj": "o-d-matrica-putovanja",
+   "fajlova": 1,
+   "bajtova": 222330,
+   "hostovi": {
+    "data.zagreb.hr": 1
+   },
+   "registar_host": "data.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima"
+  },
+  {
+   "sloj": "osm_economic_pois",
+   "fajlova": 6,
+   "bajtova": 12758144,
+   "hostovi": {
+    "overpass.kumi.systems": 2,
+    "overpass-api.de": 3,
+    "maps.mail.ru": 1
+   },
+   "registar_host": "download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru",
+   "status": "potvrdjeno",
+   "licenca": "ODbL"
+  },
+  {
+   "sloj": "osm_geofabrik_landuse_geojson",
+   "fajlova": 5,
+   "bajtova": 9038706,
+   "hostovi": {
+    "download.geofabrik.de": 5
+   },
+   "registar_host": "download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru",
+   "status": "potvrdjeno",
+   "licenca": "ODbL"
+  },
+  {
+   "sloj": "osm_geofabrik_landuse_summary",
+   "fajlova": 5,
+   "bajtova": 86678,
+   "hostovi": {
+    "download.geofabrik.de": 5
+   },
+   "registar_host": "download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru",
+   "status": "potvrdjeno",
+   "licenca": "ODbL"
+  },
+  {
+   "sloj": "osm_geofabrik_pois_transport",
+   "fajlova": 5,
+   "bajtova": 10826049,
+   "hostovi": {
+    "download.geofabrik.de": 5
+   },
+   "registar_host": "download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru",
+   "status": "potvrdjeno",
+   "licenca": "ODbL"
+  },
+  {
+   "sloj": "osm_landuse_5cities_curated_geojson",
+   "fajlova": 1,
+   "bajtova": 4503646,
+   "hostovi": {
+    "download.geofabrik.de": 1
+   },
+   "registar_host": "download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru",
+   "status": "potvrdjeno",
+   "licenca": "ODbL"
+  },
+  {
+   "sloj": "procurement_rs_ujn_oglasi",
+   "fajlova": 3,
+   "bajtova": 62075527,
+   "hostovi": {
+    "data.gov.rs": 3
+   },
+   "registar_host": "data.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Licenca za koriscenje podataka (cl. 26 Zakona o elektronskoj upravi, Sl. glasnik 27/2018)"
+  },
+  {
+   "sloj": "property_tax_zone_boundaries_decision",
+   "fajlova": 2,
+   "bajtova": 95883,
+   "hostovi": {
+    "demo.paragraf.rs": 2
+   },
+   "registar_host": "demo.paragraf.rs",
+   "status": "potvrdjeno",
+   "licenca": "sva prava zadrzana (Paragraf Lex d.o.o.); Propisi, Vesti i Obrasci samo za direktno citanje, bez kopiranja/umnozavanja"
+  },
+  {
+   "sloj": "property_tax_zones",
+   "fajlova": 2,
+   "bajtova": 26874,
+   "hostovi": {
+    "demo.paragraf.rs": 2
+   },
+   "registar_host": "demo.paragraf.rs",
+   "status": "potvrdjeno",
+   "licenca": "sva prava zadrzana (Paragraf Lex d.o.o.); Propisi, Vesti i Obrasci samo za direktno citanje, bez kopiranja/umnozavanja"
+  },
+  {
+   "sloj": "property_tax_zones_geojson",
+   "fajlova": 2,
+   "bajtova": 10930269,
+   "hostovi": {
+    "raw": 2
+   },
+   "registar_host": "raw",
+   "status": "potvrdjeno",
+   "licenca": "Gradski propisi nisu autorsko delo (ZASP cl. 6 st. 2 t. 1 i 2); izvor je sluzbeni list grada, kopija je preuzeta preko Paragraf demo izdanja"
+  },
+  {
+   "sloj": "rzs_agri2023_arcgis_ops",
+   "fajlova": 1,
+   "bajtova": 50028,
+   "hostovi": {
+    "gis.stat.gov.rs": 1
+   },
+   "registar_host": "gis.stat.gov.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "nepotvrdjeno"
+  },
+  {
+   "sloj": "rzs_agri2023_index",
+   "fajlova": 4,
+   "bajtova": 1025075,
+   "hostovi": {
+    "popispoljoprivrede.stat.gov.rs": 4
+   },
+   "registar_host": "popispoljoprivrede.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Uslovi RZS: preuzimanje, umnozavanje, distribucija i upotreba (i komercijalna) uz navodjenje RZS kao izvora, osim ako nije drugacije naznaceno; bez imenovane licence"
+  },
+  {
+   "sloj": "rzs_agri2023_tables",
+   "fajlova": 15,
+   "bajtova": 459949,
+   "hostovi": {
+    "popispoljoprivrede.stat.gov.rs": 15
+   },
+   "registar_host": "popispoljoprivrede.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Uslovi RZS: preuzimanje, umnozavanje, distribucija i upotreba (i komercijalna) uz navodjenje RZS kao izvora, osim ako nije drugacije naznaceno; bez imenovane licence"
+  },
+  {
+   "sloj": "rzs_municipalities_stats",
+   "fajlova": 1,
+   "bajtova": 7961938,
+   "hostovi": {
+    "publikacije.stat.gov.rs": 1
+   },
+   "registar_host": "popispoljoprivrede.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Uslovi RZS: preuzimanje, umnozavanje, distribucija i upotreba (i komercijalna) uz navodjenje RZS kao izvora, osim ako nije drugacije naznaceno; bez imenovane licence"
+  },
+  {
+   "sloj": "rzs_prices_newbuild_html",
+   "fajlova": 1,
+   "bajtova": 175322,
+   "hostovi": {
+    "publikacije.stat.gov.rs": 1
+   },
+   "registar_host": "popispoljoprivrede.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Uslovi RZS: preuzimanje, umnozavanje, distribucija i upotreba (i komercijalna) uz navodjenje RZS kao izvora, osim ako nije drugacije naznaceno; bez imenovane licence"
+  },
+  {
+   "sloj": "rzs_wages_html",
+   "fajlova": 1,
+   "bajtova": 200613,
+   "hostovi": {
+    "publikacije.stat.gov.rs": 1
+   },
+   "registar_host": "popispoljoprivrede.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Uslovi RZS: preuzimanje, umnozavanje, distribucija i upotreba (i komercijalna) uz navodjenje RZS kao izvora, osim ako nije drugacije naznaceno; bez imenovane licence"
+  },
+  {
+   "sloj": "serbia_national_supply_chain_apr",
+   "fajlova": 1,
+   "bajtova": 1427500,
+   "hostovi": {
+    "openapi.apr.gov.rs": 1
+   },
+   "registar_host": "openapi.apr.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Srpska licenca za otvorene podatke (po data.gov.rs)"
+  },
+  {
+   "sloj": "settlements_popis2022",
+   "fajlova": 1,
+   "bajtova": 2349571,
+   "hostovi": {
+    "gis.stat.gov.rs": 1
+   },
+   "registar_host": "gis.stat.gov.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "nepotvrdjeno"
+  },
+  {
+   "sloj": "settlements_popis2022_rzs",
+   "fajlova": 1,
+   "bajtova": 8427118,
+   "hostovi": {
+    "gis.stat.gov.rs": 1
+   },
+   "registar_host": "gis.stat.gov.rs",
+   "status": "procitano-bez-licence",
+   "licenca": "nepotvrdjeno"
+  },
+  {
+   "sloj": "wave2_ckan",
+   "fajlova": 6,
+   "bajtova": 156474,
+   "hostovi": {
+    "data.zagreb.hr": 4,
+    "data.gov.hr": 2
+   },
+   "registar_host": "data.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima"
+  },
+  {
+   "sloj": "wave2_ckan_data",
+   "fajlova": 8,
+   "bajtova": 42107822,
+   "hostovi": {
+    "data.zagreb.hr": 2,
+    "opendata.arcgis.com": 1,
+    "data.gov.hr": 3,
+    "www.apprrr.hr": 2
+   },
+   "registar_host": "data.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima"
+  },
+  {
+   "sloj": "wave2_l",
+   "fajlova": 4,
+   "bajtova": 178424,
+   "hostovi": {
+    "popis2022.stat.gov.rs": 1,
+    "popispoljoprivrede.stat.gov.rs": 2,
+    "fzs.ba": 1
+   },
+   "registar_host": "fzs.ba; www.fzs.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "Uslovi RZS: preuzimanje, umnozavanje, distribucija i upotreba (i komercijalna) uz navodjenje RZS kao izvora, osim ako nije drugacije naznaceno; bez imenovane licence"
+  },
+  {
+   "sloj": "wave2_l_commuting",
+   "fajlova": 6,
+   "bajtova": 1294366,
+   "hostovi": {
+    "popis2022.stat.gov.rs": 6
+   },
+   "registar_host": "popispoljoprivrede.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Uslovi RZS: preuzimanje, umnozavanje, distribucija i upotreba (i komercijalna) uz navodjenje RZS kao izvora, osim ako nije drugacije naznaceno; bez imenovane licence"
+  },
+  {
+   "sloj": "wave2_l_hinterland",
+   "fajlova": 2,
+   "bajtova": 5470128,
+   "hostovi": {
+    "fzs.ba": 2
+   },
+   "registar_host": "fzs.ba; www.fzs.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo zahtev za navodjenje izvora"
+  },
+  {
+   "sloj": "wave2_xl",
+   "fajlova": 8,
+   "bajtova": 53143,
+   "hostovi": {
+    "ec.europa.eu": 8
+   },
+   "registar_host": "ec.europa.eu",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0"
+  },
+  {
+   "sloj": "wave2_xl_eurostat",
+   "fajlova": 9,
+   "bajtova": 82124,
+   "hostovi": {
+    "ec.europa.eu": 9
+   },
+   "registar_host": "ec.europa.eu",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0"
+  },
+  {
+   "sloj": "wave2_xl_wb",
+   "fajlova": 11,
+   "bajtova": 86109,
+   "hostovi": {
+    "api.worldbank.org": 11
+   },
+   "registar_host": "api.worldbank.org",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0 (World Development Indicators i skupovi Svetske banke po defaultu); izuzeci po skupu"
+  },
+  {
+   "sloj": "wave4_elections_bih",
+   "fajlova": 3,
+   "bajtova": 31114,
+   "hostovi": {
+    "www.izbori.ba": 3
+   },
+   "registar_host": "www.izbori.ba",
+   "status": "potvrdjeno",
+   "licenca": "nema licence na stranici; pravo ponovne upotrebe po ZOSPI BiH (Vodic CIK BiH pogl. 5): komercijalno i nekomercijalno, bez takse/naknade za objavljene dokumente"
+  },
+  {
+   "sloj": "wave4_elections_srb",
+   "fajlova": 1,
+   "bajtova": 51384761,
+   "hostovi": {
+    "rezultatiizbora.rs": 1
+   },
+   "registar_host": "rezultatiizbora.rs; rik.parlament.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "CC BY-NC-ND 3.0 RS (izvor RIK); kod agregatora MIT"
+  },
+  {
+   "sloj": "wave4_gtfs",
+   "fajlova": 2,
+   "bajtova": 23655448,
+   "hostovi": {
+    "data.gov.rs": 2
+   },
+   "registar_host": "data.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Licenca za koriscenje podataka (cl. 26 Zakona o elektronskoj upravi, Sl. glasnik 27/2018)"
+  },
+  {
+   "sloj": "wave4_news_gdelt",
+   "fajlova": 6,
+   "bajtova": 88786,
+   "hostovi": {
+    "api.gdeltproject.org": 6
+   },
+   "registar_host": "api.gdeltproject.org",
+   "status": "potvrdjeno",
+   "licenca": "nije imenovana licenca; 'unlimited and unrestricted use' uz obavezno citiranje"
+  },
+  {
+   "sloj": "wave4_news_rss",
+   "fajlova": 15,
+   "bajtova": 1107565,
+   "hostovi": {
+    "radiostoplus.com": 1,
+    "freemedia.rs": 1,
+    "rtvnp.rs": 1,
+    "sandzakpress.net": 1,
+    "travnik-grad.info": 1,
+    "drukciji.ba": 1,
+    "tntportal.ba": 1,
+    "www.biznisinfo.ba": 1,
+    "www.fokus.ba": 1,
+    "www.poslovni.hr": 1,
+    "www.zagreb.info": 1,
+    "www.danas.rs": 2,
+    "novaekonomija.rs": 1,
+    "n1info.rs": 1
+   },
+   "registar_host": "travnik-grad.info",
+   "status": "procitano-bez-licence",
+   "licenca": "autorska prava portala; uslovi preuzimanja navedeni"
+  },
+  {
+   "sloj": "wave4_official_extra",
+   "fajlova": 2,
+   "bajtova": 320150,
+   "hostovi": {
+    "data.gov.rs": 2
+   },
+   "registar_host": "data.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Licenca za koriscenje podataka (cl. 26 Zakona o elektronskoj upravi, Sl. glasnik 27/2018)"
+  },
+  {
+   "sloj": "wave4_procurement_bih",
+   "fajlova": 27,
+   "bajtova": 2324646,
+   "hostovi": {
+    "open.ejn.gov.ba": 27
+   },
+   "registar_host": "open.ejn.gov.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nepotvrdjeno"
+  },
+  {
+   "sloj": "wave4_rzs_permits",
+   "fajlova": 2,
+   "bajtova": 75450464,
+   "hostovi": {
+    "opendata.stat.gov.rs": 2
+   },
+   "registar_host": "opendata.stat.gov.rs; www.stat.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Slobodna ponovna upotreba uz izvor (bez oznake standardne licence); RZS zadrzava autorska prava"
+  },
+  {
+   "sloj": "wave4_science_openalex",
+   "fajlova": 90,
+   "bajtova": 60025013,
+   "hostovi": {
+    "api.openalex.org": 90
+   },
+   "registar_host": "api.openalex.org",
+   "status": "potvrdjeno",
+   "licenca": "CC0 (podaci); API pod posebnim uslovima usluge"
+  },
+  {
+   "sloj": "wave4_sensors",
+   "fajlova": 21,
+   "bajtova": 7159074,
+   "hostovi": {
+    "air-quality-api.open-meteo.com": 7,
+    "archive-api.open-meteo.com": 5,
+    "api.worldbank.org": 9
+   },
+   "registar_host": "air-quality-api.open-meteo.com; archive-api.open-meteo.com",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0 (podaci iz API-ja); besplatni API samo nekomercijalno"
+  },
+  {
+   "sloj": "wave4_xs_3d_osm",
+   "fajlova": 10,
+   "bajtova": 5489500,
+   "hostovi": {
+    "maps.mail.ru": 10
+   },
+   "registar_host": "download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru",
+   "status": "potvrdjeno",
+   "licenca": "ODbL"
+  },
+  {
+   "sloj": "wave4_xs_3d_zg",
+   "fajlova": 2,
+   "bajtova": 12501955,
+   "hostovi": {
+    "data.zagreb.hr": 2
+   },
+   "registar_host": "data.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima"
+  },
+  {
+   "sloj": "wave5_macro_nuts3",
+   "fajlova": 3,
+   "bajtova": 10644,
+   "hostovi": {
+    "ec.europa.eu": 3
+   },
+   "registar_host": "ec.europa.eu",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0"
+  },
+  {
+   "sloj": "wave5_ookla",
+   "fajlova": 1,
+   "bajtova": 1199050,
+   "hostovi": {
+    "ookla-open-data.s3.amazonaws.com": 1
+   },
+   "registar_host": "ookla-open-data.s3.amazonaws.com",
+   "status": "potvrdjeno",
+   "licenca": "CC BY-NC-SA 4.0"
+  },
+  {
+   "sloj": "wave5_procurement",
+   "fajlova": 3,
+   "bajtova": 8181203,
+   "hostovi": {
+    "api.ted.europa.eu": 2,
+    "open.ejn.gov.ba": 1
+   },
+   "registar_host": "open.ejn.gov.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "Slobodna ponovna upotreba (Odluka Komisije od 12.12.2011); urednicki sadrzaj CC BY 4.0; metapodaci CC0"
+  },
+  {
+   "sloj": "wave5_science_eu",
+   "fajlova": 5,
+   "bajtova": 8724736,
+   "hostovi": {
+    "cordis.europa.eu": 5
+   },
+   "registar_host": "cordis.europa.eu",
+   "status": "potvrdjeno",
+   "licenca": "CC BY 4.0 (urednicki sadrzaj)"
+  },
+  {
+   "sloj": "wave5_serbia_permits",
+   "fajlova": 2,
+   "bajtova": 48837979,
+   "hostovi": {
+    "opendata.stat.gov.rs": 2
+   },
+   "registar_host": "opendata.stat.gov.rs; www.stat.gov.rs",
+   "status": "potvrdjeno",
+   "licenca": "Slobodna ponovna upotreba uz izvor (bez oznake standardne licence); RZS zadrzava autorska prava"
+  },
+  {
+   "sloj": "wave5_transit",
+   "fajlova": 1,
+   "bajtova": 216493,
+   "hostovi": {
+    "download.geofabrik.de": 1
+   },
+   "registar_host": "download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru",
+   "status": "potvrdjeno",
+   "licenca": "ODbL"
+  },
+  {
+   "sloj": "wave5_xs_3d",
+   "fajlova": 1,
+   "bajtova": 11053874,
+   "hostovi": {
+    "download.geofabrik.de": 1
+   },
+   "registar_host": "download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru",
+   "status": "potvrdjeno",
+   "licenca": "ODbL"
+  },
+  {
+   "sloj": "wave5_xs_3d_footprints",
+   "fajlova": 37,
+   "bajtova": 215206917,
+   "hostovi": {
+    "overpass.private.coffee": 2,
+    "overpass-api.de": 27,
+    "maps.mail.ru": 3,
+    "lz4.overpass-api.de": 2,
+    "raw": 3
+   },
+   "registar_host": "download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru",
+   "status": "potvrdjeno",
+   "licenca": "ODbL"
+  },
+  {
+   "sloj": "wave5_zagreb_market",
+   "fajlova": 6,
+   "bajtova": 239879,
+   "hostovi": {
+    "data.zagreb.hr": 6
+   },
+   "registar_host": "data.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima"
+  },
+  {
+   "sloj": "zg3d-gradska-cetvrt-donji-grad-2022",
+   "fajlova": 2,
+   "bajtova": 6056546,
+   "hostovi": {
+    "data.zagreb.hr": 2
+   },
+   "registar_host": "data.zagreb.hr",
+   "status": "potvrdjeno",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima"
+  },
+  {
+   "sloj": "zpr_dev_report_2025_pdf",
+   "fajlova": 1,
+   "bajtova": 4245783,
+   "hostovi": {
+    "zpr.ks.gov.ba": 1
+   },
+   "registar_host": "zpr.ks.gov.ba",
+   "status": "procitano-bez-licence",
+   "licenca": "nema izricite licence; samo napomena o autorskom pravu"
+  }
+ ]
+}

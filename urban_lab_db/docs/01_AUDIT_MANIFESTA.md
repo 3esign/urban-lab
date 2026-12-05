@@ -1,6 +1,6 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-05T01:42:38+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-05T01:51:33+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 

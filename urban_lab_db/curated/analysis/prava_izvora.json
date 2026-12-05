@@ -2,12 +2,12 @@
  "napomena": "Registar prava izvora. 'potvrdjeno' = tekst uslova/licence procitan na izvoru datuma provere; 'procitano-bez-licence' = izvor procitan, licence nema (podrazumevano autorsko pravo, nije dozvola); 'nepotvrdjeno' = jos nije citano. Ne zamenjuje pravni savet.",
  "izvori": [
   {
-   "host": "download.geofabrik.de",
+   "host": "download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru",
    "izvor": "OpenStreetMap (Geofabrik izvodi), takodje maps.mail.ru/overpass zrcala",
    "licenca": "ODbL",
-   "uslovi": "Navesti OpenStreetMap kao izvor; izvedena baza ide pod istom licencom (share-alike).",
+   "uslovi": "Navesti OpenStreetMap kao izvor; izvedena baza ide pod istom licencom (share-alike). Overpass zrcala (overpass-api.de, lz4.overpass-api.de, overpass.kumi.systems, overpass.private.coffee, maps.mail.ru) poslužuju iste OSM podatke pod ODbL; njihov usage policy uređuje opterećenje servera, ne licencu podataka (provereno 2026-12-05: overpass-api.de/api/status odgovara).",
    "dokaz_url": "https://www.openstreetmap.org/copyright",
-   "provereno": "2026-12-04",
+   "provereno": "2026-12-04; zrcala 2026-12-05",
    "status": "potvrdjeno",
    "posledica": "Izvedeni OSM slojevi (zgrade, landuse, POI) objavljivati pod ODbL uz atribuciju."
   },
@@ -480,6 +480,16 @@
    "provereno": "2026-12-04",
    "status": "potvrdjeno",
    "posledica": "Tekst odluka sme se citirati i navoditi uz oznaku sluzbenog lista (brojevi iznad); raw/ HTML kopije Paragrafa i dalje ne redistribuirati (van repa). Izvedeni GeoJSON poreskih zona sme se objaviti uz navedeni sluzbeni list kao izvor. Ispravke provereno: NP 4/2026 menja cenu poslovnih zgrada u II i III zoni na 178.230 i 142.583 RSD/m2 - te vrednosti su vec u raw tekstu i u izvedenom sloju (poslovne_eur_m2 1523.33 i 1218.66 pri kursu 117 RSD/EUR). BG 100/2025 brise iznose u koloni 'Drugo zemljište'; izvedeni sloj tu kolonu ne koristi."
+  },
+  {
+   "host": "jnportal.ujn.gov.rs",
+   "izvor": "Portal javnih nabavki RS - Uprava za javne nabavke Republike Srpske (registar ugovora, oglasi)",
+   "licenca": "Nije nadjena (nema izjave o licenci na portalu)",
+   "uslovi": "Procitano 2026-12-05: naslovna https://jnportal.ujn.gov.rs/ (200, navigacija bez stavke o uslovima/licenci); robots.txt kaze 'Disallow: /' za sve agente; /legal-base (200) daje listu pravnih osnova ali bez teksta o ponovnoj upotrebi u statickom HTML; /uslovi-koristenja, /uslovi, /pravila-privatnosti, /o-portalu vracaju 404; UJN nije izdavac ni na jednom skupu na data.gov.rs (organizations/?q=Uprava za javne nabavke -> 0). Registar ugovora je javan po Zakonu o javnim nabavkama RS, ali portal ne daje licencu za ponovnu upotrebu. [F3n42 status] Procitano koliko je dostupno; nema licence - vazi podrazumevano autorsko pravo, nije dozvola.",
+   "dokaz_url": "https://jnportal.ujn.gov.rs/ ; https://jnportal.ujn.gov.rs/robots.txt ; https://jnportal.ujn.gov.rs/legal-base ; https://data.gov.rs/api/1/organizations/?q=Uprava%20za%20javne%20nabavke",
+   "provereno": "2026-12-05",
+   "status": "procitano-bez-licence",
+   "posledica": "Podaci iz registra ugovora su javni akt (ZJN RS); analiza i agregati uz 'Izvor: Portal javnih nabavki RS (UJN), jnportal.ujn.gov.rs, datum preuzimanja'; masovna redistribucija sirovih zapisa (npr. svi ugovori jednog narucioca) bez pisanog odgovora UJN - ne; nacrt upita: docs/08."
   }
  ]
 }
