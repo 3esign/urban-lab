@@ -42,6 +42,10 @@ DEFAULT_HEADERS = {
 
 OVERPASS_UA = "UrbanLab-research/1.0 (univerzitetski kurs, Travnik; kontakt urbanlab-research@svemir.local)"
 
+# OpenAlex: bez kontakta u User-Agent-u zapadamo u podrazumevani (strogi) rate pool
+# i dobijamo HTTP 429; sa mailto u UA ulazimo u polite pool (provereno 2026-12-05).
+OPENALEX_UA = "UrbanLab-research/1.0 (mailto:urbanlab-research@svemir.local)"
+
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()

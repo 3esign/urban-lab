@@ -25,7 +25,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 from _paths import DB_DIR, SCRATCH_DIR
-from common_net import DEFAULT_HEADERS, OVERPASS_UA
+from common_net import DEFAULT_HEADERS, OVERPASS_UA, OPENALEX_UA
 
 MANIFEST = DB_DIR / "manifest.jsonl"
 
@@ -73,11 +73,16 @@ def normalizuj(url, request_body):
                           quote(p0.query, safe="=&?/:;,@+$%"), p0.fragment))
     parts = urlsplit(url)
     if parts.query and parts.netloc == "api.openalex.org":
-        # OpenAlex je uklonio `grants` iz select polja (HTTP 400); bez njega upit prolazi,
-        # a odgovor se razlikuje od manifest SHA -> status razlikuje_se
+        # OpenAlex je uklonio `grants` iz select polja i `grants.*` iz filtera (HTTP 400);
+        # bez njih upit prolazi, a odgovor se razlikuje od manifest SHA -> razlikuje_se
         q = parse_qsl(parts.query, keep_blank_values=True)
-        q2 = [(k, v.replace("grants,", "").replace(",grants", "").replace("grants", "")
-               if k == "select" and "grants" in v else v) for k, v in q]
+        def ocisti(k, v):
+            if k == "select" and "grants" in v:
+                return v.replace("grants,", "").replace(",grants", "").replace("grants", "")
+            if k == "filter" and "grants." in v:
+                return ",".join(p for p in v.split(",") if not p.startswith("grants."))
+            return v
+        q2 = [(k, ocisti(k, v)) for k, v in q]
         if q2 != q:
             url = urlunsplit((parts.scheme, parts.netloc, parts.path,
                               urlencode(q2), parts.fragment))
@@ -95,6 +100,8 @@ def fetch(url, request_body, timeout):
     headers = dict(DEFAULT_HEADERS)
     if "overpass" in url:
         headers["User-Agent"] = OVERPASS_UA
+    if "openalex" in url:
+        headers["User-Agent"] = OPENALEX_UA
     data = request_body.encode("utf-8") if request_body else None
     req = urllib.request.Request(url, data=data, headers=headers,
                                  method="POST" if data is not None else "GET")

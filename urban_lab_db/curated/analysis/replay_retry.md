@@ -1,99 +1,29 @@
 # Replay retry — ponovljeni pali ciljevi
 
-Pokrenuto: 2026-12-05T01:07:32.137457+00:00 · retried: 95/66 palih · ok (SHA+bytes): 1 · razlikuje se: 77 · greska: 17
+Pokrenuto: 2026-12-05T01:32:57.034239+00:00 · retried: 25/25 palih · ok (SHA+bytes): 3 · razlikuje se: 12 · greska: 10
 
-- `razlikuje_se` · urban_lab_db/raw/novi_pazar/osm_economic_pois_novi_pazar.json · [3/137]         greska  urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_2018_2021_all.json  HTTPError: HTTP Er
-- `razlikuje_se` · urban_lab_db/raw/wave4/mobility_and_permits/rzs_permits_buildings.json · [14/137] TimeoutError The read operation timed out � cekam 10s (pokusaj 1/2)
-- `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_beograd.json · [16/137] HTTPError HTTP Error 429: Too Many Requests � cekam 10s (pokusaj 1/2)
-- `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo.json · [17/137] HTTPError HTTP Error 429: Too Many Requests � cekam 10s (pokusaj 1/2)
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/inst_search_zagreb_institute_of_economics__zagreb.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/inst_search_zagreb_rudjer_boskovic_institute.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/inst_search_zagreb_university_of_zagreb.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part3.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_novi_pazar_part3.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part1.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part2.json · 
-- `razlikuje_se` · urban_lab_db/raw/beograd/osm_economic_pois_beograd.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_beograd_cited_by_count_60.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_beograd_cited_by_count_68.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_beograd_publication_date_60.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_beograd_publication_date_68.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_novi_pazar_cited_by_count_0.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_novi_pazar_publication_date_0.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_sarajevo_cited_by_count_68.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_sarajevo_publication_date_68.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_travnik_cited_by_count_0.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_travnik_publication_date_0.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_zagreb_cited_by_count_62.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_zagreb_cited_by_count_72.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_zagreb_publication_date_62.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/title_zagreb_publication_date_72.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_beograd_env_transport_recent.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_beograd_env_transport_top_cited.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_recent.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_transport_recent.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_transport_top_cited.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_recent.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_transport_recent.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_sarajevo_env_transport_top_cited.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_recent.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_travnik_env_transport_recent.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_travnik_env_transport_top_cited.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_recent.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_transport_recent.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_zagreb_env_transport_top_cited.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_recent.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_in_beograd.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_in_novi_pazar.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_in_sarajevo.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_in_travnik.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/science/works_in_zagreb.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_bg_nbg_usce.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_bg_stari_grad.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_novi_pazar_cbd.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_sarajevo.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_travnik_cbd.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part2.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part4.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_novi_pazar_part1.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_novi_pazar_part4.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part1.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part2.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part3.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_sarajevo_part4.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part3.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part4.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part5.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part6.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part7.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part8.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part9.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/serbia_permits/rzs_permits_buildings.csv · 
-- `razlikuje_se` · urban_lab_db/raw/zagreb/osm_economic_pois_zagreb.json · 
 - `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_2018_2021_all.json · HTTPError: HTTP Error 401: Unauthorized
-- `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_all.json · HTTPError: HTTP Error 401: Unauthorized
+- `ok_lokalno` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_all.json · 
 - `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0001.json · HTTPError: HTTP Error 401: Unauthorized
 - `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0002.json · HTTPError: HTTP Error 401: Unauthorized
 - `greska` · urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0003.json · HTTPError: HTTP Error 401: Unauthorized
 - `greska` · urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo.json · HTTPError: HTTP Error 404: 
-- `ok` · urban_lab_db/raw/wave2_l/ckan_dl_geoportal-gradske-trznice_a24500.csv · 
 - `greska` · urban_lab_db/raw/wave2_l/fzs_zdk_kantbr4.pdf · HTTPError: HTTP Error 404: Not Found
 - `greska` · urban_lab_db/raw/wave2_l/rzs_popis_poljoprivrede_2023.html · HTTPError: HTTP Error 404: Not Found
 - `greska` · urban_lab_db/raw/wave2_xl/eurostat_avia_paoa.json · HTTPError: HTTP Error 413: Request Entity Too Large
-- `razlikuje_se` · urban_lab_db/raw/wave4/mobility_and_permits/rzs_permits_dwellings.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo_retry.json · 
-- `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_travnik_retry.json · HTTPError: HTTP Error 429: Too Many Requests
-- `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_zagreb.json · 
-- `greska` · urban_lab_db/raw/wave4/science/collab_beograd_novi_pazar.json · HTTPError: HTTP Error 429: Too Many Requests
-- `greska` · urban_lab_db/raw/wave4/science/collab_beograd_sarajevo.json · HTTPError: HTTP Error 429: Too Many Requests
-- `greska` · urban_lab_db/raw/wave4/science/collab_beograd_travnik.json · HTTPError: HTTP Error 429: Too Many Requests
-- `greska` · urban_lab_db/raw/wave4/science/collab_beograd_zagreb.json · HTTPError: HTTP Error 429: Too Many Requests
-- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_beograd.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_novi_pazar.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_sarajevo.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_travnik.json · 
-- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_zagreb.json · 
-- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/osm_building_footprints_np_tr.geojson · HTTPError: HTTP Error 400: Bad Request
-- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part1.json · 
+- `ok` · urban_lab_db/raw/wave4/news/gdelt_artlist_travnik_retry.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/collab_beograd_novi_pazar.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/collab_beograd_sarajevo.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/collab_beograd_travnik.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/collab_beograd_zagreb.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/collab_novi_pazar_travnik.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/collab_sarajevo_novi_pazar.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/collab_sarajevo_travnik.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/eu_funded_beograd.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/eu_funded_novi_pazar.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/eu_funded_sarajevo.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/eu_funded_travnik.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave4/science/eu_funded_zagreb.json · 
+- `ok_lokalno` · urban_lab_db/raw/wave5/osm_and_sensors/osm_building_footprints_np_tr.geojson · 
 - `greska` · urban_lab_db/raw/wave5/procurement/ted_v3_awards_zg_srb_bih.json · HTTPError: HTTP Error 405: Method Not Allowed
-- `greska` · urban_lab_db/raw/wave4/science/collab_novi_pazar_travnik.json · HTTPError: HTTP Error 429: Too Many Requests
+- `greska` · urban_lab_db/raw/wave5/serbia_permits/rzs_permits_dwellings.csv · TimeoutError: The read operation timed out

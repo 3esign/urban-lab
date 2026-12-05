@@ -123,7 +123,12 @@ def main():
     for v in sorted(vec.values(), key=lambda x: x["local_path"]):
         print(f"[nastavljeno] {v['status']:>14}  {v['local_path']}", flush=True)
     for i, r in enumerate(ciljevi, 1):
-        (kind, url), request_body = r73.normalizuj(r["url"], r.get("request_body"))
+        if r.get("derived_from") and not r.get("request_body"):
+            # izvedeni artefakt (npr. spojeni Overpass otisci): pseudo-url se ne moze
+            # ponoviti — proverava se samo fajl na disku (sha256 iz manifest reda)
+            kind, url, request_body = "lokalno", None, None
+        else:
+            (kind, url), request_body = r73.normalizuj(r["url"], r.get("request_body"))
         lp = r["local_path"]
         entry = {"url": r["url"], "local_path": lp, "city": r.get("city"), "layer": r.get("layer"),
                  "bytes_manifest": r.get("bytes"), "sha256_manifest": r.get("sha256")}
