@@ -1,0 +1,1131 @@
+{
+ "alat": "75_replay_retry.py",
+ "pokrenuto": "2026-12-05T00:11:26.643996+00:00",
+ "rezim": "retry palih (3x ponavljanje na 429/5xx/timeout, delay 0.6s)",
+ "ciljeva_palih_u_punom_replayu": 137,
+ "ciljeva_retried": 116,
+ "preskoceno": [],
+ "ok_sha_i_bytes": 0,
+ "razlikuje_se": 11,
+ "greska": 105,
+ "greska_po_tipu": {
+  "HTTPError": 104,
+  "TimeoutError": 1
+ },
+ "out_dir": "D:\\Svemir\\!Projekti\\urban-lab\\.scratch\\replay_retry",
+ "rezultati": [
+  {
+   "local_path": "urban_lab_db/raw/beograd/osm_economic_pois_beograd.json",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "local_path": "urban_lab_db/raw/novi_pazar/osm_economic_pois_novi_pazar.json",
+   "status": "razlikuje_se",
+   "error": "[3/137]         greska  urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_2018_2021_all.json  HTTPError: HTTP Error 401: Unauthorized"
+  },
+  {
+   "local_path": "urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_all.json",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 401: Unauthorized"
+  },
+  {
+   "local_path": "urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0001.json",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 401: Unauthorized"
+  },
+  {
+   "local_path": "urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0002.json",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 401: Unauthorized"
+  },
+  {
+   "local_path": "urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_svi_p0003.json",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 401: Unauthorized"
+  },
+  {
+   "local_path": "urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo.json",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 404: "
+  },
+  {
+   "local_path": "urban_lab_db/raw/wave2_l/ckan_dl_geoportal-gradske-trznice_a24500.csv",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "local_path": "urban_lab_db/raw/wave2_l/fzs_zdk_kantbr4.pdf",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "local_path": "urban_lab_db/raw/wave2_l/rzs_popis_poljoprivrede_2023.html",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "local_path": "urban_lab_db/raw/wave2_xl/eurostat_avia_paoa.json",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 413: Request Entity Too Large"
+  },
+  {
+   "local_path": "urban_lab_db/raw/wave4/mobility_and_permits/rzs_permits_buildings.json",
+   "status": "razlikuje_se",
+   "error": "[14/137] TimeoutError The read operation timed out � cekam 10s (pokusaj 1/2)"
+  },
+  {
+   "local_path": "urban_lab_db/raw/wave4/mobility_and_permits/rzs_permits_dwellings.json",
+   "status": "greska",
+   "error": "TimeoutError: The read operation timed out"
+  },
+  {
+   "local_path": "urban_lab_db/raw/wave4/news/gdelt_artlist_beograd.json",
+   "status": "razlikuje_se",
+   "error": "[16/137] HTTPError HTTP Error 429: Too Many Requests � cekam 10s (pokusaj 1/2)"
+  },
+  {
+   "local_path": "urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo.json",
+   "status": "razlikuje_se",
+   "error": "[17/137] HTTPError HTTP Error 429: Too Many Requests � cekam 10s (pokusaj 1/2)"
+  },
+  {
+   "url": "https://jnportal.ujn.gov.rs/api/searchgrid/VContractRegisterPublic/get?filter=%5B%5B%22CAIdentificationNumber%22%2C%20%22%3D%22%2C%20%22104004496%22%5D%2C%20%22and%22%2C%20%5B%22ContractDate%22%2C%20%22%3E%3D%22%2C%20%222018-01-01T00%3A00%3A00%22%5D%2C%20%22and%22%2C%20%5B%22ContractDate%22%2C%20%22%3C%22%2C%20%222021-01-01T00%3A00%3A00%22%5D%5D&userToken=<guid>",
+   "local_path": "urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_2018_2021_all.json",
+   "city": "novi_pazar",
+   "layer": "nabavke_ugovori_jnportal",
+   "bytes_manifest": 209,
+   "sha256_manifest": "afacfed29587d0da847f9d5b805f3b52384062615b3197ef9c4612e8a3986acf",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 401: Unauthorized"
+  },
+  {
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+infrastructure+OR+investment%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
+   "local_path": "urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo_retry.json",
+   "city": "sarajevo",
+   "layer": "wave4_news_gdelt",
+   "bytes_manifest": 20169,
+   "sha256_manifest": "88cd4922aae42692bd3a4d7386b936a2e07eaa493b9c66efacea255303e3d2b2",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
+   "local_path": "urban_lab_db/raw/wave4/news/gdelt_artlist_travnik_retry.json",
+   "city": "travnik",
+   "layer": "wave4_news_gdelt",
+   "bytes_manifest": 1172,
+   "sha256_manifest": "9c023104c276a3712d94b0f7b2d914a09b3fa4ac829d8fa28ed43897cc6516a9",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Zagreb+%28economy+OR+urban+OR+housing+OR+transport+OR+infrastructure+OR+investment%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
+   "local_path": "urban_lab_db/raw/wave4/news/gdelt_artlist_zagreb.json",
+   "city": "zagreb",
+   "layer": "wave4_news_gdelt",
+   "bytes_manifest": 20566,
+   "sha256_manifest": "6bf9fc96024c3744cfb55928558a3bdf125c471bbac5db31529431b6b24933b0",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cauthorships.institutions.id%3AI207056914%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_beograd_novi_pazar.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 45544,
+   "sha256_manifest": "640509b351fd2f6c104fe2b077f804127c419273d9520b1a08ccbd05ac0c1f2b",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cauthorships.institutions.id%3AI104817121%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_beograd_sarajevo.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 224626,
+   "sha256_manifest": "94888845a0f3a3bdb36e512f6e45d12c075b9768ab8198970cd251af18787e50",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cauthorships.institutions.id%3AI2802424043%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_beograd_travnik.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 49591,
+   "sha256_manifest": "9f97606f2d11a93fef17348ab3dff548790388c8c4270669232b5aa248372b05",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cauthorships.institutions.id%3AI181343428%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_beograd_zagreb.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 426433,
+   "sha256_manifest": "842ca7a728a8840c1d9462df664e029c1029f6ed7a6fd45c21dc81546bce9908",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI207056914%2Cauthorships.institutions.id%3AI2802424043%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_novi_pazar_travnik.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 19449,
+   "sha256_manifest": "e052d93434d8ff9bb14d3bc97e48818a7979ee35913801281ad7735dca1252ac",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI104817121%2Cauthorships.institutions.id%3AI207056914%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_sarajevo_novi_pazar.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 21607,
+   "sha256_manifest": "4d7e1b216c57648d77509a2ef8aa46b8879369850a6a8a621d292d78c58b6374",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI104817121%2Cauthorships.institutions.id%3AI2802424043%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_sarajevo_travnik.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 15930,
+   "sha256_manifest": "ac80ed78002fd1a5266da0c11a0cdcb38092798a4ef9be1617eba649fa56278f",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI181343428%2Cauthorships.institutions.id%3AI207056914%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_zagreb_novi_pazar.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 36131,
+   "sha256_manifest": "1fc12832a498fa870556e9de710cb1b17a2c37ea008f629d46e990d373e676bc",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI181343428%2Cauthorships.institutions.id%3AI104817121%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_zagreb_sarajevo.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 229293,
+   "sha256_manifest": "85eb56bc7e9c319b27771e18bd8d0d689dc8b7545b1079179ea1d0741a983f06",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI181343428%2Cauthorships.institutions.id%3AI2802424043%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_zagreb_travnik.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 21900,
+   "sha256_manifest": "ccab53cfb37d245c38506e6cef38b45be1ddfcfd80f8d29a80e13c319c6b1cf5",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cgrants.funder%3AF4320320300%7CF4320338335%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cgrants%2Cconcepts%2Clanguage&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/eu_funded_beograd.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 618134,
+   "sha256_manifest": "e9f3f973d31219799d48b33f3eaf1ab6001944cc96a0a5dfc00759b19ebbfb5d",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI207056914%2Cgrants.funder%3AF4320320300%7CF4320338335%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cgrants%2Cconcepts%2Clanguage&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/eu_funded_novi_pazar.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 23427,
+   "sha256_manifest": "9ecd3d35e5507acc20c2bafc8f1f5535b827136c3bce7bb3e9326f4de71d0e73",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI104817121%2Cgrants.funder%3AF4320320300%7CF4320338335%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cgrants%2Cconcepts%2Clanguage&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/eu_funded_sarajevo.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 420231,
+   "sha256_manifest": "1e5f3ba076167bad36d971ae575b82d4096b321dd35e0603e3df065c1c005901",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI2802424043%2Cgrants.funder%3AF4320320300%7CF4320338335%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cgrants%2Cconcepts%2Clanguage&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/eu_funded_travnik.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 5134,
+   "sha256_manifest": "04ddd48083e027c3dd861e05b0c0ec9c100d33b3258591ce07debfdab8377dc2",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI181343428%2Cgrants.funder%3AF4320320300%7CF4320338335%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cgrants%2Cconcepts%2Clanguage&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/eu_funded_zagreb.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 353262,
+   "sha256_manifest": "13d4f1e6dfeebf414dbbd2ce1bf374d2d07483da734fa68e99b7f3e1edb5f3a4",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=Institute+of+Economic+Sciences+Belgrade&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_beograd_institute_of_economic_sciences_belgrade.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 1165,
+   "sha256_manifest": "f858bc8e2b8aebfe942e664388f495d0088c0965eb8af8a9334b7587c0cea66f",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=Institute+of+Physics+Belgrade&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_beograd_institute_of_physics_belgrade.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 25220,
+   "sha256_manifest": "4214c292af8a0a7cfd5006eb2bfc85a8ec60ceeda13d6f23e3b1f8cfb2ed1e34",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=Singidunum+University&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_beograd_singidunum_university.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 24871,
+   "sha256_manifest": "43013ca0a0143b5cf9670a8bd4a683c871d805d893903c0d42ddea561c08e0e1",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=University+of+Belgrade&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_beograd_university_of_belgrade.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 125235,
+   "sha256_manifest": "d54e5e446be32aca0f1d58cc10e978ac0d0bfbe37793eda33e0bcd2e00b98801",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=International+University+of+Novi+Pazar&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_novi_pazar_international_university_of_novi_pazar.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 1161,
+   "sha256_manifest": "ee83d1888b679452dbd9dc56bd2fe231a040e3f8e5d3f8d4c29fe45f7f2db9d9",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=State+University+of+Novi+Pazar&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_novi_pazar_state_university_of_novi_pazar.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 24386,
+   "sha256_manifest": "e9339d97ae743964e5eae77598f7c57a7302176632bef5fa17721a8d7412519d",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=International+Burch+University&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_sarajevo_international_burch_university.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 24708,
+   "sha256_manifest": "7fc7d9c826875afa1a3132b4d69176937d0800e8a3682fc036fa99b5aa48f9c8",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=Sarajevo+School+of+Science+and+Technology&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_sarajevo_sarajevo_school_of_science_and_technology.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 24654,
+   "sha256_manifest": "f2d6d601ffb85f033f4342d194733978c05e05fda7348a9572a4ce41a045a2e3",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=University+of+Sarajevo&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_sarajevo_university_of_sarajevo.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 96930,
+   "sha256_manifest": "e9ba9ef0541503af2c4bb93694563aa03f6576be93e79b21e86fa73baa043eb9",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=International+University+Travnik&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_travnik_international_university_travnik.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 24619,
+   "sha256_manifest": "57a67c6ca15a6ac4f365c2df035c10dc86c85a33178cc4bb0dd0eebc932bcb5e",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=University+of+Travnik&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_travnik_university_of_travnik.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 47973,
+   "sha256_manifest": "18653bb304f7a5821ec3cf0c90ebec20f61190a2a617fd63c934863a9c9cfbf1",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=Institute+of+Economics%2C+Zagreb&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_zagreb_institute_of_economics__zagreb.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 24865,
+   "sha256_manifest": "85be4d339f51e7f8f2e9d8c062ebdd590c8667f57cd150a59cbefbbe88ea5a3a",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 1138,
+   "bytes_ok": false,
+   "sha256_got": "4df4181f1cfe7752b345690fc403e587c11ce278aa915d835e0e257548a524ce",
+   "sha_ok": false
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=Rudjer+Boskovic+Institute&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_zagreb_rudjer_boskovic_institute.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 25554,
+   "sha256_manifest": "9649ac6e1000a6f6795ed3fb799e01831619428edd318b82ec4405cefb2a848b",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 25539,
+   "bytes_ok": false,
+   "sha256_got": "f7b4591ae61d53600232362077d050fe8b3da98ed46b04c1313d56daee11cc13",
+   "sha_ok": false
+  },
+  {
+   "url": "https://api.openalex.org/institutions?search=University+of+Zagreb&per-page=5&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/inst_search_zagreb_university_of_zagreb.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 99292,
+   "sha256_manifest": "e93a0b8b83f508da3461aa02b94d98ce88fb0a43615fb85d0298ef7784abea57",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 99694,
+   "bytes_ok": false,
+   "sha256_got": "72f13e8bac456590d177062aef6d72c17da39ca5193b18c6a7dbcad78d9b6662",
+   "sha_ok": false
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2018&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local&search=Belgrade+population+OR+real+estate+OR+municipality+OR+energy",
+   "local_path": "urban_lab_db/raw/wave4/science/title_beograd_cited_by_count_60.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 852076,
+   "sha256_manifest": "a8a9d374f995f50682983591c34d8aae09ce0a0324c343cb8bb285c336e2fff7",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2015&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local&search=Belgrade+urban+OR+economy+OR+housing+OR+air+OR+transport+OR+planning",
+   "local_path": "urban_lab_db/raw/wave4/science/title_beograd_cited_by_count_68.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 854344,
+   "sha256_manifest": "16ce97191e85202575185135233f69d0090b98c17239501ecebdb9a209da9849",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2018&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local&search=Belgrade+population+OR+real+estate+OR+municipality+OR+energy",
+   "local_path": "urban_lab_db/raw/wave4/science/title_beograd_publication_date_60.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 507194,
+   "sha256_manifest": "0fbe0733ff180fe9ee2057b005ceedb6c83fb4e2a0ecd03ccc7a2bf32fd8f176",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2015&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local&search=Belgrade+urban+OR+economy+OR+housing+OR+air+OR+transport+OR+planning",
+   "local_path": "urban_lab_db/raw/wave4/science/title_beograd_publication_date_68.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 457375,
+   "sha256_manifest": "2be3c4305a1ddcd335c7d1acd4087a32e2f89a71e13661979c2dde35b6d12731",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3A%22Novi+Pazar%22%2Cpublication_year%3A%3E2010&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/title_novi_pazar_cited_by_count_0.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 570704,
+   "sha256_manifest": "51ee36ed5420c34a4b2c0a9d42c19625d22c306bfe29ec2a1e5cab6d91cc4171",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3A%22Novi+Pazar%22%2Cpublication_year%3A%3E2010&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/title_novi_pazar_publication_date_0.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 343258,
+   "sha256_manifest": "b40e6cd3c3a24c13789cfeaf237ae10cfb887465822a22cda85cdf5895437ee1",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3ASarajevo%2Cpublication_year%3A%3E2018&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local&search=Sarajevo+tourism+OR+transport+OR+heating+OR+governance+OR+demography",
+   "local_path": "urban_lab_db/raw/wave4/science/title_sarajevo_cited_by_count_68.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 823001,
+   "sha256_manifest": "157f8fd2e4567f11c2f0d00f24de39d9162853027bf7db02a60888249babb1a0",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3ASarajevo%2Cpublication_year%3A%3E2018&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local&search=Sarajevo+tourism+OR+transport+OR+heating+OR+governance+OR+demography",
+   "local_path": "urban_lab_db/raw/wave4/science/title_sarajevo_publication_date_68.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 525605,
+   "sha256_manifest": "b32a01f31aadcfe732165dfa2b9dbfad90d03fc87fdefed0a9bd6d514dfafb18",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3ATravnik%2Cpublication_year%3A%3E2010&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/title_travnik_cited_by_count_0.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 537321,
+   "sha256_manifest": "5c2bedf0c7a6fbe9670a35ff2814a325e9b2df81c5c43997cd036bcc7cd1bb33",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3ATravnik%2Cpublication_year%3A%3E2010&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/title_travnik_publication_date_0.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 344740,
+   "sha256_manifest": "ca99fa9fbc99b6e0ef7033f5169a6e1b7ab238b8b3faae115b5786c79f02041f",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2018&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local&search=Zagreb+planning+OR+air+OR+municipality+OR+energy+OR+demography",
+   "local_path": "urban_lab_db/raw/wave4/science/title_zagreb_cited_by_count_62.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 736711,
+   "sha256_manifest": "98ed756dffb2a314293661bec0a4b5b41e698a09c4096c01d1157053bf74189f",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2015&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local&search=Zagreb+urban+OR+economy+OR+housing+OR+earthquake+OR+transport+OR+tourism",
+   "local_path": "urban_lab_db/raw/wave4/science/title_zagreb_cited_by_count_72.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 820927,
+   "sha256_manifest": "5e053fefb405058b74cdd230eafa33c7e5ad570b2640562d81cb32cc29fccab6",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2018&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local&search=Zagreb+planning+OR+air+OR+municipality+OR+energy+OR+demography",
+   "local_path": "urban_lab_db/raw/wave4/science/title_zagreb_publication_date_62.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 448059,
+   "sha256_manifest": "3131e1f4cf5b5829319c5ef33ef14eee51701620176c365817902ad5738a6aa6",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2015&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local&search=Zagreb+urban+OR+economy+OR+housing+OR+earthquake+OR+transport+OR+tourism",
+   "local_path": "urban_lab_db/raw/wave4/science/title_zagreb_publication_date_72.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 508669,
+   "sha256_manifest": "7caa0fd8bf267ede83f8e9ff461cbe7c47d237bf12adcc9b129792e6055da78e",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Belgrade+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22gentrification%22+OR+%22public+procurement%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_beograd_env_gov_recent_2022_2026.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 373485,
+   "sha256_manifest": "6426999dc6238f7f66c0df4b6cc5611083b8475e08c0149e457774c78f781f09",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Belgrade+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22gentrification%22+OR+%22public+procurement%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_beograd_env_gov_top_cited.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 4548496,
+   "sha256_manifest": "e2c621c309f16cf29ff899aeb16e1f27bbfe6a93f817d6e43c739a189fa63be4",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Belgrade+air+pollution+transport+urban+planning&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_beograd_env_transport_recent.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 708107,
+   "sha256_manifest": "730607bf3012cc43e853a0cf768275542ab8e57395e9a855611dbbc6c658a3da",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Belgrade+air+pollution+transport+urban+planning&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_beograd_env_transport_top_cited.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 2430681,
+   "sha256_manifest": "e98188043028d95eb5416893a5e55de33bc8b8f3b13d60c8c4a12b91156176bc",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Belgrade+urban+economy+housing+real+estate&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_recent.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 645301,
+   "sha256_manifest": "f9da70059daf9fa70fe5081b24d7333439c4a5e97fb3db9be267e89f3312d7f3",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Belgrade+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_beograd_urban_econ_recent_2022_2026.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 442649,
+   "sha256_manifest": "162ed67860c9d9b1d2bddfc71a46e4cbd7870e1bd2a629e07a34e5d1573ab738",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22politics%22+OR+%22Serbia%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_gov_recent_2022_2026.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 314451,
+   "sha256_manifest": "ad31a2799fd82171d73f9e22cfc053135003f9fb8fd4a92ba5491a1ceecc098c",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22politics%22+OR+%22Serbia%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_gov_top_cited.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 562861,
+   "sha256_manifest": "3d22bbf3ce740d5cc5ea55aae542e1a18dd5d2919b7aecdaae635e212076b491",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Novi+Pazar+Serbia+development+environment+education&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_transport_recent.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 572649,
+   "sha256_manifest": "90bdf455b445ed7e062a95c05430020ea5e6e80fa48291307e0916151b41f186",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Novi+Pazar+Serbia+development+environment+education&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_novi_pazar_env_transport_top_cited.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 1049143,
+   "sha256_manifest": "1a2d122792c69b5c18ee27414af0bdce10cbf4ff88cc3f8f07fcbb62e41af97e",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Novi+Pazar+economy+urban+textile+population+migration&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_recent.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 204418,
+   "sha256_manifest": "436515018db3da7d1852a6aee4007b10ebe1376ca20929563858743e1acf18ee",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22economy%22+OR+%22urban%22+OR+%22textile%22+OR+%22trade%22+OR+%22population%22+OR+%22migration%22+OR+%22development%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_recent_2022_2026.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 295998,
+   "sha256_manifest": "ded37cd5c694bbcb26bca8e65a9213acf18bb9d8f2751d8eb3922ab65cb427ec",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22economy%22+OR+%22urban%22+OR+%22textile%22+OR+%22trade%22+OR+%22population%22+OR+%22migration%22+OR+%22development%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_novi_pazar_urban_econ_top_cited.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 596303,
+   "sha256_manifest": "1fc539d642a888ef5182d683ad433b6717505c627b4d891f687fca4641a85efd",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Sarajevo+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22heating%22+OR+%22governance%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_sarajevo_env_gov_recent_2022_2026.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 383290,
+   "sha256_manifest": "8255fe7819e6d8b81915281e329c34755fc81e7446831d05afb230ae7cf1bdda",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Sarajevo+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22heating%22+OR+%22governance%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_sarajevo_env_gov_top_cited.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 1138551,
+   "sha256_manifest": "997885f3d083b3bafbe4486743b1dfb6da92af2ee95d31a4db5446791be73cbe",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Sarajevo+air+pollution+PM2.5+heating+governance&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_sarajevo_env_transport_recent.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 205667,
+   "sha256_manifest": "2430e7d70676d25613a78f7ee698ecb3394ad24baf01f6652d35ffecd4704765",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Sarajevo+air+pollution+PM2.5+heating+governance&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_sarajevo_env_transport_top_cited.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 304110,
+   "sha256_manifest": "b41f0fe271e2487161fd1c34c966757fe4f53b23c449a66dbb94a9a526b81c5f",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Sarajevo+urban+economy+housing+planning+tourism&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_recent.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 637007,
+   "sha256_manifest": "998816795391288b72c6b0fc7105336fe2c4a28ef95e54e802712f6760a9a8d2",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Sarajevo+%28%22urban%22+OR+%22economy%22+OR+%22housing%22+OR+%22planning%22+OR+%22transport%22+OR+%22tourism%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_recent_2022_2026.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 403204,
+   "sha256_manifest": "f0d1b9b3f10664634af6907a8bbdf6f6f1793b6d83ce2d30b35a0e5cd594fe52",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Sarajevo+%28%22urban%22+OR+%22economy%22+OR+%22housing%22+OR+%22planning%22+OR+%22transport%22+OR+%22tourism%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_sarajevo_urban_econ_top_cited.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 1352464,
+   "sha256_manifest": "c56bccd5fa6699867f3b0ca5af256563162ea08f08941978ffed5843091319f7",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+AND+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22development%22+OR+%22Vlasic%22%29%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_travnik_env_gov_recent_2022_2026.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 401534,
+   "sha256_manifest": "edda4285e3c51ba1ad7c241d68ba1f8305e3e67138bc3bab31bdb68ee7039631",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+AND+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22development%22+OR+%22Vlasic%22%29%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_travnik_env_gov_top_cited.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 486819,
+   "sha256_manifest": "f7532d6a9465294706219f5bb61b19ae49a668cb319fd2a8cc233766c43507c9",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Travnik+Bosnia+environment+municipality+development&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_travnik_env_transport_recent.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 481653,
+   "sha256_manifest": "38befa61a1e02f29e870a6b317dc2265273de8715b26170cc321e29fedbbdb6f",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Travnik+Bosnia+environment+municipality+development&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_travnik_env_transport_top_cited.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 733273,
+   "sha256_manifest": "f5ba15ad363cab95eb313659788e4da517b5c5f9db1f9038f5c10cd73645ceb1",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Travnik+Bosnia+economy+urban+tourism+heritage&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_recent.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 357049,
+   "sha256_manifest": "af25632382735d587569ba1b76a68d690af649edb431eb79aa7ad887989b2603",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+OR+%22Herzegovina%22+OR+%22urban%22+OR+%22economy%22+OR+%22tourism%22+OR+%22heritage%22+OR+%22municipality%22+OR+%22industry%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_recent_2022_2026.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 281504,
+   "sha256_manifest": "cce2d2dd3774bd7fd87ddf2919fbda1c0d9228c2bd0ed201fca1e6746868f830",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+OR+%22Herzegovina%22+OR+%22urban%22+OR+%22economy%22+OR+%22tourism%22+OR+%22heritage%22+OR+%22municipality%22+OR+%22industry%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_travnik_urban_econ_top_cited.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 649754,
+   "sha256_manifest": "81e1082329b25b60958bd4ce0d17711f47ceeca36017e9e2906a5b98d727a894",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Zagreb+%28%22earthquake%22+OR+%22gentrification%22+OR+%22tourism%22+OR+%22air+quality%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_zagreb_env_gov_recent_2022_2026.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 391547,
+   "sha256_manifest": "06ce3c752b25ee1afd6cc062109f0cdeb2e8f8b46e928489be550505865f9eb3",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Zagreb+%28%22earthquake%22+OR+%22gentrification%22+OR+%22tourism%22+OR+%22air+quality%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_zagreb_env_gov_top_cited.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 2513139,
+   "sha256_manifest": "a229e0e8b0b34e329ee471e8df61f5eeae4f3dcdd1d147238cc77578aceef2f6",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Zagreb+earthquake+tourism+urban+planning+transport&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_zagreb_env_transport_recent.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 670234,
+   "sha256_manifest": "809471df8ff3dedd7b2fa1f75a7d369f1501672dda62ace243470ed5b5f39185",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Zagreb+earthquake+tourism+urban+planning+transport&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_zagreb_env_transport_top_cited.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 1110046,
+   "sha256_manifest": "af7a29e71a02c736060234fafc81989dc975a0c823447f39bc360ce91ba20d93",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Zagreb+urban+economy+housing+real+estate&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_recent.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 641634,
+   "sha256_manifest": "c652a4b1ba8bb2034b406876c260c604c66a34af661ca40573a42fe9030ffcc0",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Zagreb+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_recent_2022_2026.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 386132,
+   "sha256_manifest": "5c085033866f20faae5df380b267149aec95f08b2a9d3b45557d720024c85d67",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=Zagreb+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_about_zagreb_urban_econ_top_cited.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 3090812,
+   "sha256_manifest": "1899b8664780e302f54123713d44db44f7a145d6b17bfc254f9426f1d9b8fc16",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter=authorships.institutions.id%3AI4068193%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_in_beograd.json",
+   "city": "beograd",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 3446966,
+   "sha256_manifest": "12bad2c814745072697200655366e694ead4511e7faf4ad0717ad90547f108a1",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter=authorships.institutions.id%3AI207056914%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_in_novi_pazar.json",
+   "city": "novi_pazar",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 648230,
+   "sha256_manifest": "3c57f8edcdf52ea4a8509bc0b24c0e96a984090a49c5151cf599666ad6d1c519",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter=authorships.institutions.id%3AI104817121%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_in_sarajevo.json",
+   "city": "sarajevo",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 1873498,
+   "sha256_manifest": "3fe259c6ca24326c9b4d96dca70f686f84604eb9a0a37eeee04a0c8263e7a56e",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter=authorships.institutions.id%3AI2802424043%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_in_travnik.json",
+   "city": "travnik",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 511948,
+   "sha256_manifest": "ea3da305441e411fa700f1a360510bc54d2fd8b8f7e6794a83c76b68f1271815",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter=authorships.institutions.id%3AI181343428%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/works_in_zagreb.json",
+   "city": "zagreb",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 2757378,
+   "sha256_manifest": "869ffe1e528d7573e46758ec9c3c09b1aaa42ecd1ba9dfc778f683281113f955",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "local_path": "urban_lab_db/raw/wave4/xs_3d/osm_3d_bg_nbg_usce.json",
+   "city": "beograd",
+   "layer": "wave4_xs_3d_osm",
+   "bytes_manifest": 403764,
+   "sha256_manifest": "8c7ce69d967367d95697ef3715af7f6ba6167b2c092f47e1a9482136484f20f8",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "local_path": "urban_lab_db/raw/wave4/xs_3d/osm_3d_bg_stari_grad.json",
+   "city": "beograd",
+   "layer": "wave4_xs_3d_osm",
+   "bytes_manifest": 1456033,
+   "sha256_manifest": "85bda634dfe53efbec596f48d2e2e6fa0e8fa425d37874a7e0a1cb83c3badfe9",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "local_path": "urban_lab_db/raw/wave4/xs_3d/osm_3d_novi_pazar_cbd.json",
+   "city": "novi_pazar",
+   "layer": "wave4_xs_3d_osm",
+   "bytes_manifest": 4672,
+   "sha256_manifest": "a5fd7f2bf96c6b27370025addb3114b463f18d7b52c17f26d7f177cf8e056d43",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "local_path": "urban_lab_db/raw/wave4/xs_3d/osm_3d_sarajevo.json",
+   "city": "sarajevo",
+   "layer": "wave4_xs_3d_osm",
+   "bytes_manifest": 835756,
+   "sha256_manifest": "122523732d5cd7c9ee8b9a30cfb3c813e8fc0302df5fe68ecc9c45551b496864",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "local_path": "urban_lab_db/raw/wave4/xs_3d/osm_3d_travnik_cbd.json",
+   "city": "travnik",
+   "layer": "wave4_xs_3d_osm",
+   "bytes_manifest": 44525,
+   "sha256_manifest": "2b135b4ec8e44a7abee0bef8c8e7c5ef02982d98569a6cfc465190dba2c568c6",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Belgrade%27%20OR%20%27Beograd%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
+   "local_path": "urban_lab_db/raw/wave5/cordis/cordis_beograd.json",
+   "city": "beograd",
+   "layer": "wave5_science_eu",
+   "bytes_manifest": 2936327,
+   "sha256_manifest": "ad7e720a8c651dc46dbdfe841abc7a489bd6ef8d5c029205c0c02c1f6a567290",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Novi%20Pazar%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
+   "local_path": "urban_lab_db/raw/wave5/cordis/cordis_novi_pazar.json",
+   "city": "novi_pazar",
+   "layer": "wave5_science_eu",
+   "bytes_manifest": 344059,
+   "sha256_manifest": "4859bb0362a6ea54b1eb81c163a4438694b50eab83ff2daea53400f75af1b9da",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Sarajevo%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
+   "local_path": "urban_lab_db/raw/wave5/cordis/cordis_sarajevo.json",
+   "city": "sarajevo",
+   "layer": "wave5_science_eu",
+   "bytes_manifest": 1642294,
+   "sha256_manifest": "56d7d74e066f819b82d5cbc00c9ad3aafa51b13a8cbed478a2088d88db4e1ba7",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Travnik%27%20OR%20%27Central%20Bosnia%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
+   "local_path": "urban_lab_db/raw/wave5/cordis/cordis_travnik.json",
+   "city": "travnik",
+   "layer": "wave5_science_eu",
+   "bytes_manifest": 735735,
+   "sha256_manifest": "148b1551b8863065716df6d4643436eca16f89116a6fc97250fdb25bcd23ebed",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Zagreb%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
+   "local_path": "urban_lab_db/raw/wave5/cordis/cordis_zagreb.json",
+   "city": "zagreb",
+   "layer": "wave5_science_eu",
+   "bytes_manifest": 3066321,
+   "sha256_manifest": "886f33663fbe32401c95aa560fe67177a1c7ac7cf0d785314fb7106b830ad791",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+   "url": "https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](44.793000,20.405000,44.816000,20.444500);out geom;",
+   "local_path": "urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part1.json",
+   "city": "beograd",
+   "layer": "wave5_xs_3d_footprints",
+   "bytes_manifest": 1954838,
+   "sha256_manifest": "306d594bc2ec184006068934a20c9829d004f610e690989a1fa735d459b57e81",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 502: Bad Gateway"
+  },
+  {
+   "url": "https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](44.816000,20.405000,44.839000,20.444500);out geom;",
+   "local_path": "urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part3.json",
+   "city": "beograd",
+   "layer": "wave5_xs_3d_footprints",
+   "bytes_manifest": 1325554,
+   "sha256_manifest": "d33e595560c248fdf0bb28e3134888c6afaf433d74845ef6450e36a3ea7a0f5e",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 1325554,
+   "bytes_ok": true,
+   "sha256_got": "4b620602b425426cf42893071156d582046ca392c4bc538dc78ee70edcfc944f",
+   "sha_ok": false
+  },
+  {
+   "url": "https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](43.140000,20.460000,43.175000,20.510000);out geom;",
+   "local_path": "urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_novi_pazar_part3.json",
+   "city": "novi_pazar",
+   "layer": "wave5_xs_3d_footprints",
+   "bytes_manifest": 1460594,
+   "sha256_manifest": "2dcfb160b8b63699e02095b5fe2a1b7de4511fe6280818bbadf58a45df9b0c70",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 1460594,
+   "bytes_ok": true,
+   "sha256_got": "4a62bdfd8a8d3a47c59fe39ada25b1123fa53c366debb88b73b6a87393964e81",
+   "sha_ok": false
+  },
+  {
+   "url": "https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](45.718000,15.939000,45.755333,15.973000);out geom;",
+   "local_path": "urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part1.json",
+   "city": "zagreb",
+   "layer": "wave5_xs_3d_footprints",
+   "bytes_manifest": 562417,
+   "sha256_manifest": "ef5d3a6f8244ff1a62a0dcc0813b70e7511dfbeb0c97a715ded7c3727e888e4e",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 562417,
+   "bytes_ok": true,
+   "sha256_got": "7f061e49128ce24ef148f9dc6131453b298c78c272b5259515d1d7de300684b7",
+   "sha_ok": false
+  },
+  {
+   "url": "https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](45.718000,15.973000,45.755333,16.007000);out geom;",
+   "local_path": "urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_zagreb_part2.json",
+   "city": "zagreb",
+   "layer": "wave5_xs_3d_footprints",
+   "bytes_manifest": 1390947,
+   "sha256_manifest": "55c69cac135a69fffcb9b5267b537c437b77a186954ce05777f732579ea48515",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 1390947,
+   "bytes_ok": true,
+   "sha256_got": "2df921d12a322550dad300f0411c007c2d763d23d56cf8d6b8305f10554c6180",
+   "sha_ok": false
+  }
+ ]
+}

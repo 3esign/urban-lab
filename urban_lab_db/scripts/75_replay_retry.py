@@ -62,6 +62,9 @@ def main():
     ap.add_argument("--max-bytes", type=int, default=0, help="preskoci ciljeve vece od N bajtova")
     ap.add_argument("--limit", type=int, default=0, help="obradi najvise N jos-nepokrenutih ciljeva")
     ap.add_argument("--dry-run", action="store_true", help="samo izlistaj ciljeve, bez preuzimanja")
+    ap.add_argument("--samo-merge", action="store_true",
+                    help="bez fetcha: samo primeni sacuvani progress fajl na replay_manifest.json/.md "
+                         "(korisno kad je prethodni krug presecen pre finalizacije)")
     args = ap.parse_args()
 
     merged = json.loads(MERGED_JSON.read_text(encoding="utf-8"))
@@ -100,6 +103,11 @@ def main():
         for r in ciljevi:
             print(" ", r["local_path"], r.get("bytes"), r["url"][:100])
         return
+
+    if args.samo_merge:
+        # krug moze biti presecen pre finalizacije — progress fajl primeni bez novih zahteva
+        ciljevi = []
+        print(f"samo-merge: primenjujem {len(vec)} zapisa iz progress fajla na replay_manifest.json", flush=True)
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)

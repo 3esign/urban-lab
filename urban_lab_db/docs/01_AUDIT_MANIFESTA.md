@@ -1,6 +1,6 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-04T23:19:19+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-04T23:53:25+00:00 · skripta `scripts/37_audit_manifest.py` · režim: pun (SHA-256). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
@@ -68,3 +68,7 @@ Zabeleženi samo veličina i SHA-256 (strim, bez `local_path`). Ponovljivost: pr
 
 - `companies_raw_stream` · https://openapi.apr.gov.rs/api/opendata/companies · 57715910 B · sha256 `9e22b54254f442e0…`
 - `companies_fi_raw_stream` · https://openapi.apr.gov.rs/api/opendata/companies/financial-statements · 56946109 B · sha256 `fa0933ca595715da…`
+
+## Ponovljivost (replay) — stanje 2026-12-05T00:11Z
+
+Puni replay `manifest.jsonl` (452 cilja, alat `73_replay_manifest.py` + `74_replay_merge.py`): 193 ok (SHA+bytes), 133 razlikuje se (dinamički izvori: OSM/Overpass, senzori, procurement BIH, RSS/GDELT, APR strim), 126 greska. Sirovi replay isečci (`*.json`) više nisu u gitu — premešteni u `urban_lab_db/curated/raw/replay_slices/` (pravilo mase); `.md` rezimi ostaju u `curated/analysis/replay_slices/`. Retry (`75_replay_retry.py`, resumable preko `.scratch/retry75_progress.json`, `--samo-merge` primenjuje progress kad krug preseče): 116/137 palih ponovljeno, 11 prešlo u razlikuje_se, 126 ostaje greska (80 OpenAlex: 53x HTTP 400 posle normalizacije, 26x jos 429, 3 uspesna; ostatak Overpass/TED/RZS/CORDIS/UJN/GDELT, uglavnom veliki fajlovi ili trajni 4xx/5xx). Detalji: `curated/analysis/replay_manifest.md` i `replay_retry.md`.

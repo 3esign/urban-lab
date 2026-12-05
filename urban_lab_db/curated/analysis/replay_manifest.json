@@ -68,33 +68,33 @@
  "tokova_bez_fajla_preskoceno": 2,
  "ciljeva_provereno": 452,
  "ok_sha_i_bytes": 193,
- "razlikuje_se": 122,
- "greska": 137,
+ "razlikuje_se": 133,
+ "greska": 126,
  "greska_po_tipu": {
-  "HTTPError": 118,
-  "TimeoutError": 19
+  "HTTPError": 110,
+  "TimeoutError": 16
  },
  "po_gradu": {
   "beograd": {
-   "razlikuje_se": 17,
+   "razlikuje_se": 19,
    "ok": 5,
-   "greska": 26
+   "greska": 24
   },
   "common": {
    "ok_lokalno": 2,
-   "razlikuje_se": 20,
+   "razlikuje_se": 21,
    "ok": 96,
-   "greska": 19
+   "greska": 18
   },
   "novi_pazar": {
-   "razlikuje_se": 20,
+   "razlikuje_se": 22,
    "ok": 25,
-   "greska": 24
+   "greska": 22
   },
   "sarajevo": {
    "ok": 4,
-   "razlikuje_se": 33,
-   "greska": 23
+   "razlikuje_se": 34,
+   "greska": 22
   },
   "travnik": {
    "ok": 5,
@@ -102,9 +102,9 @@
    "greska": 16
   },
   "zagreb": {
-   "greska": 29,
+   "greska": 24,
    "ok": 56,
-   "razlikuje_se": 12
+   "razlikuje_se": 17
   }
  },
  "rezultati": [
@@ -1060,8 +1060,8 @@
    "layer": "osm_economic_pois",
    "bytes_manifest": 56896,
    "sha256_manifest": "2c6aac2ec6bce78f5030345aa8d81fc5d234a0e90013ad29eaaafa4534e8d936",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 502: Bad Gateway"
+   "status": "razlikuje_se",
+   "error": "[3/137]         greska  urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_2018_2021_all.json  HTTPError: HTTP Error 401: Unauthorized"
   },
   {
    "url": "https://gis.stat.gov.rs/server/rest/services/Hosted/Indikatori_popis_stanivnistva_2022_1/FeatureServer/29/query?where=idjezik%3D2+AND+parentid%3D%2770874%27&outFields=%2A&outSR=4326&f=geojson&resultRecordCount=500",
@@ -2878,8 +2878,8 @@
    "layer": "wave4_rzs_permits",
    "bytes_manifest": 29364523,
    "sha256_manifest": "bd9a5068882f07ccc5915ce038d2431d44d209a92f94e055c419cd1757012f04",
-   "status": "greska",
-   "error": "TimeoutError: The read operation timed out"
+   "status": "razlikuje_se",
+   "error": "[14/137] TimeoutError The read operation timed out � cekam 10s (pokusaj 1/2)"
   },
   {
    "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/json",
@@ -2926,8 +2926,8 @@
    "layer": "wave4_news_gdelt",
    "bytes_manifest": 19576,
    "sha256_manifest": "175b97d1af466bf4b4e5e169f9a408aa736d5cabb5a4693e2da0486ce95ad1dc",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "status": "razlikuje_se",
+   "error": "[16/137] HTTPError HTTP Error 429: Too Many Requests � cekam 10s (pokusaj 1/2)"
   },
   {
    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22Novi+Pazar%22+%28Serbia+OR+economy+OR+protest+OR+road+OR+investment+OR+municipality%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
@@ -2950,8 +2950,8 @@
    "layer": "wave4_news_gdelt",
    "bytes_manifest": 19830,
    "sha256_manifest": "775b56c9d612e976274e6a302a1273bdeec5616abb73f3294d81fd5de759e393",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "status": "razlikuje_se",
+   "error": "[17/137] HTTPError HTTP Error 429: Too Many Requests � cekam 10s (pokusaj 1/2)"
   },
   {
    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+infrastructure+OR+investment%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
@@ -3810,8 +3810,13 @@
    "layer": "wave4_science_openalex",
    "bytes_manifest": 24865,
    "sha256_manifest": "85be4d339f51e7f8f2e9d8c062ebdd590c8667f57cd150a59cbefbbe88ea5a3a",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests",
+   "http_status": 200,
+   "bytes_got": 1138,
+   "bytes_ok": false,
+   "sha256_got": "4df4181f1cfe7752b345690fc403e587c11ce278aa915d835e0e257548a524ce",
+   "sha_ok": false
   },
   {
    "url": "https://api.openalex.org/institutions?search=Rudjer+Boskovic+Institute&per-page=5&mailto=urbanlab-research%40svemir.local",
@@ -3820,8 +3825,13 @@
    "layer": "wave4_science_openalex",
    "bytes_manifest": 25554,
    "sha256_manifest": "9649ac6e1000a6f6795ed3fb799e01831619428edd318b82ec4405cefb2a848b",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests",
+   "http_status": 200,
+   "bytes_got": 25539,
+   "bytes_ok": false,
+   "sha256_got": "f7b4591ae61d53600232362077d050fe8b3da98ed46b04c1313d56daee11cc13",
+   "sha_ok": false
   },
   {
    "url": "https://api.openalex.org/institutions?search=University+of+Zagreb&per-page=5&mailto=urbanlab-research%40svemir.local",
@@ -3830,8 +3840,13 @@
    "layer": "wave4_science_openalex",
    "bytes_manifest": 99292,
    "sha256_manifest": "e93a0b8b83f508da3461aa02b94d98ce88fb0a43615fb85d0298ef7784abea57",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests",
+   "http_status": 200,
+   "bytes_got": 99694,
+   "bytes_ok": false,
+   "sha256_got": "72f13e8bac456590d177062aef6d72c17da39ca5193b18c6a7dbcad78d9b6662",
+   "sha_ok": false
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2018&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local&search=Belgrade+population+OR+real+estate+OR+municipality+OR+energy",
@@ -3841,7 +3856,7 @@
    "bytes_manifest": 852076,
    "sha256_manifest": "a8a9d374f995f50682983591c34d8aae09ce0a0324c343cb8bb285c336e2fff7",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2015&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local&search=Belgrade+urban+OR+economy+OR+housing+OR+air+OR+transport+OR+planning",
@@ -3851,7 +3866,7 @@
    "bytes_manifest": 854344,
    "sha256_manifest": "16ce97191e85202575185135233f69d0090b98c17239501ecebdb9a209da9849",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2018&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local&search=Belgrade+population+OR+real+estate+OR+municipality+OR+energy",
@@ -3861,7 +3876,7 @@
    "bytes_manifest": 507194,
    "sha256_manifest": "0fbe0733ff180fe9ee2057b005ceedb6c83fb4e2a0ecd03ccc7a2bf32fd8f176",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3ABelgrade%2Cpublication_year%3A%3E2015&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local&search=Belgrade+urban+OR+economy+OR+housing+OR+air+OR+transport+OR+planning",
@@ -3871,7 +3886,7 @@
    "bytes_manifest": 457375,
    "sha256_manifest": "2be3c4305a1ddcd335c7d1acd4087a32e2f89a71e13661979c2dde35b6d12731",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3A%22Novi+Pazar%22%2Cpublication_year%3A%3E2010&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
@@ -3881,7 +3896,7 @@
    "bytes_manifest": 570704,
    "sha256_manifest": "51ee36ed5420c34a4b2c0a9d42c19625d22c306bfe29ec2a1e5cab6d91cc4171",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3A%22Novi+Pazar%22%2Cpublication_year%3A%3E2010&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
@@ -3891,7 +3906,7 @@
    "bytes_manifest": 343258,
    "sha256_manifest": "b40e6cd3c3a24c13789cfeaf237ae10cfb887465822a22cda85cdf5895437ee1",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3ASarajevo%2Cpublication_year%3A%3E2018&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local&search=Sarajevo+tourism+OR+transport+OR+heating+OR+governance+OR+demography",
@@ -3901,7 +3916,7 @@
    "bytes_manifest": 823001,
    "sha256_manifest": "157f8fd2e4567f11c2f0d00f24de39d9162853027bf7db02a60888249babb1a0",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3ASarajevo%2Cpublication_year%3A%3E2018&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local&search=Sarajevo+tourism+OR+transport+OR+heating+OR+governance+OR+demography",
@@ -3911,7 +3926,7 @@
    "bytes_manifest": 525605,
    "sha256_manifest": "b32a01f31aadcfe732165dfa2b9dbfad90d03fc87fdefed0a9bd6d514dfafb18",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3ATravnik%2Cpublication_year%3A%3E2010&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
@@ -3921,7 +3936,7 @@
    "bytes_manifest": 537321,
    "sha256_manifest": "5c2bedf0c7a6fbe9670a35ff2814a325e9b2df81c5c43997cd036bcc7cd1bb33",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3ATravnik%2Cpublication_year%3A%3E2010&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
@@ -3931,7 +3946,7 @@
    "bytes_manifest": 344740,
    "sha256_manifest": "ca99fa9fbc99b6e0ef7033f5169a6e1b7ab238b8b3faae115b5786c79f02041f",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2018&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local&search=Zagreb+planning+OR+air+OR+municipality+OR+energy+OR+demography",
@@ -3941,7 +3956,7 @@
    "bytes_manifest": 736711,
    "sha256_manifest": "98ed756dffb2a314293661bec0a4b5b41e698a09c4096c01d1157053bf74189f",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2015&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local&search=Zagreb+urban+OR+economy+OR+housing+OR+earthquake+OR+transport+OR+tourism",
@@ -3951,7 +3966,7 @@
    "bytes_manifest": 820927,
    "sha256_manifest": "5e053fefb405058b74cdd230eafa33c7e5ad570b2640562d81cb32cc29fccab6",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2018&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local&search=Zagreb+planning+OR+air+OR+municipality+OR+energy+OR+demography",
@@ -3961,7 +3976,7 @@
    "bytes_manifest": 448059,
    "sha256_manifest": "3131e1f4cf5b5829319c5ef33ef14eee51701620176c365817902ad5738a6aa6",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?filter=title.search%3AZagreb%2Cpublication_year%3A%3E2015&sort=publication_date%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local&search=Zagreb+urban+OR+economy+OR+housing+OR+earthquake+OR+transport+OR+tourism",
@@ -3971,7 +3986,7 @@
    "bytes_manifest": 508669,
    "sha256_manifest": "7caa0fd8bf267ede83f8e9ff461cbe7c47d237bf12adcc9b129792e6055da78e",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Belgrade+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22gentrification%22+OR+%22public+procurement%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -3981,7 +3996,7 @@
    "bytes_manifest": 373485,
    "sha256_manifest": "6426999dc6238f7f66c0df4b6cc5611083b8475e08c0149e457774c78f781f09",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Belgrade+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22gentrification%22+OR+%22public+procurement%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -3991,7 +4006,7 @@
    "bytes_manifest": 4548496,
    "sha256_manifest": "e2c621c309f16cf29ff899aeb16e1f27bbfe6a93f817d6e43c739a189fa63be4",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Belgrade+air+pollution+transport+urban+planning&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
@@ -4001,7 +4016,7 @@
    "bytes_manifest": 708107,
    "sha256_manifest": "730607bf3012cc43e853a0cf768275542ab8e57395e9a855611dbbc6c658a3da",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Belgrade+air+pollution+transport+urban+planning&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
@@ -4011,7 +4026,7 @@
    "bytes_manifest": 2430681,
    "sha256_manifest": "e98188043028d95eb5416893a5e55de33bc8b8f3b13d60c8c4a12b91156176bc",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Belgrade+urban+economy+housing+real+estate&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
@@ -4021,7 +4036,7 @@
    "bytes_manifest": 645301,
    "sha256_manifest": "f9da70059daf9fa70fe5081b24d7333439c4a5e97fb3db9be267e89f3312d7f3",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Belgrade+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4031,7 +4046,7 @@
    "bytes_manifest": 442649,
    "sha256_manifest": "162ed67860c9d9b1d2bddfc71a46e4cbd7870e1bd2a629e07a34e5d1573ab738",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Belgrade+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4051,7 +4066,7 @@
    "bytes_manifest": 314451,
    "sha256_manifest": "ad31a2799fd82171d73f9e22cfc053135003f9fb8fd4a92ba5491a1ceecc098c",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22politics%22+OR+%22Serbia%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4061,7 +4076,7 @@
    "bytes_manifest": 562861,
    "sha256_manifest": "3d22bbf3ce740d5cc5ea55aae542e1a18dd5d2919b7aecdaae635e212076b491",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Novi+Pazar+Serbia+development+environment+education&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
@@ -4071,7 +4086,7 @@
    "bytes_manifest": 572649,
    "sha256_manifest": "90bdf455b445ed7e062a95c05430020ea5e6e80fa48291307e0916151b41f186",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Novi+Pazar+Serbia+development+environment+education&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
@@ -4081,7 +4096,7 @@
    "bytes_manifest": 1049143,
    "sha256_manifest": "1a2d122792c69b5c18ee27414af0bdce10cbf4ff88cc3f8f07fcbb62e41af97e",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Novi+Pazar+economy+urban+textile+population+migration&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
@@ -4091,7 +4106,7 @@
    "bytes_manifest": 204418,
    "sha256_manifest": "436515018db3da7d1852a6aee4007b10ebe1376ca20929563858743e1acf18ee",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22economy%22+OR+%22urban%22+OR+%22textile%22+OR+%22trade%22+OR+%22population%22+OR+%22migration%22+OR+%22development%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4101,7 +4116,7 @@
    "bytes_manifest": 295998,
    "sha256_manifest": "ded37cd5c694bbcb26bca8e65a9213acf18bb9d8f2751d8eb3922ab65cb427ec",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=%22Novi+Pazar%22+%28%22economy%22+OR+%22urban%22+OR+%22textile%22+OR+%22trade%22+OR+%22population%22+OR+%22migration%22+OR+%22development%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4111,7 +4126,7 @@
    "bytes_manifest": 596303,
    "sha256_manifest": "1fc539d642a888ef5182d683ad433b6717505c627b4d891f687fca4641a85efd",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Sarajevo+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22heating%22+OR+%22governance%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4121,7 +4136,7 @@
    "bytes_manifest": 383290,
    "sha256_manifest": "8255fe7819e6d8b81915281e329c34755fc81e7446831d05afb230ae7cf1bdda",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Sarajevo+%28%22air+pollution%22+OR+%22PM2.5%22+OR+%22heating%22+OR+%22governance%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4131,7 +4146,7 @@
    "bytes_manifest": 1138551,
    "sha256_manifest": "997885f3d083b3bafbe4486743b1dfb6da92af2ee95d31a4db5446791be73cbe",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Sarajevo+air+pollution+PM2.5+heating+governance&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
@@ -4141,7 +4156,7 @@
    "bytes_manifest": 205667,
    "sha256_manifest": "2430e7d70676d25613a78f7ee698ecb3394ad24baf01f6652d35ffecd4704765",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Sarajevo+air+pollution+PM2.5+heating+governance&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
@@ -4151,7 +4166,7 @@
    "bytes_manifest": 304110,
    "sha256_manifest": "b41f0fe271e2487161fd1c34c966757fe4f53b23c449a66dbb94a9a526b81c5f",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Sarajevo+urban+economy+housing+planning+tourism&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
@@ -4161,7 +4176,7 @@
    "bytes_manifest": 637007,
    "sha256_manifest": "998816795391288b72c6b0fc7105336fe2c4a28ef95e54e802712f6760a9a8d2",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Sarajevo+%28%22urban%22+OR+%22economy%22+OR+%22housing%22+OR+%22planning%22+OR+%22transport%22+OR+%22tourism%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4171,7 +4186,7 @@
    "bytes_manifest": 403204,
    "sha256_manifest": "f0d1b9b3f10664634af6907a8bbdf6f6f1793b6d83ce2d30b35a0e5cd594fe52",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Sarajevo+%28%22urban%22+OR+%22economy%22+OR+%22housing%22+OR+%22planning%22+OR+%22transport%22+OR+%22tourism%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4181,7 +4196,7 @@
    "bytes_manifest": 1352464,
    "sha256_manifest": "c56bccd5fa6699867f3b0ca5af256563162ea08f08941978ffed5843091319f7",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+AND+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22development%22+OR+%22Vlasic%22%29%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4191,7 +4206,7 @@
    "bytes_manifest": 401534,
    "sha256_manifest": "edda4285e3c51ba1ad7c241d68ba1f8305e3e67138bc3bab31bdb68ee7039631",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+AND+%28%22air%22+OR+%22environment%22+OR+%22education%22+OR+%22development%22+OR+%22Vlasic%22%29%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4201,7 +4216,7 @@
    "bytes_manifest": 486819,
    "sha256_manifest": "f7532d6a9465294706219f5bb61b19ae49a668cb319fd2a8cc233766c43507c9",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Travnik+Bosnia+environment+municipality+development&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
@@ -4211,7 +4226,7 @@
    "bytes_manifest": 481653,
    "sha256_manifest": "38befa61a1e02f29e870a6b317dc2265273de8715b26170cc321e29fedbbdb6f",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Travnik+Bosnia+environment+municipality+development&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
@@ -4221,7 +4236,7 @@
    "bytes_manifest": 733273,
    "sha256_manifest": "f5ba15ad363cab95eb313659788e4da517b5c5f9db1f9038f5c10cd73645ceb1",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Travnik+Bosnia+economy+urban+tourism+heritage&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
@@ -4231,7 +4246,7 @@
    "bytes_manifest": 357049,
    "sha256_manifest": "af25632382735d587569ba1b76a68d690af649edb431eb79aa7ad887989b2603",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+OR+%22Herzegovina%22+OR+%22urban%22+OR+%22economy%22+OR+%22tourism%22+OR+%22heritage%22+OR+%22municipality%22+OR+%22industry%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4241,7 +4256,7 @@
    "bytes_manifest": 281504,
    "sha256_manifest": "cce2d2dd3774bd7fd87ddf2919fbda1c0d9228c2bd0ed201fca1e6746868f830",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Travnik+%28%22Bosnia%22+OR+%22Herzegovina%22+OR+%22urban%22+OR+%22economy%22+OR+%22tourism%22+OR+%22heritage%22+OR+%22municipality%22+OR+%22industry%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4251,7 +4266,7 @@
    "bytes_manifest": 649754,
    "sha256_manifest": "81e1082329b25b60958bd4ce0d17711f47ceeca36017e9e2906a5b98d727a894",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Zagreb+%28%22earthquake%22+OR+%22gentrification%22+OR+%22tourism%22+OR+%22air+quality%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4261,7 +4276,7 @@
    "bytes_manifest": 391547,
    "sha256_manifest": "06ce3c752b25ee1afd6cc062109f0cdeb2e8f8b46e928489be550505865f9eb3",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Zagreb+%28%22earthquake%22+OR+%22gentrification%22+OR+%22tourism%22+OR+%22air+quality%22+OR+%22municipality%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4271,7 +4286,7 @@
    "bytes_manifest": 2513139,
    "sha256_manifest": "a229e0e8b0b34e329ee471e8df61f5eeae4f3dcdd1d147238cc77578aceef2f6",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Zagreb+earthquake+tourism+urban+planning+transport&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
@@ -4281,7 +4296,7 @@
    "bytes_manifest": 670234,
    "sha256_manifest": "809471df8ff3dedd7b2fa1f75a7d369f1501672dda62ace243470ed5b5f39185",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Zagreb+earthquake+tourism+urban+planning+transport&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&mailto=urbanlab-research%40svemir.local",
@@ -4291,7 +4306,7 @@
    "bytes_manifest": 1110046,
    "sha256_manifest": "af7a29e71a02c736060234fafc81989dc975a0c823447f39bc360ce91ba20d93",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Zagreb+urban+economy+housing+real+estate&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&mailto=urbanlab-research%40svemir.local",
@@ -4301,7 +4316,7 @@
    "bytes_manifest": 641634,
    "sha256_manifest": "c652a4b1ba8bb2034b406876c260c604c66a34af661ca40573a42fe9030ffcc0",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Zagreb+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2021&sort=publication_date%3Adesc&per-page=30&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4311,7 +4326,7 @@
    "bytes_manifest": 386132,
    "sha256_manifest": "5c085033866f20faae5df380b267149aec95f08b2a9d3b45557d720024c85d67",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=Zagreb+%28%22urban%22+OR+%22real+estate%22+OR+%22housing%22+OR+%22economy%22+OR+%22transport%22+OR+%22planning%22%29&filter=publication_year%3A%3E2014&sort=cited_by_count%3Adesc&per-page=35&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cpublication_date%2Ctype%2Ccited_by_count%2Copen_access%2Cprimary_location%2Cauthorships%2Cconcepts%2Ctopics%2Cgrants%2Clanguage%2Cabstract_inverted_index&mailto=urbanlab-research%40svemir.local",
@@ -4321,7 +4336,7 @@
    "bytes_manifest": 3090812,
    "sha256_manifest": "1899b8664780e302f54123713d44db44f7a145d6b17bfc254f9426f1d9b8fc16",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter=authorships.institutions.id%3AI4068193%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
@@ -4331,7 +4346,7 @@
    "bytes_manifest": 3446966,
    "sha256_manifest": "12bad2c814745072697200655366e694ead4511e7faf4ad0717ad90547f108a1",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter=authorships.institutions.id%3AI207056914%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
@@ -4341,7 +4356,7 @@
    "bytes_manifest": 648230,
    "sha256_manifest": "3c57f8edcdf52ea4a8509bc0b24c0e96a984090a49c5151cf599666ad6d1c519",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter=authorships.institutions.id%3AI104817121%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
@@ -4351,7 +4366,7 @@
    "bytes_manifest": 1873498,
    "sha256_manifest": "3fe259c6ca24326c9b4d96dca70f686f84604eb9a0a37eeee04a0c8263e7a56e",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter=authorships.institutions.id%3AI2802424043%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
@@ -4361,7 +4376,7 @@
    "bytes_manifest": 511948,
    "sha256_manifest": "ea3da305441e411fa700f1a360510bc54d2fd8b8f7e6794a83c76b68f1271815",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://api.openalex.org/works?search=economy+OR+urban+OR+environment+OR+energy+OR+transport+OR+finance&filter=authorships.institutions.id%3AI181343428%2Cpublication_year%3A%3E2019&sort=cited_by_count%3Adesc&per-page=25&mailto=urbanlab-research%40svemir.local",
@@ -4371,7 +4386,7 @@
    "bytes_manifest": 2757378,
    "sha256_manifest": "869ffe1e528d7573e46758ec9c3c09b1aaa42ecd1ba9dfc778f683281113f955",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=44.8125&longitude=20.4612&hourly=pm10,pm2_5,nitrogen_dioxide,sulphur_dioxide,european_aqi&start_date=2024-01-01&end_date=2026-10-31&timezone=UTC",
@@ -4675,7 +4690,7 @@
    "bytes_manifest": 403764,
    "sha256_manifest": "8c7ce69d967367d95697ef3715af7f6ba6167b2c092f47e1a9482136484f20f8",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 504: Gateway Time-out"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
@@ -4685,7 +4700,7 @@
    "bytes_manifest": 1456033,
    "sha256_manifest": "85bda634dfe53efbec596f48d2e2e6fa0e8fa425d37874a7e0a1cb83c3badfe9",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 504: Gateway Time-out"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
@@ -4715,7 +4730,7 @@
    "bytes_manifest": 44525,
    "sha256_manifest": "2b135b4ec8e44a7abee0bef8c8e7c5ef02982d98569a6cfc465190dba2c568c6",
    "status": "greska",
-   "error": "HTTPError: HTTP Error 504: Gateway Time-out"
+   "error": "HTTPError: HTTP Error 400: Bad Request"
   },
   {
    "url": "https://data.zagreb.hr/dataset/456a13c7-c888-48d7-bf8f-7a77eb4fd99e/resource/035c6bf5-8975-4290-9faf-148db8f3bbf1/download/zg3d_gc_novi_zagreb_istok_2022_-3108577300901486921.geojson",
@@ -4910,7 +4925,7 @@
    "bytes_manifest": 1954838,
    "sha256_manifest": "306d594bc2ec184006068934a20c9829d004f610e690989a1fa735d459b57e81",
    "status": "greska",
-   "error": "TimeoutError: The read operation timed out"
+   "error": "HTTPError: HTTP Error 502: Bad Gateway"
   },
   {
    "url": "https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](44.793000,20.444500,44.816000,20.484000);out geom;",
@@ -4929,8 +4944,13 @@
    "layer": "wave5_xs_3d_footprints",
    "bytes_manifest": 1325554,
    "sha256_manifest": "d33e595560c248fdf0bb28e3134888c6afaf433d74845ef6450e36a3ea7a0f5e",
-   "status": "greska",
-   "error": "TimeoutError: The read operation timed out"
+   "status": "razlikuje_se",
+   "error": "TimeoutError: The read operation timed out",
+   "http_status": 200,
+   "bytes_got": 1325554,
+   "bytes_ok": true,
+   "sha256_got": "4b620602b425426cf42893071156d582046ca392c4bc538dc78ee70edcfc944f",
+   "sha_ok": false
   },
   {
    "url": "https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](44.816000,20.444500,44.839000,20.484000);out geom;",
@@ -4973,8 +4993,13 @@
    "layer": "wave5_xs_3d_footprints",
    "bytes_manifest": 1460594,
    "sha256_manifest": "2dcfb160b8b63699e02095b5fe2a1b7de4511fe6280818bbadf58a45df9b0c70",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests",
+   "http_status": 200,
+   "bytes_got": 1460594,
+   "bytes_ok": true,
+   "sha256_got": "4a62bdfd8a8d3a47c59fe39ada25b1123fa53c366debb88b73b6a87393964e81",
+   "sha_ok": false
   },
   {
    "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](43.140000,20.510000,43.175000,20.560000);out geom;",
@@ -5089,8 +5114,13 @@
    "layer": "wave5_xs_3d_footprints",
    "bytes_manifest": 562417,
    "sha256_manifest": "ef5d3a6f8244ff1a62a0dcc0813b70e7511dfbeb0c97a715ded7c3727e888e4e",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 502: Bad Gateway"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 502: Bad Gateway",
+   "http_status": 200,
+   "bytes_got": 562417,
+   "bytes_ok": true,
+   "sha256_got": "7f061e49128ce24ef148f9dc6131453b298c78c272b5259515d1d7de300684b7",
+   "sha_ok": false
   },
   {
    "url": "https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](45.718000,15.973000,45.755333,16.007000);out geom;",
@@ -5099,8 +5129,13 @@
    "layer": "wave5_xs_3d_footprints",
    "bytes_manifest": 1390947,
    "sha256_manifest": "55c69cac135a69fffcb9b5267b537c437b77a186954ce05777f732579ea48515",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 502: Bad Gateway"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 502: Bad Gateway",
+   "http_status": 200,
+   "bytes_got": 1390947,
+   "bytes_ok": true,
+   "sha256_got": "2df921d12a322550dad300f0411c007c2d763d23d56cf8d6b8305f10554c6180",
+   "sha_ok": false
   },
   {
    "url": "https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](45.718000,16.007000,45.755333,16.041000);out geom;",
@@ -5884,5 +5919,13 @@
    "sha256_got": "96515a8790ed5a0d12f8ea8e44addebdf36923ed5e212cac91c5899888796098",
    "sha_ok": true
   }
- ]
+ ],
+ "poslednji_retry": {
+  "alat": "75_replay_retry.py",
+  "pokrenuto": "2026-12-05T00:11:26.643996+00:00",
+  "retried": 116,
+  "ok": 0,
+  "razlikuje_se": 11,
+  "greska": 105
+ }
 }
