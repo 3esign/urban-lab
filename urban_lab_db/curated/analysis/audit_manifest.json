@@ -1,15 +1,15 @@
 {
- "napravljeno": "2026-12-05T02:17:29+00:00",
+ "napravljeno": "2026-12-05T02:57:56+00:00",
  "rezim": "brzo (bez SHA)",
- "redova": 660,
+ "redova": 729,
  "neispravan_json": 0,
- "ok": 493,
- "neuspelih_redova": 167,
+ "ok": 553,
+ "neuspelih_redova": 176,
  "neuspelih_kasnije_uspelo": 142,
  "neuspelih": 0,
  "stanje_ok_redova": {
   "velicina_ok": 456,
-  "tok_bez_fajla": 2,
+  "tok_bez_fajla": 62,
   "zamenjen_novijim_redom": 35
  },
  "problemi": [],
@@ -25,6 +25,366 @@
    "bytes": 56946109,
    "sha256": "fa0933ca595715da7360502cf387aa34b0fb7cb635e94d296a378c78d2869ff1",
    "layer": "companies_fi_raw_stream"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?organization=5c8124e3cbe3c8656e50603d&page_size=100&page=1",
+   "bytes": 379214,
+   "sha256": "4c57df3a12a6297a083c1e4a398929ece37d560ea8cbaf42be073850b50b5f40",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/58ac73dbcbe3c810aa69cd4d",
+   "bytes": 15574,
+   "sha256": "beafd8b92fe643a887132dc7695e5effc01f0c75121170c15b588fed505b8d83",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?organization=58590bf3cbe3c816ac018e69&page_size=100&page=1",
+   "bytes": 28084,
+   "sha256": "eb15d87024c8d7a46d33ebc8ac0113a01e13a09866ae8029277b5c2aac9944ef",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D1%98%D0%B0%D0%B2%D0%BD%D0%B8%D1%85%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B8",
+   "bytes": 27095,
+   "sha256": "b3b8f3125128916c7b51eae0a0c366615f5872bcafacaabd04cf4ed88388369f",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B8",
+   "bytes": 27095,
+   "sha256": "b3b8f3125128916c7b51eae0a0c366615f5872bcafacaabd04cf4ed88388369f",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javnih%20nabavki",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=nabavke",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=ugovori%20o%20javnim%20nabavkama",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202021",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202022",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202023",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202024",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202025",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202026",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=plan%20javnih%20nabavki%202026",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D0%BF%D0%BB%D0%B0%D0%BD%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B8%202026",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D1%83%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%20%D0%BE%20%D1%98%D0%B0%D0%B2%D0%BD%D0%B8%D0%BC%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B0%D0%BC%D0%B0",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%20Novi%20Pazar",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D0%9D%D0%BE%D0%B2%D0%B8%20%D0%9F%D0%B0%D0%B7%D0%B0%D1%80%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B5",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://jnportal.ujn.gov.rs/",
+   "bytes": 126255,
+   "sha256": "557dc53523708e70f95c133e55c5f7483e5a4a55a30ad59c0a0ed1d1da60482f",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?organization=5c8124e3cbe3c8656e50603d&page_size=100&page=1",
+   "bytes": 379214,
+   "sha256": "4c57df3a12a6297a083c1e4a398929ece37d560ea8cbaf42be073850b50b5f40",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/58ac73dbcbe3c810aa69cd4d",
+   "bytes": 15574,
+   "sha256": "beafd8b92fe643a887132dc7695e5effc01f0c75121170c15b588fed505b8d83",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?organization=58590bf3cbe3c816ac018e69&page_size=100&page=1",
+   "bytes": 28084,
+   "sha256": "eb15d87024c8d7a46d33ebc8ac0113a01e13a09866ae8029277b5c2aac9944ef",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D1%98%D0%B0%D0%B2%D0%BD%D0%B8%D1%85%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B8",
+   "bytes": 27095,
+   "sha256": "b3b8f3125128916c7b51eae0a0c366615f5872bcafacaabd04cf4ed88388369f",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B8",
+   "bytes": 27095,
+   "sha256": "b3b8f3125128916c7b51eae0a0c366615f5872bcafacaabd04cf4ed88388369f",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javnih%20nabavki",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=nabavke",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=ugovori%20o%20javnim%20nabavkama",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202021",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202022",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202023",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202024",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202025",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202026",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=plan%20javnih%20nabavki%202026",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D0%BF%D0%BB%D0%B0%D0%BD%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B8%202026",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D1%83%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%20%D0%BE%20%D1%98%D0%B0%D0%B2%D0%BD%D0%B8%D0%BC%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B0%D0%BC%D0%B0",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%20Novi%20Pazar",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D0%9D%D0%BE%D0%B2%D0%B8%20%D0%9F%D0%B0%D0%B7%D0%B0%D1%80%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B5",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://jnportal.ujn.gov.rs/",
+   "bytes": 126255,
+   "sha256": "23ade796def35a5c3a9ef8265857dbd0f2f25c464a18fb83a412b1677cd61a06",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?organization=5c8124e3cbe3c8656e50603d&page_size=100&page=1",
+   "bytes": 379214,
+   "sha256": "4c57df3a12a6297a083c1e4a398929ece37d560ea8cbaf42be073850b50b5f40",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/58ac73dbcbe3c810aa69cd4d",
+   "bytes": 15574,
+   "sha256": "beafd8b92fe643a887132dc7695e5effc01f0c75121170c15b588fed505b8d83",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?organization=58590bf3cbe3c816ac018e69&page_size=100&page=1",
+   "bytes": 28084,
+   "sha256": "eb15d87024c8d7a46d33ebc8ac0113a01e13a09866ae8029277b5c2aac9944ef",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D1%98%D0%B0%D0%B2%D0%BD%D0%B8%D1%85%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B8",
+   "bytes": 27095,
+   "sha256": "b3b8f3125128916c7b51eae0a0c366615f5872bcafacaabd04cf4ed88388369f",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B8",
+   "bytes": 27095,
+   "sha256": "b3b8f3125128916c7b51eae0a0c366615f5872bcafacaabd04cf4ed88388369f",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javnih%20nabavki",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=nabavke",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=ugovori%20o%20javnim%20nabavkama",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202021",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202022",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202023",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202024",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202025",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%202026",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=plan%20javnih%20nabavki%202026",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D0%BF%D0%BB%D0%B0%D0%BD%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B8%202026",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D1%83%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%20%D0%BE%20%D1%98%D0%B0%D0%B2%D0%BD%D0%B8%D0%BC%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B0%D0%BC%D0%B0",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=javne%20nabavke%20Novi%20Pazar",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://data.gov.rs/api/1/datasets/?page_size=30&q=%D0%9D%D0%BE%D0%B2%D0%B8%20%D0%9F%D0%B0%D0%B7%D0%B0%D1%80%20%D0%BD%D0%B0%D0%B1%D0%B0%D0%B2%D0%BA%D0%B5",
+   "bytes": 94,
+   "sha256": "445e552ad81b4a9cc0b24837627c6a43a5f96e75f9db5197d6f7c4a12860e0ae",
+   "layer": "nabavke_sonda_2021plus"
+  },
+  {
+   "url": "https://jnportal.ujn.gov.rs/",
+   "bytes": 126255,
+   "sha256": "2e70ccd272567c86b368dfb7703aefec8c369cf44adfbc0bdd9192fc4fba828d",
+   "layer": "nabavke_sonda_2021plus"
   }
  ],
  "isti_local_path_vise_redova": 28,
@@ -89,6 +449,24 @@
    "layer": "wave4_elections_bih",
    "url": "https://www.izbori.ba/api_2018/race9_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
    "razlog": "izbori.ba (2026-12-04): stari snimak MUNIP1_2026_2_11 ne postoji (SQL 'Invalid object name'); isti race9 u konacnom snimku MUNI_2024_9_19 uspeo (15991 B)"
+  },
+  {
+   "city": "novi_pazar",
+   "layer": "nabavke_sonda_2021plus",
+   "url": "https://jnportal.ujn.gov.rs/open-data",
+   "razlog": "jnportal.ujn.gov.rs (2026-12-05, sonda 82 krug 45): /open-data vraca HTTP 404 - nema open-data sekcije; nalaz sonde, vidi docs/11"
+  },
+  {
+   "city": "novi_pazar",
+   "layer": "nabavke_sonda_2021plus",
+   "url": "https://jnportal.ujn.gov.rs/api/",
+   "razlog": "jnportal.ujn.gov.rs (2026-12-05, sonda 82 krug 45): /api/ vraca HTTP 401 - nema otvorenog API-ja; ovo je nalaz sonde (nabavke 2021+ nisu otvoreno objavljene), ne greska preuzimanja"
+  },
+  {
+   "city": "novi_pazar",
+   "layer": "nabavke_sonda_2021plus",
+   "url": "https://jnportal.ujn.gov.rs/OpenD/",
+   "razlog": "jnportal.ujn.gov.rs (2026-12-05, sonda 82 krug 45): /OpenD/ vraca HTTP 404; naslovna / je 200, ali nema otvorenih podataka - nalaz sonde, vidi docs/11"
   }
  ],
  "neuspeli": [],

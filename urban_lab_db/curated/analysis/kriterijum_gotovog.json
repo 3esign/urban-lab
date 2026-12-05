@@ -1,0 +1,45 @@
+{
+ "alat": "83_kriterijum_gotovog",
+ "krug": 46,
+ "datum": "2026-12-05T02:57:56.632081+00:00",
+ "kriterijum_gotovog_ispunjen": true,
+ "A_audit_manifest": {
+  "ok": true,
+  "redova": 729,
+  "ok_redova": 553,
+  "neuspelih_otvorenih": 0,
+  "raw_fajlova": 546,
+  "raw_bez_manifesta": 97,
+  "rezim": "brzo (bez SHA)"
+ },
+ "B_poreklo_raw_bez_manifesta": {
+  "ok": true,
+  "raw_ukupno": 546,
+  "raw_bez_manifesta": 97,
+  "pokriveno_poreklom": 97,
+  "bez_porekla": []
+ },
+ "C_prave_osnove_np_tr_u_serveru": {
+  "ok": true,
+  "footprint_fajlovi": [
+   "osm_building_footprints_np_tr.geojson",
+   "osm_building_footprints_szg_bg.geojson"
+  ],
+  "np_tr": [
+   "osm_building_footprints_np_tr.geojson"
+  ],
+  "szg_bg": [
+   "osm_building_footprints_szg_bg.geojson"
+  ],
+  "server_mjs_ucitava_glob": true,
+  "pokrivenost_79": {}
+ },
+ "D_literatura_sesije": {
+  "ok": true,
+  "status": "provereno",
+  "putanja": "C:\\Svemir\\data\\sessions\\c1795903849537sm4w\\literatura",
+  "k45_sekcija_u_readme": true,
+  "registar_postoji": true,
+  "registar_stavki": 10
+ }
+}
