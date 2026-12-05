@@ -1,0 +1,95 @@
+{
+ "datum": "2026-12-05",
+ "namena": "dokaz da server.mjs (glob osm_building_footprints_*.geojson + building_uid/alias_uids) ima pravu OSM osnovu za sve xs_buildings_3d redove; zgrada sa osnovom se crta kao poligon, ne bbox kvadar",
+ "logika": "ista kao urban_lab_app/server.mjs:146-153 (glob, first-wins, building_uid + alias_uids)",
+ "fajlovi": {
+  "osm_building_footprints_np_tr.geojson": {
+   "features": 23885,
+   "alias_uidova_ukupno": 54,
+   "bytes": 8801467,
+   "sha256": "f03e10dce6d6fc781ac6caace1a5d667f9ad5090064a9ce44b4a13a3e0f58a80"
+  },
+  "osm_building_footprints_szg_bg.geojson": {
+   "features": 82748,
+   "alias_uidova_ukupno": 6495,
+   "bytes": 30017050,
+   "sha256": "b01a8771421907d6089a2e4b3400031b10b19fd6ad093a0b4ebb7eed95ee9175"
+  }
+ },
+ "osnova_ukupno_u_mapi": 112356,
+ "footprints_koji_pogadjaju_xs_uid": 32351,
+ "gradovi": {
+  "beograd": {
+   "xs_buildings_3d_redova": 1824,
+   "sa_pravom_osnovom": 1824,
+   "bez_osnove": 0,
+   "pokrivenost_pct": 100.0,
+   "bez_osnove_primeri": []
+  },
+  "novi_pazar": {
+   "xs_buildings_3d_redova": 17200,
+   "sa_pravom_osnovom": 17174,
+   "bez_osnove": 26,
+   "pokrivenost_pct": 99.85,
+   "bez_osnove_primeri": [
+    "bldg:osm:way_1443189670",
+    "bldg:osm:way_1443189671",
+    "bldg:osm:way_1443189672",
+    "bldg:osm:way_1444582026",
+    "bldg:osm:way_1444583673",
+    "bldg:osm:way_1454524683",
+    "bldg:osm:way_1460853262",
+    "bldg:osm:way_1460853266",
+    "bldg:osm:way_1532292320",
+    "bldg:osm:way_1535662131",
+    "bldg:osm:way_1535662137",
+    "bldg:osm:way_1535662138",
+    "bldg:osm:way_1571186485",
+    "bldg:osm:way_1572384689",
+    "bldg:osm:way_1572385092",
+    "bldg:osm:way_1572385093",
+    "bldg:osm:way_1572385534",
+    "bldg:osm:way_1572385535",
+    "bldg:osm:way_1572386117",
+    "bldg:osm:way_1572386280"
+   ]
+  },
+  "sarajevo": {
+   "xs_buildings_3d_redova": 930,
+   "sa_pravom_osnovom": 930,
+   "bez_osnove": 0,
+   "pokrivenost_pct": 100.0,
+   "bez_osnove_primeri": []
+  },
+  "travnik": {
+   "xs_buildings_3d_redova": 5935,
+   "sa_pravom_osnovom": 5928,
+   "bez_osnove": 7,
+   "pokrivenost_pct": 99.88,
+   "bez_osnove_primeri": [
+    "bldg:osm:way_2272977",
+    "bldg:osm:way_2274431",
+    "bldg:osm:way_2316231",
+    "bldg:osm:way_2316524",
+    "bldg:osm:way_2316523",
+    "bldg:osm:way_12156050",
+    "bldg:osm:way_16152556"
+   ]
+  },
+  "zagreb": {
+   "xs_buildings_3d_redova": 6496,
+   "sa_pravom_osnovom": 6495,
+   "bez_osnove": 1,
+   "pokrivenost_pct": 99.98,
+   "bez_osnove_primeri": [
+    "bldg:zg3d:novi_zagreb_istok:3980"
+   ]
+  }
+ },
+ "ukupno": {
+  "xs_buildings_3d_redova": 32385,
+  "sa_pravom_osnovom": 32351,
+  "bez_osnove": 34,
+  "pokrivenost_pct": 99.9
+ }
+}

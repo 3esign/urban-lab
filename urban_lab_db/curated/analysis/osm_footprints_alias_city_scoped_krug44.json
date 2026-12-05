@@ -1,0 +1,13 @@
+{
+ "datum": "2026-12-05",
+ "nalaz_79": "85 od 86 redova bez osnove bili su city-scoped varijante ciji goli bldg:osm:way_<id> vec postoji u np_tr geojson",
+ "dodato_alias_uids": 50,
+ "po_gradu": {
+  "novi_pazar": 5,
+  "travnik": 45
+ },
+ "namere_no_bez_osnove": {
+  "zagreb": "bldg:zg3d:novi_zagreb_istok:3980 - dokazano nije u OSM (alati 71/72, krug 32), namerno bez aliasa"
+ },
+ "curated_kopija_sha256": "4f1557b06c442993519f963eb347cf6e81d423738edc771178e2a55b3ceb7ec4"
+}
