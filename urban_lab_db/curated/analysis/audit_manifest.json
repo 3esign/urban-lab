@@ -1,16 +1,16 @@
 {
- "napravljeno": "2026-12-05T05:56:02+00:00",
+ "napravljeno": "2026-12-05T06:03:34+00:00",
  "rezim": "brzo (bez SHA)",
- "redova": 756,
+ "redova": 757,
  "neispravan_json": 0,
- "ok": 580,
+ "ok": 581,
  "neuspelih_redova": 176,
  "neuspelih_kasnije_uspelo": 142,
  "neuspelih": 0,
  "stanje_ok_redova": {
   "velicina_ok": 475,
   "tok_bez_fajla": 62,
-  "zamenjen_novijim_redom": 43
+  "zamenjen_novijim_redom": 44
  },
  "problemi": [],
  "tokovi_bez_fajla": [

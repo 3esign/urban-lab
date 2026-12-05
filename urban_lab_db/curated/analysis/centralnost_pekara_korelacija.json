@@ -1,0 +1,1321 @@
+{
+  "alat": "84_centralnost_pekara_korelacija.py",
+  "krug": "K56 (svezi krug 32)",
+  "datum": "2026-12-05T05:59:33Z",
+  "pitanje": "literatura/10 §5 stavka 3 (teza 5, Sevtsuk 2014): korelacija centralnosti x broj pekara",
+  "operacionalizacija": "centralnost = udaljenost od CBD (betweenness mreze nije u bazi); pojasevi 1 km, prstenovi iz osm_5cities_centrality_v2.csv",
+  "izvor": "curated/urban_lab_5cities_v4.sqlite osm_pois (77330 redova, read-only) + curated/tables/osm_5cities_centrality_v2.csv; bez preuzimanja, manifest nepromenjen",
+  "gradovi": {
+    "beograd": {
+      "total_pois": 33388,
+      "total_bakeries": 575,
+      "cbd_0_1km_bakery_share": 0.1287,
+      "bands": [
+        {
+          "city_id": "beograd",
+          "band": "0-1 km",
+          "band_mid_km": 0.5,
+          "poi_count": 3051,
+          "bakery_count": 74,
+          "bakery_share_poi": 0.024254,
+          "bakery_per_1000_poi": 24.254,
+          "retail_share_poi": 0.099967,
+          "food_share_poi": 0.348738,
+          "avg_dist_km": 0.613
+        },
+        {
+          "city_id": "beograd",
+          "band": "1-2 km",
+          "band_mid_km": 1.5,
+          "poi_count": 3990,
+          "bakery_count": 93,
+          "bakery_share_poi": 0.023308,
+          "bakery_per_1000_poi": 23.308,
+          "retail_share_poi": 0.114286,
+          "food_share_poi": 0.303759,
+          "avg_dist_km": 1.51
+        },
+        {
+          "city_id": "beograd",
+          "band": "2-3 km",
+          "band_mid_km": 2.5,
+          "poi_count": 1889,
+          "bakery_count": 38,
+          "bakery_share_poi": 0.020116,
+          "bakery_per_1000_poi": 20.116,
+          "retail_share_poi": 0.083113,
+          "food_share_poi": 0.258338,
+          "avg_dist_km": 2.474
+        },
+        {
+          "city_id": "beograd",
+          "band": "3-4 km",
+          "band_mid_km": 3.5,
+          "poi_count": 2030,
+          "bakery_count": 32,
+          "bakery_share_poi": 0.015764,
+          "bakery_per_1000_poi": 15.764,
+          "retail_share_poi": 0.076847,
+          "food_share_poi": 0.206897,
+          "avg_dist_km": 3.546
+        },
+        {
+          "city_id": "beograd",
+          "band": "4-5 km",
+          "band_mid_km": 4.5,
+          "poi_count": 2961,
+          "bakery_count": 53,
+          "bakery_share_poi": 0.017899,
+          "bakery_per_1000_poi": 17.899,
+          "retail_share_poi": 0.109085,
+          "food_share_poi": 0.249916,
+          "avg_dist_km": 4.507
+        },
+        {
+          "city_id": "beograd",
+          "band": "5-6 km",
+          "band_mid_km": 5.5,
+          "poi_count": 3211,
+          "bakery_count": 63,
+          "bakery_share_poi": 0.01962,
+          "bakery_per_1000_poi": 19.62,
+          "retail_share_poi": 0.100903,
+          "food_share_poi": 0.241358,
+          "avg_dist_km": 5.474
+        },
+        {
+          "city_id": "beograd",
+          "band": "6-7 km",
+          "band_mid_km": 6.5,
+          "poi_count": 2235,
+          "bakery_count": 54,
+          "bakery_share_poi": 0.024161,
+          "bakery_per_1000_poi": 24.161,
+          "retail_share_poi": 0.127517,
+          "food_share_poi": 0.249664,
+          "avg_dist_km": 6.478
+        },
+        {
+          "city_id": "beograd",
+          "band": "7-8 km",
+          "band_mid_km": 7.5,
+          "poi_count": 2089,
+          "bakery_count": 35,
+          "bakery_share_poi": 0.016754,
+          "bakery_per_1000_poi": 16.754,
+          "retail_share_poi": 0.097176,
+          "food_share_poi": 0.186213,
+          "avg_dist_km": 7.471
+        },
+        {
+          "city_id": "beograd",
+          "band": "8-9 km",
+          "band_mid_km": 8.5,
+          "poi_count": 976,
+          "bakery_count": 17,
+          "bakery_share_poi": 0.017418,
+          "bakery_per_1000_poi": 17.418,
+          "retail_share_poi": 0.13832,
+          "food_share_poi": 0.23668,
+          "avg_dist_km": 8.47
+        },
+        {
+          "city_id": "beograd",
+          "band": "9-10 km",
+          "band_mid_km": 9.5,
+          "poi_count": 438,
+          "bakery_count": 9,
+          "bakery_share_poi": 0.020548,
+          "bakery_per_1000_poi": 20.548,
+          "retail_share_poi": 0.105023,
+          "food_share_poi": 0.194064,
+          "avg_dist_km": 9.445
+        },
+        {
+          "city_id": "beograd",
+          "band": "10-11 km",
+          "band_mid_km": 10.5,
+          "poi_count": 391,
+          "bakery_count": 5,
+          "bakery_share_poi": 0.012788,
+          "bakery_per_1000_poi": 12.788,
+          "retail_share_poi": 0.138107,
+          "food_share_poi": 0.199488,
+          "avg_dist_km": 10.538
+        },
+        {
+          "city_id": "beograd",
+          "band": "11-12 km",
+          "band_mid_km": 11.5,
+          "poi_count": 357,
+          "bakery_count": 1,
+          "bakery_share_poi": 0.002801,
+          "bakery_per_1000_poi": 2.801,
+          "retail_share_poi": 0.067227,
+          "food_share_poi": 0.109244,
+          "avg_dist_km": 11.434
+        },
+        {
+          "city_id": "beograd",
+          "band": "12-13 km",
+          "band_mid_km": 12.5,
+          "poi_count": 276,
+          "bakery_count": 2,
+          "bakery_share_poi": 0.007246,
+          "bakery_per_1000_poi": 7.246,
+          "retail_share_poi": 0.065217,
+          "food_share_poi": 0.097826,
+          "avg_dist_km": 12.5
+        },
+        {
+          "city_id": "beograd",
+          "band": "13-14 km",
+          "band_mid_km": 13.5,
+          "poi_count": 380,
+          "bakery_count": 3,
+          "bakery_share_poi": 0.007895,
+          "bakery_per_1000_poi": 7.895,
+          "retail_share_poi": 0.15,
+          "food_share_poi": 0.223684,
+          "avg_dist_km": 13.501
+        },
+        {
+          "city_id": "beograd",
+          "band": "14-15 km",
+          "band_mid_km": 14.5,
+          "poi_count": 228,
+          "bakery_count": 1,
+          "bakery_share_poi": 0.004386,
+          "bakery_per_1000_poi": 4.386,
+          "retail_share_poi": 0.083333,
+          "food_share_poi": 0.118421,
+          "avg_dist_km": 14.556
+        },
+        {
+          "city_id": "beograd",
+          "band": "15+ km",
+          "band_mid_km": 17.5,
+          "poi_count": 8886,
+          "bakery_count": 95,
+          "bakery_share_poi": 0.010691,
+          "bakery_per_1000_poi": 10.691,
+          "retail_share_poi": 0.090592,
+          "food_share_poi": 0.158789,
+          "avg_dist_km": 31.382
+        }
+      ],
+      "corr_band_bakery_share": {
+        "n": 16,
+        "pearson_r": -0.7946,
+        "pearson_p": 9.3e-05,
+        "spearman_rho": -0.7912,
+        "spearman_p": 0.000107
+      },
+      "corr_band_retail_share": {
+        "n": 16,
+        "pearson_r": -0.0247,
+        "pearson_p": 0.929129,
+        "spearman_rho": -0.0676,
+        "spearman_p": 0.807016
+      }
+    },
+    "novi_pazar": {
+      "total_pois": 1031,
+      "total_bakeries": 9,
+      "cbd_0_1km_bakery_share": 0.0,
+      "bands": [
+        {
+          "city_id": "novi_pazar",
+          "band": "0-1 km",
+          "band_mid_km": 0.5,
+          "poi_count": 128,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.109375,
+          "food_share_poi": 0.265625,
+          "avg_dist_km": 0.612
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "1-2 km",
+          "band_mid_km": 1.5,
+          "poi_count": 92,
+          "bakery_count": 2,
+          "bakery_share_poi": 0.021739,
+          "bakery_per_1000_poi": 21.739,
+          "retail_share_poi": 0.130435,
+          "food_share_poi": 0.347826,
+          "avg_dist_km": 1.316
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "2-3 km",
+          "band_mid_km": 2.5,
+          "poi_count": 28,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.178571,
+          "food_share_poi": 0.321429,
+          "avg_dist_km": 2.471
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "3-4 km",
+          "band_mid_km": 3.5,
+          "poi_count": 23,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.0,
+          "food_share_poi": 0.086957,
+          "avg_dist_km": 3.406
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "4-5 km",
+          "band_mid_km": 4.5,
+          "poi_count": 20,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.1,
+          "food_share_poi": 0.15,
+          "avg_dist_km": 4.444
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "5-6 km",
+          "band_mid_km": 5.5,
+          "poi_count": 9,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.0,
+          "food_share_poi": 0.0,
+          "avg_dist_km": 5.422
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "6-7 km",
+          "band_mid_km": 6.5,
+          "poi_count": 6,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.0,
+          "food_share_poi": 0.166667,
+          "avg_dist_km": 6.621
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "7-8 km",
+          "band_mid_km": 7.5,
+          "poi_count": 26,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.0,
+          "food_share_poi": 0.076923,
+          "avg_dist_km": 7.566
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "8-9 km",
+          "band_mid_km": 8.5,
+          "poi_count": 10,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.1,
+          "food_share_poi": 0.1,
+          "avg_dist_km": 8.421
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "9-10 km",
+          "band_mid_km": 9.5,
+          "poi_count": 4,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.0,
+          "food_share_poi": 0.0,
+          "avg_dist_km": 9.406
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "10-11 km",
+          "band_mid_km": 10.5,
+          "poi_count": 6,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.166667,
+          "food_share_poi": 0.166667,
+          "avg_dist_km": 10.745
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "11-12 km",
+          "band_mid_km": 11.5,
+          "poi_count": 14,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.071429,
+          "food_share_poi": 0.071429,
+          "avg_dist_km": 11.44
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "12-13 km",
+          "band_mid_km": 12.5,
+          "poi_count": 9,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.0,
+          "food_share_poi": 0.0,
+          "avg_dist_km": 12.642
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "13-14 km",
+          "band_mid_km": 13.5,
+          "poi_count": 13,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.153846,
+          "food_share_poi": 0.230769,
+          "avg_dist_km": 13.819
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "14-15 km",
+          "band_mid_km": 14.5,
+          "poi_count": 8,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.0,
+          "food_share_poi": 0.0,
+          "avg_dist_km": 14.348
+        },
+        {
+          "city_id": "novi_pazar",
+          "band": "15+ km",
+          "band_mid_km": 17.5,
+          "poi_count": 635,
+          "bakery_count": 7,
+          "bakery_share_poi": 0.011024,
+          "bakery_per_1000_poi": 11.024,
+          "retail_share_poi": 0.096063,
+          "food_share_poi": 0.198425,
+          "avg_dist_km": 28.04
+        }
+      ],
+      "corr_band_bakery_share": {
+        "n": 16,
+        "pearson_r": -0.0916,
+        "pearson_p": 0.74039,
+        "spearman_rho": 0.0051,
+        "spearman_p": 0.985291
+      },
+      "corr_band_retail_share": {
+        "n": 16,
+        "pearson_r": -0.1295,
+        "pearson_p": 0.638602,
+        "spearman_rho": -0.2151,
+        "spearman_p": 0.430791
+      }
+    },
+    "sarajevo": {
+      "total_pois": 8876,
+      "total_bakeries": 134,
+      "cbd_0_1km_bakery_share": 0.1791,
+      "bands": [
+        {
+          "city_id": "sarajevo",
+          "band": "0-1 km",
+          "band_mid_km": 0.5,
+          "poi_count": 1245,
+          "bakery_count": 24,
+          "bakery_share_poi": 0.019277,
+          "bakery_per_1000_poi": 19.277,
+          "retail_share_poi": 0.118876,
+          "food_share_poi": 0.316466,
+          "avg_dist_km": 0.584
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "1-2 km",
+          "band_mid_km": 1.5,
+          "poi_count": 1307,
+          "bakery_count": 27,
+          "bakery_share_poi": 0.020658,
+          "bakery_per_1000_poi": 20.658,
+          "retail_share_poi": 0.088753,
+          "food_share_poi": 0.282326,
+          "avg_dist_km": 1.432
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "2-3 km",
+          "band_mid_km": 2.5,
+          "poi_count": 746,
+          "bakery_count": 11,
+          "bakery_share_poi": 0.014745,
+          "bakery_per_1000_poi": 14.745,
+          "retail_share_poi": 0.075067,
+          "food_share_poi": 0.19571,
+          "avg_dist_km": 2.483
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "3-4 km",
+          "band_mid_km": 3.5,
+          "poi_count": 479,
+          "bakery_count": 7,
+          "bakery_share_poi": 0.014614,
+          "bakery_per_1000_poi": 14.614,
+          "retail_share_poi": 0.06263,
+          "food_share_poi": 0.14405,
+          "avg_dist_km": 3.526
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "4-5 km",
+          "band_mid_km": 4.5,
+          "poi_count": 336,
+          "bakery_count": 5,
+          "bakery_share_poi": 0.014881,
+          "bakery_per_1000_poi": 14.881,
+          "retail_share_poi": 0.083333,
+          "food_share_poi": 0.181548,
+          "avg_dist_km": 4.565
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "5-6 km",
+          "band_mid_km": 5.5,
+          "poi_count": 738,
+          "bakery_count": 10,
+          "bakery_share_poi": 0.01355,
+          "bakery_per_1000_poi": 13.55,
+          "retail_share_poi": 0.097561,
+          "food_share_poi": 0.243902,
+          "avg_dist_km": 5.549
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "6-7 km",
+          "band_mid_km": 6.5,
+          "poi_count": 472,
+          "bakery_count": 10,
+          "bakery_share_poi": 0.021186,
+          "bakery_per_1000_poi": 21.186,
+          "retail_share_poi": 0.131356,
+          "food_share_poi": 0.273305,
+          "avg_dist_km": 6.395
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "7-8 km",
+          "band_mid_km": 7.5,
+          "poi_count": 335,
+          "bakery_count": 7,
+          "bakery_share_poi": 0.020896,
+          "bakery_per_1000_poi": 20.896,
+          "retail_share_poi": 0.149254,
+          "food_share_poi": 0.262687,
+          "avg_dist_km": 7.48
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "8-9 km",
+          "band_mid_km": 8.5,
+          "poi_count": 271,
+          "bakery_count": 2,
+          "bakery_share_poi": 0.00738,
+          "bakery_per_1000_poi": 7.38,
+          "retail_share_poi": 0.118081,
+          "food_share_poi": 0.221402,
+          "avg_dist_km": 8.605
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "9-10 km",
+          "band_mid_km": 9.5,
+          "poi_count": 252,
+          "bakery_count": 3,
+          "bakery_share_poi": 0.011905,
+          "bakery_per_1000_poi": 11.905,
+          "retail_share_poi": 0.09127,
+          "food_share_poi": 0.206349,
+          "avg_dist_km": 9.382
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "10-11 km",
+          "band_mid_km": 10.5,
+          "poi_count": 184,
+          "bakery_count": 1,
+          "bakery_share_poi": 0.005435,
+          "bakery_per_1000_poi": 5.435,
+          "retail_share_poi": 0.081522,
+          "food_share_poi": 0.141304,
+          "avg_dist_km": 10.51
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "11-12 km",
+          "band_mid_km": 11.5,
+          "poi_count": 119,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.016807,
+          "food_share_poi": 0.033613,
+          "avg_dist_km": 11.553
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "12-13 km",
+          "band_mid_km": 12.5,
+          "poi_count": 173,
+          "bakery_count": 2,
+          "bakery_share_poi": 0.011561,
+          "bakery_per_1000_poi": 11.561,
+          "retail_share_poi": 0.028902,
+          "food_share_poi": 0.080925,
+          "avg_dist_km": 12.311
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "13-14 km",
+          "band_mid_km": 13.5,
+          "poi_count": 152,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.131579,
+          "food_share_poi": 0.203947,
+          "avg_dist_km": 13.476
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "14-15 km",
+          "band_mid_km": 14.5,
+          "poi_count": 73,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.041096,
+          "food_share_poi": 0.109589,
+          "avg_dist_km": 14.497
+        },
+        {
+          "city_id": "sarajevo",
+          "band": "15+ km",
+          "band_mid_km": 17.5,
+          "poi_count": 1994,
+          "bakery_count": 25,
+          "bakery_share_poi": 0.012538,
+          "bakery_per_1000_poi": 12.538,
+          "retail_share_poi": 0.078736,
+          "food_share_poi": 0.214644,
+          "avg_dist_km": 23.631
+        }
+      ],
+      "corr_band_bakery_share": {
+        "n": 16,
+        "pearson_r": -0.6735,
+        "pearson_p": 0.003216,
+        "spearman_rho": -0.7345,
+        "spearman_p": 0.000715
+      },
+      "corr_band_retail_share": {
+        "n": 16,
+        "pearson_r": -0.2903,
+        "pearson_p": 0.281108,
+        "spearman_rho": -0.2588,
+        "spearman_p": 0.339618
+      }
+    },
+    "travnik": {
+      "total_pois": 1844,
+      "total_bakeries": 26,
+      "cbd_0_1km_bakery_share": 0.2692,
+      "bands": [
+        {
+          "city_id": "travnik",
+          "band": "0-1 km",
+          "band_mid_km": 0.5,
+          "poi_count": 233,
+          "bakery_count": 7,
+          "bakery_share_poi": 0.030043,
+          "bakery_per_1000_poi": 30.043,
+          "retail_share_poi": 0.085837,
+          "food_share_poi": 0.27897,
+          "avg_dist_km": 0.371
+        },
+        {
+          "city_id": "travnik",
+          "band": "1-2 km",
+          "band_mid_km": 1.5,
+          "poi_count": 37,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.081081,
+          "food_share_poi": 0.135135,
+          "avg_dist_km": 1.557
+        },
+        {
+          "city_id": "travnik",
+          "band": "2-3 km",
+          "band_mid_km": 2.5,
+          "poi_count": 56,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.035714,
+          "food_share_poi": 0.053571,
+          "avg_dist_km": 2.537
+        },
+        {
+          "city_id": "travnik",
+          "band": "3-4 km",
+          "band_mid_km": 3.5,
+          "poi_count": 16,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.0625,
+          "food_share_poi": 0.125,
+          "avg_dist_km": 3.475
+        },
+        {
+          "city_id": "travnik",
+          "band": "4-5 km",
+          "band_mid_km": 4.5,
+          "poi_count": 38,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.0,
+          "food_share_poi": 0.184211,
+          "avg_dist_km": 4.521
+        },
+        {
+          "city_id": "travnik",
+          "band": "5-6 km",
+          "band_mid_km": 5.5,
+          "poi_count": 60,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.166667,
+          "food_share_poi": 0.416667,
+          "avg_dist_km": 5.616
+        },
+        {
+          "city_id": "travnik",
+          "band": "6-7 km",
+          "band_mid_km": 6.5,
+          "poi_count": 92,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.076087,
+          "food_share_poi": 0.23913,
+          "avg_dist_km": 6.404
+        },
+        {
+          "city_id": "travnik",
+          "band": "7-8 km",
+          "band_mid_km": 7.5,
+          "poi_count": 85,
+          "bakery_count": 3,
+          "bakery_share_poi": 0.035294,
+          "bakery_per_1000_poi": 35.294,
+          "retail_share_poi": 0.094118,
+          "food_share_poi": 0.317647,
+          "avg_dist_km": 7.383
+        },
+        {
+          "city_id": "travnik",
+          "band": "8-9 km",
+          "band_mid_km": 8.5,
+          "poi_count": 29,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.068966,
+          "food_share_poi": 0.103448,
+          "avg_dist_km": 8.51
+        },
+        {
+          "city_id": "travnik",
+          "band": "9-10 km",
+          "band_mid_km": 9.5,
+          "poi_count": 25,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.0,
+          "food_share_poi": 0.08,
+          "avg_dist_km": 9.394
+        },
+        {
+          "city_id": "travnik",
+          "band": "10-11 km",
+          "band_mid_km": 10.5,
+          "poi_count": 33,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.090909,
+          "food_share_poi": 0.151515,
+          "avg_dist_km": 10.595
+        },
+        {
+          "city_id": "travnik",
+          "band": "11-12 km",
+          "band_mid_km": 11.5,
+          "poi_count": 49,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.102041,
+          "food_share_poi": 0.265306,
+          "avg_dist_km": 11.451
+        },
+        {
+          "city_id": "travnik",
+          "band": "12-13 km",
+          "band_mid_km": 12.5,
+          "poi_count": 68,
+          "bakery_count": 1,
+          "bakery_share_poi": 0.014706,
+          "bakery_per_1000_poi": 14.706,
+          "retail_share_poi": 0.088235,
+          "food_share_poi": 0.220588,
+          "avg_dist_km": 12.455
+        },
+        {
+          "city_id": "travnik",
+          "band": "13-14 km",
+          "band_mid_km": 13.5,
+          "poi_count": 61,
+          "bakery_count": 2,
+          "bakery_share_poi": 0.032787,
+          "bakery_per_1000_poi": 32.787,
+          "retail_share_poi": 0.131148,
+          "food_share_poi": 0.377049,
+          "avg_dist_km": 13.317
+        },
+        {
+          "city_id": "travnik",
+          "band": "14-15 km",
+          "band_mid_km": 14.5,
+          "poi_count": 21,
+          "bakery_count": 0,
+          "bakery_share_poi": 0.0,
+          "bakery_per_1000_poi": 0.0,
+          "retail_share_poi": 0.095238,
+          "food_share_poi": 0.142857,
+          "avg_dist_km": 14.485
+        },
+        {
+          "city_id": "travnik",
+          "band": "15+ km",
+          "band_mid_km": 17.5,
+          "poi_count": 941,
+          "bakery_count": 13,
+          "bakery_share_poi": 0.013815,
+          "bakery_per_1000_poi": 13.815,
+          "retail_share_poi": 0.083953,
+          "food_share_poi": 0.239107,
+          "avg_dist_km": 23.462
+        }
+      ],
+      "corr_band_bakery_share": {
+        "n": 16,
+        "pearson_r": 0.12,
+        "pearson_p": 0.663678,
+        "spearman_rho": 0.2181,
+        "spearman_p": 0.424092
+      },
+      "corr_band_retail_share": {
+        "n": 16,
+        "pearson_r": 0.2447,
+        "pearson_p": 0.36777,
+        "spearman_rho": 0.4283,
+        "spearman_p": 0.098846
+      }
+    },
+    "zagreb": {
+      "total_pois": 32191,
+      "total_bakeries": 426,
+      "cbd_0_1km_bakery_share": 0.115,
+      "bands": [
+        {
+          "city_id": "zagreb",
+          "band": "0-1 km",
+          "band_mid_km": 0.5,
+          "poi_count": 2802,
+          "bakery_count": 49,
+          "bakery_share_poi": 0.017488,
+          "bakery_per_1000_poi": 17.488,
+          "retail_share_poi": 0.08137,
+          "food_share_poi": 0.249465,
+          "avg_dist_km": 0.57
+        },
+        {
+          "city_id": "zagreb",
+          "band": "1-2 km",
+          "band_mid_km": 1.5,
+          "poi_count": 3582,
+          "bakery_count": 47,
+          "bakery_share_poi": 0.013121,
+          "bakery_per_1000_poi": 13.121,
+          "retail_share_poi": 0.045505,
+          "food_share_poi": 0.146008,
+          "avg_dist_km": 1.532
+        },
+        {
+          "city_id": "zagreb",
+          "band": "2-3 km",
+          "band_mid_km": 2.5,
+          "poi_count": 3588,
+          "bakery_count": 48,
+          "bakery_share_poi": 0.013378,
+          "bakery_per_1000_poi": 13.378,
+          "retail_share_poi": 0.041249,
+          "food_share_poi": 0.150502,
+          "avg_dist_km": 2.475
+        },
+        {
+          "city_id": "zagreb",
+          "band": "3-4 km",
+          "band_mid_km": 3.5,
+          "poi_count": 3617,
+          "bakery_count": 48,
+          "bakery_share_poi": 0.013271,
+          "bakery_per_1000_poi": 13.271,
+          "retail_share_poi": 0.041747,
+          "food_share_poi": 0.126624,
+          "avg_dist_km": 3.533
+        },
+        {
+          "city_id": "zagreb",
+          "band": "4-5 km",
+          "band_mid_km": 4.5,
+          "poi_count": 3250,
+          "bakery_count": 33,
+          "bakery_share_poi": 0.010154,
+          "bakery_per_1000_poi": 10.154,
+          "retail_share_poi": 0.043385,
+          "food_share_poi": 0.125846,
+          "avg_dist_km": 4.483
+        },
+        {
+          "city_id": "zagreb",
+          "band": "5-6 km",
+          "band_mid_km": 5.5,
+          "poi_count": 2743,
+          "bakery_count": 34,
+          "bakery_share_poi": 0.012395,
+          "bakery_per_1000_poi": 12.395,
+          "retail_share_poi": 0.070361,
+          "food_share_poi": 0.165148,
+          "avg_dist_km": 5.47
+        },
+        {
+          "city_id": "zagreb",
+          "band": "6-7 km",
+          "band_mid_km": 6.5,
+          "poi_count": 1807,
+          "bakery_count": 30,
+          "bakery_share_poi": 0.016602,
+          "bakery_per_1000_poi": 16.602,
+          "retail_share_poi": 0.052573,
+          "food_share_poi": 0.138904,
+          "avg_dist_km": 6.408
+        },
+        {
+          "city_id": "zagreb",
+          "band": "7-8 km",
+          "band_mid_km": 7.5,
+          "poi_count": 827,
+          "bakery_count": 11,
+          "bakery_share_poi": 0.013301,
+          "bakery_per_1000_poi": 13.301,
+          "retail_share_poi": 0.090689,
+          "food_share_poi": 0.188634,
+          "avg_dist_km": 7.502
+        },
+        {
+          "city_id": "zagreb",
+          "band": "8-9 km",
+          "band_mid_km": 8.5,
+          "poi_count": 484,
+          "bakery_count": 5,
+          "bakery_share_poi": 0.010331,
+          "bakery_per_1000_poi": 10.331,
+          "retail_share_poi": 0.049587,
+          "food_share_poi": 0.140496,
+          "avg_dist_km": 8.441
+        },
+        {
+          "city_id": "zagreb",
+          "band": "9-10 km",
+          "band_mid_km": 9.5,
+          "poi_count": 592,
+          "bakery_count": 10,
+          "bakery_share_poi": 0.016892,
+          "bakery_per_1000_poi": 16.892,
+          "retail_share_poi": 0.086149,
+          "food_share_poi": 0.1875,
+          "avg_dist_km": 9.47
+        },
+        {
+          "city_id": "zagreb",
+          "band": "10-11 km",
+          "band_mid_km": 10.5,
+          "poi_count": 517,
+          "bakery_count": 10,
+          "bakery_share_poi": 0.019342,
+          "bakery_per_1000_poi": 19.342,
+          "retail_share_poi": 0.052224,
+          "food_share_poi": 0.15087,
+          "avg_dist_km": 10.505
+        },
+        {
+          "city_id": "zagreb",
+          "band": "11-12 km",
+          "band_mid_km": 11.5,
+          "poi_count": 567,
+          "bakery_count": 7,
+          "bakery_share_poi": 0.012346,
+          "bakery_per_1000_poi": 12.346,
+          "retail_share_poi": 0.042328,
+          "food_share_poi": 0.123457,
+          "avg_dist_km": 11.442
+        },
+        {
+          "city_id": "zagreb",
+          "band": "12-13 km",
+          "band_mid_km": 12.5,
+          "poi_count": 578,
+          "bakery_count": 9,
+          "bakery_share_poi": 0.015571,
+          "bakery_per_1000_poi": 15.571,
+          "retail_share_poi": 0.043253,
+          "food_share_poi": 0.140138,
+          "avg_dist_km": 12.571
+        },
+        {
+          "city_id": "zagreb",
+          "band": "13-14 km",
+          "band_mid_km": 13.5,
+          "poi_count": 782,
+          "bakery_count": 20,
+          "bakery_share_poi": 0.025575,
+          "bakery_per_1000_poi": 25.575,
+          "retail_share_poi": 0.163683,
+          "food_share_poi": 0.295396,
+          "avg_dist_km": 13.431
+        },
+        {
+          "city_id": "zagreb",
+          "band": "14-15 km",
+          "band_mid_km": 14.5,
+          "poi_count": 551,
+          "bakery_count": 9,
+          "bakery_share_poi": 0.016334,
+          "bakery_per_1000_poi": 16.334,
+          "retail_share_poi": 0.054446,
+          "food_share_poi": 0.145191,
+          "avg_dist_km": 14.543
+        },
+        {
+          "city_id": "zagreb",
+          "band": "15+ km",
+          "band_mid_km": 17.5,
+          "poi_count": 5904,
+          "bakery_count": 56,
+          "bakery_share_poi": 0.009485,
+          "bakery_per_1000_poi": 9.485,
+          "retail_share_poi": 0.065888,
+          "food_share_poi": 0.157351,
+          "avg_dist_km": 22.566
+        }
+      ],
+      "corr_band_bakery_share": {
+        "n": 16,
+        "pearson_r": 0.171,
+        "pearson_p": 0.53341,
+        "spearman_rho": 0.0529,
+        "spearman_p": 0.848478
+      },
+      "corr_band_retail_share": {
+        "n": 16,
+        "pearson_r": 0.2585,
+        "pearson_p": 0.340205,
+        "spearman_rho": 0.2618,
+        "spearman_p": 0.333897
+      }
+    }
+  },
+  "prstenovi_centrality_v2": {
+    "beograd": {
+      "rings": [
+        {
+          "ring": "0-1 km (CBD)",
+          "total_pois": 3055,
+          "bakeries": 74,
+          "bakery_share": 0.024223
+        },
+        {
+          "ring": "1-3 km (Inner)",
+          "total_pois": 5875,
+          "bakeries": 131,
+          "bakery_share": 0.022298
+        },
+        {
+          "ring": "3-6 km (Urban)",
+          "total_pois": 8205,
+          "bakeries": 148,
+          "bakery_share": 0.018038
+        },
+        {
+          "ring": "6-15 km (Suburban)",
+          "total_pois": 7368,
+          "bakeries": 127,
+          "bakery_share": 0.017237
+        },
+        {
+          "ring": "15+ km (Hinterland L)",
+          "total_pois": 8885,
+          "bakeries": 95,
+          "bakery_share": 0.010692
+        }
+      ],
+      "corr_ring_bakery_share": {
+        "n": 5,
+        "pearson_r": -0.9688,
+        "pearson_p": 0.00339,
+        "spearman_rho": -1.0,
+        "spearman_p": 0.0
+      }
+    },
+    "novi_pazar": {
+      "rings": [
+        {
+          "ring": "0-1 km (CBD)",
+          "total_pois": 128,
+          "bakeries": 0,
+          "bakery_share": 0.0
+        },
+        {
+          "ring": "1-3 km (Inner)",
+          "total_pois": 120,
+          "bakeries": 2,
+          "bakery_share": 0.016667
+        },
+        {
+          "ring": "3-6 km (Urban)",
+          "total_pois": 52,
+          "bakeries": 0,
+          "bakery_share": 0.0
+        },
+        {
+          "ring": "6-15 km (Suburban)",
+          "total_pois": 96,
+          "bakeries": 0,
+          "bakery_share": 0.0
+        },
+        {
+          "ring": "15+ km (Hinterland L)",
+          "total_pois": 635,
+          "bakeries": 7,
+          "bakery_share": 0.011024
+        }
+      ],
+      "corr_ring_bakery_share": {
+        "n": 5,
+        "pearson_r": 0.1085,
+        "pearson_p": 0.877578,
+        "spearman_rho": 0.1118,
+        "spearman_p": 0.873844
+      }
+    },
+    "sarajevo": {
+      "rings": [
+        {
+          "ring": "0-1 km (CBD)",
+          "total_pois": 1245,
+          "bakeries": 24,
+          "bakery_share": 0.019277
+        },
+        {
+          "ring": "1-3 km (Inner)",
+          "total_pois": 2054,
+          "bakeries": 38,
+          "bakery_share": 0.0185
+        },
+        {
+          "ring": "3-6 km (Urban)",
+          "total_pois": 1553,
+          "bakeries": 22,
+          "bakery_share": 0.014166
+        },
+        {
+          "ring": "6-15 km (Suburban)",
+          "total_pois": 2030,
+          "bakeries": 25,
+          "bakery_share": 0.012315
+        },
+        {
+          "ring": "15+ km (Hinterland L)",
+          "total_pois": 1994,
+          "bakeries": 25,
+          "bakery_share": 0.012538
+        }
+      ],
+      "corr_ring_bakery_share": {
+        "n": 5,
+        "pearson_r": -0.9389,
+        "pearson_p": 0.014513,
+        "spearman_rho": -0.9,
+        "spearman_p": 0.037339
+      }
+    },
+    "travnik": {
+      "rings": [
+        {
+          "ring": "0-1 km (CBD)",
+          "total_pois": 233,
+          "bakeries": 7,
+          "bakery_share": 0.030043
+        },
+        {
+          "ring": "1-3 km (Inner)",
+          "total_pois": 93,
+          "bakeries": 0,
+          "bakery_share": 0.0
+        },
+        {
+          "ring": "3-6 km (Urban)",
+          "total_pois": 115,
+          "bakeries": 0,
+          "bakery_share": 0.0
+        },
+        {
+          "ring": "6-15 km (Suburban)",
+          "total_pois": 462,
+          "bakeries": 6,
+          "bakery_share": 0.012987
+        },
+        {
+          "ring": "15+ km (Hinterland L)",
+          "total_pois": 941,
+          "bakeries": 13,
+          "bakery_share": 0.013815
+        }
+      ],
+      "corr_ring_bakery_share": {
+        "n": 5,
+        "pearson_r": -0.2481,
+        "pearson_p": 0.720099,
+        "spearman_rho": -0.0513,
+        "spearman_p": 0.942115
+      }
+    },
+    "zagreb": {
+      "rings": [
+        {
+          "ring": "0-1 km (CBD)",
+          "total_pois": 2804,
+          "bakeries": 49,
+          "bakery_share": 0.017475
+        },
+        {
+          "ring": "1-3 km (Inner)",
+          "total_pois": 7169,
+          "bakeries": 95,
+          "bakery_share": 0.013251
+        },
+        {
+          "ring": "3-6 km (Urban)",
+          "total_pois": 9609,
+          "bakeries": 115,
+          "bakery_share": 0.011968
+        },
+        {
+          "ring": "6-15 km (Suburban)",
+          "total_pois": 6705,
+          "bakeries": 111,
+          "bakery_share": 0.016555
+        },
+        {
+          "ring": "15+ km (Hinterland L)",
+          "total_pois": 5904,
+          "bakeries": 56,
+          "bakery_share": 0.009485
+        }
+      ],
+      "corr_ring_bakery_share": {
+        "n": 5,
+        "pearson_r": -0.6088,
+        "pearson_p": 0.317374,
+        "spearman_rho": -0.7,
+        "spearman_p": 0.219992
+      }
+    }
+  },
+  "skupno_25_prstenova": {
+    "n": 25,
+    "pearson_r": -0.2838,
+    "pearson_p": 0.171084,
+    "spearman_rho": -0.441,
+    "spearman_p": 0.026366
+  },
+  "zakljucci": {
+    "beograd": {
+      "spearman_po_pojasevima": -0.7912,
+      "spearman_po_prstenima": -1.0,
+      "cbd_0_1km_udeo_pekara": 0.1287,
+      "gradijent": "negativan (grupisanje u centru)"
+    },
+    "novi_pazar": {
+      "spearman_po_pojasevima": 0.0051,
+      "spearman_po_prstenima": 0.1118,
+      "cbd_0_1km_udeo_pekara": 0.0,
+      "gradijent": "slab/bez naznacenog gradijenta"
+    },
+    "sarajevo": {
+      "spearman_po_pojasevima": -0.7345,
+      "spearman_po_prstenima": -0.9,
+      "cbd_0_1km_udeo_pekara": 0.1791,
+      "gradijent": "negativan (grupisanje u centru)"
+    },
+    "travnik": {
+      "spearman_po_pojasevima": 0.2181,
+      "spearman_po_prstenima": -0.0513,
+      "cbd_0_1km_udeo_pekara": 0.2692,
+      "gradijent": "slab/bez naznacenog gradijenta"
+    },
+    "zagreb": {
+      "spearman_po_pojasevima": 0.0529,
+      "spearman_po_prstenima": -0.7,
+      "cbd_0_1km_udeo_pekara": 0.115,
+      "gradijent": "slab/bez naznacenog gradijenta"
+    }
+  }
+}
