@@ -1,8 +1,8 @@
 # Replay manifest.jsonl — pun replay po isečcima
 
-Spojeno: 2026-12-04T23:52:27.194641+00:00 · isečaka: 10 · provereno: 452/452 · ok (SHA+bytes): 194 · razlikuje se: 192 · greska: 66 · tokova bez fajla preskoceno: 2
+Spojeno: 2026-12-04T23:52:27.194641+00:00 · isečaka: 10 · provereno: 452/452 · ok (SHA+bytes): 194 · razlikuje se: 199 · greska: 59 · tokova bez fajla preskoceno: 2
 
-Poslednji retry (75_replay_retry.py, 2026-12-05T00:54:24.101141+00:00): 85 palih ciljeva ponovljeno · ok 1 · razlikuje se 70 · jos uvek greska 14
+Poslednji retry (75_replay_retry.py, 2026-12-05T01:07:32.137457+00:00): 95 palih ciljeva ponovljeno · ok 1 · razlikuje se 77 · jos uvek greska 17
 
 ## Isečci
 
@@ -21,16 +21,16 @@ Poslednji retry (75_replay_retry.py, 2026-12-05T00:54:24.101141+00:00): 85 palih
 
 | grad | ok | razlikuje_se | greska |
 |---|---|---|---|
-| beograd | 5 | 32 | 11 |
+| beograd | 5 | 34 | 9 |
 | common | 98 | 23 | 16 |
-| novi_pazar | 25 | 31 | 13 |
-| sarajevo | 4 | 46 | 10 |
-| travnik | 5 | 27 | 9 |
-| zagreb | 57 | 33 | 7 |
+| novi_pazar | 25 | 32 | 12 |
+| sarajevo | 4 | 47 | 9 |
+| travnik | 5 | 28 | 8 |
+| zagreb | 57 | 35 | 5 |
 
 ## Greške po tipu
 
-- HTTPError: 65
+- HTTPError: 58
 - TimeoutError: 1
 
 ## Nepoklapanja i greške (svi ne-ok zapisi)
@@ -108,7 +108,7 @@ Poslednji retry (75_replay_retry.py, 2026-12-05T00:54:24.101141+00:00): 85 palih
 - `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo.json · [17/137] HTTPError HTTP Error 429: Too Many Requests � cekam 10s (pokusaj 1/2) · https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+pollution+OR+infrastr
 - `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo_retry.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+infrastructure+OR+inv
 - `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_travnik_retry.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+touris
-- `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_zagreb.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Zagreb+%28economy+OR+urban+OR+housing+OR+transport+OR+infras
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_zagreb.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Zagreb+%28economy+OR+urban+OR+housing+OR+transport+OR+infras
 - `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_biznisinfo.xml · http 200 sha_ok=False bytes_ok=False · https://www.biznisinfo.ba/feed/
 - `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_danas_bg.xml · http 200 sha_ok=False bytes_ok=False · https://www.danas.rs/rubrika/beograd/feed/
 - `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_danas_ekon.xml · http 200 sha_ok=False bytes_ok=False · https://www.danas.rs/rubrika/ekonomija/feed/
@@ -249,16 +249,16 @@ Poslednji retry (75_replay_retry.py, 2026-12-05T00:54:24.101141+00:00): 85 palih
 - `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_novi_pazar_cbd.json · HTTPError: HTTP Error 400: Bad Request · https://maps.mail.ru/osm/tools/overpass/api/interpreter
 - `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_sarajevo.json · HTTPError: HTTP Error 400: Bad Request · https://maps.mail.ru/osm/tools/overpass/api/interpreter
 - `razlikuje_se` · urban_lab_db/raw/wave4/xs_3d/osm_3d_travnik_cbd.json · HTTPError: HTTP Error 400: Bad Request · https://maps.mail.ru/osm/tools/overpass/api/interpreter
-- `greska` · urban_lab_db/raw/wave5/cordis/cordis_beograd.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Belgrade%27%20OR%20%27Beograd%2
-- `greska` · urban_lab_db/raw/wave5/cordis/cordis_novi_pazar.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Novi%20Pazar%27%29&p=1&num=40&s
-- `greska` · urban_lab_db/raw/wave5/cordis/cordis_sarajevo.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Sarajevo%27%29&p=1&num=40&srt=R
-- `greska` · urban_lab_db/raw/wave5/cordis/cordis_travnik.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Travnik%27%20OR%20%27Central%20
-- `greska` · urban_lab_db/raw/wave5/cordis/cordis_zagreb.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Zagreb%27%29&p=1&num=40&srt=Rel
+- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_beograd.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Belgrade%27%20OR%20%27Beograd%2
+- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_novi_pazar.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Novi%20Pazar%27%29&p=1&num=40&s
+- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_sarajevo.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Sarajevo%27%29&p=1&num=40&srt=R
+- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_travnik.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Travnik%27%20OR%20%27Central%20
+- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_zagreb.json · HTTPError: HTTP Error 500: Internal Server Error · https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Zagreb%27%29&p=1&num=40&srt=Rel
 - `razlikuje_se` · urban_lab_db/raw/wave5/ookla/ookla_fixed_2025q4_5cities.json · http 200 sha_ok=False bytes_ok=False · https://ookla-open-data.s3.amazonaws.com/shapefiles/performance/type=fixed/year=2025/quarter=4/2025-10-01_perf
 - `greska` · urban_lab_db/raw/wave5/osm_and_sensors/osm_building_footprints_np_tr.geojson · HTTPError: HTTP Error 400: Bad Request · https://overpass-api.de/api/interpreter POST way["building"](NP,TR);out geom
 - `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/osm_buildings_np_tr_wave5.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/
 - `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/osm_transit_stops_sa_np_tr.json · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/
-- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part1.json · HTTPError: HTTP Error 502: Bad Gateway · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.793000,20.405000,
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part1.json · HTTPError: HTTP Error 502: Bad Gateway · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.793000,20.405000,
 - `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part2.json · HTTPError: HTTP Error 502: Bad Gateway · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.793000,20.444500,
 - `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part3.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.816000,20.405000,
 - `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part4.json · TimeoutError: The read operation timed out · https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way["building"](44.816000,20.444500,

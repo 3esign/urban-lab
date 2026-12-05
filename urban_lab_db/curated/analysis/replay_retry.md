@@ -1,6 +1,6 @@
 # Replay retry — ponovljeni pali ciljevi
 
-Pokrenuto: 2026-12-05T00:54:24.101141+00:00 · retried: 85/69 palih · ok (SHA+bytes): 1 · razlikuje se: 70 · greska: 14
+Pokrenuto: 2026-12-05T01:07:32.137457+00:00 · retried: 95/66 palih · ok (SHA+bytes): 1 · razlikuje se: 77 · greska: 17
 
 - `razlikuje_se` · urban_lab_db/raw/novi_pazar/osm_economic_pois_novi_pazar.json · [3/137]         greska  urban_lab_db/raw/novi_pazar/ugovori/jnportal_contracts_np_2018_2021_all.json  HTTPError: HTTP Er
 - `razlikuje_se` · urban_lab_db/raw/wave4/mobility_and_permits/rzs_permits_buildings.json · [14/137] TimeoutError The read operation timed out � cekam 10s (pokusaj 1/2)
@@ -83,7 +83,17 @@ Pokrenuto: 2026-12-05T00:54:24.101141+00:00 · retried: 85/69 palih · ok (SHA+b
 - `razlikuje_se` · urban_lab_db/raw/wave4/mobility_and_permits/rzs_permits_dwellings.json · 
 - `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo_retry.json · 
 - `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_travnik_retry.json · HTTPError: HTTP Error 429: Too Many Requests
-- `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_zagreb.json · HTTPError: HTTP Error 429: Too Many Requests
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_zagreb.json · 
 - `greska` · urban_lab_db/raw/wave4/science/collab_beograd_novi_pazar.json · HTTPError: HTTP Error 429: Too Many Requests
 - `greska` · urban_lab_db/raw/wave4/science/collab_beograd_sarajevo.json · HTTPError: HTTP Error 429: Too Many Requests
 - `greska` · urban_lab_db/raw/wave4/science/collab_beograd_travnik.json · HTTPError: HTTP Error 429: Too Many Requests
+- `greska` · urban_lab_db/raw/wave4/science/collab_beograd_zagreb.json · HTTPError: HTTP Error 429: Too Many Requests
+- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_beograd.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_novi_pazar.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_sarajevo.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_travnik.json · 
+- `razlikuje_se` · urban_lab_db/raw/wave5/cordis/cordis_zagreb.json · 
+- `greska` · urban_lab_db/raw/wave5/osm_and_sensors/osm_building_footprints_np_tr.geojson · HTTPError: HTTP Error 400: Bad Request
+- `razlikuje_se` · urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part1.json · 
+- `greska` · urban_lab_db/raw/wave5/procurement/ted_v3_awards_zg_srb_bih.json · HTTPError: HTTP Error 405: Method Not Allowed
+- `greska` · urban_lab_db/raw/wave4/science/collab_novi_pazar_travnik.json · HTTPError: HTTP Error 429: Too Many Requests

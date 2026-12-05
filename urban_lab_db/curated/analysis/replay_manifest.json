@@ -68,17 +68,17 @@
  "tokova_bez_fajla_preskoceno": 2,
  "ciljeva_provereno": 452,
  "ok_sha_i_bytes": 194,
- "razlikuje_se": 192,
- "greska": 66,
+ "razlikuje_se": 199,
+ "greska": 59,
  "greska_po_tipu": {
-  "HTTPError": 65,
+  "HTTPError": 58,
   "TimeoutError": 1
  },
  "po_gradu": {
   "beograd": {
-   "razlikuje_se": 32,
+   "razlikuje_se": 34,
    "ok": 5,
-   "greska": 11
+   "greska": 9
   },
   "common": {
    "ok_lokalno": 2,
@@ -87,24 +87,24 @@
    "greska": 16
   },
   "novi_pazar": {
-   "razlikuje_se": 31,
+   "razlikuje_se": 32,
    "ok": 25,
-   "greska": 13
+   "greska": 12
   },
   "sarajevo": {
    "ok": 4,
-   "razlikuje_se": 46,
-   "greska": 10
+   "razlikuje_se": 47,
+   "greska": 9
   },
   "travnik": {
    "ok": 5,
-   "razlikuje_se": 27,
-   "greska": 9
+   "razlikuje_se": 28,
+   "greska": 8
   },
   "zagreb": {
    "ok": 57,
-   "razlikuje_se": 33,
-   "greska": 7
+   "razlikuje_se": 35,
+   "greska": 5
   }
  },
  "rezultati": [
@@ -3000,8 +3000,13 @@
    "layer": "wave4_news_gdelt",
    "bytes_manifest": 20566,
    "sha256_manifest": "6bf9fc96024c3744cfb55928558a3bdf125c471bbac5db31529431b6b24933b0",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests",
+   "http_status": 200,
+   "bytes_got": 22099,
+   "bytes_ok": false,
+   "sha256_got": "0002a578116f6b5f02f29c4d0b688ff979cc6cc70188131b09a90b161698303f",
+   "sha_ok": false
   },
   {
    "url": "https://www.biznisinfo.ba/feed/",
@@ -4982,8 +4987,13 @@
    "layer": "wave5_science_eu",
    "bytes_manifest": 2936327,
    "sha256_manifest": "ad7e720a8c651dc46dbdfe841abc7a489bd6ef8d5c029205c0c02c1f6a567290",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 500: Internal Server Error",
+   "http_status": 200,
+   "bytes_got": 2975177,
+   "bytes_ok": false,
+   "sha256_got": "f361ba5c7ab5ff78a9b01fd04cc5cffc5e518f6e084529f2e7db5535e6810318",
+   "sha_ok": false
   },
   {
    "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Novi%20Pazar%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
@@ -4992,8 +5002,13 @@
    "layer": "wave5_science_eu",
    "bytes_manifest": 344059,
    "sha256_manifest": "4859bb0362a6ea54b1eb81c163a4438694b50eab83ff2daea53400f75af1b9da",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 500: Internal Server Error",
+   "http_status": 200,
+   "bytes_got": 356138,
+   "bytes_ok": false,
+   "sha256_got": "2c8b9c75e45322dcdd414f44bf671e76d5589fc1e697861148ece684d7051536",
+   "sha_ok": false
   },
   {
    "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Sarajevo%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
@@ -5002,8 +5017,13 @@
    "layer": "wave5_science_eu",
    "bytes_manifest": 1642294,
    "sha256_manifest": "56d7d74e066f819b82d5cbc00c9ad3aafa51b13a8cbed478a2088d88db4e1ba7",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 500: Internal Server Error",
+   "http_status": 200,
+   "bytes_got": 1638678,
+   "bytes_ok": false,
+   "sha256_got": "46409ef599f8fc120320b76d3fdada0c61b245bbb1b07cf69f37dab33e72d26e",
+   "sha_ok": false
   },
   {
    "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Travnik%27%20OR%20%27Central%20Bosnia%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
@@ -5012,8 +5032,13 @@
    "layer": "wave5_science_eu",
    "bytes_manifest": 735735,
    "sha256_manifest": "148b1551b8863065716df6d4643436eca16f89116a6fc97250fdb25bcd23ebed",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 500: Internal Server Error",
+   "http_status": 200,
+   "bytes_got": 769211,
+   "bytes_ok": false,
+   "sha256_got": "280ab9ab3d1df5aceff04945617981dd2650f3f2386ae36b6ba0c469dbd3f382",
+   "sha_ok": false
   },
   {
    "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Zagreb%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
@@ -5022,8 +5047,13 @@
    "layer": "wave5_science_eu",
    "bytes_manifest": 3066321,
    "sha256_manifest": "886f33663fbe32401c95aa560fe67177a1c7ac7cf0d785314fb7106b830ad791",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 500: Internal Server Error",
+   "http_status": 200,
+   "bytes_got": 3110743,
+   "bytes_ok": false,
+   "sha256_got": "62417ca6ba2d038fa49f8bf112576bb3c35a20b4d011495bb9501f2a1d26470d",
+   "sha_ok": false
   },
   {
    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_r_pjanaggr3?geo=HR050&geo=HR042&geo=HR043&geo=HR04D&geo=HR04E&geo=RS110&geo=RS122&geo=RS127&geo=RS215&geo=RS217&sinceTimePeriod=2018&sex=T&age=TOTAL",
@@ -5139,8 +5169,13 @@
    "layer": "wave5_xs_3d_footprints",
    "bytes_manifest": 1954838,
    "sha256_manifest": "306d594bc2ec184006068934a20c9829d004f610e690989a1fa735d459b57e81",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 502: Bad Gateway"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 502: Bad Gateway",
+   "http_status": 200,
+   "bytes_got": 1954838,
+   "bytes_ok": true,
+   "sha256_got": "3595469a2c80c33af16fca31efb6968d53e314f3aa4675446ab2853c24f7dddb",
+   "sha_ok": false
   },
   {
    "url": "https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](44.793000,20.444500,44.816000,20.484000);out geom;",
@@ -6222,10 +6257,10 @@
  ],
  "poslednji_retry": {
   "alat": "75_replay_retry.py",
-  "pokrenuto": "2026-12-05T00:54:24.101141+00:00",
-  "retried": 85,
+  "pokrenuto": "2026-12-05T01:07:32.137457+00:00",
+  "retried": 95,
   "ok": 1,
-  "razlikuje_se": 70,
-  "greska": 14
+  "razlikuje_se": 77,
+  "greska": 17
  }
 }

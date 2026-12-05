@@ -1,15 +1,15 @@
 {
  "alat": "75_replay_retry.py",
- "pokrenuto": "2026-12-05T00:54:24.101141+00:00",
+ "pokrenuto": "2026-12-05T01:07:32.137457+00:00",
  "rezim": "retry palih (3x ponavljanje na 429/5xx/timeout, delay 0.6s)",
- "ciljeva_palih_u_punom_replayu": 69,
- "ciljeva_retried": 85,
+ "ciljeva_palih_u_punom_replayu": 66,
+ "ciljeva_retried": 95,
  "preskoceno": [],
  "ok_sha_i_bytes": 1,
- "razlikuje_se": 70,
- "greska": 14,
+ "razlikuje_se": 77,
+ "greska": 17,
  "greska_po_tipu": {
-  "HTTPError": 14
+  "HTTPError": 17
  },
  "out_dir": "D:\\Svemir\\!Projekti\\urban-lab\\.scratch\\replay_retry",
  "rezultati": [
@@ -1078,8 +1078,12 @@
    "layer": "wave4_news_gdelt",
    "bytes_manifest": 20566,
    "sha256_manifest": "6bf9fc96024c3744cfb55928558a3bdf125c471bbac5db31529431b6b24933b0",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 22099,
+   "bytes_ok": false,
+   "sha256_got": "0002a578116f6b5f02f29c4d0b688ff979cc6cc70188131b09a90b161698303f",
+   "sha_ok": false
   },
   {
    "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cauthorships.institutions.id%3AI207056914%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
@@ -1108,6 +1112,130 @@
    "layer": "wave4_science_openalex",
    "bytes_manifest": 49591,
    "sha256_manifest": "9f97606f2d11a93fef17348ab3dff548790388c8c4270669232b5aa248372b05",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI4068193%2Cauthorships.institutions.id%3AI181343428%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_beograd_zagreb.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 426433,
+   "sha256_manifest": "842ca7a728a8840c1d9462df664e029c1029f6ed7a6fd45c21dc81546bce9908",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Belgrade%27%20OR%20%27Beograd%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
+   "local_path": "urban_lab_db/raw/wave5/cordis/cordis_beograd.json",
+   "city": "beograd",
+   "layer": "wave5_science_eu",
+   "bytes_manifest": 2936327,
+   "sha256_manifest": "ad7e720a8c651dc46dbdfe841abc7a489bd6ef8d5c029205c0c02c1f6a567290",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 2975177,
+   "bytes_ok": false,
+   "sha256_got": "f361ba5c7ab5ff78a9b01fd04cc5cffc5e518f6e084529f2e7db5535e6810318",
+   "sha_ok": false
+  },
+  {
+   "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Novi%20Pazar%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
+   "local_path": "urban_lab_db/raw/wave5/cordis/cordis_novi_pazar.json",
+   "city": "novi_pazar",
+   "layer": "wave5_science_eu",
+   "bytes_manifest": 344059,
+   "sha256_manifest": "4859bb0362a6ea54b1eb81c163a4438694b50eab83ff2daea53400f75af1b9da",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 356138,
+   "bytes_ok": false,
+   "sha256_got": "2c8b9c75e45322dcdd414f44bf671e76d5589fc1e697861148ece684d7051536",
+   "sha_ok": false
+  },
+  {
+   "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Sarajevo%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
+   "local_path": "urban_lab_db/raw/wave5/cordis/cordis_sarajevo.json",
+   "city": "sarajevo",
+   "layer": "wave5_science_eu",
+   "bytes_manifest": 1642294,
+   "sha256_manifest": "56d7d74e066f819b82d5cbc00c9ad3aafa51b13a8cbed478a2088d88db4e1ba7",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 1638678,
+   "bytes_ok": false,
+   "sha256_got": "46409ef599f8fc120320b76d3fdada0c61b245bbb1b07cf69f37dab33e72d26e",
+   "sha_ok": false
+  },
+  {
+   "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Travnik%27%20OR%20%27Central%20Bosnia%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
+   "local_path": "urban_lab_db/raw/wave5/cordis/cordis_travnik.json",
+   "city": "travnik",
+   "layer": "wave5_science_eu",
+   "bytes_manifest": 735735,
+   "sha256_manifest": "148b1551b8863065716df6d4643436eca16f89116a6fc97250fdb25bcd23ebed",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 769211,
+   "bytes_ok": false,
+   "sha256_got": "280ab9ab3d1df5aceff04945617981dd2650f3f2386ae36b6ba0c469dbd3f382",
+   "sha_ok": false
+  },
+  {
+   "url": "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Zagreb%27%29&p=1&num=40&srt=Relevance:decreasing&format=json",
+   "local_path": "urban_lab_db/raw/wave5/cordis/cordis_zagreb.json",
+   "city": "zagreb",
+   "layer": "wave5_science_eu",
+   "bytes_manifest": 3066321,
+   "sha256_manifest": "886f33663fbe32401c95aa560fe67177a1c7ac7cf0d785314fb7106b830ad791",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 3110743,
+   "bytes_ok": false,
+   "sha256_got": "62417ca6ba2d038fa49f8bf112576bb3c35a20b4d011495bb9501f2a1d26470d",
+   "sha_ok": false
+  },
+  {
+   "url": "https://overpass-api.de/api/interpreter POST way[\"building\"](NP,TR);out geom",
+   "local_path": "urban_lab_db/raw/wave5/osm_and_sensors/osm_building_footprints_np_tr.geojson",
+   "city": "common",
+   "layer": "wave5_xs_3d_footprints",
+   "bytes_manifest": 8106739,
+   "sha256_manifest": "33afe7c0285426c7060935561728ca9905283a8da7d28486e1b7cb2ae8f8d7a7",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "url": "https://overpass-api.de/api/interpreter POST data=[out:json][timeout:120];way[\"building\"](44.793000,20.405000,44.816000,20.444500);out geom;",
+   "local_path": "urban_lab_db/raw/wave5/osm_and_sensors/overpass_buildings_beograd_part1.json",
+   "city": "beograd",
+   "layer": "wave5_xs_3d_footprints",
+   "bytes_manifest": 1954838,
+   "sha256_manifest": "306d594bc2ec184006068934a20c9829d004f610e690989a1fa735d459b57e81",
+   "http_status": 200,
+   "status": "razlikuje_se",
+   "bytes_got": 1954838,
+   "bytes_ok": true,
+   "sha256_got": "3595469a2c80c33af16fca31efb6968d53e314f3aa4675446ab2853c24f7dddb",
+   "sha_ok": false
+  },
+  {
+   "url": "https://api.ted.europa.eu/v3/notices/search",
+   "local_path": "urban_lab_db/raw/wave5/procurement/ted_v3_awards_zg_srb_bih.json",
+   "city": "common",
+   "layer": "wave5_procurement",
+   "bytes_manifest": 8061449,
+   "sha256_manifest": "ef1627b044a76dd52671ef6179ecf55e92150f1607d098fce120dc632484fdf4",
+   "status": "greska",
+   "error": "HTTPError: HTTP Error 405: Method Not Allowed"
+  },
+  {
+   "url": "https://api.openalex.org/works?filter=authorships.institutions.id%3AI207056914%2Cauthorships.institutions.id%3AI2802424043%2Cpublication_year%3A%3E2015&per-page=1&mailto=urbanlab-research%40svemir.local",
+   "local_path": "urban_lab_db/raw/wave4/science/collab_novi_pazar_travnik.json",
+   "city": "common",
+   "layer": "wave4_science_openalex",
+   "bytes_manifest": 19449,
+   "sha256_manifest": "e052d93434d8ff9bb14d3bc97e48818a7979ee35913801281ad7735dca1252ac",
    "status": "greska",
    "error": "HTTPError: HTTP Error 429: Too Many Requests"
   }

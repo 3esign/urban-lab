@@ -61,6 +61,8 @@ def main():
     ap.add_argument("--timeout", type=int, default=90, help="timeout po zahtevu (s)")
     ap.add_argument("--max-bytes", type=int, default=0, help="preskoci ciljeve vece od N bajtova")
     ap.add_argument("--limit", type=int, default=0, help="obradi najvise N jos-nepokrenutih ciljeva")
+    ap.add_argument("--layer", default="", help="filter po sloju (zarez za vise)")
+    ap.add_argument("--skip-layer", default="", help="preskoci slojeve (zarez za vise)")
     ap.add_argument("--dry-run", action="store_true", help="samo izlistaj ciljeve, bez preuzimanja")
     ap.add_argument("--samo-merge", action="store_true",
                     help="bez fetcha: samo primeni sacuvani progress fajl na replay_manifest.json/.md "
@@ -69,6 +71,12 @@ def main():
 
     merged = json.loads(MERGED_JSON.read_text(encoding="utf-8"))
     pali = [x for x in merged["rezultati"] if x.get("status") == "greska"]
+    if args.layer:
+        slojevi = set(args.layer.split(","))
+        pali = [x for x in pali if x.get("layer") in slojevi]
+    if args.skip_layer:
+        preskoci_slojevi = set(args.skip_layer.split(","))
+        pali = [x for x in pali if x.get("layer") not in preskoci_slojevi]
     poslednji, _tokovi = r73.ucitaj_ciljeve()
 
     # nastavak: vec obradjeni ciljevi iz prethodnog pokretanja (process moze stati na kraju kruga)
