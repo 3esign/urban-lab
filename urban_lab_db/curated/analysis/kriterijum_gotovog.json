@@ -1,12 +1,12 @@
 {
  "alat": "83_kriterijum_gotovog",
  "krug": 46,
- "datum": "2026-12-05T06:07:55.287654+00:00",
+ "datum": "2026-12-05T06:13:31.604635+00:00",
  "kriterijum_gotovog_ispunjen": true,
  "A_audit_manifest": {
   "ok": true,
-  "redova": 757,
-  "ok_redova": 581,
+  "redova": 758,
+  "ok_redova": 582,
   "neuspelih_otvorenih": 0,
   "raw_fajlova": 564,
   "raw_bez_manifesta": 97,

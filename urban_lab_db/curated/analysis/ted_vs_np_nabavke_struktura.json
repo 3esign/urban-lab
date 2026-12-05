@@ -1,0 +1,272 @@
+{
+ "alat": "86_ted_vs_np_nabavke_struktura.py",
+ "krug": "K58 (svezi krug 34)",
+ "datum": "2026-12-05",
+ "otvoreno_pitanje": "OP5 iz literatura/10 (teza 10 - javne nabavke kao signal ekonomije grada): TED/EJN ostalih gradova (v4.2) vs NP struktura",
+ "cpv_konvencija": "radovi=45; dobara=01-44 i 48; usluge=46,47,49-98",
+ "izvori": {
+  "baza": "curated/urban_lab_5cities_v4.sqlite:domain_signals_procurement (1850 redova; BG 200 TED, ZG 300 TED, SA 1050 EJN+TED, TR 300 EJN)",
+  "np_oglasi": "curated/analysis/novi_pazar_oglasi_nabavki_2018_2020.json (data.gov.rs 58ac73db, sodl; 854 oglasa 2018-2020, bez vrednosti)",
+  "preuzimanje": "nema — manifest nepromenjen"
+ },
+ "gradovi_db": {
+  "beograd": {
+   "country_iso3": "SRB",
+   "n": 200,
+   "period": "2020-01-02 .. 2021-09-21",
+   "value_eur_total": 0.0,
+   "value_eur_avg": 0.0,
+   "kategorije": {
+    "dobara": {
+     "n": 47,
+     "v": 0.0
+    },
+    "radovi": {
+     "n": 54,
+     "v": 0.0
+    },
+    "usluge": {
+     "n": 99,
+     "v": 0.0
+    }
+   },
+   "n_sa_brojem_ponudilaca": 0,
+   "single_bidder_n": 0,
+   "single_bidder_udeo": null,
+   "avg_bidders": null,
+   "open_udeo": 0.62,
+   "postupci": {
+    "open": 124,
+    "restricted": 30,
+    "9": 29,
+    "Z": 10,
+    "E": 7
+   },
+   "winner_cr3_value": null,
+   "winner_hhi_value": null
+  },
+  "sarajevo": {
+   "country_iso3": "BIH",
+   "n": 1050,
+   "period": "2020-01-02 .. 2026-11-19",
+   "value_eur_total": 15923308.58,
+   "value_eur_avg": 15165.06,
+   "kategorije": {
+    "dobara": {
+     "n": 485,
+     "v": 7551499.96
+    },
+    "radovi": {
+     "n": 84,
+     "v": 7008926.32
+    },
+    "usluge": {
+     "n": 481,
+     "v": 1362882.2999999998
+    }
+   },
+   "n_sa_brojem_ponudilaca": 850,
+   "single_bidder_n": 108,
+   "single_bidder_udeo": 0.1271,
+   "avg_bidders": 0.474,
+   "open_udeo": 0.2448,
+   "postupci": {
+    "DirectAgreement": 651,
+    "OpenProcedure": 135,
+    "open": 122,
+    "CompetitiveRequest": 61,
+    "restricted": 53,
+    "9": 18,
+    "Z": 4,
+    "neg-wo-call": 3,
+    "NegotiatedProcedureWithoutProcurementNotice": 3
+   },
+   "winner_cr3_value": null,
+   "winner_hhi_value": null
+  },
+  "travnik": {
+   "country_iso3": "BIH",
+   "n": 300,
+   "period": "2026-10-13 .. 2026-11-18",
+   "value_eur_total": 2568119.94,
+   "value_eur_avg": 8560.4,
+   "kategorije": {
+    "usluge": {
+     "n": 122,
+     "v": 521730.68000000005
+    },
+    "radovi": {
+     "n": 36,
+     "v": 1069919.77
+    },
+    "dobara": {
+     "n": 142,
+     "v": 976469.49
+    }
+   },
+   "n_sa_brojem_ponudilaca": 300,
+   "single_bidder_n": 26,
+   "single_bidder_udeo": 0.0867,
+   "avg_bidders": 0.423,
+   "open_udeo": 0.1267,
+   "postupci": {
+    "DirectAgreement": 241,
+    "OpenProcedure": 38,
+    "CompetitiveRequest": 17,
+    "RestrictedProcedure": 3,
+    "NegotiatedProcedureWithoutProcurementNotice": 1
+   },
+   "winner_cr3_value": null,
+   "winner_hhi_value": null
+  },
+  "zagreb": {
+   "country_iso3": "HRV",
+   "n": 300,
+   "period": "2023-12-15 .. 2025-01-30",
+   "value_eur_total": 469038758.13,
+   "value_eur_avg": 1563462.53,
+   "kategorije": {
+    "dobara": {
+     "n": 154,
+     "v": 200889587.27999997
+    },
+    "radovi": {
+     "n": 21,
+     "v": 147692675.63
+    },
+    "usluge": {
+     "n": 125,
+     "v": 120456495.21999998
+    }
+   },
+   "n_sa_brojem_ponudilaca": 0,
+   "single_bidder_n": 0,
+   "single_bidder_udeo": null,
+   "avg_bidders": null,
+   "open_udeo": 0.8833,
+   "postupci": {
+    "open": 265,
+    "neg-wo-call": 19,
+    "neg-w-call": 8,
+    "restricted": 6,
+    "oth-single": 2
+   },
+   "winner_cr3_value": 0.3516,
+   "winner_hhi_value": 0.0616
+  }
+ },
+ "novi_pazar": {
+  "n": 854,
+  "period": "2018-01-01 .. 2020-12-31 (oglasi; vrednosti nisu u skupu)",
+  "godine": {
+   "2018": 368,
+   "2019": 282,
+   "2020": 204
+  },
+  "kategorije": {
+   "dobara": {
+    "n": 504,
+    "v": null
+   },
+   "usluge": {
+    "n": 204,
+    "v": null
+   },
+   "radovi": {
+    "n": 146,
+    "v": null
+   }
+  },
+  "postupci_vrsta_id": {
+   "7": 632,
+   "1": 187,
+   "3": 31,
+   "4": 2,
+   "6": 2
+  },
+  "dominantna_vrsta_postupka": {
+   "id": "7",
+   "n": 632,
+   "udeo": 0.74
+  },
+  "napomena": "UJN oglasi (ne ugovori) - nema vrednosti; klasifikacija po vrsti predmeta iz samog skupa"
+ },
+ "usporedba_strukture": [
+  {
+   "city_id": "beograd",
+   "np_share": {
+    "dobara": 0.5902,
+    "usluge": 0.2389,
+    "radovi": 0.171
+   },
+   "dobara_broj": 47,
+   "dobara_udeo_broj": 0.235,
+   "dobara_udeo_vrednost": null,
+   "usluge_broj": 99,
+   "usluge_udeo_broj": 0.495,
+   "usluge_udeo_vrednost": null,
+   "radovi_broj": 54,
+   "radovi_udeo_broj": 0.27,
+   "radovi_udeo_vrednost": null
+  },
+  {
+   "city_id": "sarajevo",
+   "np_share": {
+    "dobara": 0.5902,
+    "usluge": 0.2389,
+    "radovi": 0.171
+   },
+   "dobara_broj": 485,
+   "dobara_udeo_broj": 0.4619,
+   "dobara_udeo_vrednost": 0.4742,
+   "usluge_broj": 481,
+   "usluge_udeo_broj": 0.4581,
+   "usluge_udeo_vrednost": 0.0856,
+   "radovi_broj": 84,
+   "radovi_udeo_broj": 0.08,
+   "radovi_udeo_vrednost": 0.4402
+  },
+  {
+   "city_id": "travnik",
+   "np_share": {
+    "dobara": 0.5902,
+    "usluge": 0.2389,
+    "radovi": 0.171
+   },
+   "dobara_broj": 142,
+   "dobara_udeo_broj": 0.4733,
+   "dobara_udeo_vrednost": 0.3802,
+   "usluge_broj": 122,
+   "usluge_udeo_broj": 0.4067,
+   "usluge_udeo_vrednost": 0.2032,
+   "radovi_broj": 36,
+   "radovi_udeo_broj": 0.12,
+   "radovi_udeo_vrednost": 0.4166
+  },
+  {
+   "city_id": "zagreb",
+   "np_share": {
+    "dobara": 0.5902,
+    "usluge": 0.2389,
+    "radovi": 0.171
+   },
+   "dobara_broj": 154,
+   "dobara_udeo_broj": 0.5133,
+   "dobara_udeo_vrednost": 0.4283,
+   "usluge_broj": 125,
+   "usluge_udeo_broj": 0.4167,
+   "usluge_udeo_vrednost": 0.2568,
+   "radovi_broj": 21,
+   "radovi_udeo_broj": 0.07,
+   "radovi_udeo_vrednost": 0.3149
+  }
+ ],
+ "zakljucci": [
+  "NP (UJN oglasi 2018-2020, 854): dobara 59.0% / usluge 23.9% / radovi 17.1% po broju; dominantna vrsta postupka id=7 (74.0%). Vrednosti nisu u skupu oglasa.",
+  "Zagreb (HRV, TED) (2023-12-15 .. 2025-01-30, 300 ugovora): po broju dobara/usluge/radovi 51.3/41.7/7.0%; po vrednosti 42.8/25.7/31.5%; otvoreni postupci 88.3%; CR3 pobednika po vrednosti 35.2%, HHI 0.062",
+  "Sarajevo (BIH, EJN+TED) (2020-01-02 .. 2026-11-19, 1050 ugovora): po broju dobara/usluge/radovi 46.2/45.8/8.0%; po vrednosti 47.4/8.6/44.0%; otvoreni postupci 24.5%; single-bidder 12.7% (od 850 sa podatkom)",
+  "Travnik (BIH, EJN) (2026-10-13 .. 2026-11-18, 300 ugovora): po broju dobara/usluge/radovi 47.3/40.7/12.0%; po vrednosti 38.0/20.3/41.7%; otvoreni postupci 12.7%; single-bidder 8.7% (od 300 sa podatkom)",
+  "Beograd (SRB, TED) (2020-01-02 .. 2021-09-21, 200 ugovora): po broju dobara/usluge/radovi 23.5/49.5/27.0%; vrednosti nedostaju (0); otvoreni postupci 62.0%",
+  "Ogranicenja: periodi se ne poklapaju (NP oglasi 2018-2020 bez vrednosti; BG TED 2020-2021 bez vrednosti; ZG TED 2023-2025 sa vrednostima; BiH EJN 2020-2026 SA / 2026 TR); CPV konvencija 45=radovi, 01-44+48=dobara, ostalo=usluge; NP ima sopstvenu klasifikaciju iz skupa. Uporedivo po strukturi (udeli kategorija i postupaka), ne po apsolutnim vrednostima."
+ ]
+}

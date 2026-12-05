@@ -1,0 +1,16 @@
+city_id,grad,kategorija,broj,broj_udeo_pct,vrednost_eur,vrednost_udeo_pct
+beograd,"Beograd (SRB, TED)",dobara,47,23.5,0.0,
+beograd,"Beograd (SRB, TED)",usluge,99,49.5,0.0,
+beograd,"Beograd (SRB, TED)",radovi,54,27.0,0.0,
+sarajevo,"Sarajevo (BIH, EJN+TED)",dobara,485,46.19,7551499.96,47.42
+sarajevo,"Sarajevo (BIH, EJN+TED)",usluge,481,45.81,1362882.3,8.56
+sarajevo,"Sarajevo (BIH, EJN+TED)",radovi,84,8.0,7008926.32,44.02
+travnik,"Travnik (BIH, EJN)",dobara,142,47.33,976469.49,38.02
+travnik,"Travnik (BIH, EJN)",usluge,122,40.67,521730.68,20.32
+travnik,"Travnik (BIH, EJN)",radovi,36,12.0,1069919.77,41.66
+zagreb,"Zagreb (HRV, TED)",dobara,154,51.33,200889587.28,42.83
+zagreb,"Zagreb (HRV, TED)",usluge,125,41.67,120456495.22,25.68
+zagreb,"Zagreb (HRV, TED)",radovi,21,7.0,147692675.63,31.49
+novi_pazar,"Novi Pazar (SRB, UJN oglasi 2018-2020)",dobara,504,59.02,,
+novi_pazar,"Novi Pazar (SRB, UJN oglasi 2018-2020)",usluge,204,23.89,,
+novi_pazar,"Novi Pazar (SRB, UJN oglasi 2018-2020)",radovi,146,17.1,,
