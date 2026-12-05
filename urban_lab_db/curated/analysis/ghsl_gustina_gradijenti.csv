@@ -1,0 +1,148 @@
+city_id,tip,oznaka,sredina_km,pop,celija,povrsina_km2,gustina_st_km2
+beograd,pojas,0-1 km,0.5,53302.0,6,3.638,14650.6
+beograd,pojas,1-2 km,1.5,68900.0,14,8.489,8116.2
+beograd,pojas,2-3 km,2.5,97845.2,26,15.766,6206.2
+beograd,pojas,3-4 km,3.5,129049.1,36,21.829,5911.7
+beograd,pojas,4-5 km,4.5,145624.4,44,26.68,5458.1
+beograd,pojas,5-6 km,5.5,173591.9,58,35.169,4935.9
+beograd,pojas,6-7 km,6.5,175451.2,67,40.627,4318.5
+beograd,pojas,7-8 km,7.5,164774.8,79,47.902,3439.8
+beograd,pojas,8-9 km,8.5,119898.4,88,53.36,2247.0
+beograd,pojas,9-10 km,9.5,94757.0,100,60.637,1562.7
+beograd,pojas,10-11 km,10.5,61643.5,108,65.489,941.3
+beograd,pojas,11-12 km,11.5,54522.2,112,67.915,802.8
+beograd,pojas,12-13 km,12.5,42977.4,119,72.161,595.6
+beograd,pojas,13-14 km,13.5,33333.8,121,73.371,454.3
+beograd,pojas,14-15 km,14.5,19234.3,126,76.404,251.7
+beograd,pojas,15-16 km,15.5,24903.4,127,77.011,323.4
+beograd,pojas,16-17 km,16.5,30342.9,131,79.452,381.9
+beograd,pojas,17-18 km,17.5,32379.7,126,76.435,423.6
+beograd,pojas,18-19 km,18.5,25395.1,140,84.927,299.0
+beograd,pojas,19-20 km,19.5,18732.2,140,84.937,220.5
+beograd,pojas,20-21 km,20.5,13562.1,131,79.494,170.6
+beograd,pojas,21-22 km,21.5,13822.5,141,85.574,161.5
+beograd,pojas,22-23 km,22.5,9995.5,135,81.95,122.0
+beograd,pojas,23-24 km,23.5,9749.1,127,77.128,126.4
+beograd,pojas,24-25 km,24.5,11889.4,125,75.939,156.6
+beograd,prsten,0-1 km (CBD),,53302.0,,3.638,14650.6
+beograd,prsten,1-3 km (Inner),,166745.2,,24.255,6874.7
+beograd,prsten,3-6 km (Urban),,448265.3,,83.679,5357.0
+beograd,prsten,6-15 km (Suburban),,766592.7,,557.867,1374.1
+beograd,prsten,15+ km (Hinterland L),,450563.4,,2537.862,177.5
+zagreb,pojas,0-1 km,0.5,38951.3,5,2.979,13075.9
+zagreb,pojas,1-2 km,1.5,77695.2,16,9.533,8150.4
+zagreb,pojas,2-3 km,2.5,96850.5,27,16.087,6020.6
+zagreb,pojas,3-4 km,3.5,96802.3,37,22.045,4391.1
+zagreb,pojas,4-5 km,4.5,88946.6,48,28.598,3110.3
+zagreb,pojas,5-6 km,5.5,101959.6,57,33.96,3002.3
+zagreb,pojas,6-7 km,6.5,80247.1,70,41.706,1924.1
+zagreb,pojas,7-8 km,7.5,46139.0,74,44.089,1046.5
+zagreb,pojas,8-9 km,8.5,35666.6,82,48.851,730.1
+zagreb,pojas,9-10 km,9.5,27815.8,76,45.275,614.4
+zagreb,pojas,10-11 km,10.5,26634.5,72,42.897,620.9
+zagreb,pojas,11-12 km,11.5,15408.4,53,31.57,488.1
+zagreb,pojas,12-13 km,12.5,7695.6,50,29.784,258.4
+zagreb,pojas,13-14 km,13.5,6457.6,50,29.782,216.8
+zagreb,pojas,14-15 km,14.5,5880.9,48,28.601,205.6
+zagreb,pojas,15-16 km,15.5,9985.9,63,37.54,266.0
+zagreb,pojas,16-17 km,16.5,4100.2,59,35.162,116.6
+zagreb,pojas,17-18 km,17.5,4984.5,61,36.353,137.1
+zagreb,pojas,18-19 km,18.5,2698.1,52,30.989,87.1
+zagreb,pojas,19-20 km,19.5,1540.7,41,24.447,63.0
+zagreb,pojas,20-21 km,20.5,498.3,17,10.134,49.2
+zagreb,pojas,21-22 km,21.5,6.6,6,3.576,1.8
+zagreb,pojas,22-23 km,22.5,0.0,2,1.196,
+zagreb,prsten,0-1 km (CBD),,38951.3,,2.979,13075.9
+zagreb,prsten,1-3 km (Inner),,174545.7,,25.619,6813.1
+zagreb,prsten,3-6 km (Urban),,287708.5,,84.603,3400.7
+zagreb,prsten,6-15 km (Suburban),,251945.5,,342.556,735.5
+zagreb,prsten,15+ km (Hinterland L),,23814.3,,179.397,132.7
+sarajevo,pojas,0-1 km,0.5,25332.8,6,3.698,6850.1
+sarajevo,pojas,1-2 km,1.5,30825.3,14,8.629,3572.3
+sarajevo,pojas,2-3 km,2.5,27672.1,20,12.326,2245.0
+sarajevo,pojas,3-4 km,3.5,28744.1,22,13.557,2120.2
+sarajevo,pojas,4-5 km,4.5,22666.2,27,16.636,1362.5
+sarajevo,pojas,5-6 km,5.5,27227.6,28,17.25,1578.4
+sarajevo,pojas,6-7 km,6.5,23370.0,33,20.329,1149.6
+sarajevo,pojas,7-8 km,7.5,27378.8,37,22.792,1201.2
+sarajevo,pojas,8-9 km,8.5,27759.1,40,24.64,1126.6
+sarajevo,pojas,9-10 km,9.5,14642.7,46,28.33,516.9
+sarajevo,pojas,10-11 km,10.5,14633.5,47,28.949,505.5
+sarajevo,pojas,11-12 km,11.5,10419.3,56,34.49,302.1
+sarajevo,pojas,12-13 km,12.5,9866.8,67,41.271,239.1
+sarajevo,pojas,13-14 km,13.5,4107.2,73,44.971,91.3
+sarajevo,pojas,14-15 km,14.5,3879.9,82,50.514,76.8
+sarajevo,pojas,15-16 km,15.5,5052.8,78,48.059,105.1
+sarajevo,pojas,16-17 km,16.5,7703.8,84,51.764,148.8
+sarajevo,pojas,17-18 km,17.5,6460.1,90,55.468,116.5
+sarajevo,pojas,18-19 km,18.5,7581.8,105,64.732,117.1
+sarajevo,pojas,19-20 km,19.5,3104.1,104,64.135,48.4
+sarajevo,pojas,20-21 km,20.5,1844.6,101,62.298,29.6
+sarajevo,pojas,21-22 km,21.5,1003.6,95,58.61,17.1
+sarajevo,pojas,22-23 km,22.5,827.1,97,59.841,13.8
+sarajevo,pojas,23-24 km,23.5,1075.3,93,57.388,18.7
+sarajevo,pojas,24-25 km,24.5,1369.0,93,57.403,23.8
+sarajevo,prsten,0-1 km (CBD),,25332.8,,3.698,6850.1
+sarajevo,prsten,1-3 km (Inner),,58497.4,,20.955,2791.6
+sarajevo,prsten,3-6 km (Urban),,78637.9,,47.443,1657.5
+sarajevo,prsten,6-15 km (Suburban),,136057.2,,296.287,459.2
+sarajevo,prsten,15+ km (Hinterland L),,40956.8,,844.088,48.5
+novi_pazar,pojas,0-1 km,0.5,36009.6,5,3.119,11545.9
+novi_pazar,pojas,1-2 km,1.5,41591.5,16,9.98,4167.3
+novi_pazar,pojas,2-3 km,2.5,13380.1,26,16.218,825.0
+novi_pazar,pojas,3-4 km,3.5,7610.1,36,22.456,338.9
+novi_pazar,pojas,4-5 km,4.5,4377.5,44,27.446,159.5
+novi_pazar,pojas,5-6 km,5.5,2377.5,52,32.435,73.3
+novi_pazar,pojas,6-7 km,6.5,2615.9,67,41.793,62.6
+novi_pazar,pojas,7-8 km,7.5,1993.2,73,45.535,43.8
+novi_pazar,pojas,8-9 km,8.5,1438.5,89,55.516,25.9
+novi_pazar,pojas,9-10 km,9.5,1213.1,88,54.893,22.1
+novi_pazar,pojas,10-11 km,10.5,986.6,89,55.519,17.8
+novi_pazar,pojas,11-12 km,11.5,1159.5,83,51.782,22.4
+novi_pazar,pojas,12-13 km,12.5,630.7,89,55.53,11.4
+novi_pazar,pojas,13-14 km,13.5,968.8,81,50.537,19.2
+novi_pazar,pojas,14-15 km,14.5,385.2,74,46.165,8.3
+novi_pazar,pojas,15-16 km,15.5,226.1,51,31.806,7.1
+novi_pazar,pojas,16-17 km,16.5,231.5,47,29.303,7.9
+novi_pazar,pojas,17-18 km,17.5,331.6,35,21.814,15.2
+novi_pazar,pojas,18-19 km,18.5,235.1,28,17.441,13.5
+novi_pazar,pojas,19-20 km,19.5,235.3,25,15.57,15.1
+novi_pazar,pojas,20-21 km,20.5,293.1,18,11.209,26.1
+novi_pazar,pojas,21-22 km,21.5,346.8,18,11.208,30.9
+novi_pazar,pojas,22-23 km,22.5,542.0,16,9.962,54.4
+novi_pazar,pojas,23-24 km,23.5,676.8,14,8.716,77.7
+novi_pazar,pojas,24-25 km,24.5,160.0,16,9.96,16.1
+novi_pazar,prsten,0-1 km (CBD),,36009.6,,3.119,11545.9
+novi_pazar,prsten,1-3 km (Inner),,54971.6,,26.198,2098.3
+novi_pazar,prsten,3-6 km (Urban),,14365.0,,82.337,174.5
+novi_pazar,prsten,6-15 km (Suburban),,11391.3,,457.27,24.9
+novi_pazar,prsten,15+ km (Hinterland L),,3397.0,,174.455,19.5
+travnik,pojas,0-1 km,0.5,8994.6,5,3.063,2936.8
+travnik,pojas,1-2 km,1.5,4973.6,16,9.801,507.5
+travnik,pojas,2-3 km,2.5,4239.7,24,14.701,288.4
+travnik,pojas,3-4 km,3.5,2594.7,36,22.05,117.7
+travnik,pojas,4-5 km,4.5,3278.7,39,23.887,137.3
+travnik,pojas,5-6 km,5.5,4734.6,46,28.171,168.1
+travnik,pojas,6-7 km,6.5,3567.8,49,30.004,118.9
+travnik,pojas,7-8 km,7.5,8099.8,57,34.904,232.1
+travnik,pojas,8-9 km,8.5,4723.0,65,39.8,118.7
+travnik,pojas,9-10 km,9.5,1893.4,69,42.242,44.8
+travnik,pojas,10-11 km,10.5,1228.9,66,40.4,30.4
+travnik,pojas,11-12 km,11.5,1330.4,73,44.679,29.8
+travnik,pojas,12-13 km,12.5,1213.1,68,41.613,29.2
+travnik,pojas,13-14 km,13.5,1040.8,71,43.444,24.0
+travnik,pojas,14-15 km,14.5,636.3,66,40.379,15.8
+travnik,pojas,15-16 km,15.5,854.9,51,31.192,27.4
+travnik,pojas,16-17 km,16.5,308.0,43,26.298,11.7
+travnik,pojas,17-18 km,17.5,410.4,33,20.185,20.3
+travnik,pojas,18-19 km,18.5,170.0,22,13.458,12.6
+travnik,pojas,19-20 km,19.5,28.0,16,9.785,2.9
+travnik,pojas,20-21 km,20.5,47.5,10,6.115,7.8
+travnik,pojas,21-22 km,21.5,68.6,5,3.057,22.4
+travnik,pojas,22-23 km,22.5,0.0,1,0.611,
+travnik,pojas,23-24 km,23.5,77.7,3,1.833,42.4
+travnik,prsten,0-1 km (CBD),,8994.6,,3.063,2936.8
+travnik,prsten,1-3 km (Inner),,9213.3,,24.502,376.0
+travnik,prsten,3-6 km (Urban),,10608.1,,74.108,143.1
+travnik,prsten,6-15 km (Suburban),,23733.4,,357.465,66.4
+travnik,prsten,15+ km (Hinterland L),,1965.2,,112.534,17.5
