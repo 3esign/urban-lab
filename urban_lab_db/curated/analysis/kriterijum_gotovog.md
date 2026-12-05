@@ -4,7 +4,7 @@
 
 | Stavka | Rezultat |
 |---|---|
-| A · audit 37 nad manifest.jsonl: 0 otvorenih neuspelih | 0 otvorenih (729 redova, režim brzo (bez SHA)) — OK |
+| A · audit 37 nad manifest.jsonl: 0 otvorenih neuspelih | 0 otvorenih (730 redova, režim brzo (bez SHA)) — OK |
 | B · raw fajlovi bez manifesta sa poreklom | 97/97 — OK |
 | C · prave OSM osnove NP+TR u boundaries + server.mjs glob | fajlovi: osm_building_footprints_np_tr.geojson, osm_building_footprints_szg_bg.geojson; server.mjs učitava: da — OK |
 | D · literatura sesije (cilj plana) | provereno — C:\Svemir\data\sessions\c1795903849537sm4w\literatura |
