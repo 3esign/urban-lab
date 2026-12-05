@@ -1,8 +1,8 @@
 # Replay manifest.jsonl — pun replay po isečcima
 
-Spojeno: 2026-12-04T23:52:27.194641+00:00 · isečaka: 10 · provereno: 452/452 · ok (SHA+bytes): 193 · razlikuje se: 190 · greska: 69 · tokova bez fajla preskoceno: 2
+Spojeno: 2026-12-04T23:52:27.194641+00:00 · isečaka: 10 · provereno: 452/452 · ok (SHA+bytes): 194 · razlikuje se: 192 · greska: 66 · tokova bez fajla preskoceno: 2
 
-Poslednji retry (75_replay_retry.py, 2026-12-05T00:40:42.953956+00:00): 137 palih ciljeva ponovljeno · ok 0 · razlikuje se 68 · jos uvek greska 69
+Poslednji retry (75_replay_retry.py, 2026-12-05T00:54:24.101141+00:00): 85 palih ciljeva ponovljeno · ok 1 · razlikuje se 70 · jos uvek greska 14
 
 ## Isečci
 
@@ -22,16 +22,16 @@ Poslednji retry (75_replay_retry.py, 2026-12-05T00:40:42.953956+00:00): 137 pali
 | grad | ok | razlikuje_se | greska |
 |---|---|---|---|
 | beograd | 5 | 32 | 11 |
-| common | 98 | 22 | 17 |
+| common | 98 | 23 | 16 |
 | novi_pazar | 25 | 31 | 13 |
-| sarajevo | 4 | 45 | 11 |
+| sarajevo | 4 | 46 | 10 |
 | travnik | 5 | 27 | 9 |
-| zagreb | 56 | 33 | 8 |
+| zagreb | 57 | 33 | 7 |
 
 ## Greške po tipu
 
-- HTTPError: 67
-- TimeoutError: 2
+- HTTPError: 65
+- TimeoutError: 1
 
 ## Nepoklapanja i greške (svi ne-ok zapisi)
 
@@ -74,7 +74,6 @@ Poslednji retry (75_replay_retry.py, 2026-12-05T00:40:42.953956+00:00): 137 pali
 - `razlikuje_se` · urban_lab_db/raw/travnik/osm_economic_pois_travnik.json · http 200 sha_ok=False bytes_ok=True · https://overpass-api.de/api/interpreter
 - `razlikuje_se` · urban_lab_db/raw/wave2_l/apr_beograd_hinterland.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
 - `razlikuje_se` · urban_lab_db/raw/wave2_l/apr_novi_pazar_hinterland.jsonl · http 200 sha_ok=False bytes_ok=False · https://openapi.apr.gov.rs/api/opendata/companies
-- `greska` · urban_lab_db/raw/wave2_l/ckan_dl_geoportal-gradske-trznice_a24500.csv · HTTPError: HTTP Error 404: Not Found · https://opendata.arcgis.com/api/v3/datasets/55461536a14e46a69c81a0a67e56c53f_0/downloads/data?format=csv&spati
 - `razlikuje_se` · urban_lab_db/raw/wave2_l/fzs_kantoni_index.html · http 200 sha_ok=False bytes_ok=True · https://fzs.ba/index.php/publikacije/godisnji-bilteni/kantoni-u-brojkama/
 - `greska` · urban_lab_db/raw/wave2_l/fzs_zdk_kantbr4.pdf · HTTPError: HTTP Error 404: Not Found · https://fzs.ba/Podaci/KantBr4.pdf
 - `greska` · urban_lab_db/raw/wave2_l/rzs_popis_poljoprivrede_2023.html · HTTPError: HTTP Error 404: Not Found · https://popispoljoprivrede.stat.gov.rs/sr-Latn/rezultati/
@@ -103,11 +102,11 @@ Poslednji retry (75_replay_retry.py, 2026-12-05T00:40:42.953956+00:00): 137 pali
 - `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_travnik.geojson · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/bosnia-herzegovina-latest-free.shp.zip
 - `razlikuje_se` · urban_lab_db/raw/wave3_osm/geofabrik_landuse_zagreb.geojson · http 200 sha_ok=False bytes_ok=False · https://download.geofabrik.de/europe/croatia-latest-free.shp.zip
 - `razlikuje_se` · urban_lab_db/raw/wave4/mobility_and_permits/rzs_permits_buildings.json · [14/137] TimeoutError The read operation timed out � cekam 10s (pokusaj 1/2) · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050202IND01/1/json
-- `greska` · urban_lab_db/raw/wave4/mobility_and_permits/rzs_permits_dwellings.json · TimeoutError: The read operation timed out · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/json
+- `razlikuje_se` · urban_lab_db/raw/wave4/mobility_and_permits/rzs_permits_dwellings.json · TimeoutError: The read operation timed out · https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050204IND01/1/json
 - `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_beograd.json · [16/137] HTTPError HTTP Error 429: Too Many Requests � cekam 10s (pokusaj 1/2) · https://api.gdeltproject.org/api/v2/doc/doc?query=Belgrade+%28economy+OR+urban+OR+housing+OR+protest+OR+infras
 - `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_novi_pazar.json · http 200 sha_ok=False bytes_ok=False · https://api.gdeltproject.org/api/v2/doc/doc?query=%22Novi+Pazar%22+%28Serbia+OR+economy+OR+protest+OR+road+OR+
 - `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo.json · [17/137] HTTPError HTTP Error 429: Too Many Requests � cekam 10s (pokusaj 1/2) · https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+pollution+OR+infrastr
-- `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo_retry.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+infrastructure+OR+inv
+- `razlikuje_se` · urban_lab_db/raw/wave4/news/gdelt_artlist_sarajevo_retry.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Sarajevo+%28economy+OR+urban+OR+air+OR+infrastructure+OR+inv
 - `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_travnik_retry.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+touris
 - `greska` · urban_lab_db/raw/wave4/news/gdelt_artlist_zagreb.json · HTTPError: HTTP Error 429: Too Many Requests · https://api.gdeltproject.org/api/v2/doc/doc?query=Zagreb+%28economy+OR+urban+OR+housing+OR+transport+OR+infras
 - `razlikuje_se` · urban_lab_db/raw/wave4/news/rss_biznisinfo.xml · http 200 sha_ok=False bytes_ok=False · https://www.biznisinfo.ba/feed/

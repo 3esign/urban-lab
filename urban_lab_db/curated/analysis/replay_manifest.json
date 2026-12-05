@@ -67,12 +67,12 @@
  "ciljeva_ukupno": 452,
  "tokova_bez_fajla_preskoceno": 2,
  "ciljeva_provereno": 452,
- "ok_sha_i_bytes": 193,
- "razlikuje_se": 190,
- "greska": 69,
+ "ok_sha_i_bytes": 194,
+ "razlikuje_se": 192,
+ "greska": 66,
  "greska_po_tipu": {
-  "HTTPError": 67,
-  "TimeoutError": 2
+  "HTTPError": 65,
+  "TimeoutError": 1
  },
  "po_gradu": {
   "beograd": {
@@ -82,9 +82,9 @@
   },
   "common": {
    "ok_lokalno": 2,
-   "razlikuje_se": 22,
+   "razlikuje_se": 23,
    "ok": 96,
-   "greska": 17
+   "greska": 16
   },
   "novi_pazar": {
    "razlikuje_se": 31,
@@ -93,8 +93,8 @@
   },
   "sarajevo": {
    "ok": 4,
-   "razlikuje_se": 45,
-   "greska": 11
+   "razlikuje_se": 46,
+   "greska": 10
   },
   "travnik": {
    "ok": 5,
@@ -102,9 +102,9 @@
    "greska": 9
   },
   "zagreb": {
-   "greska": 8,
-   "ok": 56,
-   "razlikuje_se": 33
+   "ok": 57,
+   "razlikuje_se": 33,
+   "greska": 7
   }
  },
  "rezultati": [
@@ -1499,8 +1499,13 @@
    "layer": "wave2_ckan_data",
    "bytes_manifest": 6836,
    "sha256_manifest": "96662e180f1cc6de4f5c96f6d89e25957e520c3b869f892f46b39e2840517376",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 404: Not Found"
+   "status": "ok",
+   "error": "HTTPError: HTTP Error 404: Not Found",
+   "http_status": 200,
+   "bytes_got": 6836,
+   "bytes_ok": true,
+   "sha256_got": "96662e180f1cc6de4f5c96f6d89e25957e520c3b869f892f46b39e2840517376",
+   "sha_ok": true
   },
   {
    "url": "https://data.gov.hr/ckan/dataset/0d31844b-19c5-412f-a8ad-eb6f1f21ecbd/resource/d916eef6-0626-4fd9-8226-bc9ce1a209ec/download/popis_trgovackih_drustava_konacno.xlsx",
@@ -2893,8 +2898,13 @@
    "layer": "wave4_rzs_permits",
    "bytes_manifest": 46085941,
    "sha256_manifest": "7809526d06c70a165407918032aed93d63d54a91542045add43171d536de49f2",
-   "status": "greska",
-   "error": "TimeoutError: The read operation timed out"
+   "status": "razlikuje_se",
+   "error": "TimeoutError: The read operation timed out",
+   "http_status": 200,
+   "bytes_got": 46085941,
+   "bytes_ok": true,
+   "sha256_got": "f7ddfb516586ba22ef541810bad859e9bfaac947fb3e338b0cb95dd39b785cf1",
+   "sha_ok": false
   },
   {
    "url": "https://data.gov.rs/s/resources/prosecne-cene-nepokretnosti-na-podrucju-opstine-sjenica-u-2026-godini/20260609-104652/prosecne-cene-nepokretnosti-sjenica-2026.xlsx",
@@ -2965,8 +2975,13 @@
    "layer": "wave4_news_gdelt",
    "bytes_manifest": 20169,
    "sha256_manifest": "88cd4922aae42692bd3a4d7386b936a2e07eaa493b9c66efacea255303e3d2b2",
-   "status": "greska",
-   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "status": "razlikuje_se",
+   "error": "HTTPError: HTTP Error 429: Too Many Requests",
+   "http_status": 200,
+   "bytes_got": 20290,
+   "bytes_ok": false,
+   "sha256_got": "75747f23e0505ae8bb488636435484a4a45e50375d55887cbe3aa2e0c08de34e",
+   "sha_ok": false
   },
   {
    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json",
@@ -6207,10 +6222,10 @@
  ],
  "poslednji_retry": {
   "alat": "75_replay_retry.py",
-  "pokrenuto": "2026-12-05T00:40:42.953956+00:00",
-  "retried": 137,
-  "ok": 0,
-  "razlikuje_se": 68,
-  "greska": 69
+  "pokrenuto": "2026-12-05T00:54:24.101141+00:00",
+  "retried": 85,
+  "ok": 1,
+  "razlikuje_se": 70,
+  "greska": 14
  }
 }
