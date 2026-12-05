@@ -1,0 +1,465 @@
+{
+ "datum": "2026-12-05",
+ "skripta": "82_novi_pazar_nabavke_2021plus_sonda.py",
+ "org_np_broj_skupova": 67,
+ "org_np_nabavke": [],
+ "ujn_skup": {
+  "id": "58ac73dbcbe3c810aa69cd4d",
+  "title": "Подаци из Огласа јавних набавки са Портала јавних набавки",
+  "license": "sodl",
+  "organization": "Канцеларија за јавне набавке",
+  "resursi": [
+   {
+    "format": "zip",
+    "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112607/opendata-2013.zip",
+    "poslednja_izmena": "2026-10-20T11:26:22.882000+00:00",
+    "godina_iz_putanje": "opendata-2013.zip"
+   },
+   {
+    "format": "zip",
+    "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112605/opendata-2014.zip",
+    "poslednja_izmena": "2026-10-20T11:27:41.223000+00:00",
+    "godina_iz_putanje": "opendata-2014.zip"
+   },
+   {
+    "format": "zip",
+    "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112601/opendata-2015.zip",
+    "poslednja_izmena": "2026-10-20T11:27:35.049000+00:00",
+    "godina_iz_putanje": "opendata-2015.zip"
+   },
+   {
+    "format": "zip",
+    "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112559/opendata-2016.zip",
+    "poslednja_izmena": "2026-10-20T11:27:28.626000+00:00",
+    "godina_iz_putanje": "opendata-2016.zip"
+   },
+   {
+    "format": "zip",
+    "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112557/opendata-2017.zip",
+    "poslednja_izmena": "2026-10-20T11:27:22.395000+00:00",
+    "godina_iz_putanje": "opendata-2017.zip"
+   },
+   {
+    "format": "csv",
+    "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112555/opendata-2018.csv",
+    "poslednja_izmena": "2026-10-20T11:27:16.035000+00:00",
+    "godina_iz_putanje": "opendata-2018.csv"
+   },
+   {
+    "format": "xlsx",
+    "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112425/opendata-2019.xlsx",
+    "poslednja_izmena": "2026-10-20T11:25:03.774000+00:00",
+    "godina_iz_putanje": "opendata-2019.xlsx"
+   },
+   {
+    "format": "xlsx",
+    "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112423/opendata-2020.xlsx",
+    "poslednja_izmena": "2026-10-20T11:25:29.995000+00:00",
+    "godina_iz_putanje": "opendata-2020.xlsx"
+   },
+   {
+    "format": "xlsx",
+    "url": "https://portal.ujn.gov.rs/OpenD/OpenData_2020.xlsx",
+    "poslednja_izmena": "2026-10-22T08:40:45.295000+00:00",
+    "godina_iz_putanje": "OpenData_2020.xlsx"
+   }
+  ]
+ },
+ "ujn_skup_godine_resursa": [
+  "2013",
+  "2014",
+  "2015",
+  "2016",
+  "2017",
+  "2018",
+  "2019",
+  "2020"
+ ],
+ "ujn_skup_resursi_bruto": [
+  "OpenData_2020.xlsx",
+  "opendata-2013.zip",
+  "opendata-2014.zip",
+  "opendata-2015.zip",
+  "opendata-2016.zip",
+  "opendata-2017.zip",
+  "opendata-2018.csv",
+  "opendata-2019.xlsx",
+  "opendata-2020.xlsx"
+ ],
+ "org_ujn_skupovi": [
+  {
+   "id": "58ac73dbcbe3c810aa69cd4d",
+   "title": "Подаци из Огласа јавних набавки са Портала јавних набавки",
+   "license": "sodl",
+   "organization": "Канцеларија за јавне набавке",
+   "metadata_modified": null,
+   "resursi": [
+    {
+     "format": "zip",
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112607/opendata-2013.zip",
+     "poslednja_izmena": "2026-10-20T11:26:22.882000+00:00"
+    },
+    {
+     "format": "zip",
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112605/opendata-2014.zip",
+     "poslednja_izmena": "2026-10-20T11:27:41.223000+00:00"
+    },
+    {
+     "format": "zip",
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112601/opendata-2015.zip",
+     "poslednja_izmena": "2026-10-20T11:27:35.049000+00:00"
+    },
+    {
+     "format": "zip",
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112559/opendata-2016.zip",
+     "poslednja_izmena": "2026-10-20T11:27:28.626000+00:00"
+    },
+    {
+     "format": "zip",
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112557/opendata-2017.zip",
+     "poslednja_izmena": "2026-10-20T11:27:22.395000+00:00"
+    },
+    {
+     "format": "csv",
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112555/opendata-2018.csv",
+     "poslednja_izmena": "2026-10-20T11:27:16.035000+00:00"
+    },
+    {
+     "format": "xlsx",
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112425/opendata-2019.xlsx",
+     "poslednja_izmena": "2026-10-20T11:25:03.774000+00:00"
+    },
+    {
+     "format": "xlsx",
+     "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112423/opendata-2020.xlsx",
+     "poslednja_izmena": "2026-10-20T11:25:29.995000+00:00"
+    },
+    {
+     "format": "xlsx",
+     "url": "https://portal.ujn.gov.rs/OpenD/OpenData_2020.xlsx",
+     "poslednja_izmena": "2026-10-22T08:40:45.295000+00:00"
+    }
+   ]
+  },
+  {
+   "id": "58ac43d3cbe3c810aa69cd4c",
+   "title": "Шифарници",
+   "license": "sodl",
+   "organization": "Канцеларија за јавне набавке",
+   "metadata_modified": null,
+   "resursi": [
+    {
+     "format": "csv",
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113729/opstina-ujn-2015.csv",
+     "poslednja_izmena": "2026-10-20T11:41:48.569000+00:00"
+    },
+    {
+     "format": "csv",
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113729/obliksvojine-ujn-2015.csv",
+     "poslednja_izmena": "2026-10-20T11:40:25.549000+00:00"
+    },
+    {
+     "format": "csv",
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113728/mesto-ujn-2015.csv",
+     "poslednja_izmena": "2026-10-20T11:42:03.938000+00:00"
+    },
+    {
+     "format": "csv",
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113728/vrstapostupka-ujn-2015.csv",
+     "poslednja_izmena": "2026-10-20T11:42:23.151000+00:00"
+    },
+    {
+     "format": "csv",
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113728/vrstapostupka-ujn-2015-1-.csv",
+     "poslednja_izmena": "2026-10-20T11:42:39.272000+00:00"
+    },
+    {
+     "format": "csv",
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113728/organizovanje-ujn-2015.csv",
+     "poslednja_izmena": "2026-10-20T11:39:08.604000+00:00"
+    },
+    {
+     "format": "csv",
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113728/kategorija-ujn-2015.csv",
+     "poslednja_izmena": "2026-10-20T11:38:08.992000+00:00"
+    },
+    {
+     "format": "csv",
+     "url": "https://data.gov.rs/s/resources/shifarnitsi/20261020-113727/delatnost-ujn-2015.csv",
+     "poslednja_izmena": "2026-10-20T11:39:46.912000+00:00"
+    }
+   ]
+  }
+ ],
+ "pretrage": {
+  "јавних набавки": {
+   "ukupno": 2,
+   "pogodaka_nabavke": 2,
+   "prvi": [
+    {
+     "id": "58ac73dbcbe3c810aa69cd4d",
+     "title": "Подаци из Огласа јавних набавки са Портала јавних набавки",
+     "license": "sodl",
+     "organization": "Канцеларија за јавне набавке",
+     "metadata_modified": null,
+     "resursi": [
+      {
+       "format": "zip",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112607/opendata-2013.zip",
+       "poslednja_izmena": "2026-10-20T11:26:22.882000+00:00"
+      },
+      {
+       "format": "zip",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112605/opendata-2014.zip",
+       "poslednja_izmena": "2026-10-20T11:27:41.223000+00:00"
+      },
+      {
+       "format": "zip",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112601/opendata-2015.zip",
+       "poslednja_izmena": "2026-10-20T11:27:35.049000+00:00"
+      },
+      {
+       "format": "zip",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112559/opendata-2016.zip",
+       "poslednja_izmena": "2026-10-20T11:27:28.626000+00:00"
+      },
+      {
+       "format": "zip",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112557/opendata-2017.zip",
+       "poslednja_izmena": "2026-10-20T11:27:22.395000+00:00"
+      },
+      {
+       "format": "csv",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112555/opendata-2018.csv",
+       "poslednja_izmena": "2026-10-20T11:27:16.035000+00:00"
+      },
+      {
+       "format": "xlsx",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112425/opendata-2019.xlsx",
+       "poslednja_izmena": "2026-10-20T11:25:03.774000+00:00"
+      },
+      {
+       "format": "xlsx",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112423/opendata-2020.xlsx",
+       "poslednja_izmena": "2026-10-20T11:25:29.995000+00:00"
+      },
+      {
+       "format": "xlsx",
+       "url": "https://portal.ujn.gov.rs/OpenD/OpenData_2020.xlsx",
+       "poslednja_izmena": "2026-10-22T08:40:45.295000+00:00"
+      }
+     ]
+    },
+    {
+     "id": "67ae37ab94e265ebd622792b",
+     "title": "12.7.1 Број земаља које спроводе политике и акционе планове одрживих јавних набавки",
+     "license": "sodl",
+     "organization": "Циљеви одрживог развоја (ЦОР) - Републички завод за статистику ",
+     "metadata_modified": null,
+     "resursi": [
+      {
+       "format": "json",
+       "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/datasetsdg/120701IND01/1/json",
+       "poslednja_izmena": "2026-11-13T10:18:16.736000+00:00"
+      },
+      {
+       "format": "csv",
+       "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/datasetsdg/120701IND01/1/csv",
+       "poslednja_izmena": "2026-11-13T10:21:15.145000+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  "набавки": {
+   "ukupno": 2,
+   "pogodaka_nabavke": 2,
+   "prvi": [
+    {
+     "id": "58ac73dbcbe3c810aa69cd4d",
+     "title": "Подаци из Огласа јавних набавки са Портала јавних набавки",
+     "license": "sodl",
+     "organization": "Канцеларија за јавне набавке",
+     "metadata_modified": null,
+     "resursi": [
+      {
+       "format": "zip",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112607/opendata-2013.zip",
+       "poslednja_izmena": "2026-10-20T11:26:22.882000+00:00"
+      },
+      {
+       "format": "zip",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112605/opendata-2014.zip",
+       "poslednja_izmena": "2026-10-20T11:27:41.223000+00:00"
+      },
+      {
+       "format": "zip",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112601/opendata-2015.zip",
+       "poslednja_izmena": "2026-10-20T11:27:35.049000+00:00"
+      },
+      {
+       "format": "zip",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112559/opendata-2016.zip",
+       "poslednja_izmena": "2026-10-20T11:27:28.626000+00:00"
+      },
+      {
+       "format": "zip",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112557/opendata-2017.zip",
+       "poslednja_izmena": "2026-10-20T11:27:22.395000+00:00"
+      },
+      {
+       "format": "csv",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112555/opendata-2018.csv",
+       "poslednja_izmena": "2026-10-20T11:27:16.035000+00:00"
+      },
+      {
+       "format": "xlsx",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112425/opendata-2019.xlsx",
+       "poslednja_izmena": "2026-10-20T11:25:03.774000+00:00"
+      },
+      {
+       "format": "xlsx",
+       "url": "https://data.gov.rs/s/resources/podatsi-iz-oglasa-javnikh-nabavki-sa-portala-javnikh-nabavki/20261020-112423/opendata-2020.xlsx",
+       "poslednja_izmena": "2026-10-20T11:25:29.995000+00:00"
+      },
+      {
+       "format": "xlsx",
+       "url": "https://portal.ujn.gov.rs/OpenD/OpenData_2020.xlsx",
+       "poslednja_izmena": "2026-10-22T08:40:45.295000+00:00"
+      }
+     ]
+    },
+    {
+     "id": "67ae37ab94e265ebd622792b",
+     "title": "12.7.1 Број земаља које спроводе политике и акционе планове одрживих јавних набавки",
+     "license": "sodl",
+     "organization": "Циљеви одрживог развоја (ЦОР) - Републички завод за статистику ",
+     "metadata_modified": null,
+     "resursi": [
+      {
+       "format": "json",
+       "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/datasetsdg/120701IND01/1/json",
+       "poslednja_izmena": "2026-11-13T10:18:16.736000+00:00"
+      },
+      {
+       "format": "csv",
+       "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/datasetsdg/120701IND01/1/csv",
+       "poslednja_izmena": "2026-11-13T10:21:15.145000+00:00"
+      }
+     ]
+    }
+   ]
+  },
+  "javnih nabavki": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "nabavke": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "ugovori o javnim nabavkama": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "javne nabavke 2021": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "javne nabavke 2022": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "javne nabavke 2023": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "javne nabavke 2024": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "javne nabavke 2025": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "javne nabavke 2026": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "plan javnih nabavki 2026": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "план набавки 2026": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "уговори о јавним набавкама": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "javne nabavke Novi Pazar": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  },
+  "Нови Пазар набавке": {
+   "ukupno": 0,
+   "pogodaka_nabavke": 0,
+   "prvi": []
+  }
+ },
+ "jnportal": {
+  "https://jnportal.ujn.gov.rs/open-data": {
+   "ok": false,
+   "http_status": null,
+   "error": "HTTP 404: Not Found",
+   "bytes": null
+  },
+  "https://jnportal.ujn.gov.rs/api/": {
+   "ok": false,
+   "http_status": null,
+   "error": "HTTP 401: Unauthorized",
+   "bytes": null
+  },
+  "https://jnportal.ujn.gov.rs/OpenD/": {
+   "ok": false,
+   "http_status": null,
+   "error": "HTTP 404: Not Found",
+   "bytes": null
+  },
+  "https://jnportal.ujn.gov.rs/": {
+   "ok": true,
+   "http_status": 200,
+   "error": null,
+   "bytes": 126255
+  }
+ },
+ "zakljucak": {
+  "ujn_oglasi_godine": [
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020"
+  ],
+  "np_orgima_nabavke_skupova": 0,
+  "globalnih_pogodaka_nabavke": 4,
+  "nalaz": "Otvoreni skupovi na data.gov.rs pokrivaju UJN oglase samo za 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020; organizacija Grad Novi Pazar nema nijedan skup sa nabavkama/ugovorima; globalna pretraga (16 upita) daje samo 4 pogodaka (UJN oglasi skup + SDG indikator 12.7.1), nijedan za 2021+. ZAKLJUCAK: nabavke Novog Pazara za 2021+ NISU dostupne kao otvoreni podaci (sodl) na data.gov.rs; jnportal.ujn.gov.rs/api = 401 i /open-data = 404 -> jedini otvoreni izvor ostaju UJN oglasi 2013-2020 (za NP izdvojeni 2018-2020, skripte 61/62). Stavka 'Novi Pazar bez nabavki' se zatvara na nivou dostupnih otvorenih podataka: 854 oglasa 2018-2020 bez ugovorenih vrednosti; 2021+ nije objavljeno otvoreno."
+ }
+}
