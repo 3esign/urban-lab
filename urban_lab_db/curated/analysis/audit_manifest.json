@@ -1,14 +1,14 @@
 {
- "napravljeno": "2026-12-05T03:56:32+00:00",
+ "napravljeno": "2026-12-05T04:16:19+00:00",
  "rezim": "brzo (bez SHA)",
- "redova": 732,
+ "redova": 734,
  "neispravan_json": 0,
- "ok": 556,
+ "ok": 558,
  "neuspelih_redova": 176,
  "neuspelih_kasnije_uspelo": 142,
  "neuspelih": 0,
  "stanje_ok_redova": {
-  "velicina_ok": 457,
+  "velicina_ok": 459,
   "tok_bez_fajla": 62,
   "zamenjen_novijim_redom": 37
  },
@@ -388,7 +388,7 @@
   }
  ],
  "isti_local_path_vise_redova": 29,
- "raw_fajlova": 546,
+ "raw_fajlova": 548,
  "raw_bez_manifesta": 97,
  "raw_bez_manifesta_po_gradu": {
   "common": 1,
