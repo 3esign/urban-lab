@@ -1,0 +1,93 @@
+{
+ "alat": "89_osnove_pokrivenost.py",
+ "pokrenuto": "2026-12-11T12:34:51.112653+00:00",
+ "namena": "pokrivenost pravih OSM osnova zgrada (3D sloj buildings3d) po gradu; zgrada bez osnove ostaje bbox kvadar",
+ "logika": "ista kao urban_lab_app/server.mjs:146-153 (glob osm_building_footprints_*.geojson, first-wins, building_uid + alias_uids)",
+ "baza": "urban_lab_5cities_v4.sqlite (read-only), tabela xs_buildings_3d",
+ "footprint_fajlovi": {
+  "osm_building_footprints_np_tr.geojson": {
+   "features": 23885,
+   "alias_uidova": 54,
+   "bytes": 8801467
+  },
+  "osm_building_footprints_szg_bg.geojson": {
+   "features": 82748,
+   "alias_uidova": 6495,
+   "bytes": 30017050
+  }
+ },
+ "osnova_u_mapi_ukupno": 112356,
+ "po_gradu": {
+  "beograd": {
+   "xs_buildings_3d_redova": 1824,
+   "sa_pravom_osnovom": 1824,
+   "bez_osnove_kvadar": 0,
+   "pokrivenost_pct": 100.0,
+   "sa_visinom_height_m": 1824,
+   "izvor_fajlovi": {
+    "osm_building_footprints_szg_bg.geojson": 1824
+   },
+   "bez_osnove_primeri": []
+  },
+  "zagreb": {
+   "xs_buildings_3d_redova": 6496,
+   "sa_pravom_osnovom": 6495,
+   "bez_osnove_kvadar": 1,
+   "pokrivenost_pct": 100.0,
+   "sa_visinom_height_m": 6496,
+   "izvor_fajlovi": {
+    "osm_building_footprints_szg_bg.geojson": 6495
+   },
+   "bez_osnove_primeri": [
+    "bldg:zg3d:novi_zagreb_istok:3980"
+   ]
+  },
+  "sarajevo": {
+   "xs_buildings_3d_redova": 930,
+   "sa_pravom_osnovom": 930,
+   "bez_osnove_kvadar": 0,
+   "pokrivenost_pct": 100.0,
+   "sa_visinom_height_m": 930,
+   "izvor_fajlovi": {
+    "osm_building_footprints_szg_bg.geojson": 930
+   },
+   "bez_osnove_primeri": []
+  },
+  "novi_pazar": {
+   "xs_buildings_3d_redova": 17200,
+   "sa_pravom_osnovom": 17174,
+   "bez_osnove_kvadar": 26,
+   "pokrivenost_pct": 99.8,
+   "sa_visinom_height_m": 17200,
+   "izvor_fajlovi": {
+    "osm_building_footprints_np_tr.geojson": 17174
+   },
+   "bez_osnove_primeri": [
+    "bldg:osm:way_1443189670",
+    "bldg:osm:way_1443189671",
+    "bldg:osm:way_1571186485"
+   ]
+  },
+  "travnik": {
+   "xs_buildings_3d_redova": 5935,
+   "sa_pravom_osnovom": 5928,
+   "bez_osnove_kvadar": 7,
+   "pokrivenost_pct": 99.9,
+   "sa_visinom_height_m": 5935,
+   "izvor_fajlovi": {
+    "osm_building_footprints_np_tr.geojson": 5928
+   },
+   "bez_osnove_primeri": [
+    "bldg:osm:way_2316524",
+    "bldg:osm:way_2316523",
+    "bldg:osm:way_2272977"
+   ]
+  }
+ },
+ "ukupno": {
+  "xs_buildings_3d_redova": 32385,
+  "sa_pravom_osnovom": 32351,
+  "bez_osnove_kvadar": 34,
+  "pokrivenost_pct": 99.9
+ }
+}

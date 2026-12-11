@@ -154,6 +154,8 @@ Vrsta je izvedena iz imena fajla. Slovo iza broja (b, c, d…) znači popravku i
 
 | `73_replay_manifest.py --mode static-only`, `test_73_replay_static_only.py` | svezi krug 1/3 (GRADNJA): ponovljivost — novi režim `--mode static-only` preskače dinamičke izvore (API-jevi čiji se SHA menja + mrtvi endpointi) koristeći postojeće nalaze iz curated/analysis/replay_manifest.json + replay_permanentne.json + replay_retry.json (`--findings-dir`); na HTTP 429/503 backoff (max(Retry-After, 2s/4s/8s/16s), `--max-backoff-pokusaja` default 5) umesto pada; nad pravim manifestom: 479 ciljeva, 255 dinamičkih preskočeno, 224 statička za replay; offline regresioni test `test_73_replay_static_only.py` (bez mreže, veštački manifest + findings, lažni _urlopen/_sleep): 5/5 prolazi — podela statičko/dinamičko, backoff 429 pa uspeh (čekanja 2s,4s), Retry-After ima prednost, istek pokušaja baca HTTPError, kraj-kraj static-only main |
 
+| `89_osnove_pokrivenost.py` | svezi krug 2/3 (GRADNJA): 3D osnove — izvestaj pokrivenosti pravih OSM osnova zgrada za 5 gradova; ista logika kao server.mjs:146-153 (glob footprints, building_uid+alias_uids, first-wins) nad v4 sqlite read-only; bez mreze, manifest nepromenjen; izlaz curated/analysis/osnove_pokrivenost.json/.md; nalaz: ukupno 32351/32385 = 99,9% (BG 100%, ZG 6495/6496, SA 100%, NP 17174/17200 = 99,8%, TR 5928/5935 = 99,9%), 34 kvadra |
+
 ## Zajedničko
 
 - `common_net.py` — mrežni sloj i upis u `manifest.jsonl`; uvoze ga ostale skripte.
