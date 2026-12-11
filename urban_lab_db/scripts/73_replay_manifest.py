@@ -13,11 +13,19 @@ i kratak .md pored njega. Pokretanje:
   python 73_replay_manifest.py --limit 20                # prvih 20 po putanji
   python 73_replay_manifest.py --sample 12 --max-bytes 50000000   # uzorak za brzu proveru
   python 73_replay_manifest.py                           # PUNA provera svih ciljeva
+  python 73_replay_manifest.py --mode static-only        # samo staticni izvori (SHA se ponavlja)
+
+--mode static-only preskace dinamicke izvore (API-jevi ciji se SHA menja izmedju
+preuzimanja, plus mrtvi endpointi) koristeci postojece nalaze iz
+curated/analysis/replay_manifest.json, replay_permanentne.json i replay_retry.json
+(--findings-dir). Na HTTP 429/503 radi backoff (Retry-After ili 2s,4s,8s,16s) umesto pada.
+Offline regresioni test: python test_73_replay_static_only.py (bez mreze).
 """
 import argparse
 import hashlib
 import json
 import random
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -29,12 +37,19 @@ from common_net import DEFAULT_HEADERS, OVERPASS_UA, OPENALEX_UA
 
 MANIFEST = DB_DIR / "manifest.jsonl"
 
+# Zamenjive u testovima (offline): pravi poziv i pravo cekanje.
+def _urlopen(req, timeout):
+    return urllib.request.urlopen(req, timeout=timeout)
 
-def ucitaj_ciljeve():
+
+_sleep = time.sleep
+
+
+def ucitaj_ciljeve(manifest_path=MANIFEST):
     """Poslednji ok red po local_path; tokovi bez local_path idu u posebnu listu."""
     poslednji = {}
     tokovi = []
-    for l in open(MANIFEST, encoding="utf-8"):
+    for l in open(manifest_path, encoding="utf-8"):
         l = l.strip()
         if not l:
             continue
@@ -46,6 +61,34 @@ def ucitaj_ciljeve():
             continue
         poslednji[r["local_path"]] = r  # manifest je dnevnik: poslednji red pobedjuje
     return poslednji, tokovi
+
+
+def ucitaj_dinamicki_skup(findings_dir):
+    """Skup local_path-ova za koje je vec utvrdjeno da se SHA menja izmedju preuzimanja
+    (dinamicki API-jevi: razlikuje_se/greska u replay nalazima) ili da endpoint vise ne
+    odgovara (permanentne greske). Izvor nalaza: replay_manifest.json, replay_permanentne.json,
+    replay_retry.json iz --findings-dir (podrazumevano curated/analysis)."""
+    din = set()
+    fd = Path(findings_dir)
+
+    def dodaj(ime_fajla, statusi):
+        p = fd / ime_fajla
+        if not p.exists():
+            return
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        for r in d.get("rezultati") or []:
+            if r.get("status") in statusi and r.get("local_path"):
+                din.add(r["local_path"])
+        for r in d.get("permanentne") or []:
+            if r.get("local_path"):
+                din.add(r["local_path"])
+
+    neponovljivi = ("razlikuje_se", "greska", "greska_permanentna")
+    dodaj("replay_manifest.json", neponovljivi)
+    dodaj("replay_permanentne.json", neponovljivi)
+    dodaj("replay_retry.json", neponovljivi)
+    return din
 
 
 def normalizuj(url, request_body):
@@ -96,7 +139,9 @@ def normalizuj(url, request_body):
     return ("http", url), request_body
 
 
-def fetch(url, request_body, timeout):
+def fetch(url, request_body, timeout, max_pokusaja=5):
+    """GET/POST. Na HTTP 429/503 radi backoff umesto pada: cekanje je max(Retry-After,
+    eksponencijalno 2s, 4s, 8s, 16s) i ponovni pokusaj; tek posle max_pokusaja baca dalje."""
     headers = dict(DEFAULT_HEADERS)
     if "overpass" in url:
         headers["User-Agent"] = OVERPASS_UA
@@ -105,14 +150,36 @@ def fetch(url, request_body, timeout):
     data = request_body.encode("utf-8") if request_body else None
     req = urllib.request.Request(url, data=data, headers=headers,
                                  method="POST" if data is not None else "GET")
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.status, resp.read()
+    for pokusaj in range(max_pokusaja):
+        try:
+            with _urlopen(req, timeout) as resp:
+                return resp.status, resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503) and pokusaj < max_pokusaja - 1:
+                cekaj = 0.0
+                try:
+                    ra = e.headers.get("Retry-After") if e.headers else None
+                    if ra:
+                        cekaj = float(ra)
+                except (TypeError, ValueError):
+                    cekaj = 0.0
+                cekaj = max(cekaj, 2.0 * (2 ** pokusaj))
+                _sleep(cekaj)
+                continue
+            raise
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description="Replay manifest.jsonl sa SHA-256 proverom")
     ap.add_argument("--out", default=str(SCRATCH_DIR / "replay"), help="folder za ponovljena preuzimanja (van gita)")
     ap.add_argument("--report", default=str(DB_DIR / "curated" / "analysis" / "replay_manifest.json"))
+    ap.add_argument("--manifest", default=str(MANIFEST), help="putanja do manifest.jsonl (testovi prosledjuju svoj)")
+    ap.add_argument("--mode", choices=("full", "static-only"), default="full",
+                    help="static-only: preskoci dinamicke izvore (SHA se menja) iz nalaza replay*.json")
+    ap.add_argument("--findings-dir", default=str(DB_DIR / "curated" / "analysis"),
+                    help="folder sa replay_manifest.json / replay_permanentne.json / replay_retry.json")
+    ap.add_argument("--max-backoff-pokusaja", type=int, default=5,
+                    help="maksimalno pokusaja na HTTP 429/503 sa backoff-om pre pada")
     ap.add_argument("--limit", type=int, default=0, help="prvih N ciljeva po putanji")
     ap.add_argument("--sample", type=int, default=0, help="nasumicni uzorak N ciljeva (seed 73)")
     ap.add_argument("--city", default="", help="filter po gradu (zarez za vise)")
@@ -121,10 +188,19 @@ def main():
     ap.add_argument("--max-bytes", type=int, default=0, help="preskoci ciljeve vece od N bajtova (0 = bez ogranicenja)")
     ap.add_argument("--timeout", type=int, default=60)
     ap.add_argument("--dry-run", action="store_true", help="samo izlistaj ciljeve, bez preuzimanja")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
-    poslednji, tokovi = ucitaj_ciljeve()
+    poslednji, tokovi = ucitaj_ciljeve(args.manifest)
     ciljevi = sorted(poslednji.values(), key=lambda r: r["local_path"])
+    dinamicki = set()
+    preskoceno_dinamickih = 0
+    if args.mode == "static-only":
+        dinamicki = ucitaj_dinamicki_skup(args.findings_dir)
+        pre = len(ciljevi)
+        ciljevi = [r for r in ciljevi if r.get("local_path") not in dinamicki]
+        preskoceno_dinamickih = pre - len(ciljevi)
+        print(f"static-only: iz nalaza {args.findings_dir} dinamickih izvora: {len(dinamicki)}; "
+              f"preskoceno iz izabranih ciljeva: {preskoceno_dinamickih} od {pre}")
     if args.city:
         gradovi = set(args.city.split(","))
         ciljevi = [r for r in ciljevi if r.get("city") in gradovi]
@@ -141,7 +217,8 @@ def main():
     elif args.limit:
         ciljevi = ciljevi[: args.limit]
 
-    print(f"ciljeva za replay: {len(ciljevi)} od {len(poslednji)} (tokova bez fajla: {len(tokovi)})")
+    print(f"ciljeva za replay: {len(ciljevi)} od {len(poslednji)} (tokova bez fajla: {len(tokovi)})"
+          + (f" [mode=static-only, preskoceno dinamickih: {preskoceno_dinamickih}]" if args.mode == "static-only" else ""))
     if args.dry_run:
         for r in ciljevi:
             print(" ", r["local_path"], r.get("bytes"), r["url"][:100])
@@ -171,7 +248,7 @@ def main():
                 data = src.read_bytes()
                 entry["status"] = "ok_file"
             else:
-                status, data = fetch(url, request_body, args.timeout)
+                status, data = fetch(url, request_body, args.timeout, args.max_backoff_pokusaja)
                 entry["http_status"] = status
                 entry["status"] = "ok"
             entry["bytes_got"] = len(data)
@@ -196,7 +273,11 @@ def main():
     izvestaj = {
         "alat": "73_replay_manifest.py",
         "pokrenuto": datetime.now(timezone.utc).isoformat(),
-        "rezim": ("uzorak" if args.sample else ("prvih " + str(args.limit) if args.limit else "pun")),
+        "mode": args.mode,
+        "rezim": ("static-only / " if args.mode == "static-only" else "") + ("uzorak" if args.sample else ("prvih " + str(args.limit) if args.limit else "pun")),
+        "dinamickih_iz_nalaza": len(dinamicki),
+        "preskoceno_dinamickih": preskoceno_dinamickih,
+        "max_backoff_pokusaja_429": args.max_backoff_pokusaja,
         "ciljeva_ukupno": len(poslednji),
         "tokova_bez_fajla_preskoceno": len(tokovi),
         "ciljeva_provereno": len(rezultati),
@@ -213,6 +294,11 @@ def main():
     md = rep.with_suffix(".md")
     with open(md, "w", encoding="utf-8") as f:
         f.write(f"# Replay manifest.jsonl — {izvestaj['rezim']}\n\n")
+        if izvestaj["mode"] == "static-only":
+            f.write(f"**static-only**: preskoceno dinamickih izvora (SHA se menja / mrtav endpoint, "
+                    f"po nalazima replay_manifest/replay_permanentne/replay_retry): **{izvestaj['preskoceno_dinamickih']}** "
+                    f"(dinamickih u skupu nalaza: {izvestaj['dinamickih_iz_nalaza']}). Na 429/503 backoff do "
+                    f"{izvestaj['max_backoff_pokusaja_429']} pokusaja umesto pada.\n\n")
         f.write(f"Pokrenuto: {izvestaj['pokrenuto']} · ciljeva provereno: {izvestaj['ciljeva_provereno']}"
                 f"/{izvestaj['ciljeva_ukupno']} · ok (SHA+bytes): {izvestaj['ok_sha_i_bytes']}"
                 f" · razlikuje se: {izvestaj['razlikuje_se']} · greska: {izvestaj['greska']}"
