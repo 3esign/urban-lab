@@ -156,6 +156,8 @@ Vrsta je izvedena iz imena fajla. Slovo iza broja (b, c, d…) znači popravku i
 
 | `89_osnove_pokrivenost.py` | svezi krug 2/3 (GRADNJA): 3D osnove — izvestaj pokrivenosti pravih OSM osnova zgrada za 5 gradova; ista logika kao server.mjs:146-153 (glob footprints, building_uid+alias_uids, first-wins) nad v4 sqlite read-only; bez mreze, manifest nepromenjen; izlaz curated/analysis/osnove_pokrivenost.json/.md; nalaz: ukupno 32351/32385 = 99,9% (BG 100%, ZG 6495/6496, SA 100%, NP 17174/17200 = 99,8%, TR 5928/5935 = 99,9%), 34 kvadra |
 
+| `90_prava_izvora_matrica.py` | svezi krug 3/3 (GRADNJA): PRAVA_IZVORA_MATRICA iz postojeceg registra — cita curated/analysis/prava_izvora.json (49 izvora) + manifest.jsonl (samo citanje, bez mreze), za svaki izvor host-token match nad netloc manifest url-ova: broj redova, gradovi, slojevi; izlaz curated/analysis/PRAVA_IZVORA_MATRICA.json/.md; stanje: 38 potvrdjeno / 11 procitano-bez-licence / 0 nepotvrdjeno; najvise redova: api.openalex.org 90, OSM geofabrik/overpass 69, data.zagreb.hr 49, RZS popisi 31, open.ejn.gov.ba 28 (bez licence), ec.europa.eu 26, data.gov.rs 26, api.worldbank.org 25; 45 manifest redova bez prepoznatog izvora (lokalno/file url-ovi) |
+
 ## Zajedničko
 
 - `common_net.py` — mrežni sloj i upis u `manifest.jsonl`; uvoze ga ostale skripte.

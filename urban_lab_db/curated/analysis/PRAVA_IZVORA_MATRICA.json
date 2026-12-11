@@ -1,0 +1,1080 @@
+{
+ "alat": "90_prava_izvora_matrica.py",
+ "pokrenuto": "2026-12-11T12:35:25.811748+00:00",
+ "izvor_podataka": "postojeci registar curated/analysis/prava_izvora.json + manifest.jsonl (samo citanje, bez mreze)",
+ "napomena_registra": "Registar prava izvora. 'potvrdjeno' = tekst uslova/licence procitan na izvoru datuma provere; 'procitano-bez-licence' = izvor procitan, licence nema (podrazumevano autorsko pravo, nije dozvola); 'nepotvrdjeno' = jos nije citano. Ne zamenjuje pravni savet.",
+ "izvora_ukupno": 49,
+ "statusi": {
+  "potvrdjeno": 38,
+  "procitano-bez-licence": 11
+ },
+ "manifest_ok_redova_sa_fajlom": 526,
+ "manifest_redova_bez_prepoznatog_izvora": 45,
+ "matrica": [
+  {
+   "host": "download.geofabrik.de; overpass-api.de; lz4.overpass-api.de; overpass.kumi.systems; overpass.private.coffee; maps.mail.ru",
+   "izvor": "OpenStreetMap (Geofabrik izvodi), takodje maps.mail.ru/overpass zrcala",
+   "licenca": "ODbL",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04; zrcala 2026-12-05",
+   "dokaz_url": "https://www.openstreetmap.org/copyright",
+   "posledica": "Izvedeni OSM slojevi (zgrade, landuse, POI) objavljivati pod ODbL uz atribuciju.",
+   "manifest_redova": 69,
+   "gradovi": [
+    "beograd",
+    "common",
+    "novi_pazar",
+    "sarajevo",
+    "travnik",
+    "zagreb"
+   ],
+   "slojevi": [
+    "osm_economic_pois",
+    "osm_geofabrik_landuse_geojson",
+    "osm_geofabrik_landuse_summary",
+    "osm_geofabrik_pois_transport",
+    "osm_landuse_5cities_curated_geojson",
+    "wave4_xs_3d_osm",
+    "wave5_transit",
+    "wave5_xs_3d",
+    "wave5_xs_3d_footprints"
+   ],
+   "url_primeri": [
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://download.geofabrik.de/europe/bosnia-herzegovina-latest-free.shp.zip"
+   ]
+  },
+  {
+   "host": "ec.europa.eu",
+   "izvor": "Eurostat",
+   "licenca": "CC BY 4.0",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+   "posledica": "Srpski/bosanski redovi Eurostata (zemlje van EU/EFTA) - komercijalna upotreba nije sigurna; za nastavu OK uz atribuciju.",
+   "manifest_redova": 26,
+   "gradovi": [
+    "common",
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "eurostat_urb_clivcon",
+    "eurostat_urb_clma",
+    "eurostat_urb_cpop1",
+    "ghsl_pop_e2025_30ss",
+    "wave2_xl",
+    "wave2_xl_eurostat",
+    "wave5_macro_nuts3"
+   ],
+   "url_primeri": [
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/urb_cpop1?format=JSON&lang=EN&cities=HR001C&cities=RS001C",
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/urb_clma?format=JSON&lang=EN&cities=HR001C&cities=RS001C"
+   ]
+  },
+  {
+   "host": "api.worldbank.org",
+   "izvor": "World Bank indikatori",
+   "licenca": "CC BY 4.0 (World Development Indicators i skupovi Svetske banke po defaultu); izuzeci po skupu",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://datacatalog.worldbank.org/public-licenses ; https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators",
+   "posledica": "WDI indikatori smeju u izvedenu bazu i objavu (i komercijalno) uz atribuciju Svetske banke i oznaku izmena. Raniji URL 'terms-of-use-for-datasets' nije bio citljiv; tacna adresa je /public-licenses.",
+   "manifest_redova": 25,
+   "gradovi": [
+    "common"
+   ],
+   "slojevi": [
+    "macro_worldbank",
+    "wave2_xl_wb",
+    "wave4_sensors"
+   ],
+   "url_primeri": [
+    "https://api.worldbank.org/v2/country/SRB;HRV;BIH/indicator/NY.GDP.PCAP.CD?format=json&per_page=100&date=2018:2025",
+    "https://api.worldbank.org/v2/country/SRB;HRV;BIH/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=100&date=2018:2025"
+   ]
+  },
+  {
+   "host": "air-quality-api.open-meteo.com; archive-api.open-meteo.com",
+   "izvor": "Open-Meteo",
+   "licenca": "CC BY 4.0 (podaci iz API-ja); besplatni API samo nekomercijalno",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://open-meteo.com/en/terms",
+   "posledica": "Nastava/istrazivanje OK; komercijalna upotreba trazi placeni plan.",
+   "manifest_redova": 12,
+   "gradovi": [
+    "beograd",
+    "novi_pazar",
+    "sarajevo",
+    "travnik",
+    "zagreb"
+   ],
+   "slojevi": [
+    "wave4_sensors"
+   ],
+   "url_primeri": [
+    "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=44.8125&longitude=20.4612&hourly=pm10,pm2_5,nitrogen_dioxide,sulphur_dioxide,european_aqi&start_d",
+    "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=45.8131&longitude=15.9775&hourly=pm10,pm2_5,nitrogen_dioxide,sulphur_dioxide,european_aqi&start_d"
+   ]
+  },
+  {
+   "host": "ookla-open-data.s3.amazonaws.com",
+   "izvor": "Ookla Open Data",
+   "licenca": "CC BY-NC-SA 4.0",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://github.com/teamookla/ookla-open-data",
+   "posledica": "Ookla slojevi ne smeju u komercijalni proizvod; izvedeni materijal pod istom licencom.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "common"
+   ],
+   "slojevi": [
+    "wave5_ookla"
+   ],
+   "url_primeri": [
+    "https://ookla-open-data.s3.amazonaws.com/shapefiles/performance/type=fixed/year=2025/quarter=4/2025-10-01_performance_fixed_tiles.zip"
+   ]
+  },
+  {
+   "host": "www.geoboundaries.org; github.com (geoBoundaries)",
+   "izvor": "geoBoundaries gbOpen",
+   "licenca": "CC BY 4.0 / ODbL (po granici, zapis svake granice ima svoju licencu)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.geoboundaries.org/index.html#usage",
+   "posledica": "U README navesti citat; zapise BIH ADM2/ADM3 proveriti pojedinacno (nije jos).",
+   "manifest_redova": 4,
+   "gradovi": [
+    "common"
+   ],
+   "slojevi": [
+    "admin_boundaries_meta"
+   ],
+   "url_primeri": [
+    "https://www.geoboundaries.org/api/current/gbOpen/SRB/ADM2/",
+    "https://www.geoboundaries.org/api/current/gbOpen/HRV/ADM2/"
+   ]
+  },
+  {
+   "host": "api.openalex.org",
+   "izvor": "OpenAlex",
+   "licenca": "CC0 (podaci); API pod posebnim uslovima usluge",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://help.openalex.org/hc/en-us/articles/24397762024087-Pricing",
+   "posledica": "Bibliografski podaci smeju u izvedenu bazu; navesti OpenAlex iz uljudnosti. Pri masovnom preuzimanju poštovati dnevni budzet API-ja.",
+   "manifest_redova": 90,
+   "gradovi": [
+    "beograd",
+    "common",
+    "novi_pazar",
+    "sarajevo",
+    "travnik",
+    "zagreb"
+   ],
+   "slojevi": [
+    "wave4_science_openalex"
+   ],
+   "url_primeri": [
+    "https://api.openalex.org/institutions?search=University+of+Belgrade&per-page=5&mailto=urbanlab-research%40svemir.local",
+    "https://api.openalex.org/institutions?search=Institute+of+Economic+Sciences+Belgrade&per-page=5&mailto=urbanlab-research%40svemir.local"
+   ]
+  },
+  {
+   "host": "api.ted.europa.eu",
+   "izvor": "TED (javne nabavke EU)",
+   "licenca": "Slobodna ponovna upotreba (Odluka Komisije od 12.12.2011); urednicki sadrzaj CC BY 4.0; metapodaci CC0",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://ted.europa.eu/en/legal-notice",
+   "posledica": "Podaci o nabavkama mogu u analizu i objavu; bez TED logotipa; navesti izvor.",
+   "manifest_redova": 2,
+   "gradovi": [
+    "common"
+   ],
+   "slojevi": [
+    "wave5_procurement"
+   ],
+   "url_primeri": [
+    "https://api.ted.europa.eu/v3/notices/search",
+    "https://api.ted.europa.eu/v3/notices/search"
+   ]
+  },
+  {
+   "host": "cordis.europa.eu",
+   "izvor": "CORDIS (EU istrazivacki projekti)",
+   "licenca": "CC BY 4.0 (urednicki sadrzaj)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://cordis.europa.eu/about/legal",
+   "posledica": "Podaci o projektima u izvedenoj bazi uz atribuciju i oznaku izmena. (Raniji URL /about/terms bio 404; tacna adresa je /about/legal.)",
+   "manifest_redova": 5,
+   "gradovi": [
+    "beograd",
+    "novi_pazar",
+    "sarajevo",
+    "travnik",
+    "zagreb"
+   ],
+   "slojevi": [
+    "wave5_science_eu"
+   ],
+   "url_primeri": [
+    "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Belgrade%27%20OR%20%27Beograd%27%29&p=1&num=40&srt=Relevance:decreasing&format=js",
+    "https://cordis.europa.eu/search/en?q=contenttype%3D%27project%27%20AND%20%28%27Zagreb%27%29&p=1&num=40&srt=Relevance:decreasing&format=json"
+   ]
+  },
+  {
+   "host": "data.gov.rs",
+   "izvor": "Portal otvorenih podataka Srbije",
+   "licenca": "Licenca za koriscenje podataka (cl. 26 Zakona o elektronskoj upravi, Sl. glasnik 27/2018)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://data.gov.rs/terms",
+   "posledica": "Skupovi sa data.gov.rs se smeju koristiti uz atribuciju; skupovi koji nose drugu licenciju na stranici skupa idu po njoj (nije proveravano po skupu). [F3n10 sodl] Po skupu provereno za Grad Novi Pazar: 6 budzetskih skupova 2019-2024, svi license='sodl' (API); 19 fajlova preuzeto.",
+   "manifest_redova": 26,
+   "gradovi": [
+    "beograd",
+    "common",
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "budget_sodl",
+    "procurement_rs_ujn_oglasi",
+    "wave4_gtfs",
+    "wave4_official_extra"
+   ],
+   "url_primeri": [
+    "https://data.gov.rs/s/resources/gradski-javni-prevoz-u-beogradu-gtfs/20261105-115729/bgprev-belgrade-rs-3-.zip",
+    "https://data.gov.rs/s/resources/prigradski-javni-prevoz-u-u-beogradu-gtfs/20261105-115922/bgprevsuburb-belgrade-rs-1-.zip"
+   ]
+  },
+  {
+   "host": "data.zagreb.hr",
+   "izvor": "Otvoreni podaci Grada Zagreba (CKAN)",
+   "licenca": "Otvorena dozvola (OD) - 14 od 15 skupova; 1 skup bez licence u metapodacima",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "curated/analysis/zagreb_licence_po_skupu.json (skripta 42_zagreb_licence_po_skupu.py, CKAN package_show po skupu)",
+   "posledica": "14 skupova se sme koristiti i komercijalno uz izjavu o izvoru (Grad Zagreb, poveznica, datum izmene), oznaku izmena i poveznicu na dozvolu. Katastarska opcina (dkp_k_opcina.csv): licenca NIJE potvrdjena - ne objavljivati dok se ne potvrdi; upit Gradu Zagrebu ili DGU.",
+   "manifest_redova": 49,
+   "gradovi": [
+    "zagreb"
+   ],
+   "slojevi": [
+    "boundaries_gc_zip",
+    "ckan_catalog",
+    "ckan_csv",
+    "ckan_shp",
+    "ckan_xlsx",
+    "o-d-matrica-putovanja",
+    "wave2_ckan",
+    "wave2_ckan_data",
+    "wave4_xs_3d_zg",
+    "wave5_zagreb_market",
+    "zg3d-gradska-cetvrt-donji-grad-2022"
+   ],
+   "url_primeri": [
+    "https://data.zagreb.hr/api/3/action/package_search?q=gradske%20%C4%8Detvrti&rows=50",
+    "https://data.zagreb.hr/api/3/action/package_search?q=mjesni%20odbori&rows=50"
+   ]
+  },
+  {
+   "host": "data.gov.hr",
+   "izvor": "Portal otvorenih podataka RH",
+   "licenca": "Otvorena dozvola RH (Pravilnik MU, 29.6.2017, Prilog I.)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://sudovi.hr/sites/default/files/dokumenti/2023-02/Pravilnik%20o%20vrstama%20i%20sadr%C5%BEaju%20dozvola%20kojima%20se%20ure%C4%91uju%20uvjeti%20ponovne%20uporabe%20informacija.pdf; CKAN license_list data.gov.hr -> open-license = https://data.gov.hr/id/licence/otvorena-dozvola-rh",
+   "posledica": "OD se po sadrzaju priblizava CC BY. Za sve skupove sa license_id open-license navesti izvor, datum izmene, poveznicu na dozvolu; naznaciti izmene.",
+   "manifest_redova": 6,
+   "gradovi": [
+    "common",
+    "zagreb"
+   ],
+   "slojevi": [
+    "data_gov_hr_sudreg",
+    "wave2_ckan",
+    "wave2_ckan_data"
+   ],
+   "url_primeri": [
+    "https://data.gov.hr/ckan/api/3/action/package_show?id=sudski-registar",
+    "https://data.gov.hr/ckan/api/3/action/package_search?q=zagrebacka+zupanija&rows=12"
+   ]
+  },
+  {
+   "host": "open.ejn.gov.ba",
+   "izvor": "e-Javne nabavke BiH (OData)",
+   "licenca": "nepotvrdjeno",
+   "status": "procitano-bez-licence",
+   "provereno": "2026-12-05 (krug 43)",
+   "dokaz_url": "https://www.javnenabavke.gov.ba/bs-latn-ba/news/378/novi-javni-dio-portala-e-nabavke-i-otvoreni-podaci-u-javnim-nabavkama ; https://next.ejn.gov.ba/bs-latn-ba/open-data ; https://next.ejn.gov.ba/terms-and-conditions ; https://data.gov.rs/api/1/datasets/?q=javne%20nabavke&page_size=30 ; https://open.ejn.gov.ba/docs",
+   "posledica": "Do citanja /terms-and-conditions u pregledniku ili odgovora Agencije: ne objavljivati sirove zapise ugovora, samo agregate (gradski zbirovi) uz 'Izvor: Agencija za javne nabavke BiH, e-Nabavke OData, datum preuzimanja'. Ugovori u bazi sadrze nazive pravnih lica - ne objavljivati pojedinacno.",
+   "manifest_redova": 28,
+   "gradovi": [
+    "common",
+    "sarajevo",
+    "travnik"
+   ],
+   "slojevi": [
+    "wave4_procurement_bih",
+    "wave5_procurement"
+   ],
+   "url_primeri": [
+    "https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27SARAJEVO%27%29%20and%20ContractDate%20ge%202024-01-01T00%3A00%3A00Z&%24ord",
+    "https://open.ejn.gov.ba/Awards?%24filter=contains%28ContractingAuthorityCityName%2C%27ILID%27%29%20and%20ContractDate%20ge%202024-01-01T00%3A00%3A00Z&%24orderby"
+   ]
+  },
+  {
+   "host": "opendata.stat.gov.rs; www.stat.gov.rs",
+   "izvor": "RZS Srbije - opsta pravila sajta i portal otvorenih podataka",
+   "licenca": "Slobodna ponovna upotreba uz izvor (bez oznake standardne licence); RZS zadrzava autorska prava",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.stat.gov.rs/sr-Latn/copyright ; https://opendata.stat.gov.rs/odatasdgun/?id=sr-lat",
+   "posledica": "RZS tabele u bazi smeju u izvedenu bazu i objavu (i komercijalno) uz 'Izvor: RZS', datum preuzimanja i oznaku izmena. Podsajtovi popisa i GIS nisu citani - v. sledeci zapis.",
+   "manifest_redova": 4,
+   "gradovi": [
+    "common"
+   ],
+   "slojevi": [
+    "wave4_rzs_permits",
+    "wave5_serbia_permits"
+   ],
+   "url_primeri": [
+    "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050202IND01/1/json",
+    "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/050202IND01/1/csv"
+   ]
+  },
+  {
+   "host": "popispoljoprivrede.stat.gov.rs; popis2022.stat.gov.rs; publikacije.stat.gov.rs",
+   "izvor": "RZS Srbije - podsajtovi (popis poljoprivrede, popis 2022, publikacije)",
+   "licenca": "Uslovi RZS: preuzimanje, umnozavanje, distribucija i upotreba (i komercijalna) uz navodjenje RZS kao izvora, osim ako nije drugacije naznaceno; bez imenovane licence",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.stat.gov.rs/sr-Latn/copyright ; https://popispoljoprivrede.stat.gov.rs/ ; https://popis2022.stat.gov.rs/sr-Latn/",
+   "posledica": "RZS podaci (popis 2022, popis poljoprivrede, publikacije) smeju u izvedenu bazu i objavu uz 'Izvor: RZS'; preracunate vrednosti oznaciti kao izmenjene (ko i sta). Fotografije sa sajta ne koristiti.",
+   "manifest_redova": 31,
+   "gradovi": [
+    "common"
+   ],
+   "slojevi": [
+    "rzs_agri2023_index",
+    "rzs_agri2023_tables",
+    "rzs_municipalities_stats",
+    "rzs_prices_newbuild_html",
+    "rzs_wages_html",
+    "wave2_l",
+    "wave2_l_commuting"
+   ],
+   "url_primeri": [
+    "https://publikacije.stat.gov.rs/G2025/pdf/G202526001.pdf",
+    "https://publikacije.stat.gov.rs/G2026/HtmlL/G20261262.html"
+   ]
+  },
+  {
+   "host": "gis.stat.gov.rs",
+   "izvor": "RZS Srbije - GIS (ArcGIS REST katalog slojeva)",
+   "licenca": "nepotvrdjeno",
+   "status": "procitano-bez-licence",
+   "provereno": "2026-12-05 (krug 43)",
+   "dokaz_url": "https://gis.stat.gov.rs/ ; https://www.stat.gov.rs/sr-Latn/copyright ; https://opendata.stat.gov.rs/ ; https://gis.stat.gov.rs/server/rest/services?f=json ; https://www.stat.gov.rs/sr-Latn/",
+   "posledica": "Servis ne nosi licencu ni ogranicenje (copyrightText prazan u 21 usluzi). Nastavna upotreba uz 'Izvor: RZS'; izvedene/preracunate vrednosti oznaciti kao izmenjene (uslovi RZS); sirove granice ne objavljivati dok RZS ne odgovori. Nacrt upita: docs/08_NACRTI_UPITA_PRAVA.md.",
+   "manifest_redova": 13,
+   "gradovi": [
+    "beograd",
+    "common",
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "admin_boundaries_rzs",
+    "admin_boundaries_srb_all_rzs",
+    "census_2022_grid_1km",
+    "census_2022_ops_rzs",
+    "gis_catalog",
+    "rzs_agri2023_arcgis_ops",
+    "settlements_popis2022",
+    "settlements_popis2022_rzs"
+   ],
+   "url_primeri": [
+    "https://gis.stat.gov.rs/server/rest/services?f=json",
+    "https://gis.stat.gov.rs/server/rest/services/GeoRS?f=json"
+   ]
+  },
+  {
+   "host": "podaci.dzs.hr",
+   "izvor": "DZS Hrvatska (podaci.dzs.hr)",
+   "licenca": "Otvorena dozvola (OD) - po izjavi DZS-a za sve skupove na njihovim stranicama",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://dzs.gov.hr/o-zavodu/pravo-na-pristup-informacijama/otvoreni-podaci/1812",
+   "posledica": "DZS tabele se smeju koristiti i komercijalno uz navodjenje 'Drzavni zavod za statistiku' kao izvora, datum i oznaku izmena. Pokrivenost izjave za podaci.dzs.hr domen izvedena je iz stranice dzs.gov.hr, ne sa podaci.dzs.hr.",
+   "manifest_redova": 3,
+   "gradovi": [
+    "zagreb"
+   ],
+   "slojevi": [
+    "dzs_2026_121605",
+    "dzs_cities_pdf",
+    "dzs_wages_2025"
+   ],
+   "url_primeri": [
+    "https://podaci.dzs.hr/media/qoapefdk/statistical-postcards-of-cities_eng.pdf",
+    "https://podaci.dzs.hr/2025/hr/97161"
+   ]
+  },
+  {
+   "host": "openapi.apr.gov.rs",
+   "izvor": "APR Srbija - Open Data API (privredna drustva, finansijski izvestaji)",
+   "licenca": "Srpska licenca za otvorene podatke (po data.gov.rs)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://data.gov.rs/sr/datasets/api-za-registar-privrednikh-drushtava/ ; https://data.gov.rs/sr/datasets/api-za-registar-finansijskikh-izveshtaja-baza-fi-za-privredna-drushtva/",
+   "posledica": "Skupovi APR u bazi (privredna drustva, RGFI; 160 MB) smeju u izvedenu bazu i objavu uz 'Agencija za privredne registre, Open Data API, datum preuzimanja, adresa'; izmene naznaciti. Opsti uslovi sajta apr.gov.rs nisu citani (starija UNDP ocena navodi nekomercijalni limit za opste uslove sajta) - vazi licenca skupa, ne sajta.",
+   "manifest_redova": 12,
+   "gradovi": [
+    "beograd",
+    "common",
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "companies_apr_rgfi",
+    "hinterland_apr_pancevo",
+    "hinterland_apr_rgfi",
+    "hinterland_apr_rgfi_v3_verified",
+    "serbia_national_supply_chain_apr"
+   ],
+   "url_primeri": [
+    "https://openapi.apr.gov.rs/api/opendata/companies",
+    "https://openapi.apr.gov.rs/api/opendata/companies"
+   ]
+  },
+  {
+   "host": "fzs.ba; www.fzs.ba",
+   "izvor": "Federalni zavod za statistiku FBiH - publikacije (Kantoni u brojkama, Popis 2013)",
+   "licenca": "nema izricite licence; samo zahtev za navodjenje izvora",
+   "status": "procitano-bez-licence",
+   "provereno": "2026-12-05 (krug 43)",
+   "dokaz_url": "lokalni PDF-ovi u urban_lab_db/raw/ (sarajevo/fzs_kanton_sarajevo_2026.pdf, travnik/fzs_sbk_travnik_2025.pdf, common/fzs_popis_2013_konacni.pdf); https://fzs.ba ; https://data.gov.rs/api/1/datasets/?q=zavod%20za%20statistiku&page_size=30 ; https://www.fzs.ba/otvoreni-podaci ; https://www.fzs.ba/",
+   "posledica": "Nije potvrdena licenca za ponovnu objavu. Do pisanog odgovora FZS-a: analiza i nastavna upotreba uz 'Izvor: Federalni zavod za statistiku FBiH, <publikacija, godina>'; ne ponovo objavljivati cele tabele ni PDF-ove; tabele preuzete od FHMZ/UINO navoditi sa originalnim izvorom.",
+   "manifest_redova": 6,
+   "gradovi": [
+    "common",
+    "sarajevo",
+    "travnik"
+   ],
+   "slojevi": [
+    "fbih_popis_2013_pdf",
+    "fzs_stats_2026_pdf",
+    "fzs_stats_sbk_2025_pdf",
+    "wave2_l",
+    "wave2_l_hinterland"
+   ],
+   "url_primeri": [
+    "http://fzs.ba/wp-content/uploads/2026/03/kanton-sarajevo.pdf",
+    "https://fzs.ba/wp-content/uploads/2025/07/srednjobosanski-kanton.pdf"
+   ]
+  },
+  {
+   "host": "mf.ks.gov.ba",
+   "izvor": "Ministarstvo finansija Kantona Sarajevo - budzet 2026 (stranice i PDF)",
+   "licenca": "nema izricite licence; samo napomena o autorskom pravu",
+   "status": "procitano-bez-licence",
+   "provereno": "2026-12-05 (krug 43)",
+   "dokaz_url": "https://mf.ks.gov.ba/pravila-o-privatnosti ; https://data.gov.rs/api/1/datasets/?q=kanton%20sarajevo&page_size=30 ; https://mf.ks.gov.ba/otvoreni-podaci ; https://mf.ks.gov.ba/",
+   "posledica": "Licenca za ponovnu objavu nije potvrdjena. Budzetski brojevi kao cinjenice: analiza i nastava uz 'Izvor: Ministarstvo finansija KS, Budzet 2026'; ne ponovo objavljivati PDF-ove ni cele tabele bez pisanog odobrenja.",
+   "manifest_redova": 4,
+   "gradovi": [
+    "sarajevo"
+   ],
+   "slojevi": [
+    "budget_ks_2026",
+    "budget_ks_2026_node",
+    "budget_ks_2026_pdf",
+    "budget_ks_page"
+   ],
+   "url_primeri": [
+    "https://mf.ks.gov.ba/preuzimanja/budzet",
+    "https://mf.ks.gov.ba/node/4673"
+   ]
+  },
+  {
+   "host": "zpr.ks.gov.ba",
+   "izvor": "Zavod za planiranje razvoja Kantona Sarajevo - Izvjestaj o razvoju KS za 2025 (PDF)",
+   "licenca": "nema izricite licence; samo napomena o autorskom pravu",
+   "status": "procitano-bez-licence",
+   "provereno": "2026-12-05 (krug 43)",
+   "dokaz_url": "https://zpr.ks.gov.ba ; https://data.gov.rs/api/1/datasets/?q=kanton%20sarajevo&page_size=30 ; https://zpr.ks.gov.ba/otvoreni-podaci ; https://zpr.ks.gov.ba/",
+   "posledica": "Licenca za ponovnu objavu nije potvrdjena. Analiza i nastava uz 'Izvor: ZPR KS, Izvjestaj o razvoju KS za 2025'; ne preobjavljivati PDF; upit ZPR-u pre javne objave.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "sarajevo"
+   ],
+   "slojevi": [
+    "zpr_dev_report_2025_pdf"
+   ],
+   "url_primeri": [
+    "https://zpr.ks.gov.ba/sites/zpr.ks.gov.ba/files/2026-09/4-materijal-za-razmatranje_izvjestaj-o-razvoju-ks-za-2025_0.pdf"
+   ]
+  },
+  {
+   "host": "www.katastar.ba",
+   "izvor": "Federalna uprava za geodetske i imovinsko-pravne poslove (FGU) - Registar cijena nekretnina, Izvjestaj 2024",
+   "licenca": "sva prava zadrzana (naslovna), uz ogranicenje namene za geodetsku dokumentaciju",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.katastar.ba/koristenje",
+   "posledica": "Najstroziji uslovi u registru. Javno preuzeti PDF koristiti samo za analizu i nastavu uz 'Izvor: FGU, Registar cijena nekretnina, Izvjestaj 2024'; ne preobjavljivati izvestaj ni izvedene tabele celih serija; ne uzimati podatke iz Geoportala. Pre objave upit FGU.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "common"
+   ],
+   "slojevi": [
+    "fbih_rcn_2024_pdf"
+   ],
+   "url_primeri": [
+    "https://www.katastar.ba/download/Izvjestaj_RCN_2024f.pdf"
+   ]
+  },
+  {
+   "host": "www.zagreb.hr",
+   "izvor": "Grad Zagreb - Popis 2021 konacni rezultati (PDF, Gradski ured za gospodarstvo)",
+   "licenca": "Uvjeti koristenja www.zagreb.hr: ponovna upotreba uz navodjenje izvora (bez imenovane licence)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.zagreb.hr/uvjeti-koristenja/2048",
+   "posledica": "Sme se koristiti i prenositi uz 'Izvor: Grad Zagreb (GUGEOSP, obrada DZS Popis 2021), www.zagreb.hr' i link. Brojevi izvorno poticu od DZS - uz to navesti DZS; DZS Otvorena dozvola je potvrdjena u zapisu podaci.dzs.hr. Ostale dokumente sa www.zagreb.hr proveriti pojedinacno.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "zagreb"
+   ],
+   "slojevi": [
+    "census_2021_pdf"
+   ],
+   "url_primeri": [
+    "https://www.zagreb.hr/userdocsimages/arhiva/statistika/popis%202021%20kona%C4%8Dni%20rezultati/Popis%202021._kona%C4%8Dni%20rezultati_Grad%20Zagreb_web.pdf"
+   ]
+  },
+  {
+   "host": "www.apprrr.hr",
+   "izvor": "APPRRR - Upisnik poljoprivrednika, broj PG-a 31.12.2021 i 2022 (XLSX)",
+   "licenca": "Otvoreni podaci APPRRR (Zakon o pravu na pristup informacijama) - slobodan pristup, ponovna uporaba komercijalna i nekomercijalna; imenovana licenca nije navedena",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.apprrr.hr/wp-content/uploads/2026/06/Otvoreni-podaci-APPRRR.docx",
+   "posledica": "Analiza, nastava i objava izvedenih agregata uz 'Izvor: APPRRR, Upisnik poljoprivrednika'. Nema tekstualnog zahteva za navodjenje izvora ni imenovane licence - navesti ga svejedno. Za izdanja 2021/2022 po potrebi potvrda APPRRR (info@apprrr.hr).",
+   "manifest_redova": 2,
+   "gradovi": [
+    "zagreb"
+   ],
+   "slojevi": [
+    "wave2_ckan_data"
+   ],
+   "url_primeri": [
+    "https://www.apprrr.hr/wp-content/uploads/2022/01/Upisnik-poljoprivrednika_broj-PG-a-_2021_12_31-v2.xlsx",
+    "https://www.apprrr.hr/wp-content/uploads/2023/01/Upisnik_poljoprivrednika_broj_PG-a_2022_12_31.xlsx"
+   ]
+  },
+  {
+   "host": "opcinatravnik.com.ba",
+   "izvor": "Opcina Travnik - budzet 2026, rebalans, izvrsenje 2025, podaci o dugu (PDF/XLS/XLSX)",
+   "licenca": "nije navedena",
+   "status": "procitano-bez-licence",
+   "provereno": "2026-12-05 (krug 43)",
+   "dokaz_url": "https://opcinatravnik.com.ba ; https://data.gov.rs/api/1/datasets/?q=travnik&page_size=30 ; https://opcinatravnik.com.ba/otvoreni-podaci ; https://opcinatravnik.com.ba/uslovi-koristenja ; https://opcinatravnik.com.ba/",
+   "posledica": "Licenca za ponovnu objavu nije potvrdjena. Budzetski dokumenti su javni akt; analiza i nastava uz 'Izvor: Opcina Travnik, naziv dokumenta'; ne preobjavljivati fajlove; upit Opcini pre javne objave.",
+   "manifest_redova": 6,
+   "gradovi": [
+    "travnik"
+   ],
+   "slojevi": [
+    "budget_2026_pdf",
+    "budget_exec_2025_xls",
+    "budget_page",
+    "budget_rebalans_2026_pdf",
+    "debt_2026_xlsx",
+    "prostorno_planiranje_opcina"
+   ],
+   "url_primeri": [
+    "https://opcinatravnik.com.ba/ba/dokumenti/budzet-2",
+    "https://opcinatravnik.com.ba/images/doc/budzet/Bud%C5%BEet_za_2026._godinu.pdf"
+   ]
+  },
+  {
+   "host": "www.izbori.ba",
+   "izvor": "CIK BiH - rezultati lokalnih izbora 2024 (API JSON)",
+   "licenca": "nema licence na stranici; pravo ponovne upotrebe po ZOSPI BiH (Vodic CIK BiH pogl. 5): komercijalno i nekomercijalno, bez takse/naknade za objavljene dokumente",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.izbori.ba/Documents/press/pristup_informacijama/vodic_za_pristup_informacijama-bos.pdf (raw/common/izbori_ba/izbori_vodic_pristup_informacijama.pdf)",
+   "posledica": "Rezultati izbora koje CIK BiH objavljuje na sluzbenoj stranici mogu se koristiti i u nastavi i u objavi (ZOSPI, komercijalno i nekomercijalno, bez naknade) uz navodjenje 'Izvor: CIK BiH, www.izbori.ba'; ne uzimati licne podatke osim imena kandidata iz objavljenih rezultata. Za dokumente koji nisu objavljeni: Obrazac 2. Pre objave sadrzaja iz API-ja koji nema stranicu na sajtu, nepotvrdjeno da je 'sluzbena objava' - u radu navesti da je preuzeto sa sluzbenog API-ja i drzati uz objavljene 'Potvrdjene rezultate'.",
+   "manifest_redova": 7,
+   "gradovi": [
+    "common"
+   ],
+   "slojevi": [
+    "izbori_pravo",
+    "wave4_elections_bih"
+   ],
+   "url_primeri": [
+    "https://www.izbori.ba/api_2018/race8_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1",
+    "https://www.izbori.ba/api_2018/race9_electoralunit/WebResult_2024MUNI_2024_9_19_20_28_13/1"
+   ]
+  },
+  {
+   "host": "metapodaci.ippfbih.gov.ba",
+   "izvor": "IPP FBiH - katalog metapodataka (GeoNetwork), upit 'Sarajevo'",
+   "licenca": "nema licence na nivou kataloga; po zapisu: 370/404 ograniceno ili na zahtjev, 8 uz naknadu, 3 tajnost; otvorena licenca ni u jednom",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "urban_lab_db/raw/sarajevo/ippfbih_records_sarajevo_*.json (6 fajlova, 404 zapisa, polje legalConstraints)",
+   "posledica": "Preuzeti su samo metapodaci kataloga (404 zapisa), ne sami skupovi. Vektorske/dwg skupove NE preuzimati ni objavljivati bez pisanog odobrenja vlasnika zapisa (uglavnom opcine KS i FGU); pdf planove samo za uvid i citiranje uz izvor. Metapodaci se u radu koriste kao popis i upucivanje (naslov, vlasnik, identifikator), uz 'Izvor: IPP FBiH, metapodaci.ippfbih.gov.ba'. Sam tekst metapodataka nema izricit uslov ponovne upotrebe - ne objavljivati ih u celosti.",
+   "manifest_redova": 6,
+   "gradovi": [
+    "common"
+   ],
+   "slojevi": [
+    "ippfbih_meta"
+   ],
+   "url_primeri": [
+    "https://metapodaci.ippfbih.gov.ba/srv/api/records?any=Sarajevo",
+    "https://metapodaci.ippfbih.gov.ba/srv/eng/q?any=Sarajevo&_content_type=json&fast=index&from=1&to=200"
+   ]
+  },
+  {
+   "host": "api.gdeltproject.org",
+   "izvor": "GDELT Project (DOC 2.0 API, upiti po gradovima)",
+   "licenca": "nije imenovana licenca; 'unlimited and unrestricted use' uz obavezno citiranje",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.gdeltproject.org/about.html",
+   "posledica": "Metapodaci clanaka (naslov, URL, domen, ton) smeju u bazu i objavu uz citat 'GDELT Project' i link gdeltproject.org. Naslovi i tekstovi samih clanaka pripadaju izdavacima - ova izjava ih ne pokriva; ne objavljivati njihove tekstove.",
+   "manifest_redova": 6,
+   "gradovi": [
+    "beograd",
+    "novi_pazar",
+    "sarajevo",
+    "travnik",
+    "zagreb"
+   ],
+   "slojevi": [
+    "wave4_news_gdelt"
+   ],
+   "url_primeri": [
+    "https://api.gdeltproject.org/api/v2/doc/doc?query=Belgrade+%28economy+OR+urban+OR+housing+OR+protest+OR+infrastructure+OR+investment%29&mode=artlist&maxrecords=",
+    "https://api.gdeltproject.org/api/v2/doc/doc?query=Zagreb+%28economy+OR+urban+OR+housing+OR+transport+OR+infrastructure+OR+investment%29&mode=artlist&maxrecords="
+   ]
+  },
+  {
+   "host": "www.danas.rs",
+   "izvor": "Danas (RSS rubrike ekonomija i beograd)",
+   "licenca": "dozvoljeno preuzimanje teksta uz navodjenje izvora; fotografije i kolumne uz saglasnost",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.danas.rs/uslovi-koriscenja/",
+   "posledica": "RSS naslovi/sazetci za analizu OK uz navodjenje 'Danas'; ne preuzimati fotografije; kolumne i licne stavove ne reprodukovati bez odobrenja.",
+   "manifest_redova": 2,
+   "gradovi": [
+    "beograd"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://www.danas.rs/rubrika/ekonomija/feed/",
+    "https://www.danas.rs/rubrika/beograd/feed/"
+   ]
+  },
+  {
+   "host": "www.novipazar.rs",
+   "izvor": "Grad Novi Pazar - budzet 2026 (PDF)",
+   "licenca": "nije nadjena na sajtu; budzeti 2019-2024 jesu na data.gov.rs pod licencom portala (sodl), budzet 2026 PDF nije",
+   "status": "procitano-bez-licence",
+   "provereno": "2026-12-05 (krug 43)",
+   "dokaz_url": "https://www.novipazar.rs/ ; https://data.gov.rs/sr/organizations/grad-novi-pazar/ ; https://data.gov.rs/api/1/datasets/?q=novi%20pazar&page_size=100 ; https://data.gov.rs/api/1/organizations/grad-novi-pazar/ ; https://data.gov.rs/api/1/datasets/?organization=grad-novi-pazar&page_size=100 ; https://data.gov.rs/api/1/datasets/?organization=5c8124e3cbe3c8656e50603d&page_size=100",
+   "posledica": "Sacuvani budzet 2026 (PDF) i gradjanski vodic: bez licence, upit gradu (docs/08). Budzeti 2019-2024 (xlsx, raw/novi_pazar/budzet_sodl/) su pod 'sodl': smeju u analizu i objavu, i komercijalno, uz 'Grad Novi Pazar, Portal otvorenih podataka, datum preuzimanja, adresa skupa' i oznaku izmena. [F3n43] Ponovna upotreba dozvoljena pod navedenom licencom uz navodjenje izvora.",
+   "manifest_redova": 2,
+   "gradovi": [
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "budget",
+    "budget_guide"
+   ],
+   "url_primeri": [
+    "https://www.novipazar.rs/images/dokumenti/budzet/2026/Budzet%20za%202026%20-%20potpisan.pdf",
+    "https://www.novipazar.rs/images/dokumenti/budzet/2026/Gradjanski_vodic_kroz_nacrt_budzeta_za_2026.pdf"
+   ]
+  },
+  {
+   "host": "demo.paragraf.rs",
+   "izvor": "Paragraf - demo izdanje propisa (BG/NP sluzbeni listovi)",
+   "licenca": "sva prava zadrzana (Paragraf Lex d.o.o.); Propisi, Vesti i Obrasci samo za direktno citanje, bez kopiranja/umnozavanja",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "http://demo.paragraf.rs/",
+   "posledica": "Ne kopirati, ne umnozavati i ne redistribuirati tekst, HTML ni prikaz iz Paragrafa; koristiti samo za direktno citanje. Sami propisi nisu autorsko delo (ZASP cl. 6): za citiranje i objavu uzeti tekst iz sluzbenog lista (Sl. list grada Beograda / Novog Pazara), ne iz Paragrafa. Sacuvani demo fajlovi ostaju samo u raw/ (interna upotreba), van svake objave.",
+   "manifest_redova": 5,
+   "gradovi": [
+    "beograd",
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "budget",
+    "property_tax_zone_boundaries_decision",
+    "property_tax_zones"
+   ],
+   "url_primeri": [
+    "http://demo.paragraf.rs/demo/combined/Old/t/t2025_10/BG_082_2025_002.htm",
+    "http://demo.paragraf.rs/demo/combined/Old/t/t2026_03/BG_006_2026_001.htm"
+   ]
+  },
+  {
+   "host": "n1info.rs",
+   "izvor": "N1 Srbija - RSS Biznis",
+   "licenca": "sva prava zadrzana (bez licence)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://n1info.rs/pravila-koriscenja/",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; u radu navoditi samo naslov, datum i link uz izvor; ne prenositi tekst; redistribucija nije dozvoljena.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "beograd"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://n1info.rs/biznis/feed/"
+   ]
+  },
+  {
+   "host": "freemedia.rs",
+   "izvor": "Free Media (Novi Pazar) - RSS",
+   "licenca": "autorska prava portala; uslovi preuzimanja navedeni",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://freemedia.rs/uslovi-koriscenja/",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; citirati naslov + do 200 znakova + link; ne objavljivati cele tekstove.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://freemedia.rs/feed/"
+   ]
+  },
+  {
+   "host": "novaekonomija.rs",
+   "izvor": "Nova ekonomija - RSS",
+   "licenca": "sva prava zadrzana (Business Info group d.o.o.)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://novaekonomija.rs/pravila-koriscenja",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; bez redistribucije.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "beograd"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://novaekonomija.rs/feed"
+   ]
+  },
+  {
+   "host": "drukciji.ba",
+   "izvor": "Drukciji radio 94.7 (Novi Travnik) - RSS",
+   "licenca": "autorska prava portala; pravila prenosenja sadrzaja",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://drukciji.ba/pravila-prenosenja-sadrzaja/",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; prepricavati cinjenice uz izvor i link; ne prenositi recenice iz teksta (lokalni izvor za Travnik).",
+   "manifest_redova": 1,
+   "gradovi": [
+    "travnik"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://drukciji.ba/feed/"
+   ]
+  },
+  {
+   "host": "www.fokus.ba",
+   "izvor": "Fokus.ba - RSS biznis",
+   "licenca": "autorska prava (Zakon o autorskom i srodnim pravima BiH, Sl. glasnik BiH 63/2010)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.fokus.ba/uslovi-koristenja/",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; bez redistribucije teksta.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "sarajevo"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://www.fokus.ba/biznis/feed/"
+   ]
+  },
+  {
+   "host": "www.poslovni.hr",
+   "izvor": "Poslovni dnevnik - RSS",
+   "licenca": "sva prava pridrzana (Vecernji list d.o.o. / Styria)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.poslovni.hr/uvjeti-koristenja",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; citat do 600 znakova uz izvor, autora i link.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "zagreb"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://www.poslovni.hr/feed"
+   ]
+  },
+  {
+   "host": "www.zagreb.info",
+   "izvor": "Zagreb.info - RSS",
+   "licenca": "sva prava zadrzana (Motus Media d.o.o.)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.zagreb.info/uvjeti-koristenja",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; najstroziji medij u registru: u radu samo naslov + link uz izvor; ne prenositi tekst.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "zagreb"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://www.zagreb.info/feed/"
+   ]
+  },
+  {
+   "host": "rtvnp.rs",
+   "izvor": "RTV Novi Pazar - RSS",
+   "licenca": "sva prava zadrzana",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://rtvnp.rs/politika-privatnosti-privacy-policy",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; dozvole za prenos nema.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://rtvnp.rs/feed/"
+   ]
+  },
+  {
+   "host": "sandzakpress.net",
+   "izvor": "SandzakPRESS - RSS",
+   "licenca": "dozvoljeno kopiranje uz navodjenje linka (rec izdavaca, bez imenovane licence)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.sandzakpress.net/",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; uz link na originalni clanak sme se citirati; autorski tekstovi/kolumne (/AutorskiRadovi/) pripadaju autorima - ne kopirati u celosti.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://sandzakpress.net/feed/"
+   ]
+  },
+  {
+   "host": "radiostoplus.com",
+   "izvor": "Radio Sto plus (Novi Pazar) - RSS",
+   "licenca": "autorska prava portala; uslovi preuzimanja navedeni",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.radiostoplus.com/uslovi-koriscenja/",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; citirati naslov + do 200 znakova + link.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://radiostoplus.com/feed/"
+   ]
+  },
+  {
+   "host": "www.iusinfo.hr",
+   "izvor": "IUS-INFO - clanak o proracunu Zagreba",
+   "licenca": "sva prava zadrzana (baze zasticene autorskim pravom)",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://www.iusinfo.hr/o-tvrtki/uvjeti-koristenja",
+   "posledica": "Ne objavljivati i ne redistribuirati tekst clanka; za proracun grada Zagreba koristiti sluzbeni izvor (zagreb.hr / Sluzbeni glasnik).",
+   "manifest_redova": 1,
+   "gradovi": [
+    "zagreb"
+   ],
+   "slojevi": [
+    "budget_2026_news"
+   ],
+   "url_primeri": [
+    "https://www.iusinfo.hr/aktualno/dnevne-novosti/gradska-skupstina-usvojila-proracun-grada-zagreba-od-3-15-milijardi-eura-za-2026-67397-67399"
+   ]
+  },
+  {
+   "host": "rezultatiizbora.rs; rik.parlament.gov.rs",
+   "izvor": "Rezultati izbora RS 2023 po birackim mestima (rezultatiizbora.rs, podaci RIK)",
+   "licenca": "CC BY-NC-ND 3.0 RS (izvor RIK); kod agregatora MIT",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://rezultatiizbora.rs/o-sajtu.html ; https://www.rik.parlament.gov.rs/",
+   "posledica": "Nastava je nekomercijalna - dopusteno uz navodjenje RIK-a kao izvora. ND: izvedene tabele/karte oznaciti kao nasu analizu, ne kao RIK-ov proizvod; bez komercijalne upotrebe; sloj 'biracki odbori 2026' (imena osoba) ne uzimati.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "common"
+   ],
+   "slojevi": [
+    "wave4_elections_srb"
+   ],
+   "url_primeri": [
+    "https://rezultatiizbora.rs/data.json"
+   ]
+  },
+  {
+   "host": "opendata.arcgis.com",
+   "izvor": "Geoportal gradske trznice (ArcGIS Online Grada Zagreba)",
+   "licenca": "Otvorena dozvola (OD, RH) - po CKAN metapodacima data.zagreb.hr za skup geoportal-gradske-trznice",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "https://data.zagreb.hr/api/3/action/package_show?id=3e30556f-d724-40b5-b0d7-d951fda23321 (raw/wave2_l/ckan_zagreb_trznice.json); https://data.gov.hr/otvorena-dozvola",
+   "posledica": "Sme se koristiti i objavljivati, i komercijalno, uz izjavu o izvoru ('Grad Zagreb, Geoportal gradske trznice, izmenjeno 2024-02-28', poveznica na skup https://data.zagreb.hr/dataset/geoportal-gradske-trznice), oznaku izmena i poveznicu na dozvolu; ne nagovestavati sluzbenu podrsku Grada Zagreba. Ogranicenje: licenca je na CKAN zapisu, ne na samom ArcGIS itemu - u radu citirati CKAN zapis.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "zagreb"
+   ],
+   "slojevi": [
+    "wave2_ckan_data"
+   ],
+   "url_primeri": [
+    "https://opendata.arcgis.com/api/v3/datasets/55461536a14e46a69c81a0a67e56c53f_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1"
+   ]
+  },
+  {
+   "host": "www.biznisinfo.ba",
+   "izvor": "BiznisInfo.ba - RSS",
+   "licenca": "sva prava pridrzana (Agencija Number One, Sarajevo)",
+   "status": "procitano-bez-licence",
+   "provereno": "2026-12-05 (krug 43)",
+   "dokaz_url": "https://www.biznisinfo.ba/ ; https://www.biznisinfo.ba/uslovi-koristenja ; https://www.biznisinfo.ba/o-nama ; https://www.biznisinfo.ba/",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; bez redistribucije.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "sarajevo"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://www.biznisinfo.ba/feed/"
+   ]
+  },
+  {
+   "host": "tntportal.ba",
+   "izvor": "TNT Portal (Travnik) - RSS",
+   "licenca": "nije navedena",
+   "status": "procitano-bez-licence",
+   "provereno": "2026-12-05 (krug 43)",
+   "dokaz_url": "https://tntportal.ba/impressum/ ; https://tntportal.ba/impressum ; https://tntportal.ba/uslovi-koristenja ; https://tntportal.ba/",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; za duzi prenos pitati TNT d.o.o. Travnik.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "travnik"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://tntportal.ba/feed/"
+   ]
+  },
+  {
+   "host": "travnik-grad.info",
+   "izvor": "Travnik-grad.info - RSS",
+   "licenca": "sva prava zadrzana (podnozje)",
+   "status": "procitano-bez-licence",
+   "provereno": "2026-12-05 (krug 43)",
+   "dokaz_url": "https://travnik-grad.info/ ; https://travnik-grad.info/impressum ; https://travnik-grad.info/uslovi ; https://travnik-grad.info/",
+   "posledica": "raw/ je u .gitignore - RSS ostaje lokalno, nije u javnom repozitorijumu; samo naslov + link uz izvor; za duzi prenos pitati izdavaca.",
+   "manifest_redova": 1,
+   "gradovi": [
+    "travnik"
+   ],
+   "slojevi": [
+    "wave4_news_rss"
+   ],
+   "url_primeri": [
+    "https://travnik-grad.info/feed/"
+   ]
+  },
+  {
+   "host": "raw",
+   "izvor": "Lokalne kopije gradskih odluka o zonama (Beograd, Novi Pazar) iz raw/",
+   "licenca": "Gradski propisi nisu autorsko delo (ZASP cl. 6 st. 2 t. 1 i 2); izvor je sluzbeni list grada, kopija je preuzeta preko Paragraf demo izdanja",
+   "status": "potvrdjeno",
+   "provereno": "2026-12-04",
+   "dokaz_url": "manifest.jsonl (url + sha256 po fajlu) ; https://www.paragraf.rs/propisi/zakon_o_autorskom_i_srodnim_pravima.html",
+   "posledica": "Tekst odluka sme se citirati i navoditi uz oznaku sluzbenog lista (brojevi iznad); raw/ HTML kopije Paragrafa i dalje ne redistribuirati (van repa). Izvedeni GeoJSON poreskih zona sme se objaviti uz navedeni sluzbeni list kao izvor. Ispravke provereno: NP 4/2026 menja cenu poslovnih zgrada u II i III zoni na 178.230 i 142.583 RSD/m2 - te vrednosti su vec u raw tekstu i u izvedenom sloju (poslovne_eur_m2 1523.33 i 1218.66 pri kursu 117 RSD/EUR). BG 100/2025 brise iznose u koloni 'Drugo zemljište'; izvedeni sloj tu kolonu ne koristi.",
+   "manifest_redova": 2,
+   "gradovi": [
+    "beograd",
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "property_tax_zones_geojson"
+   ],
+   "url_primeri": [
+    "file://raw/novi_pazar/novi_pazar_odluka_zone_granice.htm",
+    "file://raw/beograd/beograd_odluka_zone_granice.htm"
+   ]
+  },
+  {
+   "host": "jnportal.ujn.gov.rs",
+   "izvor": "Portal javnih nabavki RS - Uprava za javne nabavke Republike Srpske (registar ugovora, oglasi)",
+   "licenca": "Nije nadjena (nema izjave o licenci na portalu)",
+   "status": "procitano-bez-licence",
+   "provereno": "2026-12-05",
+   "dokaz_url": "https://jnportal.ujn.gov.rs/ ; https://jnportal.ujn.gov.rs/robots.txt ; https://jnportal.ujn.gov.rs/legal-base ; https://data.gov.rs/api/1/organizations/?q=Uprava%20za%20javne%20nabavke",
+   "posledica": "Podaci iz registra ugovora su javni akt (ZJN RS); analiza i agregati uz 'Izvor: Portal javnih nabavki RS (UJN), jnportal.ujn.gov.rs, datum preuzimanja'; masovna redistribucija sirovih zapisa (npr. svi ugovori jednog narucioca) bez pisanog odgovora UJN - ne; nacrt upita: docs/08.",
+   "manifest_redova": 8,
+   "gradovi": [
+    "novi_pazar"
+   ],
+   "slojevi": [
+    "nabavke_ugovori_jnportal",
+    "nabavke_ugovori_sonda2"
+   ],
+   "url_primeri": [
+    "https://jnportal.ujn.gov.rs/ugovori?search=Novi+Pazar",
+    "https://jnportal.ujn.gov.rs/ugovori?narucilac=Novi+Pazar"
+   ]
+  }
+ ]
+}
