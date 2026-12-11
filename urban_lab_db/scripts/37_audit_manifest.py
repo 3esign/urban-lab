@@ -26,6 +26,12 @@ PRECRTANO = {
     "https://jnportal.ujn.gov.rs/api/": "jnportal.ujn.gov.rs (2026-12-05, sonda 82 krug 45): /api/ vraca HTTP 401 - nema otvorenog API-ja; ovo je nalaz sonde (nabavke 2021+ nisu otvoreno objavljene), ne greska preuzimanja",
     "https://jnportal.ujn.gov.rs/open-data": "jnportal.ujn.gov.rs (2026-12-05, sonda 82 krug 45): /open-data vraca HTTP 404 - nema open-data sekcije; nalaz sonde, vidi docs/11",
     "https://jnportal.ujn.gov.rs/OpenD/": "jnportal.ujn.gov.rs (2026-12-05, sonda 82 krug 45): /OpenD/ vraca HTTP 404; naslovna / je 200, ali nema otvorenih podataka - nalaz sonde, vidi docs/11",
+    "https://tin.ks.gov.ba/View1View/57?showdetail=": "tin.ks.gov.ba (2026-12-11, OP2 krug 1 sesija c1797014879543rr2m): host nedostupan sa ovog tela (WinError 10060 connection timeout, vise pokusaja 20-60 s); CDX upit web.archive.org bez snimka za ceo host; sadrzaj Registra taksi i naknada KS zamenjen aktio.ba punim tekstom akata iz Sl. novina KS (npr. act/113374)",
+    "https://tin.ks.gov.ba/View1View/58?showdetail=": "tin.ks.gov.ba (2026-12-11, OP2 krug 1): isti host kao View1View/57 - nedostupan (10060), bez wayback snimka; zamena aktio.ba",
+    "https://tin.ks.gov.ba/View1View/76?export=print": "tin.ks.gov.ba (2026-12-11, OP2 krug 1): isti host - nedostupan (10060), bez wayback snimka; zamena aktio.ba",
+    "https://tin.ks.gov.ba/View1List?start=146": "tin.ks.gov.ba (2026-12-11, OP2 krug 1): isti host - nedostupan (10060), bez wayback snimka; zamena aktio.ba",
+    "https://propisi.ks.gov.ba/sites/propisi.ks.gov.ba/files/zakon_o_gradjevinskom_zemljistu_gg23_0.pdf": "propisi.ks.gov.ba (2026-12-11, OP2 krug 1): fajl vraca HTTP 404 pod tim imenom i nema wayback snimka; sadrzaj Zakona o gradjevinskom zemljistu KS dolazi iz aktio.ba (pun tekst akata iz Sl. novina KS) i propisi.ks.gov.ba content strana",
+    "https://www.zik.ks.gov.ba/propisi?page=19": "zik.ks.gov.ba (2026-12-11, OP2 krug 1): SSL CERTIFICATE_VERIFY_FAILED sa ovog tela, bez wayback snimka; zamena aktio.ba (sadrzaj brojeva Sl. novina KS)",
 }
 
 

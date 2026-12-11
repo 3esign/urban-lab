@@ -1,16 +1,16 @@
 {
- "napravljeno": "2026-12-05T06:24:15+00:00",
+ "napravljeno": "2026-12-11T19:31:26+00:00",
  "rezim": "brzo (bez SHA)",
- "redova": 763,
+ "redova": 895,
  "neispravan_json": 0,
- "ok": 587,
- "neuspelih_redova": 176,
+ "ok": 706,
+ "neuspelih_redova": 189,
  "neuspelih_kasnije_uspelo": 142,
  "neuspelih": 0,
  "stanje_ok_redova": {
-  "velicina_ok": 479,
+  "velicina_ok": 570,
   "tok_bez_fajla": 62,
-  "zamenjen_novijim_redom": 46
+  "zamenjen_novijim_redom": 74
  },
  "problemi": [],
  "tokovi_bez_fajla": [
@@ -387,8 +387,8 @@
    "layer": "nabavke_sonda_2021plus"
   }
  ],
- "isti_local_path_vise_redova": 29,
- "raw_fajlova": 567,
+ "isti_local_path_vise_redova": 41,
+ "raw_fajlova": 658,
  "raw_bez_manifesta": 97,
  "raw_bez_manifesta_po_gradu": {
   "common": 1,
@@ -467,6 +467,42 @@
    "layer": "nabavke_sonda_2021plus",
    "url": "https://jnportal.ujn.gov.rs/OpenD/",
    "razlog": "jnportal.ujn.gov.rs (2026-12-05, sonda 82 krug 45): /OpenD/ vraca HTTP 404; naslovna / je 200, ali nema otvorenih podataka - nalaz sonde, vidi docs/11"
+  },
+  {
+   "city": "sarajevo",
+   "layer": "op2_probe",
+   "url": "https://tin.ks.gov.ba/View1View/57?showdetail=",
+   "razlog": "tin.ks.gov.ba (2026-12-11, OP2 krug 1 sesija c1797014879543rr2m): host nedostupan sa ovog tela (WinError 10060 connection timeout, vise pokusaja 20-60 s); CDX upit web.archive.org bez snimka za ceo host; sadrzaj Registra taksi i naknada KS zamenjen aktio.ba punim tekstom akata iz Sl. novina KS (npr. act/113374)"
+  },
+  {
+   "city": "sarajevo",
+   "layer": "op2_probe",
+   "url": "https://tin.ks.gov.ba/View1View/58?showdetail=",
+   "razlog": "tin.ks.gov.ba (2026-12-11, OP2 krug 1): isti host kao View1View/57 - nedostupan (10060), bez wayback snimka; zamena aktio.ba"
+  },
+  {
+   "city": "sarajevo",
+   "layer": "op2_probe",
+   "url": "https://tin.ks.gov.ba/View1View/76?export=print",
+   "razlog": "tin.ks.gov.ba (2026-12-11, OP2 krug 1): isti host - nedostupan (10060), bez wayback snimka; zamena aktio.ba"
+  },
+  {
+   "city": "sarajevo",
+   "layer": "op2_probe",
+   "url": "https://tin.ks.gov.ba/View1List?start=146",
+   "razlog": "tin.ks.gov.ba (2026-12-11, OP2 krug 1): isti host - nedostupan (10060), bez wayback snimka; zamena aktio.ba"
+  },
+  {
+   "city": "sarajevo",
+   "layer": "op2_probe",
+   "url": "https://propisi.ks.gov.ba/sites/propisi.ks.gov.ba/files/zakon_o_gradjevinskom_zemljistu_gg23_0.pdf",
+   "razlog": "propisi.ks.gov.ba (2026-12-11, OP2 krug 1): fajl vraca HTTP 404 pod tim imenom i nema wayback snimka; sadrzaj Zakona o gradjevinskom zemljistu KS dolazi iz aktio.ba (pun tekst akata iz Sl. novina KS) i propisi.ks.gov.ba content strana"
+  },
+  {
+   "city": "sarajevo",
+   "layer": "op2_probe",
+   "url": "https://www.zik.ks.gov.ba/propisi?page=19",
+   "razlog": "zik.ks.gov.ba (2026-12-11, OP2 krug 1): SSL CERTIFICATE_VERIFY_FAILED sa ovog tela, bez wayback snimka; zamena aktio.ba (sadrzaj brojeva Sl. novina KS)"
   }
  ],
  "neuspeli": [],

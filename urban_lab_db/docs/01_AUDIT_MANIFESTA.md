@@ -1,22 +1,22 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-05T06:24:15+00:00 · skripta `scripts/37_audit_manifest.py` · režim: brzo (bez SHA). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-11T19:31:26+00:00 · skripta `scripts/37_audit_manifest.py` · režim: brzo (bez SHA). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
 | Mera | Vrednost |
 |---|---:|
-| Redova u manifestu | 763 |
-| Uspešnih preuzimanja (`ok`) | 587 |
-| Neuspelih redova (ukupno) | 176 |
+| Redova u manifestu | 895 |
+| Uspešnih preuzimanja (`ok`) | 706 |
+| Neuspelih redova (ukupno) | 189 |
 | od toga isti URL ili isto odrediste kasnije uspelo | 142 |
 | Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | 0 |
-| Rucno precrtano sa razlogom | 10 |
+| Rucno precrtano sa razlogom | 16 |
 | Uspešni red: tok_bez_fajla | 62 |
-| Uspešni red: velicina_ok | 479 |
-| Uspešni red: zamenjen_novijim_redom | 46 |
-| Isti `local_path` iz više redova | 29 |
-| Fajlova u `raw/` | 567 |
+| Uspešni red: velicina_ok | 570 |
+| Uspešni red: zamenjen_novijim_redom | 74 |
+| Isti `local_path` iz više redova | 41 |
+| Fajlova u `raw/` | 658 |
 | Fajlova u `raw/` bez reda u manifestu | 97 |
 | od toga poreklo zabeleženo (`provenance_raw_bez_manifesta.jsonl`, SHA se poklapa) | 97 |
 | od toga bez zabeleženog porekla | 0 |
@@ -26,7 +26,7 @@ Generisano: 2026-12-05T06:24:15+00:00 · skripta `scripts/37_audit_manifest.py` 
 | Uzrok | Broj | Popravka |
 |---|---:|---|
 
-## Rucno precrtano (10)
+## Rucno precrtano (16)
 
 - `common` · `rzs_agri2023_tables` · https://popispoljoprivrede.stat.gov.rs/media/31161/табела-43-живина-по-врстама-на-дан-30-септембра-2023.xlsx — popispoljoprivrede.stat.gov.rs (2026-12-04): adresa je na stranici /sr-Cyrl/tabele/ ali server je odbija (HTTP 403, i sa Referer/UA); ostale tabele (npr. tabela-41) rade sa istim zaglavljima; zastita ne sme da se zaobilazi; zamena: trazena tabela zivine nije kriticna, vratiti se ako RZS otvori fajl
 - `common` · `wave4_elections_bih` · https://www.izbori.ba/api_2018/race5_electoralunit/WebResult_2024MUNIP1_2026_2_11_13_38_50/1 — izbori.ba (2026-12-04): server vraca SQL gresku 'Invalid object name ...Race_5.ElectoralUnit' - snimak MUNIP1_2026_2_11 vise ne postoji; i u konacnom snimku MUNI_2024_9_19 race5 daje isti 500, a race9 radi (15991 B, ok u manifestu)
@@ -34,6 +34,12 @@ Generisano: 2026-12-05T06:24:15+00:00 · skripta `scripts/37_audit_manifest.py` 
 - `novi_pazar` · `nabavke_sonda_2021plus` · https://jnportal.ujn.gov.rs/open-data — jnportal.ujn.gov.rs (2026-12-05, sonda 82 krug 45): /open-data vraca HTTP 404 - nema open-data sekcije; nalaz sonde, vidi docs/11
 - `novi_pazar` · `nabavke_sonda_2021plus` · https://jnportal.ujn.gov.rs/api/ — jnportal.ujn.gov.rs (2026-12-05, sonda 82 krug 45): /api/ vraca HTTP 401 - nema otvorenog API-ja; ovo je nalaz sonde (nabavke 2021+ nisu otvoreno objavljene), ne greska preuzimanja
 - `novi_pazar` · `nabavke_sonda_2021plus` · https://jnportal.ujn.gov.rs/OpenD/ — jnportal.ujn.gov.rs (2026-12-05, sonda 82 krug 45): /OpenD/ vraca HTTP 404; naslovna / je 200, ali nema otvorenih podataka - nalaz sonde, vidi docs/11
+- `sarajevo` · `op2_probe` · https://tin.ks.gov.ba/View1View/57?showdetail= — tin.ks.gov.ba (2026-12-11, OP2 krug 1 sesija c1797014879543rr2m): host nedostupan sa ovog tela (WinError 10060 connection timeout, vise pokusaja 20-60 s); CDX upit web.archive.org bez snimka za ceo host; sadrzaj Registra taksi i naknada KS zamenjen aktio.ba punim tekstom akata iz Sl. novina KS (npr. act/113374)
+- `sarajevo` · `op2_probe` · https://tin.ks.gov.ba/View1View/58?showdetail= — tin.ks.gov.ba (2026-12-11, OP2 krug 1): isti host kao View1View/57 - nedostupan (10060), bez wayback snimka; zamena aktio.ba
+- `sarajevo` · `op2_probe` · https://tin.ks.gov.ba/View1View/76?export=print — tin.ks.gov.ba (2026-12-11, OP2 krug 1): isti host - nedostupan (10060), bez wayback snimka; zamena aktio.ba
+- `sarajevo` · `op2_probe` · https://tin.ks.gov.ba/View1List?start=146 — tin.ks.gov.ba (2026-12-11, OP2 krug 1): isti host - nedostupan (10060), bez wayback snimka; zamena aktio.ba
+- `sarajevo` · `op2_probe` · https://propisi.ks.gov.ba/sites/propisi.ks.gov.ba/files/zakon_o_gradjevinskom_zemljistu_gg23_0.pdf — propisi.ks.gov.ba (2026-12-11, OP2 krug 1): fajl vraca HTTP 404 pod tim imenom i nema wayback snimka; sadrzaj Zakona o gradjevinskom zemljistu KS dolazi iz aktio.ba (pun tekst akata iz Sl. novina KS) i propisi.ks.gov.ba content strana
+- `sarajevo` · `op2_probe` · https://www.zik.ks.gov.ba/propisi?page=19 — zik.ks.gov.ba (2026-12-11, OP2 krug 1): SSL CERTIFICATE_VERIFY_FAILED sa ovog tela, bez wayback snimka; zamena aktio.ba (sadrzaj brojeva Sl. novina KS)
 - `sarajevo` · `wave4_news_rss` · https://www.indikator.ba/index.php?format=feed&type=rss — indikator.ba (2026-12-04): sajt radi (200), RSS adresa i /feed, /feed/ vracaju 404, naslovna nema <link rel=alternate> feed
 - `travnik` · `wave2_l_fiscal` · https://sbk-ksb.gov.ba/hr/dokumenti/budzet-proracun.html — sbk-ksb.gov.ba (2026-12-04): sajt radi (200), stranica proracuna ne postoji; naslovna nema veze na proracun/budzet; drugi izvor za fiskalne podatke Travnika je potreban
 - `travnik` · `wave4_news_gdelt` · https://api.gdeltproject.org/api/v2/doc/doc?query=Travnik+%28Bosnia+OR+economy+OR+investment+OR+road+OR+municipality+OR+tourism%29&mode=artlist&maxrecords=40&timespan=3m&format=json — api.gdeltproject.org (2026-12-04): HTTP 429 u 13 pokusaja kroz vise krugova, i posle pauze od 30 s (56_retry_gdelt_travnik.py); zamenski upit bez 'municipality' prosao (gdelt_artlist_travnik_retry.json, 1172 B) ali vraca 2 clanka iz SAD (Abraham, hometownsource.com) - nema vrednosti za Travnik; GDELT pokriva Beograd, Zagreb, Sarajevo i Novi Pazar

@@ -1,0 +1,529 @@
+{
+  "city_id": "sarajevo",
+  "godina": 2026,
+  "kurs_km_eur": 1.95583,
+  "napomena": "Zone iz službenih akata u Sl. novinama KS 2026 (aktio.ba pun tekst). gradj_zem_eur_m2 = sredina raspona KM/m² / 1,95583. Obuhvati (ulice/naselja) su tekstualni iz akta; GIS poligoni nisu deo akta.",
+  "akti": [
+    {
+      "id": 113930,
+      "opcina": "Centar",
+      "glasilo": "24/2026",
+      "broj": "01-27-172/26",
+      "datum": "2026-06-04",
+      "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište u 2026. godini (Općina Centar Sarajevo)",
+      "clan": "član 2, tabela (ZONA | ULICA | TRŽIŠNA VRIJEDNOST)"
+    },
+    {
+      "id": 112801,
+      "opcina": "Stari Grad",
+      "glasilo": "14/2026",
+      "broj": "02-45-178/26",
+      "datum": "2026-03-26",
+      "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište na području Općine Stari Grad Sarajevo u 2026. godini",
+      "clan": "tabela (ZONA | TRŽIŠNA CIJENA)"
+    },
+    {
+      "id": 113374,
+      "opcina": "Novi Grad",
+      "glasilo": "15/2026",
+      "broj": "01-02-8773/26",
+      "datum": "2026-04-06",
+      "naziv": "Odluka o utvrđivanju visine naknade za gradsko građevinsko, ostalo građevinsko i poljoprivredno zemljište za 2026. godinu po 1 m² (Općina Novi Grad Sarajevo)",
+      "clan": "član 3, tabela (Zona | Naselje | Tržišna vrijednost)"
+    },
+    {
+      "id": 39877,
+      "opcina": "Ilijaš",
+      "glasilo": "8/2026",
+      "broj": "01/1-02-398-14/26",
+      "datum": "2026-02-16",
+      "naziv": "Odluka o utvrđivanju raspona cijena za neizgrađeno građevinsko zemljište prema zonama građevinskog zemljišta u općini Ilijaš za 2026. godinu",
+      "clan": "član 1, stavovi (1)-(4)"
+    }
+  ],
+  "zone": [
+    {
+      "city_id": "sarajevo",
+      "opcina": "Centar",
+      "zona": "EKSTRA ZONA",
+      "zone_rank": 0,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        1701.0,
+        3600.0
+      ],
+      "raspon_doslovno": "1.701,00 – 3.600,00 KM/m²",
+      "sredina_km_m2": 2650.5,
+      "gradj_zem_eur_m2": 1355.18,
+      "akt": {
+        "aktio_id": 113930,
+        "url": "https://aktio.ba/act/113930",
+        "glasilo": "Službene novine Kantona Sarajevo br. 24/2026",
+        "broj": "01-27-172/26",
+        "datum": "2026-06-04",
+        "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište u 2026. godini (Općina Centar Sarajevo)",
+        "clan": "član 2, tabela (ZONA | ULICA | TRŽIŠNA VRIJEDNOST)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Centar",
+      "zona": "I ZONA",
+      "zone_rank": 1,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        801.0,
+        1700.0
+      ],
+      "raspon_doslovno": "801,00 – 1.700,00 KM/m²",
+      "sredina_km_m2": 1250.5,
+      "gradj_zem_eur_m2": 639.37,
+      "akt": {
+        "aktio_id": 113930,
+        "url": "https://aktio.ba/act/113930",
+        "glasilo": "Službene novine Kantona Sarajevo br. 24/2026",
+        "broj": "01-27-172/26",
+        "datum": "2026-06-04",
+        "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište u 2026. godini (Općina Centar Sarajevo)",
+        "clan": "član 2, tabela (ZONA | ULICA | TRŽIŠNA VRIJEDNOST)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Centar",
+      "zona": "II ZONA",
+      "zone_rank": 2,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        150.0,
+        900.0
+      ],
+      "raspon_doslovno": "150,00 – 900,00 KM/m²",
+      "sredina_km_m2": 525.0,
+      "gradj_zem_eur_m2": 268.43,
+      "akt": {
+        "aktio_id": 113930,
+        "url": "https://aktio.ba/act/113930",
+        "glasilo": "Službene novine Kantona Sarajevo br. 24/2026",
+        "broj": "01-27-172/26",
+        "datum": "2026-06-04",
+        "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište u 2026. godini (Općina Centar Sarajevo)",
+        "clan": "član 2, tabela (ZONA | ULICA | TRŽIŠNA VRIJEDNOST)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Centar",
+      "zona": "III ZONA",
+      "zone_rank": 3,
+      "obuhvat_ulice_naselja": "Bardakčije dio, Hadži Lojina, Husage Čišića, Humka, Breka dio, Sedrenik, Panjina kula, Šejh Juje, Kaukčijina, Idriza Ahmetovića, 105. Brigade, Sedrenik mali, Alberta Fortisa, Branka Galeba, Gornja Breka, Grdonj, Braće Musić, Šekiba Halimanovića, Hamida Beširevića dio, Braće Kadić, Fadila Jahića Španca dio, Debelj, Radava, Mrkovići dio, Nahorevo dio, Gornji Kromolj, Kromolj, Svetozara Ćorovića, Alapi, Gornja Slatina, Poljine dio, Hasana Bibera dio, Abdurahmana Muharemije, Dejzina Bikića dio, Zije Dizdarevića, Jabuka, Gornji Velešići, Cicin han dio, Porodice Foht dio, Trbevička dio, Vranjače, Debelo brdo, Soukbunar dio",
+      "raspon_km_m2": [
+        50.0,
+        500.0
+      ],
+      "raspon_doslovno": "50,00 – 500,00 KM/m²",
+      "sredina_km_m2": 275.0,
+      "gradj_zem_eur_m2": 140.61,
+      "akt": {
+        "aktio_id": 113930,
+        "url": "https://aktio.ba/act/113930",
+        "glasilo": "Službene novine Kantona Sarajevo br. 24/2026",
+        "broj": "01-27-172/26",
+        "datum": "2026-06-04",
+        "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište u 2026. godini (Općina Centar Sarajevo)",
+        "clan": "član 2, tabela (ZONA | ULICA | TRŽIŠNA VRIJEDNOST)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Centar",
+      "zona": "IV ZONA",
+      "zone_rank": 4,
+      "obuhvat_ulice_naselja": "Mrkovići dio, Nahorevo dio, Radava dio, Trebevička dio, Poljine dio",
+      "raspon_km_m2": [
+        10.0,
+        100.0
+      ],
+      "raspon_doslovno": "10,00 – 100,00 KM/m²",
+      "sredina_km_m2": 55.0,
+      "gradj_zem_eur_m2": 28.12,
+      "akt": {
+        "aktio_id": 113930,
+        "url": "https://aktio.ba/act/113930",
+        "glasilo": "Službene novine Kantona Sarajevo br. 24/2026",
+        "broj": "01-27-172/26",
+        "datum": "2026-06-04",
+        "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište u 2026. godini (Općina Centar Sarajevo)",
+        "clan": "član 2, tabela (ZONA | ULICA | TRŽIŠNA VRIJEDNOST)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Stari Grad",
+      "zona": "I",
+      "zone_rank": 1,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        800.0,
+        1500.0
+      ],
+      "raspon_doslovno": "800,00 – 1.500,00 KM/m²",
+      "sredina_km_m2": 1150.0,
+      "gradj_zem_eur_m2": 587.99,
+      "akt": {
+        "aktio_id": 112801,
+        "url": "https://aktio.ba/act/112801",
+        "glasilo": "Službene novine Kantona Sarajevo br. 14/2026",
+        "broj": "02-45-178/26",
+        "datum": "2026-03-26",
+        "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište na području Općine Stari Grad Sarajevo u 2026. godini",
+        "clan": "tabela (ZONA | TRŽIŠNA CIJENA)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Stari Grad",
+      "zona": "II",
+      "zone_rank": 2,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        500.0,
+        800.0
+      ],
+      "raspon_doslovno": "500,00 – 800,00 KM/m²",
+      "sredina_km_m2": 650.0,
+      "gradj_zem_eur_m2": 332.34,
+      "akt": {
+        "aktio_id": 112801,
+        "url": "https://aktio.ba/act/112801",
+        "glasilo": "Službene novine Kantona Sarajevo br. 14/2026",
+        "broj": "02-45-178/26",
+        "datum": "2026-03-26",
+        "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište na području Općine Stari Grad Sarajevo u 2026. godini",
+        "clan": "tabela (ZONA | TRŽIŠNA CIJENA)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Stari Grad",
+      "zona": "III",
+      "zone_rank": 3,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        200.0,
+        500.0
+      ],
+      "raspon_doslovno": "200,00 – 500,00 KM/m²",
+      "sredina_km_m2": 350.0,
+      "gradj_zem_eur_m2": 178.95,
+      "akt": {
+        "aktio_id": 112801,
+        "url": "https://aktio.ba/act/112801",
+        "glasilo": "Službene novine Kantona Sarajevo br. 14/2026",
+        "broj": "02-45-178/26",
+        "datum": "2026-03-26",
+        "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište na području Općine Stari Grad Sarajevo u 2026. godini",
+        "clan": "tabela (ZONA | TRŽIŠNA CIJENA)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Stari Grad",
+      "zona": "IV",
+      "zone_rank": 4,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        90.0,
+        200.0
+      ],
+      "raspon_doslovno": "90,00 – 200,00 KM/m²",
+      "sredina_km_m2": 145.0,
+      "gradj_zem_eur_m2": 74.14,
+      "akt": {
+        "aktio_id": 112801,
+        "url": "https://aktio.ba/act/112801",
+        "glasilo": "Službene novine Kantona Sarajevo br. 14/2026",
+        "broj": "02-45-178/26",
+        "datum": "2026-03-26",
+        "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište na području Općine Stari Grad Sarajevo u 2026. godini",
+        "clan": "tabela (ZONA | TRŽIŠNA CIJENA)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Stari Grad",
+      "zona": "V",
+      "zone_rank": 5,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        50.0,
+        90.0
+      ],
+      "raspon_doslovno": "50,00 – 90,00 KM/m²",
+      "sredina_km_m2": 70.0,
+      "gradj_zem_eur_m2": 35.79,
+      "akt": {
+        "aktio_id": 112801,
+        "url": "https://aktio.ba/act/112801",
+        "glasilo": "Službene novine Kantona Sarajevo br. 14/2026",
+        "broj": "02-45-178/26",
+        "datum": "2026-03-26",
+        "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište na području Općine Stari Grad Sarajevo u 2026. godini",
+        "clan": "tabela (ZONA | TRŽIŠNA CIJENA)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Stari Grad",
+      "zona": "VI",
+      "zone_rank": 6,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        10.0,
+        50.0
+      ],
+      "raspon_doslovno": "10,00 – 50,00 KM/m²",
+      "sredina_km_m2": 30.0,
+      "gradj_zem_eur_m2": 15.34,
+      "akt": {
+        "aktio_id": 112801,
+        "url": "https://aktio.ba/act/112801",
+        "glasilo": "Službene novine Kantona Sarajevo br. 14/2026",
+        "broj": "02-45-178/26",
+        "datum": "2026-03-26",
+        "naziv": "Odluka o utvrđivanju visine naknade za građevinsko, poljoprivredno i gradsko građevinsko zemljište na području Općine Stari Grad Sarajevo u 2026. godini",
+        "clan": "tabela (ZONA | TRŽIŠNA CIJENA)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Novi Grad",
+      "zona": "II A",
+      "zone_rank": 2,
+      "obuhvat_ulice_naselja": "Hrasno, Otoka, uz B. Meše Selimovića, ul. Dž. Bijedića, Čengić Vila II",
+      "raspon_km_m2": [
+        300.0,
+        800.0
+      ],
+      "raspon_doslovno": "300,00 – 800,00 KM/m²",
+      "sredina_km_m2": 550.0,
+      "gradj_zem_eur_m2": 281.21,
+      "akt": {
+        "aktio_id": 113374,
+        "url": "https://aktio.ba/act/113374",
+        "glasilo": "Službene novine Kantona Sarajevo br. 15/2026",
+        "broj": "01-02-8773/26",
+        "datum": "2026-04-06",
+        "naziv": "Odluka o utvrđivanju visine naknade za gradsko građevinsko, ostalo građevinsko i poljoprivredno zemljište za 2026. godinu po 1 m² (Općina Novi Grad Sarajevo)",
+        "clan": "član 3, tabela (Zona | Naselje | Tržišna vrijednost)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Novi Grad",
+      "zona": "II B",
+      "zone_rank": 2,
+      "obuhvat_ulice_naselja": "Alipašino polje, Mojmilo (Olimpijsko naselje), Dobrinja, Švrakino selo (naselje Pavle Goranin), Aneks uz ul.Safeta Hadžića",
+      "raspon_km_m2": [
+        150.0,
+        400.0
+      ],
+      "raspon_doslovno": "150,00 – 400,00 KM/m²",
+      "sredina_km_m2": 275.0,
+      "gradj_zem_eur_m2": 140.61,
+      "akt": {
+        "aktio_id": 113374,
+        "url": "https://aktio.ba/act/113374",
+        "glasilo": "Službene novine Kantona Sarajevo br. 15/2026",
+        "broj": "01-02-8773/26",
+        "datum": "2026-04-06",
+        "naziv": "Odluka o utvrđivanju visine naknade za gradsko građevinsko, ostalo građevinsko i poljoprivredno zemljište za 2026. godinu po 1 m² (Općina Novi Grad Sarajevo)",
+        "clan": "član 3, tabela (Zona | Naselje | Tržišna vrijednost)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Novi Grad",
+      "zona": "III",
+      "zone_rank": 3,
+      "obuhvat_ulice_naselja": "Viza, Vranica, Feroelektro, Halilovići, Saraj polje, Nedžarići, Energoinvest, RTV dom, Žica, Gras, Alipašin most, Mlađeni, Švrakino selo, Ul. Safeta Hadžića, Ul. Dž. Bijedića, donji dio Buća Potoka , Ul. Safeta Zajke",
+      "raspon_km_m2": [
+        150.0,
+        300.0
+      ],
+      "raspon_doslovno": "150,00 – 300,00 KM/m²",
+      "sredina_km_m2": 225.0,
+      "gradj_zem_eur_m2": 115.04,
+      "akt": {
+        "aktio_id": 113374,
+        "url": "https://aktio.ba/act/113374",
+        "glasilo": "Službene novine Kantona Sarajevo br. 15/2026",
+        "broj": "01-02-8773/26",
+        "datum": "2026-04-06",
+        "naziv": "Odluka o utvrđivanju visine naknade za gradsko građevinsko, ostalo građevinsko i poljoprivredno zemljište za 2026. godinu po 1 m² (Općina Novi Grad Sarajevo)",
+        "clan": "član 3, tabela (Zona | Naselje | Tržišna vrijednost)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Novi Grad",
+      "zona": "IV A",
+      "zone_rank": 4,
+      "obuhvat_ulice_naselja": "centralni dio Rajlovca i Bačići",
+      "raspon_km_m2": [
+        100.0,
+        200.0
+      ],
+      "raspon_doslovno": "100,00 – 200,00 KM/m²",
+      "sredina_km_m2": 150.0,
+      "gradj_zem_eur_m2": 76.69,
+      "akt": {
+        "aktio_id": 113374,
+        "url": "https://aktio.ba/act/113374",
+        "glasilo": "Službene novine Kantona Sarajevo br. 15/2026",
+        "broj": "01-02-8773/26",
+        "datum": "2026-04-06",
+        "naziv": "Odluka o utvrđivanju visine naknade za gradsko građevinsko, ostalo građevinsko i poljoprivredno zemljište za 2026. godinu po 1 m² (Općina Novi Grad Sarajevo)",
+        "clan": "član 3, tabela (Zona | Naselje | Tržišna vrijednost)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Novi Grad",
+      "zona": "IV B",
+      "zone_rank": 4,
+      "obuhvat_ulice_naselja": "padinski dijelovi Buća Potoka i Švrakinog sela, Briješće, Briješko brdo, Vitkovac, Boljakov potok, Mlakve, Brdo Mojmilo, Brdo Hrasno,Rajlovac, Reljevo i centralni dio Zabrđa",
+      "raspon_km_m2": [
+        30.0,
+        100.0
+      ],
+      "raspon_doslovno": "30,00 – 100,00 KM/m²",
+      "sredina_km_m2": 65.0,
+      "gradj_zem_eur_m2": 33.23,
+      "akt": {
+        "aktio_id": 113374,
+        "url": "https://aktio.ba/act/113374",
+        "glasilo": "Službene novine Kantona Sarajevo br. 15/2026",
+        "broj": "01-02-8773/26",
+        "datum": "2026-04-06",
+        "naziv": "Odluka o utvrđivanju visine naknade za gradsko građevinsko, ostalo građevinsko i poljoprivredno zemljište za 2026. godinu po 1 m² (Općina Novi Grad Sarajevo)",
+        "clan": "član 3, tabela (Zona | Naselje | Tržišna vrijednost)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Novi Grad",
+      "zona": "V",
+      "zone_rank": 5,
+      "obuhvat_ulice_naselja": "Bojnik, Mihaljevići, Dobroševići, Ahatovići, Djevojačke vode, Bioča Rječica, Paljevo, Perivoj, Žuč, Smiljevići, padinski dio Zabrđa",
+      "raspon_km_m2": [
+        7.0,
+        50.0
+      ],
+      "raspon_doslovno": "7,00 – 50,00 KM/m²",
+      "sredina_km_m2": 28.5,
+      "gradj_zem_eur_m2": 14.57,
+      "akt": {
+        "aktio_id": 113374,
+        "url": "https://aktio.ba/act/113374",
+        "glasilo": "Službene novine Kantona Sarajevo br. 15/2026",
+        "broj": "01-02-8773/26",
+        "datum": "2026-04-06",
+        "naziv": "Odluka o utvrđivanju visine naknade za gradsko građevinsko, ostalo građevinsko i poljoprivredno zemljište za 2026. godinu po 1 m² (Općina Novi Grad Sarajevo)",
+        "clan": "član 3, tabela (Zona | Naselje | Tržišna vrijednost)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Ilijaš",
+      "zona": "III",
+      "zone_rank": 3,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        95.0,
+        120.0
+      ],
+      "raspon_doslovno": "95,00 – 120,00 KM/m²",
+      "sredina_km_m2": 107.5,
+      "gradj_zem_eur_m2": 54.96,
+      "akt": {
+        "aktio_id": 39877,
+        "url": "https://aktio.ba/act/39877",
+        "glasilo": "Službene novine Kantona Sarajevo br. 8/2026",
+        "broj": "01/1-02-398-14/26",
+        "datum": "2026-02-16",
+        "naziv": "Odluka o utvrđivanju raspona cijena za neizgrađeno građevinsko zemljište prema zonama građevinskog zemljišta u općini Ilijaš za 2026. godinu",
+        "clan": "član 1, stavovi (1)-(4)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Ilijaš",
+      "zona": "IV",
+      "zone_rank": 4,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        50.0,
+        95.0
+      ],
+      "raspon_doslovno": "50,00 – 95,00 KM/m²",
+      "sredina_km_m2": 72.5,
+      "gradj_zem_eur_m2": 37.07,
+      "akt": {
+        "aktio_id": 39877,
+        "url": "https://aktio.ba/act/39877",
+        "glasilo": "Službene novine Kantona Sarajevo br. 8/2026",
+        "broj": "01/1-02-398-14/26",
+        "datum": "2026-02-16",
+        "naziv": "Odluka o utvrđivanju raspona cijena za neizgrađeno građevinsko zemljište prema zonama građevinskog zemljišta u općini Ilijaš za 2026. godinu",
+        "clan": "član 1, stavovi (1)-(4)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Ilijaš",
+      "zona": "V",
+      "zone_rank": 5,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        25.0,
+        50.0
+      ],
+      "raspon_doslovno": "25,00 – 50,00 KM/m²",
+      "sredina_km_m2": 37.5,
+      "gradj_zem_eur_m2": 19.17,
+      "akt": {
+        "aktio_id": 39877,
+        "url": "https://aktio.ba/act/39877",
+        "glasilo": "Službene novine Kantona Sarajevo br. 8/2026",
+        "broj": "01/1-02-398-14/26",
+        "datum": "2026-02-16",
+        "naziv": "Odluka o utvrđivanju raspona cijena za neizgrađeno građevinsko zemljište prema zonama građevinskog zemljišta u općini Ilijaš za 2026. godinu",
+        "clan": "član 1, stavovi (1)-(4)"
+      }
+    },
+    {
+      "city_id": "sarajevo",
+      "opcina": "Ilijaš",
+      "zona": "VI",
+      "zone_rank": 6,
+      "obuhvat_ulice_naselja": "",
+      "raspon_km_m2": [
+        5.0,
+        25.0
+      ],
+      "raspon_doslovno": "5,00 – 25,00 KM/m²",
+      "sredina_km_m2": 15.0,
+      "gradj_zem_eur_m2": 7.67,
+      "akt": {
+        "aktio_id": 39877,
+        "url": "https://aktio.ba/act/39877",
+        "glasilo": "Službene novine Kantona Sarajevo br. 8/2026",
+        "broj": "01/1-02-398-14/26",
+        "datum": "2026-02-16",
+        "naziv": "Odluka o utvrđivanju raspona cijena za neizgrađeno građevinsko zemljište prema zonama građevinskog zemljišta u općini Ilijaš za 2026. godinu",
+        "clan": "član 1, stavovi (1)-(4)"
+      }
+    }
+  ]
+}
