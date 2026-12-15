@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ko plaća, ko dobija: svetski primeri · Urban Lab „Ekonomija grada“</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --sans:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --serif:Georgia,'Times New Roman',serif;
+  --bg:#f5f2eb; --surface:#fcfbf8; --tint:#ece7dc; --line:#dbd3c3;
+  --ink:#171614; --ink2:#4e4940; --ink3:#80786b;
+  --terra:#b8532f; --green:#2a4e43; --ochre:#8a6d1f;
+  --dbg:#101113; --dsurface:#17191d; --dline:rgba(243,239,231,.14);
+  --dink:#f4f0e8; --dink2:#b9b2a6; --dterra:#e0764d; --dgreen:#7db4a2;
+  --h1:118px; --h2:64px; --lede:32px; --b:29px; --s:24.5px; --xs:18.5px;
+  --pad:72px; --gap:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0a0b0c;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+body.stage-mode{overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;flex:none;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg);overflow:hidden}
+.slide.active{display:flex}
+.slide.dark{background:var(--dbg);color:var(--dink)}
+
+.top{height:62px;flex:none;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:var(--xs);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.dark .top{border-color:var(--dline);color:var(--dink2)}
+.body{flex:1;min-height:0;padding:44px var(--pad) 20px;display:flex;flex-direction:column}
+.src{flex:none;padding:14px var(--pad) 22px;font-size:var(--xs);line-height:1.4;color:var(--ink3);border-top:1px solid var(--line)}
+.dark .src{border-color:var(--dline);color:var(--dink2)}
+.src a,.card a{color:inherit;text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:3px}
+.src a:hover,.card a:hover{color:var(--terra)}
+.dark .src a{text-decoration-color:var(--dterra)}.dark .src a:hover{color:var(--dterra)}
+.bdg{display:inline-block;font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;border-radius:3px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+.bdg.m{background:var(--green);color:#fff}.bdg.e{background:#fff;color:var(--ochre);border:1px solid var(--ochre)}.bdg.p{background:#fff;color:var(--terra);border:1px solid var(--terra)}
+body.read .bdg{font-size:10.5px}
+.kicker{font-size:var(--s);letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:14px}
+.dark .kicker{color:var(--dterra)}
+h2{font-family:var(--serif);font-weight:400;font-size:var(--h2);line-height:1.08;letter-spacing:-.01em;max-width:1500px}
+h2 em{font-style:italic;color:var(--terra)}
+.dark h2 em{color:var(--dterra)}
+.lede{font-size:var(--lede);line-height:1.35;color:var(--ink2);margin-top:18px;max-width:1450px}
+.dark .lede{color:var(--dink2)}
+.fill{flex:1;min-height:0;margin-top:30px;display:flex;flex-direction:column;justify-content:center}
+.g2,.g3,.g4,.g5{display:grid;gap:var(--gap);align-items:stretch}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.g-wide{grid-template-columns:1.15fr .85fr}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px}
+.card .tag{font-size:var(--xs);letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700}
+.card h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.12}
+.card .meta{font-size:var(--s);color:var(--ink3);margin-top:-6px}
+.card p{font-size:var(--s);line-height:1.42;color:var(--ink2)}
+.card p b{color:var(--ink);font-weight:650}
+.card .crit{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:var(--ink2)}
+.card .crit b{color:var(--terra)}
+.card.small h3{font-size:33px}
+
+table{width:100%;border-collapse:collapse;font-size:var(--b)}
+th,td{padding:16px 16px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:var(--s);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600;border-bottom:2px solid var(--ink)}
+tbody td:first-child{color:var(--ink2)}
+td.hi{font-weight:700;color:var(--ink);background:var(--tint)}
+td small,th small{display:block;font-size:var(--xs);color:var(--ink3);letter-spacing:0;text-transform:none;font-weight:400}
+table.left td,table.left th{text-align:left;white-space:normal;vertical-align:top}
+table.left td{font-size:var(--s);line-height:1.38;padding:12px 16px}
+table.left td:first-child{color:var(--ink);font-weight:650}
+table.left td .ex{color:var(--green);font-weight:650}
+.tw{overflow-x:auto}
+
+.bars{display:flex;flex-direction:column;gap:20px}
+.bars h4{font-size:var(--s);font-weight:650;color:var(--ink);margin-bottom:4px;line-height:1.3}
+.bars h4 small{display:block;font-weight:400;color:var(--ink3);font-size:var(--xs);margin-top:2px}
+.bar{display:grid;grid-template-columns:250px 1fr 110px;align-items:center;gap:14px;font-size:var(--s)}
+.bar .bt{height:22px;background:var(--tint);border-radius:4px;overflow:hidden}
+.bar .bt i{display:block;height:100%;background:var(--green);border-radius:0 4px 4px 0;min-width:3px}
+.bar .bv{font-variant-numeric:tabular-nums;font-weight:650;text-align:right}
+.bar:hover .bt i{background:#1d3a31}
+
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px 26px}
+.stat .n{font-family:var(--serif);font-size:88px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat .n small{font-size:36px;color:var(--ink3)}
+.stat .l{font-size:var(--s);line-height:1.35;color:var(--ink2);margin-top:10px}
+.note{font-size:var(--s);line-height:1.42;color:var(--ink2);border-left:3px solid var(--terra);padding:4px 0 4px 18px}
+.note b{color:var(--ink)}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:20px}
+ul.pts li{font-size:var(--b);line-height:1.38;color:var(--ink2);padding-left:30px;position:relative}
+ul.pts li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:2px;background:var(--terra)}
+ul.pts li b{color:var(--ink)}
+ul.pts li a{color:inherit;text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:3px}
+.dark ul.pts li{color:var(--dink2)}.dark ul.pts li b{color:var(--dink)}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.step{padding:26px 24px 26px 0;border-top:2px solid var(--dline);position:relative}
+.step.on{border-top-color:var(--dterra)}
+.step .no{font-size:var(--xs);letter-spacing:.16em;color:var(--dink2)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:46px;margin:10px 0 10px;color:var(--dink)}
+.step p{font-size:var(--s);line-height:1.4;color:var(--dink2)}
+.step.on h3{color:var(--dterra)}
+
+.ladder{display:grid;grid-template-columns:130px 390px 1fr 1fr;border-top:2px solid var(--ink)}
+.ladder>div{padding:18px 16px;border-bottom:1px solid var(--line);font-size:var(--s);line-height:1.38;color:var(--ink2)}
+.ladder .sc{font-family:var(--serif);font-size:48px;color:var(--terra);line-height:1}
+.ladder .hd{font-size:var(--xs);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:600;padding-top:10px;padding-bottom:10px}
+.ladder b{color:var(--ink);font-weight:650}
+
+.cover{flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:0 var(--pad)}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:var(--h1);line-height:.98;letter-spacing:-.02em}
+.cover h1 em{font-style:italic;color:var(--dterra)}
+.cover .sub{font-size:34px;line-height:1.32;color:var(--dink2);margin-top:34px;max-width:900px}
+.cover .sign{margin-top:54px;font-size:var(--b);color:var(--dink2)}
+.cover .sign b{color:var(--dink);font-weight:600}
+.cover svg{width:100%;height:auto;max-height:820px}
+
+/* chrome */
+#nav{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;align-items:center;z-index:20;font-size:13px;color:#b9b2a6;opacity:.55;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav a{color:#f4f0e8;text-decoration:none;border:1px solid rgba(243,239,231,.18);border-radius:5px;padding:7px 12px;background:#1f2228}
+#nav a:focus-visible{outline:2px solid var(--dterra);outline-offset:2px}
+#nav button{background:#1f2228;color:#f4f0e8;border:1px solid rgba(243,239,231,.18);border-radius:5px;padding:7px 12px;font:inherit;cursor:pointer}
+#nav button:focus-visible{outline:2px solid var(--dterra);outline-offset:2px}
+#progress{position:fixed;left:0;bottom:0;height:3px;background:var(--dterra);z-index:21;width:0;transition:width .2s}
+#notes{position:fixed;left:0;right:0;bottom:0;background:rgba(16,17,19,.96);color:#f4f0e8;padding:18px 28px 26px;font-size:18px;line-height:1.5;z-index:19;display:none;border-top:1px solid rgba(243,239,231,.2)}
+#notes.open{display:block}
+#notes b{color:var(--dterra);font-weight:600;margin-right:10px}
+body.capture #nav,body.capture #progress,body.capture #notes{display:none!important}
+
+/* reading mode: upright phone, one column */
+body.read{overflow:auto;background:var(--bg)}
+body.read{--h1:44px;--h2:27px;--lede:17px;--b:16px;--s:15px;--xs:12.5px;--pad:20px;--gap:14px}
+body.read #viewport{position:static;display:block}
+body.read #stage{width:auto;height:auto;transform:none!important;box-shadow:none;overflow:visible}
+body.read .slide{position:relative;display:flex;inset:auto;border-bottom:10px solid #0a0b0c;overflow:visible}
+body.read .body{padding-top:26px}
+body.read .fill{margin-top:20px;display:block}
+body.read .g2,body.read .g3,body.read .g4,body.read .g5,body.read .steps{grid-template-columns:1fr}
+body.read .card h3,body.read .card.small h3{font-size:22px}
+body.read .card{padding:18px}
+body.read .stat .n{font-size:40px}.read .stat .n small{font-size:18px}
+body.read .bar{grid-template-columns:92px 1fr 74px;gap:8px}
+body.read .step h3{font-size:24px}
+body.read .ladder{grid-template-columns:54px 1fr}
+body.read .ladder .hd{display:none}
+body.read .ladder .sc{font-size:26px;grid-row:span 3;border-bottom:1px solid var(--line)}
+body.read .ladder>div{padding:8px 10px}
+body.read .cover{grid-template-columns:1fr;padding:40px var(--pad)}
+body.read .cover .sub{font-size:19px;margin-top:20px}
+body.read .cover .sign{margin-top:26px}
+body.read .cover svg{max-height:260px;margin-top:20px}
+body.read th,body.read td{padding:9px 10px}
+body.read #nav,body.read #progress{display:none}
+body.read .top{height:44px}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;box-shadow:none;height:auto;overflow:visible}
+  .slide{position:relative;display:flex!important;height:1080px;width:1920px;page-break-after:always;break-after:page}
+  #nav,#progress,#notes{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ——— karton sa fotografijom ——— */
+.case .body{padding:30px var(--pad) 18px;display:grid;grid-template-columns:800px 1fr;gap:46px;align-items:stretch;flex-direction:initial}
+.case .lft{display:flex;flex-direction:column;gap:16px;min-height:0;min-width:0}
+.case figure{position:relative;flex:1;min-height:0;border-radius:6px;overflow:hidden;background:#1c1d20}
+.case figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.case figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 9px;font-size:14.5px;line-height:1.3;color:#f4f0e8;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.case figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.case .sc{position:absolute;left:0;top:0;z-index:1;background:var(--terra);color:#fff;font-family:var(--serif);font-size:42px;line-height:1;padding:12px 18px 14px;border-radius:0 0 6px 0}
+.case .sc small{display:block;font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;opacity:.9}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:none}
+.num{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px 15px;min-width:0;overflow:hidden}
+.num .bdg{margin:0}
+.num .n{font-family:var(--serif);font-size:50px;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:8px;color:var(--ink)}
+.num .n small{font-size:24px;color:var(--ink3);margin-left:4px}
+.num .l{font-size:19.5px;line-height:1.3;color:var(--ink2);margin-top:6px}
+.case .rgt{display:flex;flex-direction:column;min-height:0;min-width:0}
+.case h2{font-size:54px;max-width:none}
+.case .kicker{margin-bottom:10px}
+.rows{flex:1;min-height:0;margin-top:20px;display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:166px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex:1 1 auto;align-items:center}
+.row:last-child{border-bottom:0}
+.row .k{font-size:var(--xs);letter-spacing:.13em;text-transform:uppercase;color:var(--green);font-weight:700}
+.row p{font-size:var(--s);line-height:1.35;color:var(--ink2)}
+.row p b{color:var(--ink);font-weight:650}
+.row.crit .k{color:var(--terra)}
+/* naslovna mapa */
+.cover svg text{font-family:'Segoe UI',Arial,sans-serif}
+/* uvodna tabela */
+table.mx td,table.mx th{text-align:left;white-space:normal;vertical-align:top;font-size:var(--b);line-height:1.34;padding:18px 14px}
+table.mx td:first-child{font-family:var(--serif);font-size:40px;color:var(--terra);width:110px;line-height:1}
+table.mx td b{color:var(--ink);font-weight:650}
+table.mx td span{color:var(--ink3)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.pair .card h3{font-size:36px}
+.vs{font-size:var(--xs);letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:700}
+ol.cred{list-style:none;columns:2;column-gap:44px;font-size:17.5px;line-height:1.36;color:var(--ink2)}
+ol.cred li{break-inside:avoid;margin-bottom:9px}
+ol.cred li b{color:var(--ink);font-weight:650}
+ol.cred a{color:inherit;text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:3px}
+body.read .case .body{display:flex;flex-direction:column;gap:12px}
+body.read .case .lft,body.read .case .rgt{display:contents}
+body.read .case figure{order:1;flex:none}body.read .case .kicker{order:2}body.read .case h2{order:3}
+body.read .case .nums{order:4;margin:6px 0 0}body.read .case .rows{order:5;margin-top:6px}
+body.read .case figure{height:auto;aspect-ratio:3/2;margin-bottom:14px}
+body.read .case .sc{font-size:24px;padding:8px 12px}
+body.read .case .sc small{font-size:10px}
+body.read .case figcaption{font-size:11px}
+body.read .nums{grid-template-columns:1fr;gap:10px;margin-bottom:18px}
+body.read .num .n{font-size:32px!important}body.read .num .n small{font-size:17px!important}
+body.read .num .l{font-size:15px}
+body.read .case h2{font-size:27px}
+body.read .row{grid-template-columns:1fr;gap:3px;padding:10px 0}
+body.read table.mx td:first-child{font-size:24px;width:52px}
+body.read .pair{grid-template-columns:1fr}
+body.read .pair .card h3{font-size:22px}
+body.read ol.cred{columns:1;font-size:13.5px}
+@media print{.case figure img{position:absolute}}
+</style>
+</head>
+<body class="stage-mode">
+<div id="viewport"><main id="stage" aria-label="Predavanje: Ko plaća, ko dobija: svetski primeri">
+
+<section class="slide dark active" data-title="Ko plaća, ko dobija"
+ data-notes="Drugo predavanje u nizu. Prvo je išlo od naših analiza ka polugama i evropskim uzorima. Ovo izlazi u svet: trinaest izvedenih zahvata sa pet kontinenata. Uz svaki postavljamo ista pitanja: šta je bio problem, šta je izvedeno, kojom polugom, ko je platio, ko je ubrao vrednost i ko je izgubio.">
+  <div class="top"><span>Urban Lab · Ekonomija grada</span><span class="pg"></span></div>
+  <div class="cover">
+    <div>
+      <div class="kicker">Predavanje · svetski primeri</div>
+      <h1>Ko plaća,<br><em>ko dobija</em></h1>
+      <p class="sub">Trinaest izvedenih zahvata sa pet kontinenata koji su menjali ekonomiju grada: od metroa koji plaća zemljište do ulice zatvorene nedeljom.</p>
+      <p class="sign"><b>profesor Semir Poturak</b> · Urban Lab „Ekonomija grada“</p>
+    </div>
+    <svg viewBox="-10 -30 820 570" role="img" aria-label="Položaj trinaest gradova na mreži meridijana i paralela">
+      <g stroke="#f4f0e8" stroke-opacity=".13" stroke-width="1.2"><line x1="58.2" y1="0" x2="58.2" y2="500"/><line x1="145.5" y1="0" x2="145.5" y2="500"/><line x1="232.7" y1="0" x2="232.7" y2="500"/><line x1="320.0" y1="0" x2="320.0" y2="500"/><line x1="407.3" y1="0" x2="407.3" y2="500"/><line x1="494.5" y1="0" x2="494.5" y2="500"/><line x1="581.8" y1="0" x2="581.8" y2="500"/><line x1="669.1" y1="0" x2="669.1" y2="500"/><line x1="756.4" y1="0" x2="756.4" y2="500"/><line x1="0" y1="84.9" x2="800" y2="84.9"/><line x1="0" y1="179.2" x2="800" y2="179.2"/><line x1="0" y1="273.6" x2="800" y2="273.6"/><line x1="0" y1="367.9" x2="800" y2="367.9"/><line x1="0" y1="462.3" x2="800" y2="462.3"/></g>
+      <line x1="0" y1="273.6" x2="800" y2="273.6" stroke="#f4f0e8" stroke-opacity=".34" stroke-width="1.4"/>
+      <text x="4" y="265.6" fill="#b9b2a6" font-size="15" letter-spacing="2">EKVATOR</text>
+      <circle cx="652.1" cy="168.4" r="7" fill="#e0764d"/><text x="640.1" y="190.4" text-anchor="end" fill="#f4f0e8" font-size="19">Hongkong</text><circle cx="184.3" cy="384.7" r="7" fill="#e0764d"/><text x="196.3" y="390.7" text-anchor="start" fill="#f4f0e8" font-size="19">Sao Paulo</text><circle cx="104.7" cy="81.6" r="7" fill="#e0764d"/><text x="116.7" y="73.6" text-anchor="start" fill="#f4f0e8" font-size="19">Njujork</text><circle cx="726.6" cy="105.3" r="7" fill="#e0764d"/><text x="724.6" y="91.3" text-anchor="middle" fill="#f4f0e8" font-size="19">Tokio</text><circle cx="150.2" cy="436.8" r="7" fill="#e0764d"/><text x="162.2" y="442.8" text-anchor="start" fill="#f4f0e8" font-size="19">Buenos Ajres</text><circle cx="373.6" cy="433.6" r="7" fill="#e0764d"/><text x="361.6" y="439.6" text-anchor="end" fill="#f4f0e8" font-size="19">Kejptaun</text><circle cx="531.1" cy="165.0" r="7" fill="#e0764d"/><text x="519.1" y="171.0" text-anchor="end" fill="#f4f0e8" font-size="19">Ahmedabad</text><circle cx="689.4" cy="96.4" r="7" fill="#e0764d"/><text x="677.4" y="86.4" text-anchor="end" fill="#f4f0e8" font-size="19">Seul</text><circle cx="673.4" cy="126.3" r="7" fill="#e0764d"/><text x="661.4" y="134.3" text-anchor="end" fill="#f4f0e8" font-size="19">Šangaj</text><circle cx="741.7" cy="451.9" r="7" fill="#e0764d"/><text x="729.7" y="457.9" text-anchor="end" fill="#f4f0e8" font-size="19">Melburn</text><circle cx="622.1" cy="267.5" r="7" fill="#e0764d"/><text x="610.1" y="273.5" text-anchor="end" fill="#f4f0e8" font-size="19">Singapur</text><circle cx="410.2" cy="414.4" r="7" fill="#e0764d"/><text x="422.2" y="420.4" text-anchor="start" fill="#f4f0e8" font-size="19">Durban</text><circle cx="104.5" cy="251.4" r="7" fill="#e0764d"/><text x="116.5" y="257.4" text-anchor="start" fill="#f4f0e8" font-size="19">Bogota</text>
+    </svg>
+  </div>
+  <div class="src">Svaka brojka ima izvor i oznaku: izmereno, procena ili plan. Fotografije: Wikimedia Commons, autori i licence na poslednjem slajdu. Stanje: decembar 2026.</div>
+</section>
+
+<section class="slide dark" data-title="Kako čitamo svaki primer"
+ data-notes="Svaki karton ima isti raspored, da primeri mogu da se porede. Levo su fotografija i tri brojke. Desno je pet redova. Obratite pažnju na oznake uz brojke: izmereno znači nezavisan ili statistički podatak, procena je račun vlasnika, grada ili naručene studije, plan je cilj koji još nije dostignut. Broj posetilaca nikada ne čitamo kao promet radnji.">
+  <div class="top"><span>Metod</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Isti raspored za svih trinaest</div>
+    <h2>Pet pitanja koja postavljamo <em>svakom projektu</em></h2>
+    <div class="fill"><div class="steps">
+      <div class="step on"><div class="no">01</div><h3>Problem</h3><p>Šta nije radilo pre zahvata i za koga.</p></div>
+      <div class="step on"><div class="no">02</div><h3>Zahvat</h3><p>Šta je stvarno izvedeno: površina, dužina, godine, trošak.</p></div>
+      <div class="step on"><div class="no">03</div><h3>Poluga</h3><p>Kako zahvat deluje na ekonomiju i ko ga plaća.</p></div>
+      <div class="step on"><div class="no">04</div><h3>Kritika</h3><p>Ko je izgubio i šta nije ispalo kako je obećano.</p></div>
+      <div class="step on"><div class="no">05</div><h3>Prenosivost</h3><p>Koji uslovi moraju da postoje da bi radilo kod nas.</p></div>
+    </div>
+    <p class="lede" style="margin-top:44px">Brojke nose oznaku: <span class="bdg m">izmereno</span>nezavisan ili statistički podatak · <span class="bdg e">procena</span>račun vlasnika, grada ili naručene studije · <span class="bdg p">plan</span>cilj koji još nije dostignut.</p></div>
+  </div>
+  <div class="src">Od 39 brojki na kartonima 19 je izmereno, a 20 su procene. Broj posetilaca nije promet radnji.</div>
+</section>
+
+<section class="slide" data-title="Trinaest primera po skali"
+ data-notes="Pregled pre nego što krenemo. Skala je veličina fizičkog zahvata i ulaganja, ne veličina grada. Zato je Ciclovía XS iako se prostire na skoro 128 kilometara: ništa nije izgrađeno. Evropa je bila tema prošlog predavanja, pa je ovde nema. Bliski istok nije pokriven.">
+  <div class="top"><span>Pregled</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Od metro mreže do nedeljne ulice</div>
+    <h2>Trinaest primera, <em>pet skala</em>, pet kontinenata</h2>
+    <div class="fill"><div class="tw"><table class="mx">
+      <tbody>
+        <tr><td>XL</td><td><b>Hongkong</b> <span>Pruga plus nekretnine</span> · <b>Sao Paulo</b> <span>CEPAC</span> · <b>Njujork</b> <span>Hudson Yards</span></td><td><span>sistem ili instrument za ceo grad</span></td></tr>
+        <tr><td>L</td><td><b>Buenos Ajres</b> <span>Puerto Madero</span> · <b>Kejptaun</b> <span>V&amp;A Waterfront</span> · <b>Ahmedabad</b> <span>Sabarmati Riverfront</span> · <b>Seul</b> <span>Cheonggyecheon</span> · <b>Šangaj</b> <span>Xintiandi</span></td><td><span>nova četvrt, obala ili koridor</span></td></tr>
+        <tr><td>M</td><td><b>Tokio</b> <span>Stanica Tokio</span> · <b>Melburn</b> <span>Postcode 3000</span></td><td><span>jedna zgrada sa okruženjem; politika za centar</span></td></tr>
+        <tr><td>S</td><td><b>Singapur</b> <span>Hawker centri</span> · <b>Durban</b> <span>Warwick Junction</span></td><td><span>hala, pijaca, čvorište</span></td></tr>
+        <tr><td>XS</td><td><b>Bogota</b> <span>Ciclovía</span></td><td><span>bez gradnje: pravilo i organizacija</span></td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+  <div class="src">Po kontinentima: Azija 6 · Latinska Amerika 3 · Severna Amerika 1 · Afrika 2 · Okeanija 1. Evropski primeri su u prvom predavanju i <a href="https://3esign.github.io/urban-lab/predavanje/primeri.html">atlasu</a>; Bliski istok nije pokriven.</div>
+</section>
+
+<section class="slide case" id="hk-mtr" data-title="Hongkong: Pruga plus nekretnine"
+ data-notes="Svetski uzor za pitanje ko plaća javni prevoz. Ključ je cena „pre pruge“: preduzeće dobija zemljište po vrednosti bez stanice, a prodaje i izdaje po vrednosti sa stanicom. U 2025. dobit od nekretnina bila je skoro dvostruko veća od dobiti redovnog poslovanja. Svetska banka sama kaže da je model gotovo jedinstven: država je vlasnik sveg zemljišta, a gustina je ekstremna.">
+  <div class="top"><span>Svetski primeri · zemljište plaća infrastrukturu</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">XL<small>Azija</small></div><img src="img/hk-mtr.jpg" alt="Kula International Commerce Centre iznad stanice Kowloon, pogled preko luke Viktorija" loading="eager">
+        <figcaption>Foto: Wilfredo Rodríguez (Wilfredor), CC0, <a href="https://commons.wikimedia.org/wiki/File:International_Commerce_Centre_on_Victoria_Harbour.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">185,5<small>%</small></div><div class="l">troškova vožnje pokrili su prihodi od karata 2012: metro bez subvencije za rad</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">38<small>%</small></div><div class="l">prihoda preduzeća 2000–2012 dolazi od razvoja nekretnina; od prevoza 34&nbsp;%</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n">18<small>mlrd. USD</small></div><div class="l">neto prihod vlade od preduzeća 1980–2005 (račun Svetske banke)</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Hongkong · od 1980-ih · MTR Corporation</div>
+      <h2>Pruga plus nekretnine: <em>stanica plaća metro</em></h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Metro je preskup da ga plate karte, a vlada ne želi trajne subvencije. Nova stanica naglo diže vrednost okolnog zemljišta: to je novac koji neko mora da ubere.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Preduzeće gradi stanice i depoe zajedno sa kulama i tržnim centrima iznad njih. Stanica Kowloon: 13,5 ha, sedam celina i 13 investitora, od 1998. do 2010.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Vlada preduzeću daje pravo gradnje po ceni zemljišta „pre pruge“.</b> Razliku do cene „posle pruge“ preduzeće ubira kroz udeo u dobiti i zakup, i njome plaća nove linije.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>Podijumi su okrenuti ka unutra: u stanici Kowloon oko 89&nbsp;% prizemlja čine slepi zidovi. Najbolje povezane lokacije postaju nedostupne domaćinstvima sa niskim prihodima.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Javna kontrola zemljišta oko buduće stanice pre nego što cene porastu, i jako tržište. U manjem gradu realna je skromnija verzija: zajednički razvoj oko jednog čvorišta.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://documents1.worldbank.org/curated/en/468551468165570019/pdf/936860PUB00ISB0TransportDevLV0final.pdf" target="_blank" rel="noopener">Svetska banka 2015, Suzuki i dr.</a>; <a href="https://www.mtr.com.hk/archive/corporate/en/investor/sehk/e_Annual_Results_2025.pdf" target="_blank" rel="noopener">MTR, rezultati 2025</a>; <a href="https://liverpooluniversitypress.blog/2018/09/20/town-planning-review-89-5-featured-article/" target="_blank" rel="noopener">Town Planning Review 2018</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="sp-cepac" data-title="Sao Paulo: CEPAC"
+ data-notes="Najčistiji primer povrata vrednosti zemljišta kroz tržište. Grad ne naplaćuje naknadu po tarifi, nego pušta investitore da se nadmeću za pravo na dodatne kvadrate. Prve aukcije 2004. su uglavnom propale: instrument radi samo tamo gde tražnja već postoji. Pitanje za studente: gde bi u vašem gradu investitori platili za više spratova, i šta bi grad time platio?">
+  <div class="top"><span>Svetski primeri · zemljište plaća infrastrukturu</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">XL<small>Latinska Amerika</small></div><img src="img/sp-cepac.jpg" alt="Most Octávio Frias de Oliveira (Ponte Estaiada) i poslovne kule u Sao Paulu" loading="eager">
+        <figcaption>Foto: Marcosleal, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">2,9<small>mlrd. R$</small></div><div class="l">prihod operacije Água Espraiada 2004–2012; naknade u celom gradu donele su 2,7 mlrd.</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">17.601<small>R$</small></div><div class="l">cena jednog sertifikata na aukciji Faria Lima 2019; početna cena 2004. bila je 1.100</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">1,6<small>mlrd. R$</small></div><div class="l">prihod te jedne aukcije: prodato 93.000 sertifikata</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Sao Paulo · od 2004 · Grad i berza B3</div>
+      <h2>CEPAC: <em>pravo na dodatne kvadrate</em> prodaje se na berzi</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Javna ulaganja i veća dozvoljena izgrađenost dizali su cenu zemljišta duž avenije Faria Lima, a dobit je ostajala vlasnicima. Grad je dodatne kvadrate naplaćivao po fiksnoj ceni.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>U granicama „urbane operacije“ grad izdaje sertifikate; svaki nosi pravo na određen broj dodatnih kvadrata. Prodaju se na elektronskoj aukciji berze, a novac ostaje u tom obuhvatu.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Grad unapred prodaje buduću gustinu i time plaća infrastrukturu.</b> Cenu određuje nadmetanje investitora, a ne tarifa. Iz prihoda su plaćeni most Estaiada i socijalni stanovi.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>Novac se vraća u već najbogatiji koridor. Iz favele Jardim Edith, sa 3.200 porodica, stan na lokaciji dobile su 252. Od dva planirana mosta izgrađen je jedan.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Niska osnovna izgrađenost propisana planom i stvarna tražnja investitora za više od toga. Poseban račun i obavezan udeo prihoda za stanovanje na samoj lokaciji.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://www.lincolninst.edu/pt-br/publications/articles/2021-01-building-value-in-brazil-land-value-capture-supports-community-needs/" target="_blank" rel="noopener">Lincoln Institute 2021</a>; <a href="https://www.wribrasil.org.br/noticias/o-que-o-certificado-de-potencial-adicional-de-construcao-cepac-pode-fazer-pelas-cidades" target="_blank" rel="noopener">WRI Brasil</a>; <a href="https://vitruvius.com.br/revistas/read/arquitextos/16.186/5842" target="_blank" rel="noopener">Vitruvius, Arquitextos 186</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="ny-hudson" data-title="Njujork: Hudson Yards"
+ data-notes="Isti cilj kao Hongkong, drugi instrument: grad se zadužuje unapred, a dug vraća porezom koji će tek nastati. Dve istine stoje zajedno. Prvih godina prihodi su kasnili i grad je iz budžeta pokrivao kamatu. Od 2023. korporacija gradu vraća višak, 394 miliona dolara u 2025. Pouka: poluga radi, ali rizik vremena nosi grad, ne investitor.">
+  <div class="top"><span>Svetski primeri · zemljište plaća infrastrukturu</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">XL<small>Severna Amerika</small></div><img src="img/ny-hudson.jpg" alt="Kule Hudson Yardsa na zapadnoj strani Menhetna, pogled sa severa" loading="eager">
+        <figcaption>Foto: Itrytohelp32, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Hudson_Yards_from_north_2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg e">procena</span><div class="n">2,2<small>mlrd. USD</small></div><div class="l">dodatni trošak grada iz opšteg budžeta, povrh obveznica (Fisher i Leite 2018)</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">394<small>mil. USD</small></div><div class="l">viška prihoda vraćeno gradu u fiskalnoj 2025; u 2023. bilo je 200 mil.</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n">90<small>%</small></div><div class="l">novih zakupaca kancelarija preselilo se iz Midtowna (procena JLL 2017)</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Njujork · od 2005 · gradska korporacija HYIC</div>
+      <h2>Hudson Yards: <em>metro na kredit</em> koji vraća budući porez</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Zapadna strana Menhetna: niska industrijska zona pod kolosecima i rampama tunela, bez metroa. Grad je tvrdio da poslovni Midtown više nema kuda da se širi.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Prenamena 360 akri u gustu mešovitu zonu 2005, produžetak linije 7 sa novom stanicom (u saobraćaju od 2015), park i bulevar. Kule su privatne, iznad koloseka.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Gradska korporacija izdaje obveznice, a vraća ih budućim porezom novih zgrada.</b> Investitori umesto poreza plaćaju sniženu naknadu; metro i veća izgrađenost dižu vrednost zemljišta.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>„Samofinansiranje“ je grad koštalo dodatnih 2,2 mlrd. USD za kamate i poreske olakšice. Rizik je prešao sa investitora na budžet, a dobar deo rasta je preseljenje iz Midtowna.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Trezvena procena budućih prihoda i jasno pravilo ko plaća kamatu dok zgrade ne niknu. Bez toga grad garantuje dug, a dobit ostaje investitoru.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://repec.economicpolicyresearch.org/images/docs/research/political_economy/Cost_of_Hudson_Yards_WP_11.5.18.pdf" target="_blank" rel="noopener">Fisher i Leite 2018, The New School</a>; <a href="https://comptroller.nyc.gov/wp-content/uploads/documents/HYIC-Final-FS-2025-2.pdf" target="_blank" rel="noopener">HYIC, revidirani izveštaj 2025</a>; <a href="https://publicseminar.org/2019/03/too-good-to-be-true/" target="_blank" rel="noopener">Public Seminar 2019</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="tokyo-station" data-title="Tokio: Stanica Tokio"
+ data-notes="Ista poluga kao u Hongkongu, ali na jednoj zgradi: zaštićeni spomenik ima pravo na spratove koje nikada neće izgraditi, pa ih prodaje susedima. Pažnja sa brojkama: iznos od oko 50 milijardi jena potiče iz dva sekundarna izvora, zvanična stranica JR East nije bila dostupna. Brojke o zaposlenima su račun vlasnika okruga. Za studente: koji zaštićeni objekat u vašem gradu stoji na skupom zemljištu?">
+  <div class="top"><span>Svetski primeri · zemljište plaća infrastrukturu</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">M<small>Azija</small></div><img src="img/tokyo-station.jpg" alt="Obnovljena zgrada stanice Tokio od crvene opeke, okružena kulama Marunoučija" loading="eager">
+        <figcaption>Foto: Toshinori baba, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Tokyo_station_from_marunouchi_oazo.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg e">procena</span><div class="n">50<small>mlrd. JPY</small></div><div class="l">trošak obnove, pokriven prodajom prava gradnje (dva sekundarna izvora)</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n">15<small>ha</small></div><div class="l">neiskorišćene spratne površine preneto je na pet do šest susednih kula</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n">350.000</div><div class="l">zaposlenih u okrugu, 20&nbsp;% više za sedam godina (račun vlasnika, Mitsubishi Estate)</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Tokio · 2007–2012 · JR East i Mitsubishi Estate</div>
+      <h2>Stanica Tokio: <em>neiskorišćeni spratovi</em> platili su obnovu spomenika</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Zgrada stanice iz 1914. bila je od rata svedena na dva sprata. Kao zaštićeno dobro niska je i ne sme da raste, a stoji na najskupljem poslovnom zemljištu u zemlji.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Potpuna obnova: vraćeni su treći sprat i kupole, a zgrada je postavljena na seizmičke izolatore. Radovi su trajali oko pet i po godina i završeni su 2012.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Spomenik prodaje pravo gradnje koje sam ne sme da iskoristi.</b> U posebnom okrugu od 116,7 ha neiskorišćeni indeks prenosi se na susedne parcele: kupci grade više, a novac plaća obnovu.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>Gustina i najviše kule gomilaju se oko stanice, a vrednost odlazi najvećem vlasniku u okrugu. Obnova „na 1914“ izbrisala je posleratni sloj zgrade.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Jaka tražnja za kvadratima odmah uz spomenik i zakonom određen okrug davalaca i primalaca. Da li domaći propisi dozvoljavaju takav prenos, ovde nije provereno.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://www.ejrcf.or.jp/jrtr/jrtr61/6_15.html" target="_blank" rel="noopener">JRTR 61, JR East</a>; <a href="https://www.jll.com/en-jp/insights/translate-space-to-money" target="_blank" rel="noopener">JLL Japan</a>; <a href="https://smartpreservation.net/tokyo-japan/" target="_blank" rel="noopener">SmartPreservation</a>; <a href="https://www.mec.co.jp/ir/meeting/2024/IRDAY/241206_MECIRDAY_Marunouchi_en.pdf" target="_blank" rel="noopener">Mitsubishi Estate 2024</a>; <a href="https://link.springer.com/article/10.1007/s44515-026-00002-4" target="_blank" rel="noopener">Morelli i Kang 2026</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="ba-madero" data-title="Buenos Ajres: Puerto Madero"
+ data-notes="Najbliži uzor za Beograd na vodi i slične obale: javno zemljište uz centar, jedno preduzeće, prodaja po fazama. Finansijski je uspelo bez budžeta. Ali isti autori koji hvale model priznaju da je trebalo ugraditi priuštivo stanovanje. Popis 2010. je izbrojao 4.720 stanovnika naspram projekcije od 16.800: kvadrati su prodati, ali mnogi stoje prazni kao štednja.">
+  <div class="top"><span>Svetski primeri · obala i reka kao novo zemljište</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">L<small>Latinska Amerika</small></div><img src="img/ba-madero.jpg" alt="Pogled iz vazduha na kule Puerto Madera i luku Buenos Ajresa u sumrak" loading="eager">
+        <figcaption>Foto: Deensel, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Puerto_Madero,_Buenos_Aires_(40732137381).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg e">procena</span><div class="n">2,5<small>mlrd. USD</small></div><div class="l">privatnih ulaganja; račun autora od kojih je jedan vodio planiranje u preduzeću</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n">1.200<small>USD/m²</small></div><div class="l">cena zemljišta 2013; početkom 1990-ih bila je oko 150 USD/m²</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n" style="font-size:40px">4.720<small style="font-size:19px">stanovnika</small></div><div class="l">na popisu 2010; preduzeće je za 2011. projektovalo više od 16.800</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Buenos Ajres · od 1989 · javno preduzeće CAPM</div>
+      <h2>Puerto Madero: <em>luka koja je sama sebe platila</em>. Za koga?</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Oko 170 ha napuštenih dokova i skladišta uz sam poslovni centar. Zemljište je bilo podeljeno između više državnih ustanova, pa niko nije mogao da ga razvija.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Država i grad osnivaju zajedničko preduzeće i prenose mu zemljište. Ono prodaje dokove za prenamenu, zatim parcele po fazama; gradi ulice, 39 ha vodenih površina i 28 ha zelenila.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Bez budžetskog novca: prodaja jedne faze plaća infrastrukturu sledeće.</b> Javni ulog bio je 120 mil. USD, uključujući zemljište. Do 2011. prodato je imovine za oko 257,7 mil. USD.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>Priuštivo stanovanje nije bilo u zadatku preduzeća. Nastala je izdvojena elitna četvrt, a rast vrednosti uzeli su investitori i kupci. Prazno je 21&nbsp;% stanova, najviše u gradu.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Velika, povezana javna parcela uz jak centar i jedno preduzeće koje je drži do prodaje na tenderu. Udeo priuštivih stanova i javni deo dobiti moraju biti u pravilima od prvog dana.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://www.lincolninst.edu/publications/articles/puerto-madero-0/" target="_blank" rel="noopener">Garay i dr., Lincoln Institute 2013</a>; <a href="https://www.iprofesional.com/negocios/110243-solo-el-28-por-ciento-de-las-viviendas-de-puerto-madero-estan-habitadas" target="_blank" rel="noopener">iProfesional 2011 (popis)</a>; <a href="https://cenital.com/la-paradoja-de-la-vivienda-vacia-en-la-ciudad-de-buenos-aires/" target="_blank" rel="noopener">Cenital 2026</a>; <a href="https://www.infobae.com/economia/2024/09/28/puerto-madero-cumple-35-anos-como-paso-del-abandono-a-ser-el-barrio-mas-caro-de-america-latina/" target="_blank" rel="noopener">Infobae 2024</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="ct-waterfront" data-title="Kejptaun: V&amp;amp;A Waterfront"
+ data-notes="Suprotnost Puerto Maderu: ovde se zemljište nikada ne prodaje. Vlasnik živi od zakupa, pa mu se isplati da četvrt radi dugoročno i da ulaže u nove faze. Slabost dokaza: sve brojke o radnim mestima i doprinosu privredi su račun vlasnika, autor studije nije naveden. Jedini nezavisan podatak je cena prodaje 2011. Pitanje za studente: ko bi u vašem gradu mogao da bude strpljiv vlasnik?">
+  <div class="top"><span>Svetski primeri · obala i reka kao novo zemljište</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">L<small>Afrika</small></div><img src="img/ct-waterfront.jpg" alt="Dokovi, brodovi i zgrade V&amp;A Waterfronta u Kejptaunu, sa Stonom planinom u pozadini" loading="eager">
+        <figcaption>Foto: Jehieljwilliams, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:The_Victoria_and_Alfred_Waterfront,_Cape_Town,_South_Africa.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg e">procena</span><div class="n">83.000</div><div class="l">radnih mesta ukupno, od toga 30.000 neposredno (prezentacija vlasnika 2026)</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n">25<small>mil.</small></div><div class="l">poseta godišnje po brojanju upravljača: to je broj ulazaka, a ne promet radnji</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">9,7<small>mlrd. R</small></div><div class="l">cena po kojoj je celo preduzeće prodato 2011: tržišna transakcija</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Kejptaun · od 1988 · V&amp;A Waterfront</div>
+      <h2>V&amp;A Waterfront: <em>luka ostaje jednom vlasniku</em>, a on živi od zakupa</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Istorijski dokovi bili su slabo korišćeno zemljište državnog saobraćajnog preduzeća, odsečeno od grada radom luke. Centar nije imao izlaz na more.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Državni vlasnik 1988. osniva preduzeće koje dokove pretvara u mešovitu četvrt uz luku koja i dalje radi: 123 ha, više od 500.000 m² izgrađeno. Muzej Zeitz MOCAA otvoren je 2017.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Zemljište se ne prodaje, nego izdaje.</b> Jedan upravljač programira trgovinu, hotele, kancelarije i kulturu, ubira rast vrednosti kroz zakup i ulaže ga u sledeću fazu.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>„Javni“ prostor je privatan posed. Vlasnik je 2003. od suda tražio trajnu zabranu ulaska za dve osobe; sud je to odbio. Dobit dele privatni fond i penzijski fond državnih službenika.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Jedan vlasnik velike obale uz centar i strpljiv kapital koji živi od zakupa, a ne od brze prodaje. Pravo javnog prolaza i boravka mora biti upisano u pravila.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://www.apisummit.co.za/wp-content/uploads/2026/09/VA-Waterfront.pdf" target="_blank" rel="noopener">V&amp;A Waterfront, prezentacija 2026</a>; <a href="https://www.growthpoint-ir.co.za/reports/growthpoint-iar-2016/segment-v-and-a-waterfront.php" target="_blank" rel="noopener">Growthpoint 2016</a>; <a href="https://www.property24.com/articles/v-and-a-waterfront-sale-finalised/13645" target="_blank" rel="noopener">Property24 2011</a>; <a href="https://repository.up.ac.za/bitstream/handle/2263/69037/Killander_Criminalising_2019.pdf?sequence=1&amp;isAllowed=y" target="_blank" rel="noopener">Killander 2019, Univerzitet u Pretoriji</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="amd-sabarmati" data-title="Ahmedabad: Sabarmati Riverfront"
+ data-notes="Poluga je ista kao u Puerto Maderu, ali račun nije zatvoren. Preduzeće je osnovano 1997, a prva parcela prodata je u oktobru 2024, dvadeset sedam godina kasnije. Udeo od oko 14 odsto za prodaju potvrđen je samo u sekundarnim izvorima. Recenzirani rad Renu Desai meri cenu preseljenja: 7 do 15 kilometara od posla. Nema izmerenih podataka o posetiocima ni o rastu vrednosti okolnog zemljišta.">
+  <div class="top"><span>Svetski primeri · obala i reka kao novo zemljište</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">L<small>Azija</small></div><img src="img/amd-sabarmati.jpg" alt="Uređena obala i šetalište reke Sabarmati u Ahmedabadu" loading="eager">
+        <figcaption>Foto: Manjil Purohit, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:View_of_Sabarmati_Riverfront,_Ahmedabad.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">202<small>ha</small></div><div class="l">zemljišta dobijeno iz rečnog korita, na potezu od 11 km</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">11.000</div><div class="l">domaćinstava preseljeno sa obale 2009–2012, na 7–15 km od doma i posla</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n" style="font-size:47px">1,56<small style="font-size:23px">mlrd. INR</small></div><div class="l">za prvu prodatu parcelu, tek oktobra 2024 (156,13 krora rupija)</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Ahmedabad · od 1997 · gradsko preduzeće SRFDCL</div>
+      <h2>Sabarmati: <em>obala kao novo gradsko zemljište</em>, sa računom koji kasni</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Sezonska reka kroz centar bila je uglavnom suvo, zagađeno korito sa ispustima kanalizacije, rizikom od poplava i neformalnim naseljima i pijacama na obalama.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Gradsko preduzeće reguliše korito potpornim zidovima i tako dobija novo zemljište: šetališta u dva nivoa, kolektore, parkove, preseljenu nedeljnu pijacu i perionicu.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Rečno korito postaje javno zemljište bez troška otkupa.</b> Najveći deo ostaje javni prostor, a prodaja oko 14&nbsp;% trebalo je da vrati ulaganje.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>Domaćinstva su lutrijom preseljena na obod grada: zajednice su razbijene, a prevoz do posla poskupeo. Prodaja zemljišta počela je tek 2024, pa je trošak dotle nosio javni sektor.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Javno zemljište uz reku i preduzeće sa dugim dahom. Račun „prodaja vraća ulaganje“ zavisi od toga kada se prodaja stvarno desi; preseljenje mora ostati blizu posla.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://www.guangzhouaward.org/a/691.html?lang=en" target="_blank" rel="noopener">Guangzhou Award 2012, dosije projekta</a>; <a href="https://www.water-alternatives.org/index.php/alldoc/articles/vol11/v11issue1/421-a11-1-5/file" target="_blank" rel="noopener">Desai 2018, Water Alternatives</a>; <a href="https://deshgujarat.com/2024/10/29/srfdcl-auctions-development-rights-for-riverfront-plot-for-rs-156-crore/" target="_blank" rel="noopener">DeshGujarat 2024</a>; <a href="https://sabarmatiriverfront.com/" target="_blank" rel="noopener">SRFDCL</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="seoul-cgc" data-title="Seul: Cheonggyecheon"
+ data-notes="Jedini primer koji se ponavlja iz atlasa, jer je svetska referenca za uklanjanje autoputa. Recenzirana studija Kanga i Cervera potvrđuje višu vrednost zemljišta do 500 metara od ulaza u park; procenat od 30 do 50 je zbirni podatak bez kontrolne grupe. Broj posetilaca nije promet radnji. Cena: mali trgovci koji su činili ekonomiju koridora uglavnom su nestali.">
+  <div class="top"><span>Svetski primeri · obala i reka kao novo zemljište</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">L<small>Azija</small></div><img src="img/seoul-cgc.jpg" alt="Potok Cheonggyecheon sa stazama i drvećem između poslovnih zgrada u centru Seula" loading="eager">
+        <figcaption>Foto: Basile Morin, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Cheonggyecheon_stream_at_sunrise_with_trees_in_Seoul.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg e">procena</span><div class="n">30–50<small>%</small></div><div class="l">rast cene zemljišta do 50 m od potoka (zbirni podatak, bez kontrolne grupe)</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">3,3–5,9<small>°C</small></div><div class="l">niža temperatura uz potok nego u paralelnoj ulici nekoliko blokova dalje</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n">+15,1<small>%</small></div><div class="l">putnika u autobusima 2003–2008, zajedno sa reformom autobuskog sistema</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Seul · 2003–2005 · Grad Seul</div>
+      <h2>Cheonggyecheon: <em>autoput uklonjen</em>, potok vraćen u centar</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Pokriveni potok i nad njim dotrajali autoput sa 169.000 vozila dnevno sekli su istorijski centar. Koridor je bio bučan i zagađen i privredno je zaostajao.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Autoput je srušen, a potok otvoren na 5,84 km kao linijski park sa neprekinutom pešačkom stazom. Gradnja je koštala 386 mlrd. vona iz gradskog budžeta.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Saobraćajna smetnja zamenjena je prostorom koji privlači ljude.</b> Raste vrednost okolnog zemljišta, a reforma autobusa preuzima putovanja. Dobit ubiraju vlasnici parcela.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>U koridoru je radilo više od 60.000 trgovaca. Novi centar ponuđen je za 6.097, preselilo se 1.028, a 2015. ostalo ih je oko sto. Voda se pumpa: održavanje košta 7–8 mlrd. vona godišnje.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Javni prevoz koji može da preuzme putovanja i plan za zatečene trgovce pre početka radova. Kada plaća budžet, treba unapred reći kako grad vraća deo rasta vrednosti.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://www.landscapeperformance.org/case-study-briefs/cheonggyecheon-stream-restoration" target="_blank" rel="noopener">Landscape Performance Series</a>; <a href="https://econpapers.repec.org/article/saeurbstu/v_3a46_3ay_3a2009_3ai_3a13_3ap_3a2771-2794.htm" target="_blank" rel="noopener">Kang i Cervero 2009, Urban Studies</a>; <a href="https://koreatimes.co.kr/www/nation/2024/10/113_187821.html" target="_blank" rel="noopener">The Korea Times</a>; <a href="https://listentothecity.org/13203780" target="_blank" rel="noopener">Listen to the City</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="sh-xintiandi" data-title="Šangaj: Xintiandi"
+ data-notes="Najviše kopiran model u Kini: očuvan istorijski blok služi kao izlog koji podiže cenu svega okolo. Ekonomski je to unakrsno finansiranje unutar jednog plana. Nema nijedne izmerene brojke o rastu cene zemljišta ili zakupa na stranici koju smo mogli da otvorimo; imamo samo procenu vlasnika. Izmereno je nešto drugo: 3.800 domaćinstava iseljeno je za 43 dana. Pitanje: šta ostaje od nasleđa kad ostane samo fasada?">
+  <div class="top"><span>Svetski primeri · centar i nasleđe</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">L<small>Azija</small></div><img src="img/sh-xintiandi.jpg" alt="Pešačka ulica sa baštama restorana u četvrti Xintiandi u Šangaju" loading="eager">
+        <figcaption>Foto: xiquinhosilva, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Xintiandi_21741-Shanghai_(33049647215).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg e">procena</span><div class="n">3<small>mlrd. USD</small></div><div class="l">ulaganja na koje se investitor obavezao za 15 godina: 97&nbsp;% ukupnog</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n" style="font-size:47px">11,5<small style="font-size:23px">mlrd. RMB</small></div><div class="l">vrednost zadržanih zgrada za izdavanje (procena vlasnika, kraj 2019)</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">43<small>dana</small></div><div class="l">trajalo je preseljenje 3.800 domaćinstava i 156 radnih jedinica zbog parka</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Šangaj · od 1996 · opština Luwan i Shui On</div>
+      <h2>Xintiandi: <em>nasleđe kao mamac</em>, vrednost u parcelama okolo</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Gusta, dotrajala četvrt kuća šikumen: 52 ha i 70.000 stanovnika, sa više porodica u jednoj kući i zajedničkom kuhinjom. Grad je hteo brzu obnovu, a nije imao kapital.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Opština zemljište izdaje investitoru na 50 godina. Dva bloka zadržana su kao fasade i pretvorena u četvrt restorana i radnji; ostalo je srušeno za park sa jezerom, kancelarije i luksuzne stanove.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Prvo se gradi privlačno mesto, pa se okolne parcele prodaju i izdaju skuplje.</b> Opština daje zemljište i sprovodi preseljenje; investitor donosi kapital i ubira rast vrednosti.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>Stanovnici su iseljeni u predgrađa uz naknadu koja ubrzo nije bila dovoljna za stan u gradu. Nasleđe je svedeno na fasadu, a iseljenje je izbrisano iz slike mesta.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Jedan master plan u kome rana javna vrednost, park i očuvani blok, diže cenu kasnijih faza. Uslov je da deo te cene ostane gradu i zatečenim stanovnicima.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://escholarship.org/content/qt84z0j8tv/qt84z0j8tv.pdf" target="_blank" rel="noopener">Ren 2006, UC Berkeley</a>; <a href="https://www.shuionland.com/pic/230818/230818163928351.pdf" target="_blank" rel="noopener">Shui On Land, rezultati 2019</a>; <a href="https://www.som.com/projects/shanghai-taipingqiao-xintiandi-specific-plan/" target="_blank" rel="noopener">SOM, plan Taipingqiao</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="mel-3000" data-title="Melburn: Postcode 3000"
+ data-notes="Primer politike bez velikog projekta: grad nije gradio, nego je pravilima i uređenjem ulica vratio stanovnike. Najvrednije za studente je merenje. Isti brojači, ista mesta, ista metoda od 1993: zato Melburn može da pokaže promenu. Brojke je naručio grad, ali su to neposredna brojanja. Studija iz 2015. beleži i pad pešaka radnim danom između 2004. i 2013.">
+  <div class="top"><span>Svetski primeri · centar i nasleđe</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">M<small>Okeanija</small></div><img src="img/mel-3000.jpg" alt="Uska ulica Degraves Street u centru Melburna sa baštama kafea i prolaznicima" loading="eager">
+        <figcaption>Foto: -wuppertaler, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:AUS_Melbourne,_Central_Business_District,_Degraves_Street_001.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg m">izmereno</span><div class="n" style="font-size:47px">9.900<small style="font-size:23px">stanova</small></div><div class="l">u centru 2002; deset godina ranije, 1992, bilo ih je 736</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">+98<small>%</small></div><div class="l">pešaka radnim danom uveče od 1993. do 2004; tokom dana +39&nbsp;%</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">3,4<small>km</small></div><div class="l">mreže prolaza i pasaža 2004; na početku je imala 300 m</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Melburn · od 1992 · Grad Melburn, studije Gehl</div>
+      <h2>Postcode 3000: <em>stanovnici vraćeni u centar</em>, prolazi pretvoreni u ulice</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Osamdesetih je centar posle radnog vremena bio prazan: stanovnici, kupci i poslovi otišli su u predgrađa. Recesija početkom devedesetih ostavila je višak starih kancelarija.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Grad od 1992. podstiče prenamenu praznih poslovnih zgrada u stanove. Uporedo uređuje ulice, otvara prolaze i pasaže, traži aktivna prizemlja i dozvoljava bašte kafea.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Stanovnici i studenti stvaraju tražnju i posle radnog vremena.</b> Aktivna prizemlja i prolazi dižu pešački promet, pa mali lokali sa niskom rentom postaju isplativi.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>Kasniji talas kula doneo je gotovo isključivo stanove ispod 70 m², mahom za strane studente. Mesta u baštama kafea porasla su 382&nbsp;%, a besplatna javna sedišta pala su 4&nbsp;%.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Višak praznih poslovnih zgrada u centru i grad spreman da olakša prenamenu. Brojanje pešaka istom metodom pre i posle: Melburn ga ponavlja od 1993.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://placesjournal.org/assets/legacy/pdfs/places-for-people-2004.pdf" target="_blank" rel="noopener">Places for People 2004, Places Journal</a>; <a href="https://hdp-au-prod-app-com-participate-files.s3.ap-southeast-2.amazonaws.com/1114/4618/1290/Places_for_People_Strategy_pt1.pdf" target="_blank" rel="noopener">Places for People 2015, Grad Melburn</a>; <a href="https://tapri.org.au/wp-content/uploads/2016/02/birrell-healy-high-rise-boom-sept-2013.pdf" target="_blank" rel="noopener">Birrell i Healy 2013, Monash</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="sg-hawker" data-title="Singapur: Hawker centri"
+ data-notes="Veza sa našim modelom pekare: mala privreda živi od niskog fiksnog troška i stalnog protoka. Singapur je to rešio javnom infrastrukturom, a ne subvencijom po preduzetniku. Slabost je naslednost: medijana starosti prodavca je 60 godina. Pitanje za studente: šta je naša pijaca i šta bi bila njena nadogradnja?">
+  <div class="top"><span>Svetski primeri · mala privreda i ulica</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">S<small>Azija</small></div><img src="img/sg-hawker.jpg" alt="Tezge sa kuvanom hranom i gosti za stolovima u natkrivenoj hali centra Alexandra u Singapuru" loading="eager">
+        <figcaption>Foto: Exec8, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Singapore_Hawker_Alexandra_Food_Centre.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">7.000<small>tezgi</small></div><div class="l">sa kuvanom hranom u javnim halama (2024); popunjenost iznad 95&nbsp;%</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">1.250<small>S$</small></div><div class="l">medijana mesečne rente tezge bez subvencije, nepromenjena od 2015. do 2023</div></div>
+        <div class="num"><span class="bdg m">izmereno</span><div class="n">60<small>godina</small></div><div class="l">medijana starosti prodavca: naslednika je malo</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Singapur · od 1971 · država, agencija NEA</div>
+      <h2>Hawker centri: <em>država gradi halu</em>, mali prodavac plaća nisku rentu</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Pedesetih i šezdesetih oko 18.000 od 24.000 prodavaca hrane radilo je na ulici, bez vode i kanalizacije. Bili su ujedno jeftina hrana grada i posao siromašnih.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Od 1971. do 1986. država gradi natkrivene hale sa vodom, strujom i kanalizacijom i u njih seli ulične prodavce sa dozvolom. Gradnja novih hala obnovljena je 2011.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Javna zgrada i kontrolisana renta spuštaju fiksni trošak malog preduzetnika.</b> Domaćinstva dobijaju jeftin obrok blizu kuće, što drži troškove života pod kontrolom.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>Jeftina hrana delom ide na teret prodavaca: male marže i dugi sati u vrućini. Nadmetanje za tezge na traženim mestima gura rentu naviše.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Javni vlasnik koji održava hale i drži rentu ispod tržišne, uz jednostavne sanitarne dozvole. Najbliže domaćem: nadogradnja gradskih pijaca tezgama sa kuvanom hranom.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://www.mse.gov.sg/latest-news/response-to-motion-on-hawker-culture-by-senior-minister-of-state-ministry-of-sustainability-and-the-environment-dr-koh-poh-koon/" target="_blank" rel="noopener">Ministarstvo MSE, novembar 2024</a>; <a href="https://www.mse.gov.sg/latest-news/written-reply-to-parliamentary-question-on-median-rent-for-hawker-stalls-feb2025/" target="_blank" rel="noopener">MSE, rente 2025</a>; <a href="https://lkyspp.nus.edu.sg/docs/default-source/ips/ag_history-of-hawkers_010511.pdf" target="_blank" rel="noopener">Ghani 2011, IPS</a>; <a href="https://lkyspp.nus.edu.sg/docs/cases/futuresgphawkerculture_socpol_sgp_nil_en_202404.pdf?sfvrsn=c331050a_1" target="_blank" rel="noopener">Khor i Tan 2024, LKY School</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="dbn-warwick" data-title="Durban: Warwick Junction"
+ data-notes="Najbliže našem modelu pekare: mala privreda prati pešački tok. Durban je umesto čišćenja ulice prodavcima dao krov, vodu, skladište i dozvolu. Sve tri brojke su procene istraživača i organizacija koje rade sa prodavcima, ne zvanična statistika. Druga polovina priče je važnija: model je preživeo pokušaj rušenja, ali ne i zapuštanje. Pouka za studente: predlog mora da kaže ko održava.">
+  <div class="top"><span>Svetski primeri · mala privreda i ulica</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">S<small>Afrika</small></div><img src="img/dbn-warwick.jpg" alt="Pijaca lekovitog bilja i prodavci ispod nadvožnjaka u čvorištu Warwick Junction u Durbanu" loading="eager">
+        <figcaption>Foto: thomas from Mannheim, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Muthi_Market_Durban_(7042869695).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg e">procena</span><div class="n">460.000</div><div class="l">ljudi dnevno prođe kroz čvorište (Dobson i Skinner 2009)</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n" style="font-size:37px">5.000–8.000</div><div class="l">uličnih prodavaca radi u čvorištu; pijaca lekovitog bilja ima ih više od 700</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n">80.000</div><div class="l">egzistencija pogodio bi tržni centar planiran 2008; plan je povučen</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Durban · od 1995 · Grad eThekwini i prodavci</div>
+      <h2>Warwick Junction: <em>ulični prodavci kao privreda</em>, a ne smetnja</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Glavno čvorište javnog prevoza bilo je zakrčeno i nebezbedno. Hiljade prodavaca radile su bez krova, vode i pravnog statusa, pod pravilima koja su ih terala sa ulice.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Grad sa prodavcima projektuje jeftinu infrastrukturu: pijacu lekovitog bilja, natkrivene tezge, skladišta, prostor za kuvare i sakupljače kartona. Početni ulog 1995: 4,72 mil. randa.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Pešaci čvorišta su kupci.</b> Krov, voda, skladište i dozvola dižu produktivnost i sigurnost prodavca, a grad deo troška vraća mesečnom zakupninom mesta.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>Grad se okrenuo protiv sopstvenog modela i 2008. planirao tržni centar na mestu pijace. Prodavci su plan oborili, ali su pijace potom zapuštene: toaleti bez vode, zaplene robe.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Čvorište sa velikim pešačkim protokom i gradski tim koji radi na licu mesta, zajedno sa prodavcima. Bez stalnog budžeta za održavanje dobitak se istroši za nekoliko godina.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://www.wiego.org/sites/default/files/publications/files/Working_in_Warwick_Ch_1.pdf" target="_blank" rel="noopener">Dobson i Skinner 2009, pogl. 1</a>; <a href="https://www.wiego.org/sites/default/files/publications/files/Working_in_Warwick_Ch_2.pdf" target="_blank" rel="noopener">pogl. 2</a>; <a href="https://www.wri.org/insights/urban-transformations-durban-informal-workers-design-marketplaces-instead-getting" target="_blank" rel="noopener">WRI</a>; <a href="https://www.wiego.org/wp-content/uploads/2021/01/WIEGO_WorkersLives_Market_Trader_N9_for%20web.pdf" target="_blank" rel="noopener">WIEGO 2020</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide case" id="bog-ciclovia" data-title="Bogota: Ciclovía"
+ data-notes="Najjeftiniji zahvat u celom predavanju: nema građevine, samo odluka i organizacija. Zato je označen kao XS iako mreža ima skoro 128 km. Sve brojke su procene, nezavisne izmerene serije nema; to treba reći studentima. Za grad veličine Novog Pazara ili Travnika: početi sa 5 do 15 km koji vežu centar, reku i gusta naselja.">
+  <div class="top"><span>Svetski primeri · mala privreda i ulica</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="lft">
+      <figure><div class="sc">XS<small>Latinska Amerika</small></div><img src="img/bog-ciclovia.jpg" alt="Biciklisti i pešaci na Aveniji Chile u Bogoti, zatvorenoj za automobile tokom nedeljne Ciclovíje" loading="eager">
+        <figcaption>Foto: Lombana, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Ciclovia_Bogotana_en_Avenida_Chile.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <div class="nums">
+        <div class="num"><span class="bdg e">procena</span><div class="n" style="font-size:45px">3,23–4,26</div><div class="l">odnos zdravstvene koristi i troška programa (model, Montes i dr. 2012)</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n">6<small>USD</small></div><div class="l">godišnji trošak programa po stanovniku, najniži od četiri upoređena grada</div></div>
+        <div class="num"><span class="bdg e">procena</span><div class="n">96<small>%</small></div><div class="l">prodavaca duž trase dolazi iz tri najniža društvena sloja; trećini je to jedini posao</div></div>
+      </div>
+    </div>
+    <div class="rgt">
+      <div class="kicker">Bogota · od 1974 · gradski institut IDRD</div>
+      <h2>Ciclovía: <em>ulica bez automobila</em> svake nedelje, bez ijedne gradnje</h2>
+      <div class="rows">
+        <div class="row"><span class="k">Problem</span><p>Grad podređen automobilu i oštro podeljen po prihodima, sa malo bezbednog javnog prostora za kretanje i rekreaciju onih koji nemaju ni auto ni klub.</p></div>
+        <div class="row"><span class="k">Zahvat</span><p>Ništa se ne gradi. Svake nedelje i praznika glavne saobraćajnice zatvaraju se za motorni saobraćaj: mreža od 127,69 km prolazi kroz 18 od 20 gradskih opština.</p></div>
+        <div class="row"><span class="k">Poluga</span><p><b>Postojeća ulica menja namenu na nekoliko sati.</b> Grad plaća samo organizaciju. Korist ubiraju zdravstveni sistem, kroz manje troškove lečenja, i ulični prodavci duž trase.</p></div>
+        <div class="row crit"><span class="k">Kritika</span><p>Korist je modelovana ušteda, a ne izmeren novac. Procene broja učesnika idu od 600.000 do 1.750.000 po danu. Trase slabije pokrivaju siromašnije delove grada.</p></div>
+        <div class="row"><span class="k">Prenosivost</span><p>Povezana mreža širokih ulica koja se nedeljom može zatvoriti uz obilaznice, i stalan gradski tim sa redarima. Model je preuzelo više od 200 gradova.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Izvori: <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:22170324%20AND%20SRC:MED&amp;resultType=core&amp;format=json" target="_blank" rel="noopener">Montes i dr. 2012, J Urban Health</a>; <a href="https://www.mdpi.com/1660-4601/18/2/655/htm" target="_blank" rel="noopener">IJERPH 2021</a>; <a href="https://www.idrd.gov.co/noticias/ciclovia-de-bogota-50-anos-de-rutas-recuerdos-y-emociones" target="_blank" rel="noopener">IDRD 2024</a>; <a href="https://ncdalliance.org/sites/default/files/resource_files/ciclovias_vert_eng.pdf" target="_blank" rel="noopener">Uniandes i NCD Alliance</a>. Provereno 15.12.2026.</div>
+</section>
+
+<section class="slide" data-title="Ista poluga, drugačija odluka"
+ data-notes="Tri para za razgovor. Prvi par pokazuje da ista poluga radi na mreži i na jednoj zgradi. Drugi par je najvažniji za naše obale: isto polazište, suprotna odluka o vlasništvu, i zato različit ishod posle trideset godina. Treći par pokazuje da infrastruktura za male prodavce ne živi od gradnje, nego od održavanja.">
+  <div class="top"><span>Poređenje</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Tri para za razgovor</div>
+    <h2>Ista poluga, <em>drugačija odluka</em></h2>
+    <div class="fill"><div class="g3">
+      <div class="card small"><div class="tag">Pravo gradnje plaća javno dobro</div><h3>Hongkong i Tokio</h3>
+        <p><b>XL:</b> pravo gradnje iznad stanica plaća celu mrežu metroa.</p>
+        <p><b>M:</b> neiskorišćeni spratovi jedne zaštićene zgrade plaćaju njenu obnovu.</p>
+        <p class="crit"><b>Pouka:</b> poluga ne zavisi od veličine, nego od tražnje za kvadratima na tom mestu.</p></div>
+      <div class="card small"><div class="tag">Luka uz centar, jedno preduzeće</div><h3>Buenos Ajres i Kejptaun</h3>
+        <p><b>Prodaja:</b> Puerto Madero prodaje parcele po fazama; rast vrednosti odlazi kupcima.</p>
+        <p><b>Zakup:</b> V&amp;A Waterfront zadržava zemljište i živi od zakupa.</p>
+        <p class="crit"><b>Pouka:</b> ko zadrži zemljište, zadržava i prihod i odgovornost za mesto.</p></div>
+      <div class="card small"><div class="tag">Krov i voda za malog prodavca</div><h3>Singapur i Durban</h3>
+        <p><b>Sistem:</b> država gradi i održava hale i godinama drži rentu stabilnom.</p>
+        <p><b>Projekat:</b> grad gradi sa prodavcima, pa prestane da održava.</p>
+        <p class="crit"><b>Pouka:</b> infrastruktura za malu privredu živi od održavanja, ne od otvaranja.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Brojke i izvori su na kartonima primera: Hongkong, Tokio, Buenos Ajres, Kejptaun, Singapur, Durban.</div>
+</section>
+
+<section class="slide dark" data-title="Šta se ponavlja"
+ data-notes="Šest obrazaca koji se vide kroz svih trinaest primera. Šesti je metodološki i važi za vaše predloge: ako ne izmerite stanje pre, nećete moći da pokažete promenu posle. Melburn broji pešake istom metodom od 1993. i zato ima dokaz.">
+  <div class="top"><span>Zaključak</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Šest obrazaca</div>
+    <h2>Šta se <em>ponavlja</em> od Hongkonga do Bogote</h2>
+    <div class="fill"><div class="g2">
+      <ul class="pts">
+        <li><b>Vrednost nastaje javnom odlukom.</b> Stanica, plan ili park dižu cenu zemljišta. Pitanje je samo ko taj rast ubira.</li>
+        <li><b>Ko drži zemljište, drži polugu.</b> Hongkong, Kejptaun i Buenos Ajres počinju od javnog zemljišta u jednim rukama.</li>
+        <li><b>Samofinansiranje nosi rizik vremena.</b> Njujork je kamatu godinama pokrivao iz budžeta, a Ahmedabad je prvu parcelu prodao tek 2024.</li>
+      </ul>
+      <ul class="pts">
+        <li><b>Mala privreda traži nisku rentu i protok, ne spektakl.</b> Singapur, Durban i Melburn rade na fiksnom trošku i pešacima.</li>
+        <li><b>Svaki uspeh ima gubitnika koji se ne vidi na fotografiji.</b> Trgovci u Seulu, domaćinstva sa obale Sabarmatija, porodice iz Jardim Editha.</li>
+        <li><b>Meri se retko.</b> Od 39 brojki na kartonima 19 je izmereno. Rast prometa radnji pre i posle nije izmerio skoro niko.</li>
+      </ul>
+    </div></div>
+  </div>
+  <div class="src">Izvori su na kartonima primera.</div>
+</section>
+
+<section class="slide" data-title="Od primera ka vašem predlogu"
+ data-notes="Ovo je radni slajd. Svaki tim nalazi svoju situaciju u levoj koloni, vraća se na primere iz srednje kolone i odgovara na pitanje iz desne. Primer nije rešenje koje se prepisuje; primer je dokaz da poluga postoji i spisak uslova pod kojima radi.">
+  <div class="top"><span>Za studente</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Od primera ka predlogu</div>
+    <h2>Nađite svoju situaciju, pa <em>odgovorite na pitanje</em></h2>
+    <div class="fill"><div class="tw"><table class="left">
+      <thead><tr><th>Vaša situacija</th><th>Pogledajte</th><th>Pitanje na koje predlog mora da odgovori</th></tr></thead>
+      <tbody>
+        <tr><td>Prazna obala ili industrija uz centar</td><td><span class="ex">Buenos Ajres, Kejptaun, Ahmedabad</span></td><td>Ko drži zemljište i da li se prodaje ili izdaje? Šta od rasta vrednosti ostaje gradu?</td></tr>
+        <tr><td>Nova linija, stanica ili čvorište</td><td><span class="ex">Hongkong, Njujork, Sao Paulo</span></td><td>Ko ubira rast vrednosti oko stanice i ko nosi rizik ako gradnja kasni?</td></tr>
+        <tr><td>Zaštićena zgrada ili blok na skupom zemljištu</td><td><span class="ex">Tokio, Šangaj</span></td><td>Šta plaća obnovu i šta ostaje od nasleđa osim fasade?</td></tr>
+        <tr><td>Centar prazan posle radnog vremena</td><td><span class="ex">Melburn, Seul</span></td><td>Ko će tu stanovati i kako ćete izmeriti pešake pre i posle?</td></tr>
+        <tr><td>Pijaca, ulični prodavci, mali lokali</td><td><span class="ex">Singapur, Durban</span></td><td>Koliki je fiksni trošak prodavca i ko održava prostor posle otvaranja?</td></tr>
+        <tr><td>Nema budžeta za gradnju</td><td><span class="ex">Bogota</span></td><td>Šta može da se promeni pravilom i organizacijom, na postojećoj ulici?</td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+  <div class="src">Šest pitanja za svaki predlog i tragovi po gradovima su u prvom predavanju: <a href="https://3esign.github.io/urban-lab/predavanje/">Od analize ka intervenciji</a>.</div>
+</section>
+
+<section class="slide" data-title="Fotografije i granice"
+ data-notes="Granice su deo metode. Većina brojki o radnim mestima i ulaganjima potiče od vlasnika projekata. Tamo gde nezavisnog podatka nema, to piše na kartonu.">
+  <div class="top"><span>Izvori</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Fotografije i granice</div>
+    <h2>Odakle su slike i <em>šta ne tvrdimo</em></h2>
+    <div class="fill"><div class="g2">
+      <ul class="pts">
+        <li><b>Brojke</b> su preuzete doslovno sa stranica izvora otvorenih 15.12.2026. Izvori su navedeni na dnu svakog kartona.</li>
+        <li><b>Procene vlasnika nisu nezavisan dokaz.</b> Radna mesta u Kejptaunu, zaposleni u Tokiju i ulaganja u Buenos Ajresu račun su onih koji su projekat vodili.</li>
+        <li><b>Tokio:</b> trošak obnove potvrđuju dva sekundarna izvora; zvanična stranica železnice nije bila dostupna.</li>
+        <li><b>Izmerene podatke nismo našli</b> za rast cene zemljišta oko Xintiandija i Sabarmatija, promet radnji uz Cheonggyecheon i prihode prodavaca u Singapuru.</li>
+      </ul>
+      <ol class="cred">
+        <li><b>Hongkong:</b> Wilfredo Rodríguez (Wilfredor), CC0, <a href="https://commons.wikimedia.org/wiki/File:International_Commerce_Centre_on_Victoria_Harbour.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Sao Paulo:</b> Marcosleal, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Njujork:</b> Itrytohelp32, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Hudson_Yards_from_north_2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Tokio:</b> Toshinori baba, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Tokyo_station_from_marunouchi_oazo.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Buenos Ajres:</b> Deensel, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Puerto_Madero,_Buenos_Aires_(40732137381).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Kejptaun:</b> Jehieljwilliams, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:The_Victoria_and_Alfred_Waterfront,_Cape_Town,_South_Africa.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Ahmedabad:</b> Manjil Purohit, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:View_of_Sabarmati_Riverfront,_Ahmedabad.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Seul:</b> Basile Morin, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Cheonggyecheon_stream_at_sunrise_with_trees_in_Seoul.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Šangaj:</b> xiquinhosilva, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Xintiandi_21741-Shanghai_(33049647215).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Melburn:</b> -wuppertaler, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:AUS_Melbourne,_Central_Business_District,_Degraves_Street_001.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Singapur:</b> Exec8, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Singapore_Hawker_Alexandra_Food_Centre.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Durban:</b> thomas from Mannheim, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Muthi_Market_Durban_(7042869695).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><b>Bogota:</b> Lombana, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Ciclovia_Bogotana_en_Avenida_Chile.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+      </ol>
+    </div></div>
+  </div>
+  <div class="src">Urban Lab „Ekonomija grada“ · profesor Semir Poturak · stanje podataka: decembar 2026. Fotografije su umanjene i opsečene; licence važe kako su navedene.</div>
+</section>
+
+</main></div>
+
+<div id="progress"></div>
+<div id="notes" aria-live="polite"></div>
+<div id="nav">
+  <a id="ba" href="https://3esign.github.io/urban-lab/predavanje/" title="Prvo predavanje: Od analize ka intervenciji">Prvo predavanje</a>
+  <button id="bn" type="button" title="Beleške (N)">Beleške</button>
+  <button id="bf" type="button" title="Ceo ekran (F)">Ceo ekran</button>
+  <button id="bp" type="button" aria-label="Prethodni slajd">←</button>
+  <span id="cnt">01 / 20</span>
+  <button id="bx" type="button" aria-label="Sledeći slajd">→</button>
+</div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const q = new URLSearchParams(location.search);
+  const notes = document.getElementById('notes');
+  const cnt = document.getElementById('cnt');
+  const bar = document.getElementById('progress');
+  const mq = window.matchMedia('(max-width: 820px) and (orientation: portrait)');
+  let cur = 0, reading = false;
+  if (q.get('capture') === '1') document.body.classList.add('capture');
+
+  const pad = (n) => String(n).padStart(2, '0');
+  function show(i, push) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+    cnt.textContent = pad(cur + 1) + ' / ' + pad(slides.length);
+    bar.style.width = ((cur + 1) / slides.length * 100) + '%';
+    notes.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = pad(cur + 1) + ' · ' + (slides[cur].dataset.title || '');
+    notes.append(b, document.createTextNode(slides[cur].dataset.notes || ''));
+    if (push !== false) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fit() {
+    const want = q.get('mode') === 'read' ? true : q.get('mode') === 'stage' ? false : mq.matches;
+    if (want !== reading) {
+      reading = want;
+      document.body.classList.toggle('read', reading);
+      document.body.classList.toggle('stage-mode', !reading);
+    }
+    if (reading) { stage.style.transform = ''; return; }
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = 'scale(' + k + ')';
+  }
+  addEventListener('resize', fit); mq.addEventListener('change', fit);
+  addEventListener('keydown', (e) => {
+    if (reading) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('open');
+    else if (e.key === 'f' || e.key === 'F') fs();
+  });
+  function fs() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
+  document.getElementById('bp').onclick = () => show(cur - 1);
+  document.getElementById('bx').onclick = () => show(cur + 1);
+  document.getElementById('bn').onclick = () => notes.classList.toggle('open');
+  document.getElementById('bf').onclick = fs;
+  let tx = null;
+  addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', (e) => {
+    if (reading || tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1, false));
+
+  slides.forEach((s, k) => { const pg = s.querySelector('.pg'); if (pg) pg.textContent = pad(k + 1) + ' / ' + pad(slides.length); });
+  fit();
+  show((parseInt(q.get('slide') || location.hash.slice(1), 10) || 1) - 1, false);
+
+  // ?check=1: report slides whose content overflows the 1080 px stage
+  if (q.get('check') === '1') {
+    const bad = [];
+    slides.forEach((s, k) => {
+      slides.forEach((o) => o.classList.remove('active')); s.classList.add('active');
+      const body = s.querySelector('.body, .cover');
+      const over = s.scrollHeight - 1080;
+      const inner = body ? body.scrollHeight - body.clientHeight : 0;
+      const wide = [...s.querySelectorAll('*')].some((el) => el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflowX !== 'visible' && !el.classList.contains('tw') && !el.classList.contains('bt'));
+      const tw = [...s.querySelectorAll('.tw')].some((el) => el.scrollWidth > el.clientWidth + 2);
+      if (over > 1 || inner > 1 || wide || tw) bad.push({ slide: k + 1, over, inner, wide, tw });
+    });
+    const out = document.createElement('pre'); out.id = 'check-result';
+    out.textContent = JSON.stringify({ slides: slides.length, bad });
+    document.body.append(out);
+    show(0, false);
+  }
+})();
+</script>
+</body>
+</html>
