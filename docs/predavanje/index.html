@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Od analize ka intervenciji · Urban Lab „Ekonomija grada“</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --sans:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --serif:Georgia,'Times New Roman',serif;
+  --bg:#f5f2eb; --surface:#fcfbf8; --tint:#ece7dc; --line:#dbd3c3;
+  --ink:#171614; --ink2:#4e4940; --ink3:#80786b;
+  --terra:#b8532f; --green:#2a4e43; --ochre:#8a6d1f;
+  --dbg:#101113; --dsurface:#17191d; --dline:rgba(243,239,231,.14);
+  --dink:#f4f0e8; --dink2:#b9b2a6; --dterra:#e0764d; --dgreen:#7db4a2;
+  --h1:118px; --h2:64px; --lede:32px; --b:29px; --s:24.5px; --xs:18.5px;
+  --pad:72px; --gap:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0a0b0c;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+body.stage-mode{overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;flex:none;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg);overflow:hidden}
+.slide.active{display:flex}
+.slide.dark{background:var(--dbg);color:var(--dink)}
+
+.top{height:62px;flex:none;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:var(--xs);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.dark .top{border-color:var(--dline);color:var(--dink2)}
+.body{flex:1;min-height:0;padding:44px var(--pad) 20px;display:flex;flex-direction:column}
+.src{flex:none;padding:14px var(--pad) 22px;font-size:var(--xs);line-height:1.4;color:var(--ink3);border-top:1px solid var(--line)}
+.dark .src{border-color:var(--dline);color:var(--dink2)}
+.src a,.card a{color:inherit;text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:3px}
+.src a:hover,.card a:hover{color:var(--terra)}
+.dark .src a{text-decoration-color:var(--dterra)}.dark .src a:hover{color:var(--dterra)}
+.bdg{display:inline-block;font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;border-radius:3px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+.bdg.m{background:var(--green);color:#fff}.bdg.e{background:#fff;color:var(--ochre);border:1px solid var(--ochre)}.bdg.p{background:#fff;color:var(--terra);border:1px solid var(--terra)}
+body.read .bdg{font-size:10.5px}
+.kicker{font-size:var(--s);letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:14px}
+.dark .kicker{color:var(--dterra)}
+h2{font-family:var(--serif);font-weight:400;font-size:var(--h2);line-height:1.08;letter-spacing:-.01em;max-width:1500px}
+h2 em{font-style:italic;color:var(--terra)}
+.dark h2 em{color:var(--dterra)}
+.lede{font-size:var(--lede);line-height:1.35;color:var(--ink2);margin-top:18px;max-width:1450px}
+.dark .lede{color:var(--dink2)}
+.fill{flex:1;min-height:0;margin-top:30px;display:flex;flex-direction:column;justify-content:center}
+.g2,.g3,.g4,.g5{display:grid;gap:var(--gap);align-items:stretch}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.g-wide{grid-template-columns:1.15fr .85fr}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px}
+.card .tag{font-size:var(--xs);letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700}
+.card h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.12}
+.card .meta{font-size:var(--s);color:var(--ink3);margin-top:-6px}
+.card p{font-size:var(--s);line-height:1.42;color:var(--ink2)}
+.card p b{color:var(--ink);font-weight:650}
+.card .crit{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:var(--ink2)}
+.card .crit b{color:var(--terra)}
+.card.small h3{font-size:33px}
+
+table{width:100%;border-collapse:collapse;font-size:var(--b)}
+th,td{padding:16px 16px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:var(--s);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600;border-bottom:2px solid var(--ink)}
+tbody td:first-child{color:var(--ink2)}
+td.hi{font-weight:700;color:var(--ink);background:var(--tint)}
+td small,th small{display:block;font-size:var(--xs);color:var(--ink3);letter-spacing:0;text-transform:none;font-weight:400}
+table.left td,table.left th{text-align:left;white-space:normal;vertical-align:top}
+table.left td{font-size:var(--s);line-height:1.38;padding:12px 16px}
+table.left td:first-child{color:var(--ink);font-weight:650}
+table.left td .ex{color:var(--green);font-weight:650}
+.tw{overflow-x:auto}
+
+.bars{display:flex;flex-direction:column;gap:20px}
+.bars h4{font-size:var(--s);font-weight:650;color:var(--ink);margin-bottom:4px;line-height:1.3}
+.bars h4 small{display:block;font-weight:400;color:var(--ink3);font-size:var(--xs);margin-top:2px}
+.bar{display:grid;grid-template-columns:250px 1fr 110px;align-items:center;gap:14px;font-size:var(--s)}
+.bar .bt{height:22px;background:var(--tint);border-radius:4px;overflow:hidden}
+.bar .bt i{display:block;height:100%;background:var(--green);border-radius:0 4px 4px 0;min-width:3px}
+.bar .bv{font-variant-numeric:tabular-nums;font-weight:650;text-align:right}
+.bar:hover .bt i{background:#1d3a31}
+
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px 26px}
+.stat .n{font-family:var(--serif);font-size:88px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat .n small{font-size:36px;color:var(--ink3)}
+.stat .l{font-size:var(--s);line-height:1.35;color:var(--ink2);margin-top:10px}
+.note{font-size:var(--s);line-height:1.42;color:var(--ink2);border-left:3px solid var(--terra);padding:4px 0 4px 18px}
+.note b{color:var(--ink)}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:20px}
+ul.pts li{font-size:var(--b);line-height:1.38;color:var(--ink2);padding-left:30px;position:relative}
+ul.pts li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:2px;background:var(--terra)}
+ul.pts li b{color:var(--ink)}
+ul.pts li a{color:inherit;text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:3px}
+.dark ul.pts li{color:var(--dink2)}.dark ul.pts li b{color:var(--dink)}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.step{padding:26px 24px 26px 0;border-top:2px solid var(--dline);position:relative}
+.step.on{border-top-color:var(--dterra)}
+.step .no{font-size:var(--xs);letter-spacing:.16em;color:var(--dink2)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:46px;margin:10px 0 10px;color:var(--dink)}
+.step p{font-size:var(--s);line-height:1.4;color:var(--dink2)}
+.step.on h3{color:var(--dterra)}
+
+.ladder{display:grid;grid-template-columns:130px 390px 1fr 1fr;border-top:2px solid var(--ink)}
+.ladder>div{padding:18px 16px;border-bottom:1px solid var(--line);font-size:var(--s);line-height:1.38;color:var(--ink2)}
+.ladder .sc{font-family:var(--serif);font-size:48px;color:var(--terra);line-height:1}
+.ladder .hd{font-size:var(--xs);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:600;padding-top:10px;padding-bottom:10px}
+.ladder b{color:var(--ink);font-weight:650}
+
+.cover{flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:0 var(--pad)}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:var(--h1);line-height:.98;letter-spacing:-.02em}
+.cover h1 em{font-style:italic;color:var(--dterra)}
+.cover .sub{font-size:34px;line-height:1.32;color:var(--dink2);margin-top:34px;max-width:900px}
+.cover .sign{margin-top:54px;font-size:var(--b);color:var(--dink2)}
+.cover .sign b{color:var(--dink);font-weight:600}
+.cover svg{width:100%;height:auto;max-height:820px}
+
+/* chrome */
+#nav{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;align-items:center;z-index:20;font-size:13px;color:#b9b2a6;opacity:.55;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav a{color:#f4f0e8;text-decoration:none;border:1px solid rgba(243,239,231,.18);border-radius:5px;padding:7px 12px;background:#1f2228}
+#nav a:focus-visible{outline:2px solid var(--dterra);outline-offset:2px}
+#nav button{background:#1f2228;color:#f4f0e8;border:1px solid rgba(243,239,231,.18);border-radius:5px;padding:7px 12px;font:inherit;cursor:pointer}
+#nav button:focus-visible{outline:2px solid var(--dterra);outline-offset:2px}
+#progress{position:fixed;left:0;bottom:0;height:3px;background:var(--dterra);z-index:21;width:0;transition:width .2s}
+#notes{position:fixed;left:0;right:0;bottom:0;background:rgba(16,17,19,.96);color:#f4f0e8;padding:18px 28px 26px;font-size:18px;line-height:1.5;z-index:19;display:none;border-top:1px solid rgba(243,239,231,.2)}
+#notes.open{display:block}
+#notes b{color:var(--dterra);font-weight:600;margin-right:10px}
+body.capture #nav,body.capture #progress,body.capture #notes{display:none!important}
+
+/* reading mode: upright phone, one column */
+body.read{overflow:auto;background:var(--bg)}
+body.read{--h1:44px;--h2:27px;--lede:17px;--b:16px;--s:15px;--xs:12.5px;--pad:20px;--gap:14px}
+body.read #viewport{position:static;display:block}
+body.read #stage{width:auto;height:auto;transform:none!important;box-shadow:none;overflow:visible}
+body.read .slide{position:relative;display:flex;inset:auto;border-bottom:10px solid #0a0b0c;overflow:visible}
+body.read .body{padding-top:26px}
+body.read .fill{margin-top:20px;display:block}
+body.read .g2,body.read .g3,body.read .g4,body.read .g5,body.read .steps{grid-template-columns:1fr}
+body.read .card h3,body.read .card.small h3{font-size:22px}
+body.read .card{padding:18px}
+body.read .stat .n{font-size:40px}.read .stat .n small{font-size:18px}
+body.read .bar{grid-template-columns:92px 1fr 74px;gap:8px}
+body.read .step h3{font-size:24px}
+body.read .ladder{grid-template-columns:54px 1fr}
+body.read .ladder .hd{display:none}
+body.read .ladder .sc{font-size:26px;grid-row:span 3;border-bottom:1px solid var(--line)}
+body.read .ladder>div{padding:8px 10px}
+body.read .cover{grid-template-columns:1fr;padding:40px var(--pad)}
+body.read .cover .sub{font-size:19px;margin-top:20px}
+body.read .cover .sign{margin-top:26px}
+body.read .cover svg{max-height:260px;margin-top:20px}
+body.read th,body.read td{padding:9px 10px}
+body.read #nav,body.read #progress{display:none}
+body.read .top{height:44px}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;box-shadow:none;height:auto;overflow:visible}
+  .slide{position:relative;display:flex!important;height:1080px;width:1920px;page-break-after:always;break-after:page}
+  #nav,#progress,#notes{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body class="stage-mode">
+<div id="viewport"><main id="stage" aria-label="Predavanje: Od analize ka intervenciji">
+
+<!-- 01 -->
+<section class="slide dark active" data-title="Od analize ka intervenciji"
+ data-notes="Jedna rečenica svrhe: analize su gotove, sada biramo gde i kako grad može da zaradi, privuče i zadrži. Predavanje ide tim redom: šta smo izmerili, koje poluge postoje, primeri po skali, pa kako se predlog brani.">
+  <div class="top"><span>Urban Lab · Ekonomija grada</span><span class="pg"></span></div>
+  <div class="cover">
+    <div>
+      <div class="kicker">Predavanje · od analize ka rešenju</div>
+      <h1>Od analize<br>ka <em>intervenciji</em></h1>
+      <p class="sub">Šta smo izmerili u pet gradova, koje poluge pokreću ekonomiju grada i šta su drugi već izveli i izmerili: od trga do novog kvarta.</p>
+      <p class="sign"><b>profesor Semir Poturak</b> · Beograd · Zagreb · Sarajevo · Novi Pazar · Travnik</p>
+    </div>
+    <svg viewBox="0 0 760 760" role="img" aria-label="Prstenovi grada i kriva rente koja opada od centra">
+      <g fill="none" stroke="#f4f0e8" stroke-opacity=".16" stroke-width="1.5">
+        <circle cx="380" cy="380" r="60"/><circle cx="380" cy="380" r="130"/><circle cx="380" cy="380" r="210"/><circle cx="380" cy="380" r="290"/><circle cx="380" cy="380" r="360"/>
+      </g>
+      <path d="M380 110 C 420 330, 520 372, 740 378" fill="none" stroke="#e0764d" stroke-width="3"/>
+      <line x1="380" y1="380" x2="740" y2="380" stroke="#f4f0e8" stroke-opacity=".35" stroke-width="1.5"/>
+      <line x1="380" y1="380" x2="380" y2="96" stroke="#f4f0e8" stroke-opacity=".35" stroke-width="1.5"/>
+      <circle cx="380" cy="380" r="7" fill="#e0764d"/>
+      <g fill="#b9b2a6" font-family="Segoe UI,Arial,sans-serif" font-size="19" letter-spacing="2">
+        <text x="392" y="100">RENTA</text><text x="600" y="408">UDALJENOST</text>
+        <text x="392" y="372">CENTAR</text>
+      </g>
+      <g fill="#7db4a2"><rect x="505" y="363" width="14" height="14" rx="2"/><rect x="286" y="250" width="14" height="14" rx="2"/><rect x="170" y="470" width="14" height="14" rx="2"/><rect x="450" y="560" width="14" height="14" rx="2"/></g>
+    </svg>
+  </div>
+  <div class="src">Podloga: Urban Lab „Ekonomija grada“, uporedna baza i GIS za pet gradova · <a href="https://3esign.github.io/urban-lab/">3esign.github.io/urban-lab</a> · <a href="primeri.html">atlas primera sa izvorima</a></div>
+</section>
+
+<!-- 02 -->
+<section class="slide dark" data-title="Gde smo u procesu"
+ data-notes="Analiza opisuje stanje. Dijagnoza bira jedan problem i kaže zašto postoji. Poluga je mehanizam kojim ga pomeramo. Projekat je prostorni oblik poluge. Dokaz je merilo pre i posle. Danas smo na koraku tri i četiri.">
+  <div class="top"><span>Urban Lab · Ekonomija grada</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Gde smo</div>
+    <h2>Analiza kaže <em>šta jeste</em>. Projekat kaže šta može da bude i zašto baš tu.</h2>
+    <div class="fill">
+      <div class="steps">
+        <div class="step"><div class="no">01 · URAĐENO</div><h3>Analiza</h3><p>Podaci, mape, poređenja. Opis stanja po skalama.</p></div>
+        <div class="step"><div class="no">02 · URAĐENO</div><h3>Dijagnoza</h3><p>Jedan problem i njegov uzrok. Ne spisak svega što ne valja.</p></div>
+        <div class="step on"><div class="no">03 · DANAS</div><h3>Poluga</h3><p>Mehanizam koji pomera ekonomiju: zemljište, protok, dostupnost, kvalitet mesta.</p></div>
+        <div class="step on"><div class="no">04 · DANAS</div><h3>Projekat</h3><p>Prostorni oblik poluge. Velika skala ili niz malih zahvata.</p></div>
+        <div class="step"><div class="no">05 · SLEDI</div><h3>Dokaz</h3><p>Pokazatelj pre i posle. Ko plaća, ko dobija, šta može da pođe loše.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Pitanje predavanja: kojim prostornim zahvatom grad postaje produktivniji, privlačniji i pravedniji, a da to možemo da izmerimo?</div>
+</section>
+
+<!-- 03 -->
+<section class="slide" data-title="Pet gradova, pet ekonomija"
+ data-notes="Budžeti nisu direktno uporedivi jer obuhvataju različite nivoe vlasti: Zagreb je i županija, Sarajevo je kanton, Travnik samo općina. Najvažniji red je priuštivost: Sarajevo traži najviše godina plate za isti stan, Novi Pazar i Travnik najmanje. Firme na 1.000 stanovnika pokazuju gustinu preduzetništva.">
+  <div class="top"><span>Šta su analize pokazale · 1</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Uporedni profil</div>
+    <h2>Pet gradova, <em>pet različitih ekonomija</em></h2>
+    <div class="fill"><div class="tw">
+      <table>
+        <thead><tr><th>Pokazatelj</th><th>Beograd</th><th>Zagreb</th><th>Sarajevo <small>Kanton</small></th><th>Novi Pazar</th><th>Travnik</th></tr></thead>
+        <tbody>
+          <tr><td>Stanovništvo</td><td>1.681.405</td><td>767.131</td><td>421.531</td><td>106.720</td><td>50.970</td></tr>
+          <tr><td>Prosečna neto plata (EUR)</td><td>1.278</td><td>1.760</td><td>871</td><td>797</td><td>591</td></tr>
+          <tr><td>Cena stana (EUR/m²)</td><td>2.172</td><td>3.518</td><td>1.994</td><td>1.089</td><td>823</td></tr>
+          <tr><td>Godina neto plate za stan od 55 m²</td><td>7,79</td><td>9,16</td><td class="hi">10,49</td><td>6,26</td><td>6,38</td></tr>
+          <tr><td>Budžet po stanovniku (EUR)*</td><td>1.044</td><td>4.111</td><td>2.424</td><td>420</td><td>400</td></tr>
+          <tr><td>Firme na 1.000 stanovnika</td><td>38,5</td><td class="hi">70,5</td><td>55,4</td><td>12,4</td><td>23,0</td></tr>
+          <tr><td>Ekonomski tip</td><td><small>metropola usluga, finansija i IKT-a</small></td><td><small>kapitalni i fiskalni lider</small></td><td><small>uslužno-turistička kotlina</small></td><td><small>trgovina, logistika, građevina</small></td><td><small>obrazovanje, uprava, turizam</small></td></tr>
+        </tbody>
+      </table>
+    </div></div>
+  </div>
+  <div class="src">Izvor: Urban Lab, uporedna studija pet gradova (baza v3, 2026); popisi i statistike 2021–2024, budžeti 2026. *Budžeti obuhvataju različite nivoe vlasti (Zagreb grad i županija, Sarajevo kanton, Travnik samo općina), pa se čitaju kao red veličine.</div>
+</section>
+
+<!-- 04 -->
+<section class="slide" data-title="Vrednost je u zemljištu"
+ data-notes="Ključna rečenica: zgrada košta slično svuda, razlika u ceni je lokacija, a lokacija se upisuje u zemljište. Zato građevinsko zemljište opada skoro tri puta strmije od stanova. Posledica za projekat: svaka intervencija koja popravi lokaciju menja vrednost zemljišta oko sebe. Pitanje je ko tu razliku ubira.">
+  <div class="top"><span>Šta su analize pokazale · 2</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Renta i lokacija</div>
+    <h2>Vrednost grada upisana je u <em>zemljište</em>, ne u zgradu</h2>
+    <div class="fill"><div class="g2 g-wide">
+      <div class="bars" role="img" aria-label="Pad cene po kilometru udaljenosti od centra">
+        <h4>Pad cene po kilometru od centra (%/km)<small>strmiji pad znači manji grad ili jaču zavisnost od centra</small></h4>
+        <div class="bar" title="Novi Pazar, stanovi: −15,32 % po km"><span>Novi Pazar · stan</span><span class="bt"><i style="width:100%"></i></span><span class="bv">−15,32</span></div>
+        <div class="bar" title="Beograd, građevinsko zemljište: −12,08 % po km"><span>Beograd · zemljište</span><span class="bt"><i style="width:78.9%"></i></span><span class="bv">−12,08</span></div>
+        <div class="bar" title="Beograd, poslovni prostor: −4,99 % po km"><span>Beograd · poslovni</span><span class="bt"><i style="width:32.6%"></i></span><span class="bv">−4,99</span></div>
+        <div class="bar" title="Beograd, stanovi: −4,54 % po km"><span>Beograd · stan</span><span class="bt"><i style="width:29.6%"></i></span><span class="bv">−4,54</span></div>
+        <div class="bar" title="Sarajevo, stanovi: −3,29 % po km"><span>Sarajevo · stan</span><span class="bt"><i style="width:21.5%"></i></span><span class="bv">−3,29</span></div>
+      </div>
+      <ul class="pts">
+        <li><b>Beograd:</b> zemljište gubi vrednost skoro tri puta brže od stana. Gradnja košta slično svuda, lokacija ne.</li>
+        <li><b>Najskuplja prema najjeftinijoj zoni</b> građevinskog zemljišta: Beograd 82,7 puta, Novi Pazar 10,4 puta.</li>
+        <li><b>Novi Pazar:</b> prenamena poljoprivrednog u građevinsko zemljište vredi 17,5 puta u centru i 120,5 puta na obodu.</li>
+        <li><b>Za projekat:</b> ko popravi lokaciju, podiže vrednost zemljišta oko nje. Pitanje je ko tu razliku ubira.</li>
+      </ul>
+    </div></div>
+  </div>
+  <div class="src">Izvor: Urban Lab, poreske zone Beograda i Novog Pazara 2026 i cene nekretnina Sarajeva. Cene su zvanične poreske osnovice, ne tržišne transakcije. Sarajevo bez planinske turističke zone Bjelašnice.</div>
+</section>
+
+<!-- 05 -->
+<section class="slide" data-title="Gustina i oblik grada"
+ data-notes="Doživljena gustina je broj ljudi koje prosečan stanovnik ima oko sebe, na 10 km od centra. Redosled savršeno prati veličinu grada. Svi gradovi su i dalje monocentrični: gustina opada od centra. Beograd ima ravan centar, što je znak više centara. Sarajevo, Travnik i Novi Pazar sabijeni su u doline, pa je zemljište u dolini oskudno i skupo.">
+  <div class="top"><span>Šta su analize pokazale · 3</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Gustina i forma</div>
+    <h2>Veći grad je gušći, a <em>svi opadaju od centra</em></h2>
+    <div class="fill"><div class="g2 g-wide">
+      <div class="bars" role="img" aria-label="Doživljena gustina na 10 km od centra, stanovnika po km²">
+        <h4>Doživljena gustina u krugu 10 km od centra (stanovnika/km²)<small>stanovništvo podeljeno površinom naseljenih ćelija</small></h4>
+        <div class="bar" title="Beograd: 4.159 st/km²"><span>Beograd</span><span class="bt"><i style="width:100%"></i></span><span class="bv">4.159</span></div>
+        <div class="bar" title="Zagreb: 2.624 st/km²"><span>Zagreb</span><span class="bt"><i style="width:63.1%"></i></span><span class="bv">2.624</span></div>
+        <div class="bar" title="Sarajevo: 1.714 st/km²"><span>Sarajevo</span><span class="bt"><i style="width:41.2%"></i></span><span class="bv">1.714</span></div>
+        <div class="bar" title="Novi Pazar: 444 st/km²"><span>Novi Pazar</span><span class="bt"><i style="width:10.7%"></i></span><span class="bv">444</span></div>
+        <div class="bar" title="Travnik: 278 st/km²"><span>Travnik</span><span class="bt"><i style="width:6.7%"></i></span><span class="bv">278</span></div>
+      </div>
+      <ul class="pts">
+        <li><b>Gustina opada od centra u svih pet gradova.</b> Najstrmije u Zagrebu, najblaže u Novom Pazaru.</li>
+        <li><b>Beograd ima ravan centar:</b> više jezgara, ne jedno. Po prstenovima: 14.651 → 6.875 → 5.357 → 1.374 → 178 st/km².</li>
+        <li><b>Kotline sabijaju grad.</b> Oko Sarajeva, Travnika i Novog Pazara šuma zauzima 73 do 98 % spoljnih prstenova.</li>
+        <li><b>Za projekat:</b> u dolini je zemljište oskudno. Svaki neiskorišćen hektar blizu centra je propuštena ekonomija.</li>
+      </ul>
+    </div></div>
+  </div>
+  <div class="src">Izvor: Urban Lab, gradijenti gustine iz GHSL R2023A (procena stanovništva 2025, rezolucija oko 1 km) i namena zemljišta iz OpenStreetMap-a. GHSL je raspodela stanovanja, ne dnevnih korisnika.</div>
+</section>
+
+<!-- 06 -->
+<section class="slide" data-title="Mala privreda prati centar i tokove"
+ data-notes="Pekara je naš model male radnje: isti posao, pet gradova, različita računica. Zagreb ima najviše troškove, a najmanje vekni mora da proda jer je cena hleba viša i PDV niži. Beograd i Novi Pazar rade na najtanjoj marži. Broj pekara opada sa udaljenošću od centra. Pouka: mala radnja živi od protoka ljudi i od rente koju može da podnese.">
+  <div class="top"><span>Šta su analize pokazale · 4</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Model pekare</div>
+    <h2>Mala radnja živi od <em>protoka ljudi</em> i rente koju može da podnese</h2>
+    <div class="fill"><div class="g2 g-wide">
+      <div class="tw"><table>
+        <thead><tr><th>Pekara u gradu</th><th>Zagreb</th><th>Sarajevo</th><th>Travnik</th><th>Beograd</th><th>N. Pazar</th></tr></thead>
+        <tbody>
+          <tr><td>Vekni dnevno do pokrića</td><td class="hi">286</td><td>410</td><td>430</td><td>466</td><td class="hi">485</td></tr>
+          <tr><td>Hleb 500 g (EUR)</td><td>1,45</td><td>1,02</td><td>0,92</td><td>0,70</td><td>0,65</td></tr>
+          <tr><td>Zakup lokala (EUR/m² mesečno)</td><td>22</td><td>16</td><td>9</td><td>18</td><td>14</td></tr>
+          <tr><td>PDV na hleb</td><td>5 %</td><td>17 %</td><td>17 %</td><td>10 %</td><td>10 %</td></tr>
+          <tr><td>Pekara na mapi regiona</td><td>426</td><td>134</td><td>26</td><td>575</td><td>9</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="pts">
+        <li><b>Broj pekara opada od centra</b> (Spearman −0,44 na 25 prstenova; u Beogradu i Sarajevu veza je vrlo jaka).</li>
+        <li><b>Rad je najveći trošak</b> u svih pet gradova, 41 do 50 %. Zakup je 5 do 12 %.</li>
+        <li><b>Za projekat:</b> prizemlje radi tamo gde prolaze ljudi. Trg, pešačka ulica ili stanica menjaju računicu svake radnje oko sebe.</li>
+      </ul>
+    </div></div>
+  </div>
+  <div class="src">Izvor: Urban Lab, model „pekara“ za pet gradova i veza broja pekara sa udaljenošću od centra. Model je uprošćen (jedna tipska pekara); broj pekara je iz OpenStreetMap-a i zavisi od toga koliko je grad ucrtan. Novi Pazar i Travnik imaju premali uzorak za gradijent.</div>
+</section>
+
+<!-- 07 -->
+<section class="slide" data-title="Javni novac i pravila igre"
+ data-notes="Dve poruke. Prva: grad ubira vrlo mali deo vrednosti zemljišta koju sam stvara. Beograd deset puta više od Novog Pazara, a i to je ispod jedne desetine procenta. Druga: način na koji grad kupuje govori o konkurenciji. Zagreb skoro sve kupuje otvorenim postupkom, Sarajevo većinu direktnim sporazumom. Projekat koji predlažete mora da kaže odakle novac.">
+  <div class="top"><span>Šta su analize pokazale · 5</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Finansiranje i institucije</div>
+    <h2>Grad stvara vrednost zemljišta, a <em>ubira mali deo</em></h2>
+    <div class="fill"><div class="g4">
+      <div class="stat"><div class="n">0,098<small> %</small></div><div class="l"><b>Beograd:</b> porez na nekretnine prema proračunatoj vrednosti zemljišta. Udeo u budžetu 11,1 %.</div></div>
+      <div class="stat"><div class="n">0,010<small> %</small></div><div class="l"><b>Novi Pazar:</b> oko deset puta niže. Udeo u budžetu 8,6 %, 36 EUR po stanovniku naspram 116 u Beogradu.</div></div>
+      <div class="stat"><div class="n">88<small> %</small></div><div class="l"><b>Zagreb:</b> udeo otvorenih postupaka u nabavkama iz evropske baze, 2023–2025.</div></div>
+      <div class="stat"><div class="n">62<small> %</small></div><div class="l"><b>Sarajevo:</b> udeo direktnih sporazuma. Jedan ponuđač u 12,7 % postupaka.</div></div>
+    </div>
+    <p class="note" style="margin-top:34px"><b>Za projekat:</b> svaki predlog kaže odakle novac i kome ide dobit. Instrumenti postoje: naknade za infrastrukturu, obaveze investitora, naplata razvojnih prava, preparcelacija, gradsko upravljanje zemljištem.</p>
+    </div>
+  </div>
+  <div class="src">Izvor: Urban Lab, analiza povrata vrednosti zemljišta Beograd/Novi Pazar (budžeti 2026) i struktura javnih nabavki (TED, EJN, portal nabavki Srbije). Stope su aproksimacija: osnovica je poreska, porez obuhvata i objekte, periodi nabavki se ne poklapaju. Instrumenti: OECD i Lincoln Institute, 2022.</div>
+</section>
+
+<!-- 08 -->
+<section class="slide dark" data-title="Šta grad čini konkurentnim"
+ data-notes="Konkurentnost nije rang lista. To je sposobnost grada da privuče i zadrži ljude i firme. Pet izvora: aglomeracija, dostupnost, kvalitet mesta, priuštivost i pouzdane institucije. Urbanistički projekat ne može da promeni platu, ali može da promeni svih pet prostornih uslova.">
+  <div class="top"><span>Okvir</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Konkurentnost</div>
+    <h2>Grad je konkurentan kada <em>privlači i zadržava</em> ljude i firme</h2>
+    <div class="fill"><ul class="pts" style="gap:22px">
+      <li><b>Aglomeracija.</b> Blizina omogućava deljenje infrastrukture, bolje uparivanje rada i posla i brže učenje (Duranton i Puga, 2004).</li>
+      <li><b>Dostupnost.</b> Koliko poslova, kupaca i usluga čovek dosegne za 30 minuta. Ulica i prevoz su ekonomska infrastruktura.</li>
+      <li><b>Kvalitet mesta.</b> Javni prostor, reka, nasleđe i klima određuju gde ljudi biraju da žive i troše.</li>
+      <li><b>Priuštivost.</b> Grad u kome stan traži deset godišnjih plata gubi mlade i mala preduzeća.</li>
+      <li><b>Institucije.</b> Jasno vlasništvo, brz planski postupak i otvorene nabavke smanjuju rizik svakog ulaganja.</li>
+    </ul></div>
+  </div>
+  <div class="src">Urbanistički projekat ne menja platu direktno. Menja pet prostornih uslova od kojih plata, renta i promet zavise.</div>
+</section>
+
+<!-- 09 -->
+<section class="slide" data-title="Od nalaza ka poluzi"
+ data-notes="Ovo je centralni slajd. Čita se sleva nadesno: nalaz iz analize, poluga koja iz njega sledi, tip zahvata, i primer koji ćemo videti. Svoj nalaz smestite u jedan od ovih redova ili dodajte osmi.">
+  <div class="top"><span>Most: analiza → rešenje</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Od nalaza ka poluzi</div>
+    <h2>Svaki nalaz iz analize <em>otvara jednu polugu</em></h2>
+    <div class="fill"><div class="tw"><table class="left">
+      <thead><tr><th style="width:27%">Nalaz iz analize</th><th style="width:25%">Poluga</th><th style="width:24%">Tip zahvata</th><th>Primeri</th></tr></thead>
+      <tbody>
+        <tr><td>Vrednost je u zemljištu, gradijent je strm</td><td>Aktivirati neiskorišćeno zemljište blizu centra</td><td>Regeneracija industrijskog ili železničkog zemljišta</td><td class="ex">King's Cross · 22@ · Strijp-S · Benčić</td></tr>
+        <tr><td>Male radnje prate centar i tokove</td><td>Povećati protok i zadržavanje pešaka</td><td>Trg, pešačka ulica, uređeno prizemlje</td><td class="ex">Pontevedra · pijace Barselone · Pazari i Ri</td></tr>
+        <tr><td>Kotlina sabija grad uz reku i padinu</td><td>Reka i padina kao osovina, ne kao prepreka</td><td>Obala, stepeništa, terasasta gradnja</td><td class="ex">Ljubljanica · Metrocable · Ciglane</td></tr>
+        <tr><td>Grad ubira mali deo vrednosti zemljišta</td><td>Zadržati zemljište ili naplatiti rast</td><td>Javno preduzeće za zemljište, naknada duž koridora</td><td class="ex">HafenCity · By &amp; Havn · Elizabeth line</td></tr>
+        <tr><td>Mali budžet po stanovniku</td><td>Jeftino, fazno, reverzibilno</td><td>Taktički urbanizam, privremeno pa trajno</td><td class="ex">Sant Antoni · Benthemplein · Telliskivi</td></tr>
+        <tr><td>Stan traži 9 do 10 godišnjih plata</td><td>Stanovanje uz rad i prevoz</td><td>Novi mešoviti kvart, zadružni model</td><td class="ex">aspern Seestadt · Kalkbreite</td></tr>
+        <tr><td>Grad već ima specijalizaciju</td><td>Graditi na onome što grad radi</td><td>Proizvodni grad, hibridna radna zona</td><td class="ex">Strefa Kultury · Foundries of the Future</td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+  <div class="src">Nalazi: Urban Lab (slajdovi 3–7). Primeri: <a href="primeri.html">atlas primera</a>, 40 kartona sa izvorom, kritikom i uslovom prenosivosti.</div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Skala intervencije"
+ data-notes="Ista poluga može se povući na više skala. Mikro zahvat je brz, jeftin i proverljiv, ali mali. Makro menja strukturu grada, ali traje decenijama i nosi politički rizik. Dobar predlog često spaja obe: veliku ideju i mali prvi korak.">
+  <div class="top"><span>Okvir</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Skala XS–XL</div>
+    <h2>Ista poluga, <em>različita skala</em>: od trga do regiona</h2>
+    <div class="fill"><div class="ladder">
+      <div class="hd">Skala</div><div class="hd">Obuhvat i trajanje</div><div class="hd">Šta menja u ekonomiji</div><div class="hd">Primeri</div>
+      <div class="sc">XS</div><div><b>Parcela, trg, objekat.</b><br>Meseci do dve godine.</div><div>Promet i zadržavanje na jednom mestu. Brza provera ideje.</div><div>Vodeni trg Benthemplein · Morske orgulje, Zadar · Tåsinge Plads</div>
+      <div class="sc">S</div><div><b>Ulica, blok, kvart.</b><br>Jedna do pet godina.</div><div>Rentu prizemlja, bezbednost, lokalne lance snabdevanja.</div><div>Superblok Sant Antoni · Pazari i Ri · Skenderbegov trg · Mariahilfer Straße</div>
+      <div class="sc">M</div><div><b>Grad i njegov centar.</b><br>Pet do petnaest godina.</div><div>Dostupnost, raspodelu saobraćaja, imidž grada.</div><div>Plan cirkulacije Genta · Pontevedra · Metrocable · pijace Barselone</div>
+      <div class="sc">L</div><div><b>Novi kvart, bivša industrija.</b><br>Petnaest do trideset godina.</div><div>Ponudu stanova i poslovnog prostora, vrednost zemljišta, poreski prihod.</div><div>King's Cross · HafenCity · Strijp-S · aspern Seestadt</div>
+      <div class="sc">XL</div><div><b>Sliv, zaleđe, koridor.</b><br>Dvadeset godina i više.</div><div>Otpornost grada, tržište rada, položaj u regionu.</div><div>By &amp; Havn i metro · Elizabeth line · plan za provale oblaka</div>
+    </div></div>
+  </div>
+  <div class="src">Skale su iste kao u interfejsu Urban Lab-a: XS parcela i zgrada, S ulica i kvart, M grad i opštine, L zaleđe, XL koridor i makro-region. Trajanja su okvirna.</div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Velika skala: zemljište koje menja namenu"
+ data-notes="Tri evropska uzora za veliku skalu. Zajedničko: zemljište u javnom ili jednom vlasništvu, sidro-korisnici, javni prevoz pre stanovnika. I zajednička cena: gentrifikacija i pitanje kome javni prostor pripada.">
+  <div class="top"><span>Primeri · velika skala</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Regeneracija i novi kvart</div>
+    <h2>Kada <em>zemljište promeni namenu</em>, menja se ekonomija celog kraja</h2>
+    <div class="fill"><div class="g3">
+      <div class="card"><div class="tag">L · železničko zemljište</div><h3>King's Cross</h3><div class="meta">London, 2001–2020-e · Argent, Allies and Morrison</div>
+        <p><b>Poluga:</b> dostupnost stanice i sidro-korisnici (Google, fakultet Central Saint Martins) podižu vrednost celog obuhvata od 67 akri.</p>
+        <p><span class="bdg m">izmereno</span>2017: 8.500 zaposlenih; 36 % isporučenih stanova je priuštivo. Studiju je naručio investitor.</p>
+        <p class="crit"><b>Kritika:</b> javni prostor je u privatnom vlasništvu; 2019. otkriveno je korišćenje prepoznavanja lica.</p></div>
+      <div class="card"><div class="tag">L · bivša industrija</div><h3>22@ Poblenou</h3><div class="meta">Barselona, od 2000 · oko 200 ha</div>
+        <p><b>Poluga:</b> veća izgrađenost u zamenu za besplatno ustupanje zemljišta: po 10 % za delatnosti, priuštive stanove i zelenilo.</p>
+        <p><span class="bdg m">izmereno</span>2025: osnovano 626 firmi (+8,5 %) i zakupljeno 137.000 m² kancelarija.</p>
+        <p class="crit"><b>Kritika:</b> gentrifikacija i gubitak industrijskog nasleđa. Plan je revidiran 2020–2022.</p></div>
+      <div class="card"><div class="tag">L · novi kvart</div><h3>aspern Seestadt</h3><div class="meta">Beč, od 2009 · Tovatt Architects</div>
+        <p><b>Poluga:</b> metro stiže pre stanovnika. Prizemljima upravlja gradsko preduzeće, pa ulica živi od prvog dana.</p>
+        <p><span class="bdg m">izmereno</span>2026: više od 12.000 stanovnika i 6.000 zaposlenih; lokali u prizemlju izdati 94 %.</p>
+        <p class="crit"><b>Kritika:</b> plan je oko 25.000 stanovnika i do 20.000 radnih mesta. Poslovi kasne za stanovima.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Izvori: <a href="https://relatedargent.co.uk/2017/12/06/major-study-reveals-social-economic-value-kings-cross-regeneration" target="_blank" rel="noopener">Related Argent i Regeneris 2017</a>; <a href="https://www.barcelona.cat/promocioeconomica/en/actualidad/noticias/22-drives-business-creation-and-accounts-for-43-of-barcelonas-office-take-up-1628869" target="_blank" rel="noopener">Grad Barselona</a> i <a href="https://use.metropolis.org/case-studies/22-barcelona" target="_blank" rel="noopener">Metropolis</a>; <a href="https://www.seestadt.at/_default_upload_bucket/DE_Factsheet_DEZEMBER_2025.pdf" target="_blank" rel="noopener">Seestadt, pregled brojki</a> i <a href="https://www.ots.at/presseaussendung/OTS_20261119_OTS0082/eva-reporting-2026-die-seestadt-in-zahlen" target="_blank" rel="noopener">Wien 3420, izveštaj 2026</a>. Provereno 15.12.2026. Kartoni: <a href="primeri.html#kings-cross">atlas primera</a>.</div>
+</section>
+
+<!-- A: finansije -->
+<section class="slide" data-title="Ko drži zemljište, ubira rast"
+ data-notes="Ovo je odgovor na nalaz sa slajda 7: grad stvara vrednost zemljišta, a ubira mali deo. Tri grada su to rešila istim alatom: javnim preduzećem koje drži zemljište. Hamburg polovinu javnog ulaganja vraća prodajom parcela. Kopenhagen pokazuje rizik: kada tržište padne, dug ostaje, pa je rok otplate porastao sa 15 na 76 godina. U Bilbau je muzej vidljivi deo, a zemljišno preduzeće mehanizam.">
+  <div class="top"><span>Primeri · velika skala · novac</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Ko plaća i ko ubira vrednost</div>
+    <h2>Ko drži zemljište, <em>taj ubira rast vrednosti</em></h2>
+    <div class="fill"><div class="g3">
+      <div class="card"><div class="tag">L · gradsko preduzeće i fond</div><h3>HafenCity</h3><div class="meta">Hamburg, 1997–2030-e · bivša luka</div>
+        <p><b>Poluga:</b> grad unosi zemljište u poseban fond. Prodaja opremljenih parcela plaća kejeve, škole i metro.</p>
+        <p><span class="bdg m">izmereno</span>Prodaja zemljišta donela je oko 1,5 od 3 mlrd. EUR javnog ulaganja. Više od 5.500 stanova (2025).</p>
+        <p class="crit"><b>Kritika:</b> rane faze su ciljale skupo stanovanje; priuštivo je stiglo kasno.</p></div>
+      <div class="card"><div class="tag">XL · metro iz zemljišta</div><h3>By &amp; Havn</h3><div class="meta">Kopenhagen, od 1992 · Ørestad i Nordhavn</div>
+        <p><b>Poluga:</b> metro se gradi kreditom uz garanciju države, a dug vraća prodaja prenamenjenih parcela.</p>
+        <p><span class="bdg m">izmereno</span>2024: prodata prava gradnje za 583 mil. DKK; prihodi pokrivaju oko 69 % kamata na dug.</p>
+        <p class="crit"><b>Kritika:</b> rok otplate porastao je sa planiranih 15 na očekivanih 76 godina.</p></div>
+      <div class="card"><div class="tag">L · preduzeće više nivoa vlasti</div><h3>Bilbao Ría 2000</h3><div class="meta">Bilbao, od 1992 · Abandoibarra, 34,85 ha</div>
+        <p><b>Poluga:</b> javno preduzeće oprema zemljište, prodaje parcele i višak ulaže u javne radove. Muzej je sidro.</p>
+        <p><span class="bdg m">izmereno</span>Putnici aerodroma: 1,4 → 3,8 mil. (1994–2005). <span class="bdg e">procena</span>Muzej za 2024: 672,7 mil. EUR BDP-a.</p>
+        <p class="crit"><b>Kritika:</b> nastali su i spekulativni, ekskluzivni prostori. Ikona ne radi bez saobraćaja i zemljišta.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Izvori: <a href="https://www.hafencity.com/en/hafen-city-hamburg-gmbh/hafencity-hamburg-gmbh" target="_blank" rel="noopener">HafenCity Hamburg GmbH</a>; <a href="https://www.kk.dk/dagsordener-og-referater/%C3%98konomiudvalget/m%C3%B8de-17062025/referat/punkt-8" target="_blank" rel="noopener">Grad Kopenhagen, izveštaj By &amp; Havn 2024</a>; <a href="https://www.leekuanyewworldcityprize.gov.sg/resources/abandoibarra-waterfront/" target="_blank" rel="noopener">Lee Kuan Yew World City Prize</a>; <a href="https://www.guggenheim-bilbao.eus/en/press-room/press-releases/1-301-343-people-visited-the-guggenheim-museum-bilbao-in-2024" target="_blank" rel="noopener">Guggenheim Bilbao</a>. Provereno 15.12.2026. Kartoni: <a href="primeri.html#hafencity">atlas primera</a>.</div>
+</section>
+
+<!-- B: fabrika -->
+<section class="slide" data-title="Ista fabrika, tri vlasnika"
+ data-notes="Tri bivše industrijske lokacije, tri modela vlasništva. Ajndhoven: grad kupuje lokaciju i deli rast vrednosti sa partnerom, a stambena organizacija čuva jeftine ateljee. Katovice: sve javno, iz fondova EU, sa izmerenom kongresnom privredom, ali i sa troškom rada koji ostaje gradu. Lođ: privatno, komercijalno uspešno, ali grad nije zahvatio vrednost i stari centar je nastavio da propada. Pitanje za studente: koji je model moguć na vašoj lokaciji?">
+  <div class="top"><span>Primeri · industrija u novu ekonomiju</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Brownfield: tri modela vlasništva</div>
+    <h2>Ista fabrika, tri vlasnika: <em>zajedničko, javno, privatno</em></h2>
+    <div class="fill"><div class="g3">
+      <div class="card"><div class="tag">L · opština i partner, 50/50</div><h3>Strijp-S</h3><div class="meta">Ajndhoven, 2002–2030 · Philips, 27 ha</div>
+        <p><b>Poluga:</b> opština kupuje lokaciju za 140 mil. EUR i razvija je sa partnerom. Stambena organizacija čuva jeftine ateljee.</p>
+        <p><span class="bdg m">izmereno</span>2023: više od 1.000 firmi, oko 3 mil. posetilaca godišnje, izvedena oko polovina od 4.000 stanova.</p>
+        <p class="crit"><b>Kritika:</b> kako stižu imućniji stanovnici, „sirovost“ kraja nestaje.</p></div>
+      <div class="card"><div class="tag">L · javno, fondovi EU</div><h3>Strefa Kultury</h3><div class="meta">Katovice, 2014–2015 · bivši rudnik uglja</div>
+        <p><b>Poluga:</b> muzej, koncertna dvorana i kongresni centar kao sidra privrede događaja. Ukupno oko 1,164 mlrd. PLN.</p>
+        <p><span class="bdg m">izmereno</span>Kongresni centar 2024: 121 poslovni događaj i 319.536 učesnika.</p>
+        <p class="crit"><b>Kritika:</b> trošak rada ostaje gradu. Državna revizija: troškovi muzeja +24,8 % u 2017.</p></div>
+      <div class="card"><div class="tag">L · privatno</div><h3>Manufaktura</h3><div class="meta">Lođ, 1999–2006 · tekstilna fabrika</div>
+        <p><b>Poluga:</b> privatni investitor obnavlja nasleđe oko maloprodaje. Ulaganje više od 200 mil. EUR.</p>
+        <p><span class="bdg m">izmereno</span>2025: popunjenost 100 %. <span class="bdg e">procena</span>Do 21 mil. posetilaca godišnje, prema vlasniku.</p>
+        <p class="crit"><b>Kritika:</b> „ostrvo uspeha“: stari centar je nastavio da propada, a grad nije zahvatio vrednost.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Izvori: <a href="https://atlas.hubin-project.eu/case/strijp-s/" target="_blank" rel="noopener">HUB-IN Atlas</a> i <a href="https://www.gebiedsontwikkeling.nu/artikelen/het-brutalisme-van-strijp-s/" target="_blank" rel="noopener">Gebiedsontwikkeling.nu 2023</a>; <a href="https://katowice.eu/SiteAssets/biznes/convention-bureau/turystyka-biznesowa/Turystyka_Biznesowa_Katowice_2024.pdf" target="_blank" rel="noopener">Grad Katovice 2024</a> i <a href="https://www.nik.gov.pl/kontrole/wyniki-kontroli-nik/pobierz,lka~p_19_022_201903251019581553505598~id1~01,typ,kj.pdf" target="_blank" rel="noopener">NIK</a>; <a href="https://www.apsys.pl/en/mature-property-modern-solutions-how-apsys-has-managed-manufaktura-for-twenty-years/" target="_blank" rel="noopener">Apsys</a> i <a href="https://ticcih.org/wp-content/uploads/2013/04/ticcihbulletin55.pdf" target="_blank" rel="noopener">TICCIH 2012</a>. Provereno 15.12.2026. Kartoni: <a href="primeri.html#strijp-s">atlas primera</a>.</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Velika skala u regionu"
+ data-notes="Region ima i uspehe i upozorenja. Savamala je pokazala da kultura podigne vrednost kraja, a onda kapital preuzme. Gredelj je planiran kao centar još od 1965. i pokazuje da prepreka nije ideja nego vlasništvo i postupak. Benčić i Panonika su izvedeni javni projekti: jedan fabrika u kulturu, drugi ekološka šteta u gradsku plažu.">
+  <div class="top"><span>Primeri · region</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Region: uspesi i upozorenja</div>
+    <h2>U regionu prepreka retko jeste ideja. <em>Jeste vlasništvo i postupak.</em></h2>
+    <div class="fill"><div class="g4">
+      <div class="card small"><div class="tag">L · obala reke</div><h3>Savamala i Beograd na vodi</h3><div class="meta">Beograd, od 2014</div>
+        <p><b>Šta pokazuje:</b> kreativna četvrt podigla je vrednost kraja, a megaprojekat ju je preuzeo.</p>
+        <p class="crit"><b>Pouka:</b> regeneracija vođena kulturom lako postaje predvorje regeneracije vođene kapitalom.</p></div>
+      <div class="card small"><div class="tag">L · železnička radionica</div><h3>Gredelj</h3><div class="meta">Zagreb · planiran kao centar od 1965</div>
+        <p><b>Šta pokazuje:</b> studije, analize i programske smernice postoje, a lokacija u centru i dalje čeka.</p>
+        <p class="crit"><b>Pouka:</b> u postsocijalističkom gradu koče vlasništvo i spor planski proces, ne zagađenje.</p></div>
+      <div class="card small"><div class="tag">S–M · fabrika u kulturu</div><h3>Kompleks Benčić</h3><div class="meta">Rijeka, 2018–2023 · Saša Randić</div>
+        <p><b>Šta pokazuje:</b> fabrika brodskih motora postala je muzej, Dječja kuća i gradska biblioteka, uz 68,21 mil. kuna evropskih sredstava.</p>
+        <p class="crit"><b>Pouka:</b> javni brownfield može se izvesti do kraja kad ima program i fond.</p></div>
+      <div class="card small"><div class="tag">M · šteta u resurs</div><h3>Panonska jezera</h3><div class="meta">Tuzla, od 2003</div>
+        <p><b>Šta pokazuje:</b> centar je tonuo zbog crpljenja slane vode. Na tom mestu su tri slana jezera, plaže i obnovljeni trgovi.</p>
+        <p class="crit"><b>Pouka:</b> ekološka šteta pretvorena u javni prostor i turizam. Nagrada UNWTO Ulysses 2012.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Izvori: Jocić 2020 (Urban Science); Grubbauer i Čamprag 2019 (Urban Studies); Čamprag 2024 (Urban Planning); Grad Zagreb, strateški projekat Gredelj; Grad Rijeka; Grad Tuzla. Za Panoniku nije nađen recenziran rad.</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="Voda i klima kao ekonomija"
+ data-notes="Voda je u svih pet naših gradova: Sava i Dunav, Miljacka, Raška, Lašva. Ovi primeri pokazuju dve stvari: reka vraćena gradu podiže vrednost centra, a zaštita od pljuska je jeftinija na površini nego u cevima. Kopenhagen je krenuo od štete, ne od estetike.">
+  <div class="top"><span>Primeri · voda i zelenilo</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Zelena i plava infrastruktura</div>
+    <h2>Reka i kiša su <em>ekonomska infrastruktura</em>, ne ukras</h2>
+    <div class="fill"><div class="g4">
+      <div class="card small"><div class="tag">M · obala kao trg</div><h3>Obale Ljubljanice</h3><div class="meta">Ljubljana, 2007–2011</div>
+        <p><b>Šta pokazuje:</b> reka vraćena gradu kao javni prostor, na Plečnikovoj osnovi. Evropska nagrada za urbani javni prostor 2012.</p>
+        <p class="crit"><b>Pitanje:</b> šta bi bila „obala kao trg“ na Lašvi, Raški ili Miljacki?</p></div>
+      <div class="card small"><div class="tag">XL · sliv</div><h3>Plan za provale oblaka</h3><div class="meta">Kopenhagen, od 2012</div>
+        <p><b>Šta pokazuje:</b> posle pljuska 2011. i štete od oko 800 mil. EUR grad je podeljen na sedam slivova, sa rešenjima na površini.</p>
+        <p class="crit"><b>Argument:</b> u jednom projektu površinsko rešenje je oko 2,5 puta jeftinije od kanalizacije. Primena traje 20 godina.</p></div>
+      <div class="card small"><div class="tag">L · reka umesto puta</div><h3>Cheonggyecheon</h3><div class="meta">Seul, 2003–2005 · 5,8 km</div>
+        <p><b>Šta pokazuje:</b> uklonjen je nadvožnjak i otkrivena reka. Merene su temperatura, biodiverzitet i saobraćaj.</p>
+        <p class="crit"><b>Kritika:</b> voda se pumpa veštački, a ulični trgovci su uklonjeni.</p></div>
+      <div class="card small"><div class="tag">L · industrija u park</div><h3>Landschaftspark Duisburg-Nord</h3><div class="meta">Duisburg, 1990–2002 · Latz + Partner</div>
+        <p><b>Šta pokazuje:</b> železara je postala park bez rušenja. Industrijski objekti ostaju kao nasleđe.</p>
+        <p class="crit"><b>Pouka:</b> ne mora se sve srušiti da bi lokacija dobila novu vrednost.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Izvori: Evropska nagrada za urbani javni prostor (publicspace.org); Grad Kopenhagen i studija ClimateFit; Landscape Performance Series; landschaftspark.de.</div>
+</section>
+
+<!-- C2: mala privreda -->
+<section class="slide" data-title="Mala privreda: sidro i niska renta"
+ data-notes="Veza sa modelom pekare: mala radnja živi od protoka i od rente koju može da podnese. Barselona daje sidro: pijaca koju grad drži i obnavlja zajedno sa trgovcima. Tirana je najbliži model za čaršiju: trgovci zajedno upravljaju krajem. Talin pokazuje da privatni vlasnik može bez javnog novca, ako sme privremenu namenu. Novi Sad je upozorenje: prvo su iseljeni oni zbog kojih je kraj bio živ.">
+  <div class="top"><span>Primeri · mala privreda</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Pijaca, čaršija, jeftin prostor</div>
+    <h2>Mala privreda traži <em>sidro i rentu koju može da podnese</em></h2>
+    <div class="fill"><div class="g4">
+      <div class="card small"><div class="tag">M · pijaca kao sidro</div><h3>Gradske pijace</h3><div class="meta">Barselona, od 1993 · IMMB</div>
+        <p><b>Šta pokazuje:</b> 19 obnovljenih pijaca. Zakup supermarketa u hali i ulog trgovaca sufinansiraju obnovu.</p>
+        <p><span class="bdg m">izmereno</span>Oko 35 % tržišta sveže hrane (2011).</p>
+        <p class="crit"><b>Kritika:</b> obnovljena pijaca privlači turiste i ubrzava gentrifikaciju.</p></div>
+      <div class="card small"><div class="tag">S · trgovci upravljaju krajem</div><h3>Pazari i Ri</h3><div class="meta">Tirana, 2017 · Nova pijaca</div>
+        <p><b>Šta pokazuje:</b> hale i pešačke ulice. Ulog: fondacija 3, grad 2,5, vlasnici lokala do 4 mil. USD.</p>
+        <p><span class="bdg e">procena</span>308 lokala i 1.007 radnih mesta.</p>
+        <p class="crit"><b>Za nas:</b> najbliži model za čaršiju Novog Pazara i Travnika.</p></div>
+      <div class="card small"><div class="tag">S · privremena namena</div><h3>Telliskivi</h3><div class="meta">Talin, od 2007 · privatno</div>
+        <p><b>Šta pokazuje:</b> 10 fabričkih zgrada prenamenjeno postepeno, bez javnog novca. Niska zakupnina inkubira firme.</p>
+        <p><span class="bdg e">procena</span>Više od 300 firmi, 1,5 mil. posetilaca.</p>
+        <p class="crit"><b>Kritika:</b> pokretač gentrifikacije četvrti Kalamaja.</p></div>
+      <div class="card small"><div class="tag">S · upozorenje iz regiona</div><h3>Distrikt</h3><div class="meta">Novi Sad, od 2017 · Kineska četvrt</div>
+        <p><b>Šta pokazuje:</b> grad obnavlja hale za kreativnu privredu. Oko 330 mil. dinara za javne površine do 2020.</p>
+        <p class="crit"><b>Kritika:</b> majstori i zanatlije iseljeni su 2018. Grad izveštava o metrima staza, ne o firmama i poslovima.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Izvori: <a href="https://ajuntament.barcelona.cat/mercats/sites/default/files/2022-06/angl%C3%A8s%20complert.pdf" target="_blank" rel="noopener">IMMB Barselona</a>; <a href="https://www.co-plan.org/en/rijetezimi-i-pazarit-te-ri-tid-tirana-2/" target="_blank" rel="noopener">Co-PLAN</a> i <a href="https://www.moderncities.com/article/2018-feb-before-after-placemaking-albanias-pazari-i-ri-page-2" target="_blank" rel="noopener">Modern Cities</a>; <a href="https://telliskivi.cc/en/about-eng/" target="_blank" rel="noopener">Telliskivi</a>; <a href="https://novisad.rs/lat/zavrseni-radovi-na-uredenju-javnih-povrsina-kineske-cetvrti" target="_blank" rel="noopener">Grad Novi Sad</a> i <a href="https://birn.rs/novi-sad-2021-nevolje-u-kineskoj-cetvrti" target="_blank" rel="noopener">BIRN</a>. Provereno 15.12.2026. „Procena“ je brojka upravljača ili izvora drugog reda. Kartoni: <a href="primeri.html#mercats">atlas primera</a>.</div>
+</section>
+
+<!-- C: centar -->
+<section class="slide" data-title="Centar bez tranzita"
+ data-notes="Tri centra, tri veličine grada. Pontevedra je mali grad i zato je važna za Novi Pazar i Travnik. Jedino što je nezavisno potvrđeno je bezbednost: nula poginulih osam godina. Sve ostalo su brojke grada. Tirana pokazuje politički rizik: trg je posle izbora vraćen automobilima. Beč pokazuje granicu: pešačka zona ne stvara potražnju, a deset godina kasnije ima više praznih lokala. Zaključak za predlog: sami merite promet i zakup pre i posle.">
+  <div class="top"><span>Primeri · centar grada</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Centar i javni prostor</div>
+    <h2>Centar bez tranzita vraća ljude. <em>Promet radnji retko ko meri.</em></h2>
+    <div class="fill"><div class="g3">
+      <div class="card"><div class="tag">M · mali grad</div><h3>Pontevedra</h3><div class="meta">Španija, od 1999 · ranije 80.000 automobila dnevno</div>
+        <p><b>Poluga:</b> jezgro pešačko, širi centar 30 km/h. Veliki trgovački formati ostaju van centra.</p>
+        <p><span class="bdg m">izmereno</span>Nula poginulih u saobraćaju 2011–2018. <span class="bdg e">procena</span>Grad: −88 % CO₂ u centru.</p>
+        <p class="crit"><b>Kritika:</b> slabo učešće stanovnika. Efekat na radnje nije potvrđen brojkom.</p></div>
+      <div class="card"><div class="tag">S · glavni trg</div><h3>Skenderbegov trg</h3><div class="meta">Tirana, 2008–2017 · 51N4E i Anri Sala</div>
+        <p><b>Poluga:</b> trg bez saobraćaja kao pozornica grada. Kamen iz domaćih kamenoloma. Trošak 13 mil. EUR.</p>
+        <p><b>Ishod:</b> Evropska nagrada za urbani javni prostor 2018. Ekonomski efekat žiri navodi bez brojki.</p>
+        <p class="crit"><b>Kritika:</b> posle izbora 2011. projekat je poništen i automobili vraćeni, pa je ponovo pokrenut.</p></div>
+      <div class="card"><div class="tag">S · trgovačka ulica</div><h3>Mariahilfer Straße</h3><div class="meta">Beč, 2014–2015 · 1,8 km</div>
+        <p><b>Poluga:</b> pešačka zona od 432 m i dve zone deljenog prostora. Planirani trošak 25 mil. EUR.</p>
+        <p><span class="bdg e">procena</span>Grad (2020): više od 17 mil. prolaznika godišnje, preko 50.000 radnim danom.</p>
+        <p class="crit"><b>Kritika:</b> deset godina kasnije praznih lokala ima više nego ranije.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Izvori: <a href="https://transport.ec.europa.eu/news-events/news/krusevac-karditsa-brussels-and-pontevedra-win-european-sustainable-mobility-awards-2020-05-18_en" target="_blank" rel="noopener">Evropska komisija, nagrade za mobilnost 2020</a> i <a href="https://www.eldiario.es/politica/todas-ciudades-miran-pontevedra_132_4240050.html" target="_blank" rel="noopener">elDiario.es</a>; <a href="https://www.publicspace.org/works/-/project/k056-skanderbeg-square" target="_blank" rel="noopener">Evropska nagrada za urbani javni prostor</a>; <a href="https://presse.wien.gv.at/2020/08/28/5-jahre-mariahilfer-strasse-mutige-verkehrs-und-klimaschutzpolitik-als-internationales-vorbild" target="_blank" rel="noopener">Grad Beč</a> i <a href="https://wien.orf.at/stories/3316285/" target="_blank" rel="noopener">ORF</a>. Provereno 15.12.2026. Kartoni: <a href="primeri.html#pontevedra">atlas primera</a>.</div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="Mikro intervencije"
+ data-notes="Mali zahvati su najbliži onome što student može da dokaže. Zajednička metoda: prvo privremeno i jeftino, izmeriti, pa tek onda trajno. Zadar je dokaz da jedan objekat na rivi može da promeni mapu kretanja celog grada.">
+  <div class="top"><span>Primeri · mala skala</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Mikro intervencije</div>
+    <h2>Mali zahvat: <em>prvo privremeno, izmeri, pa trajno</em></h2>
+    <div class="fill"><div class="g4">
+      <div class="card small"><div class="tag">S · kolovoz u trg</div><h3>NYC Plaza Program</h3><div class="meta">Njujork, od 2008 · NYC DOT</div>
+        <p><b>Šta pokazuje:</b> prvo boja i pokretni nameštaj, posle trajna izvedba. Partner iz zajednice održava trg.</p>
+        <p class="crit"><b>Kritika:</b> model zavisi od bogatih partnera, pa siromašniji kvartovi zaostaju.</p></div>
+      <div class="card small"><div class="tag">S · superblok</div><h3>Sant Antoni</h3><div class="meta">Barselona, 2018–2019 · Leku Studio</div>
+        <p><b>Šta pokazuje:</b> 16.182 m² raskrsnica i ulica smireno taktički: privremeno i reverzibilno, pa onda trajno.</p>
+        <p class="crit"><b>Napomena:</b> gradska evaluacija se citira, ali dokument nije nađen. Brojke o vazduhu ne citirati.</p></div>
+      <div class="card small"><div class="tag">XS · trg i retenzija</div><h3>Benthemplein</h3><div class="meta">Roterdam, 2013 · De Urbanisten</div>
+        <p><b>Šta pokazuje:</b> trg koji je igralište, a pri pljusku prima 1,7 miliona litara kišnice.</p>
+        <p class="crit"><b>Pouka:</b> jedan budžet, dve funkcije. Prenosivo na školska dvorišta i male trgove.</p></div>
+      <div class="card small"><div class="tag">XS · objekat na rivi</div><h3>Morske orgulje</h3><div class="meta">Zadar, 2005 i 2008 · Nikola Bašić</div>
+        <p><b>Šta pokazuje:</b> betonska riva postala je najposećenije mesto u gradu pomoću zvuka i svetla. Evropska nagrada 2006.</p>
+        <p class="crit"><b>Pouka:</b> mali zahvat može da premesti težište grada. Održavanje ima svoju cenu.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Izvori: NYC DOT; Barselona Superilles i Landezine; De Urbanisten; Evropska nagrada za urbani javni prostor. Kopenhaški Strøget (od 1962) prenosi se kao metoda merenja javnog života, ne kao gotov dizajn.</div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Mobilnost kao ekonomska poluga"
+ data-notes="Gent je najbolji primer jer je izmeren. Plan je uveden preko jednog vikenda posle dve godine pripreme. Važna lekcija o brojkama: 55 na 27 odsto automobila je cilj plana, ne rezultat, a mediji ga navode kao ishod. Uvek pitajte: je li ovo izmereno ili obećano?">
+  <div class="top"><span>Primeri · mobilnost</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Izmeren primer: Gent, 2017</div>
+    <h2>Plan cirkulacije: centar u šest zona, <em>uveden za jedan vikend</em></h2>
+    <div class="fill"><div class="g4">
+      <div class="stat"><div class="n">−18<small> %</small></div><div class="l"><b>Azot-dioksid</b> na 20 mernih tačaka (−7,4 µg/m³).</div></div>
+      <div class="stat"><div class="n">−58<small> %</small></div><div class="l"><b>Automobila</b> u stambenim ulicama posle godinu dana.</div></div>
+      <div class="stat"><div class="n">+25<small> %</small></div><div class="l"><b>Bicikala</b> posle godinu dana.</div></div>
+      <div class="stat"><div class="n">2<small> god.</small></div><div class="l"><b>Pripreme</b> pre uvođenja. Kolima se između zona ide samo preko obilaznice.</div></div>
+    </div>
+    <div class="g2" style="margin-top:28px">
+      <p class="note"><b>Čitanje brojki:</b> „udeo automobila sa 55 na 27 %“ je cilj plana, ne izmeren rezultat, iako ga vesti navode kao ishod. Uvek pitati: izmereno ili obećano?</p>
+      <p class="note"><b>Region i padina:</b> Ljubljana je zatvorila centar za automobile od 2007. Pokretne stepenice u Medeljinu (984 m, oko 12.000 stanovnika) podigle su ponos i imidž, a mobilnost malo.</p>
+    </div>
+    </div>
+  </div>
+  <div class="src">Izvori: Evropska opservatorija urbane mobilnosti (Eltis); TML Leuven, evaluacija 2017–2020; Sustainability 2024 (Ljubljana); Reimerink 2018 i Sustainability 12(20) (Medeljin).</div>
+</section>
+
+<!-- D: linija -->
+<section class="slide" data-title="Linija koja menja mapu"
+ data-notes="Četiri linije, četiri pouke. Medeljin je najbolje izmeren socijalni efekat: nasilje je palo znatno više nego u sličnim naseljima bez žičare, i to zato što je žičara došla sa bibliotekama i javnim prostorom. Sarajevo je naš primer: milion putnika prve godine, pa pad na trećinu. London pokazuje kako se velika infrastruktura naplaćuje od onih koji imaju korist. Njujork pokazuje suprotno: park je podigao cene, a grad nije imao alat da rast zahvati. To je veza sa slajdom 7 o porezu na imovinu.">
+  <div class="top"><span>Primeri · mobilnost i linijska infrastruktura</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Dostupnost kao ekonomija</div>
+    <h2>Linija menja mapu grada: <em>ko dobija pristup, a ko rast cene</em></h2>
+    <div class="fill"><div class="g4">
+      <div class="card small"><div class="tag">M · padina</div><h3>Metrocable</h3><div class="meta">Medeljin, 2004 · linija K</div>
+        <p><b>Šta pokazuje:</b> žičara koja hrani metro, uz biblioteke i javni prostor oko stanica.</p>
+        <p><span class="bdg m">izmereno</span>Ubistva su pala 66 % više nego u kontrolnim naseljima. Dostupni poslovi udvostručeni.</p>
+        <p class="crit"><b>Kritika:</b> vreme i trošak putovanja promenili su se malo.</p></div>
+      <div class="card small"><div class="tag">M · region</div><h3>Trebevićka žičara</h3><div class="meta">Sarajevo, 2018 · donacija</div>
+        <p><b>Šta pokazuje:</b> planina vraćena gradu uz donaciju od blizu četiri miliona evra.</p>
+        <p><span class="bdg m">izmereno</span>Prva godina: više od milion putnika. 2023: 354.371 vožnja, 52 % strani gosti.</p>
+        <p class="crit"><b>Pouka:</b> početna radoznalost nije trajna potražnja.</p></div>
+      <div class="card small"><div class="tag">XL · naplata od korisnika</div><h3>Elizabeth line</h3><div class="meta">London, 2022 · 118 km</div>
+        <p><b>Šta pokazuje:</b> oko 70 % troška iz Londona, kroz dodatak na poslovnu taksu i naknadu investitora.</p>
+        <p><span class="bdg m">izmereno</span>71.000 novih stanova u krugu 1 km od stanica (2015–2024).</p>
+        <p class="crit"><b>Kritika:</b> priuštivost i raseljavanje oko stanica.</p></div>
+      <div class="card small"><div class="tag">M · park na pruzi</div><h3>High Line</h3><div class="meta">Njujork, 2009–2019</div>
+        <p><b>Šta pokazuje:</b> grad je do 2011. uložio 115 mil. USD. Rast vrednosti otišao je vlasnicima.</p>
+        <p><span class="bdg m">izmereno</span>Stanovi u krugu trećine milje +10 % odmah po otvaranju.</p>
+        <p class="crit"><b>Kritika:</b> osnivač 2017: „Na kraju nismo uspeli“ za komšiluk.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Izvori: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3353133/" target="_blank" rel="noopener">Cerdá i dr. 2012</a> i <a href="https://www.worldtransitresearch.info/research/5354/" target="_blank" rel="noopener">Bocarejo i dr. 2014</a>; <a href="https://www.sarajevo.ba/bs/article/1179/trebevicka-zicara" target="_blank" rel="noopener">Grad Sarajevo</a> i <a href="https://www.klix.ba/biznis/privreda/trebevicka-zicara-u-ovoj-godini-ostvarila-354-371-voznju-52-posto-strani-gosti/231217046" target="_blank" rel="noopener">Klix</a>; <a href="https://content.tfl.gov.uk/elizabeth-line-post-opening-evaluation-summary-findings.pdf" target="_blank" rel="noopener">TfL i DfT, evaluacija</a> i <a href="https://www.london.gov.uk/decisions/md2702-additional-funding-crossrail" target="_blank" rel="noopener">GLA</a>; <a href="https://hill1286.github.io/michaellevere/Levere%20(2016)%20-%20The%20High%20Line%20Park%20and%20Timing%20of%20Capitalization%20of%20Public%20Goods.pdf" target="_blank" rel="noopener">Levere 2016</a>. Provereno 15.12.2026. U atlasu još: tramvaj i kejevi Bordoa. Kartoni: <a href="primeri.html#metrocable">atlas primera</a>.</div>
+</section>
+
+<!-- 16 -->
+<section class="slide dark" data-title="Svaki uzor ima cenu"
+ data-notes="Nijedan primer ne prenosite bez njegove kritike. Predlog koji sam navede svoj rizik jači je od predloga koji ga prećuti. Poslednja tačka je za nas najvažnija: u regionu se projekti nagrađuju, ali se posle izvedbe ne mere. To je prostor za vaš rad.">
+  <div class="top"><span>Kritičko čitanje</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Druga strana</div>
+    <h2>Svaki uzoran projekat ima <em>cenu</em>. Predlog je jači kad je sam navede.</h2>
+    <div class="fill"><ul class="pts" style="gap:17px">
+      <li><b>Gentrifikacija.</b> Rast vrednosti istiskuje one zbog kojih je kraj bio živ (22@, Savamala, High Line, Distrikt).</li>
+      <li><b>Privatizacija javnog prostora.</b> Trg koji izgleda javno, a pravila piše vlasnik (King's Cross).</li>
+      <li><b>Turistifikacija.</b> Zahvat za stanovnike postaje atrakcija za posetioce (Comuna 13).</li>
+      <li><b>Cilj ili procena kao rezultat.</b> Brojka iz plana ili od samog vlasnika prepisuje se kao ishod (Gent, Gugenhajm, Telliskivi).</li>
+      <li><b>Trošak posle otvaranja.</b> Grant plati gradnju, a rad i održavanje ostaju gradu (Katovice, Zadar).</li>
+      <li><b>Zavisnost od lokalnih uslova.</b> Zadruga u Cirihu počiva na švajcarskom zakonu i gradskom zemljištu (Kalkbreite).</li>
+      <li><b>Region nagrađuje, a ne meri.</b> Merene evaluacije gotovo uvek dolaze sa zapada. To je praznina i prilika.</li>
+    </ul></div>
+  </div>
+  <div class="src">Izvor: <a href="primeri.html">atlas primera</a>, polje „kritika“ u svakom kartonu.</div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="Tragovi po gradovima"
+ data-notes="Ovo nisu zadate teme nego tragovi iz podataka i literature. Za svaki grad jedan nalaz i jedno otvoreno pitanje. Travnik i Novi Pazar imaju najmanje evaluiranih projekata, što znači najviše prostora za prvi ozbiljan predlog.">
+  <div class="top"><span>Naši gradovi</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Gde tražiti projekat</div>
+    <h2>Pet gradova: <em>trag iz podataka</em> i otvoreno pitanje</h2>
+    <div class="fill"><div class="g5">
+      <div class="card small"><div class="tag">Beograd</div><h3>Više centara</h3>
+        <p><b>Trag:</b> ravan centar gustine; 10,8 % industrije u prstenu 1–3 km; na ulaznim pravcima poslovni prostor najviše nadmašuje stan (1,41 puta).</p>
+        <p class="crit"><b>Pitanje:</b> gde je sledeće jezgro i koje industrijsko zemljište ga nosi?</p></div>
+      <div class="card small"><div class="tag">Zagreb</div><h3>Centar koji čeka</h3>
+        <p><b>Trag:</b> Gredelj planiran od 1965; najviše firmi po stanovniku; otvoren 3D model grada.</p>
+        <p class="crit"><b>Pitanje:</b> koji je prvi mali korak na velikoj lokaciji?</p></div>
+      <div class="card small"><div class="tag">Sarajevo</div><h3>Skupa kotlina</h3>
+        <p><b>Trag:</b> 10,49 godišnjih plata za stan; urbana teritorija veća 126 % od 1986; Ciglane kao domaći uzor gradnje na padini.</p>
+        <p class="crit"><b>Pitanje:</b> gde je priuštiv stan uz posao i prevoz?</p></div>
+      <div class="card small"><div class="tag">Novi Pazar</div><h3>Čvor bez kapitala</h3>
+        <p><b>Trag:</b> transport i skladištenje tri puta iznad proseka; plan centra 2024. obuhvata čaršiju i korito Raške.</p>
+        <p class="crit"><b>Pitanje:</b> kako logistika i čaršija rade jedna za drugu?</p></div>
+      <div class="card small"><div class="tag">Travnik</div><h3>Voda i čaršija</h3>
+        <p><b>Trag:</b> ugostiteljstvo i obrazovanje iznad proseka; Plava voda i Lašva; grad na padini.</p>
+        <p class="crit"><b>Pitanje:</b> objavljen projekat uređenja Plave vode nije nađen. Otvorena tema.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Izvori: Urban Lab (slajdovi 3–7); Pelja Tabori 2021 za Sarajevo; Skupština grada Novog Pazara, 14.11.2024; lokalni mediji za Plavu vodu (vest, proverava se pre citiranja). Za Travnik je realniji okvir „produktivnog grada“ nego inovacioni distrikt.</div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="Radni list predloga"
+ data-notes="Šest pitanja kroz koja prolazi svaki predlog, bez obzira na skalu. Ako na jedno nema odgovora, to nije greška nego sledeći korak rada. Najčešće se preskaču četvrto i peto: ko plaća i kako merimo.">
+  <div class="top"><span>Alat</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Radni list predloga</div>
+    <h2>Šest pitanja koja <em>svaki predlog</em> treba da izdrži</h2>
+    <div class="fill"><div class="g3">
+      <div class="card small"><div class="tag">1 · Nalaz</div><h3>Šta sam izmerio?</h3><p>Jedan podatak ili mapa iz analize na kojoj predlog stoji. Sa izvorom i nivoom poverenja.</p></div>
+      <div class="card small"><div class="tag">2 · Poluga</div><h3>Koji mehanizam pomeram?</h3><p>Zemljište, protok, dostupnost, kvalitet mesta, priuštivost. Jedna rečenica: „ako uradimo X, desiće se Y jer Z“.</p></div>
+      <div class="card small"><div class="tag">3 · Skala</div><h3>Gde i koliko veliko?</h3><p>Obuhvat od XS do XL. Koji je prvi mali korak ako je ideja velika?</p></div>
+      <div class="card small"><div class="tag">4 · Novac</div><h3>Ko plaća, ko dobija?</h3><p>Izvor ulaganja i ko ubira rast vrednosti. Postoji li instrument da deo vrednosti ostane gradu?</p></div>
+      <div class="card small"><div class="tag">5 · Merilo</div><h3>Kako znam da radi?</h3><p>Jedan pokazatelj pre i posle: broj pešaka, promet, zakup, vreme putovanja, broj firmi, temperatura.</p></div>
+      <div class="card small"><div class="tag">6 · Rizik</div><h3>Koga može da ošteti?</h3><p>Ko gubi ako projekat uspe. Šta predlog radi da to ublaži.</p></div>
+    </div></div>
+  </div>
+  <div class="src">Uzor i kritika idu zajedno: uz svaki referentni primer navesti šta je izmereno, a šta obećano.</div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-title="Izvori i granice"
+ data-notes="Sve brojke u prezentaciji imaju izvor. Ovde su granice: šta podaci ne dozvoljavaju da se tvrdi. To je deo metode, ne slabost.">
+  <div class="top"><span>Izvori</span><span class="pg"></span></div>
+  <div class="body">
+    <div class="kicker">Izvori i granice</div>
+    <h2>Odakle su brojke i <em>šta ne tvrdimo</em></h2>
+    <div class="fill"><div class="g2">
+      <ul class="pts">
+        <li><b>Urban Lab „Ekonomija grada“:</b> uporedna baza i GIS za pet gradova, iz javnih izvora. Interfejs: 3esign.github.io/urban-lab</li>
+        <li><b>Analize:</b> uporedna studija pet gradova; gradijenti gustine (GHSL); pekare i centralnost; povrat vrednosti zemljišta; struktura javnih nabavki.</li>
+        <li><b>Literatura:</b> Duranton i Puga 2004; Bertaud 2004 i 2018; Katz i Wagner 2014; OECD i Lincoln Institute 2022; Čamprag 2024; Jocić 2020.</li>
+        <li><b>Primeri:</b> <a href="primeri.html">atlas od 40 kartona</a>. Korpus predmeta (linkovi provereni 03.12.2026) i 22 projekata proverenih na izvoru 15.12.2026.</li>
+      </ul>
+      <ul class="pts">
+        <li><b>Cene zemljišta su poreske osnovice</b>, ne tržišne transakcije. Zone postoje za Beograd i Novi Pazar; za Sarajevo delimično.</li>
+        <li><b>Budžeti i nabavke</b> pokrivaju različite nivoe vlasti i različite godine. Porede se kao red veličine.</li>
+        <li><b>Mali gradovi imaju mali uzorak.</b> Za Novi Pazar i Travnik pojedine veze ne mogu da se potvrde.</li>
+        <li><b>„Izmereno“, „plan“ i „procena“ nisu isto.</b> Procena je račun samog vlasnika ili grada. Promet radnji i zakup pre i posle skoro niko ne meri.</li>
+      </ul>
+    </div></div>
+  </div>
+  <div class="src">Urban Lab „Ekonomija grada“ · profesor Semir Poturak · stanje podataka: decembar 2026.</div>
+</section>
+
+</main></div>
+
+<div id="progress"></div>
+<div id="notes" aria-live="polite"></div>
+<div id="nav">
+  <a id="ba" href="primeri.html" title="Atlas primera sa izvorima">Atlas primera</a>
+  <button id="bn" type="button" title="Beleške (N)">Beleške</button>
+  <button id="bf" type="button" title="Ceo ekran (F)">Ceo ekran</button>
+  <button id="bp" type="button" aria-label="Prethodni slajd">←</button>
+  <span id="cnt">01 / 19</span>
+  <button id="bx" type="button" aria-label="Sledeći slajd">→</button>
+</div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const q = new URLSearchParams(location.search);
+  const notes = document.getElementById('notes');
+  const cnt = document.getElementById('cnt');
+  const bar = document.getElementById('progress');
+  const mq = window.matchMedia('(max-width: 820px) and (orientation: portrait)');
+  let cur = 0, reading = false;
+  if (q.get('capture') === '1') document.body.classList.add('capture');
+
+  const pad = (n) => String(n).padStart(2, '0');
+  function show(i, push) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+    cnt.textContent = pad(cur + 1) + ' / ' + pad(slides.length);
+    bar.style.width = ((cur + 1) / slides.length * 100) + '%';
+    notes.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = pad(cur + 1) + ' · ' + (slides[cur].dataset.title || '');
+    notes.append(b, document.createTextNode(slides[cur].dataset.notes || ''));
+    if (push !== false) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fit() {
+    const want = q.get('mode') === 'read' ? true : q.get('mode') === 'stage' ? false : mq.matches;
+    if (want !== reading) {
+      reading = want;
+      document.body.classList.toggle('read', reading);
+      document.body.classList.toggle('stage-mode', !reading);
+    }
+    if (reading) { stage.style.transform = ''; return; }
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = 'scale(' + k + ')';
+  }
+  addEventListener('resize', fit); mq.addEventListener('change', fit);
+  addEventListener('keydown', (e) => {
+    if (reading) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('open');
+    else if (e.key === 'f' || e.key === 'F') fs();
+  });
+  function fs() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
+  document.getElementById('bp').onclick = () => show(cur - 1);
+  document.getElementById('bx').onclick = () => show(cur + 1);
+  document.getElementById('bn').onclick = () => notes.classList.toggle('open');
+  document.getElementById('bf').onclick = fs;
+  let tx = null;
+  addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', (e) => {
+    if (reading || tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1, false));
+
+  slides.forEach((s, k) => { const pg = s.querySelector('.pg'); if (pg) pg.textContent = pad(k + 1) + ' / ' + pad(slides.length); });
+  fit();
+  show((parseInt(q.get('slide') || location.hash.slice(1), 10) || 1) - 1, false);
+
+  // ?check=1: report slides whose content overflows the 1080 px stage
+  if (q.get('check') === '1') {
+    const bad = [];
+    slides.forEach((s, k) => {
+      slides.forEach((o) => o.classList.remove('active')); s.classList.add('active');
+      const body = s.querySelector('.body, .cover');
+      const over = s.scrollHeight - 1080;
+      const inner = body ? body.scrollHeight - body.clientHeight : 0;
+      const wide = [...s.querySelectorAll('*')].some((el) => el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflowX !== 'visible' && !el.classList.contains('tw') && !el.classList.contains('bt'));
+      const tw = [...s.querySelectorAll('.tw')].some((el) => el.scrollWidth > el.clientWidth + 2);
+      if (over > 1 || inner > 1 || wide || tw) bad.push({ slide: k + 1, over, inner, wide, tw });
+    });
+    const out = document.createElement('pre'); out.id = 'check-result';
+    out.textContent = JSON.stringify({ slides: slides.length, bad });
+    document.body.append(out);
+    show(0, false);
+  }
+})();
+</script>
+</body>
+</html>
