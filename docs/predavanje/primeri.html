@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas primera · Urban Lab „Ekonomija grada“</title>
+<meta name="description" content="Izvedeni referentni projekti po skali i ekonomskoj poluzi: problem, zahvat, ishod sa izvorom, kritika i uslov prenosivosti.">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --sans:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --serif:Georgia,'Times New Roman',serif;
+  --bg:#f5f2eb; --surface:#fcfbf8; --tint:#ece7dc; --line:#dbd3c3;
+  --ink:#171614; --ink2:#4e4940; --ink3:#746c5f;
+  --terra:#b8532f; --green:#2a4e43; --ochre:#7a5f16;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{color:var(--terra)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+header{background:#101113;color:#f4f0e8;padding:44px 24px 36px}
+.wrap{max-width:1280px;margin:0 auto}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#e0764d;font-weight:600}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1.04;letter-spacing:-.01em;margin:12px 0 14px}
+h1 em{font-style:italic;color:#e0764d}
+header p{color:#b9b2a6;max-width:820px;font-size:18px}
+header .links{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+header .links a{color:#f4f0e8;border:1px solid rgba(243,239,231,.25);border-radius:5px;padding:8px 14px;text-decoration:none;font-size:15px}
+header .links a:hover{border-color:#e0764d;color:#e0764d}
+.bar{position:sticky;top:0;z-index:5;background:rgba(245,242,235,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:14px 24px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row+.row{margin-top:8px}
+.row .lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:600;min-width:62px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:5px 13px;cursor:pointer}
+.chip:hover{border-color:var(--ink3)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#f4f0e8}
+input[type=search]{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:220px;flex:1;max-width:340px}
+#count{font-size:14px;color:var(--ink3);margin-left:auto}
+main{padding:26px 24px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:11px}
+.card:target{border-color:var(--terra);box-shadow:0 0 0 2px rgba(184,83,47,.2)}
+.head{display:flex;gap:12px;align-items:flex-start}
+.sc{font-family:var(--serif);font-size:30px;line-height:1;color:var(--terra);min-width:44px}
+.head h2{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.14}
+.meta{font-size:14px;color:var(--ink3);margin-top:3px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--green);background:var(--tint);border-radius:4px;padding:3px 8px}
+.tag.new{color:#fff;background:var(--terra)}
+.tag.reg{color:var(--ochre)}
+dl{display:grid;grid-template-columns:96px 1fr;gap:7px 12px;font-size:15px;line-height:1.42}
+dt{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:700;padding-top:3px}
+dd{color:var(--ink2)}
+dd.strong{color:var(--ink)}
+ul.out{list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.out li{padding-left:0}
+.b{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;border-radius:3px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.b.izmereno{background:var(--green);color:#fff}
+.b.plan{background:#fff;color:var(--terra);border:1px solid var(--terra)}
+.b.cinjenica{background:var(--tint);color:var(--ink2)}
+.b.procena{background:#fff;color:var(--ochre);border:1px solid var(--ochre)}
+.srcs{margin-top:auto;padding-top:11px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink3);line-height:1.55}
+.srcs a{margin-right:4px}
+.srcs i{font-style:normal;color:var(--ink3)}
+.empty{padding:40px 0;color:var(--ink3);font-size:17px}
+footer{border-top:1px solid var(--line);padding:22px 24px 40px;color:var(--ink3);font-size:14px}
+footer p{max-width:900px}
+footer p+p{margin-top:8px}
+@media (max-width:640px){
+  header{padding:30px 18px 26px}.bar{padding:12px 18px;position:static}main{padding:18px 14px 44px}
+  .grid{grid-template-columns:1fr}.card{padding:18px 16px 14px}
+  dl{grid-template-columns:1fr;gap:2px 0}dt{padding-top:8px}
+  .row .lab{min-width:100%}#count{margin-left:0;width:100%}
+}
+@media print{.bar{position:static}.chip,input{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">Urban Lab · Ekonomija grada</div>
+  <h1>Atlas primera: <em>izvedeno, izmereno, kritikovano</em></h1>
+  <p>Referentni projekti po skali i ekonomskoj poluzi. Svaki karton ima isti red: problem, zahvat, poluga, ishod sa oznakom da li je izmeren ili obećan, kritika, uslov prenosivosti i izvor.</p>
+  <div class="links"><a href="./">← Predavanje</a><a href="Od-analize-ka-intervenciji.pdf">PDF predavanja</a><a href="https://3esign.github.io/urban-lab/">Urban Lab, mapa i podaci</a></div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="row" id="f-sk"><span class="lab">Skala</span></div>
+  <div class="row" id="f-pol"><span class="lab">Poluga</span></div>
+  <div class="row">
+    <span class="lab">Izbor</span>
+    <button class="chip" id="f-izm" aria-pressed="false" type="button">Sa izmerenim ishodom</button>
+    <button class="chip" id="f-reg" aria-pressed="false" type="button">Region i postsocijalistički</button>
+    <input type="search" id="q" placeholder="Traži grad, projekat ili pojam" aria-label="Pretraga primera">
+    <span id="count" aria-live="polite"></span>
+  </div>
+</div></div>
+
+<main><div class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Nijedan primer ne odgovara izboru. Ukloni filter ili promeni pojam.</p>
+</div></main>
+
+<footer><div class="wrap">
+  <p><b>Kako se čita.</b> „Izmereno“ znači merenje posle izvedbe iz navedenog izvora. „Plan“ je cilj ili projekcija. „Procena“ je račun samog vlasnika ili ustanove, bez nezavisne provere. „Činjenica“ je obim, nagrada ili opis iz zvaničnog izvora. Rast cene zemljišta sam nije dokaz uspeha: pitanje je ko je imao korist.</p>
+  <p><b>Granice.</b> Izvor potvrđuje da podatak postoji na navedenoj strani na dan provere. Brojke različitih godina i metoda nisu međusobno uporedive. Uslov prenosivosti je ocena predmeta, ne nalaz izvora.</p>
+  <p>Urban Lab „Ekonomija grada“ · profesor Semir Poturak · decembar 2026.</p>
+</div></footer>
+
+<script src="primeri.js"></script>
+<script>
+(() => {
+  const P = window.PRIMERI || [], L = window.POLUGE || {};
+  const SK = ['XS', 'S', 'M', 'L', 'XL'];
+  const SKN = { XS: 'parcela, trg', S: 'ulica, kvart', M: 'grad, centar', L: 'novi kvart', XL: 'sliv, region' };
+  const BN = { izmereno: 'izmereno', plan: 'plan', procena: 'procena', cinjenica: 'činjenica' };
+  const st = { sk: null, pol: null, izm: false, reg: false, q: '' };
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+  function chip(parent, label, key, val) {
+    const b = el('button', 'chip', label); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { st[key] = st[key] === val ? null : val; sync(); };
+    b.dataset.key = key; b.dataset.val = val; parent.append(b);
+  }
+  SK.forEach((s) => chip($('f-sk'), s + ' · ' + SKN[s], 'sk', s));
+  Object.keys(L).forEach((k) => { if (P.some((p) => p.pol === k)) chip($('f-pol'), L[k], 'pol', k); });
+  $('f-izm').onclick = () => { st.izm = !st.izm; sync(); };
+  $('f-reg').onclick = () => { st.reg = !st.reg; sync(); };
+  $('q').oninput = (e) => { st.q = e.target.value.trim().toLowerCase(); sync(); };
+
+  const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'dj');
+  const cards = P.map((p) => {
+    const c = el('article', 'card'); c.id = p.id;
+    const head = el('div', 'head'); head.append(el('div', 'sc', p.sk));
+    const hd = el('div'); hd.append(el('h2', '', p.ime), el('div', 'meta', [p.grad, p.god, p.ko].filter(Boolean).join(' · ')));
+    head.append(hd); c.append(head);
+    const tags = el('div', 'tags');
+    if (p.novo) tags.append(el('span', 'tag new', 'Novo u atlasu'));
+    tags.append(el('span', 'tag', L[p.pol] || p.pol));
+    if (p.reg) tags.append(el('span', 'tag reg', 'Region'));
+    c.append(tags);
+    const dl = el('dl');
+    const add = (t, v, strong) => { dl.append(el('dt', '', t)); const dd = el('dd', strong ? 'strong' : ''); if (typeof v === 'string') dd.textContent = v; else dd.append(v); dl.append(dd); };
+    add('Problem', p.problem); add('Zahvat', p.zahvat); add('Poluga', p.meh, true);
+    if (p.novac) add('Novac', p.novac);
+    const ul = el('ul', 'out');
+    p.ishod.forEach(([k, t]) => { const li = el('li'); li.append(el('span', 'b ' + k, BN[k] || k), document.createTextNode(t)); ul.append(li); });
+    add('Ishod', ul); add('Kritika', p.krit); add('Prenosivost', p.prenos);
+    c.append(dl);
+    const s = el('div', 'srcs'); s.append(document.createTextNode('Izvori: '));
+    p.izv.forEach(([n, u, t], i) => { const a = el('a', '', n); a.href = u; a.target = '_blank'; a.rel = 'noopener'; s.append(a, el('i', '', '(' + t + ')' + (i < p.izv.length - 1 ? '; ' : ''))); });
+    s.append(document.createTextNode(' · provereno ' + p.pr));
+    c.append(s);
+    c._p = p; c._t = fold([p.ime, p.grad, p.ko, p.problem, p.zahvat, p.meh, p.krit, p.prenos, L[p.pol], p.ishod.map((x) => x[1]).join(' ')].join(' '));
+    $('grid').append(c); return c;
+  });
+
+  function sync() {
+    document.querySelectorAll('.chip[data-key]').forEach((b) => b.setAttribute('aria-pressed', String(st[b.dataset.key] === b.dataset.val)));
+    $('f-izm').setAttribute('aria-pressed', String(st.izm)); $('f-reg').setAttribute('aria-pressed', String(st.reg));
+    const q = fold(st.q); let n = 0;
+    cards.forEach((c) => {
+      const p = c._p;
+      const ok = (!st.sk || p.sk === st.sk) && (!st.pol || p.pol === st.pol) && (!st.izm || p.ishod.some((x) => x[0] === 'izmereno')) && (!st.reg || p.reg) && (!q || c._t.includes(q));
+      c.hidden = !ok; if (ok) n++;
+    });
+    $('count').textContent = n + ' od ' + P.length + ' primera';
+    $('empty').hidden = n > 0;
+  }
+  sync();
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+})();
+</script>
+</body>
+</html>
