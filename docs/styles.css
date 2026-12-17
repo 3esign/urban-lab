@@ -105,7 +105,8 @@ html, body {
 .icon-btn {
   padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border);
   background: var(--bg-1); color: var(--text-1); font-size: 12px; font-weight: 600;
-  cursor: pointer; transition: 0.15s; white-space: nowrap;
+  cursor: pointer; transition: 0.15s; white-space: nowrap; text-decoration: none;
+  display: inline-flex; align-items: center;
 }
 .icon-btn:hover { border-color: var(--accent); color: #fff; }
 .icon-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
