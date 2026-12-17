@@ -1,0 +1,45 @@
+{
+  "city_id": "zagreb",
+  "krug": "OP2 2/3",
+  "godina": 2026,
+  "izvor_url": "https://www.zagreb.hr/UserDocsImages/segi/Izvjesce%20o%20trzistu%20nekretnina_Grad%20Zagreb_%202025.pdf",
+  "broj_gz_zona": 8,
+  "broj_naselja_gz": 53,
+  "gradski_proseci_2025": {
+    "stan": {
+      "count": 8550,
+      "value_eur": 1652358067.77,
+      "area_m2": 579166.37,
+      "avg_eur_m2": 2852.99
+    },
+    "poslovni": {
+      "count": 566,
+      "value_eur": 126106035.23,
+      "area_m2": 67968.82,
+      "avg_eur_m2": 1855.35
+    },
+    "gradj_zem": {
+      "count": 1125,
+      "value_eur": 132842530.66,
+      "area_m2": 1071862.7,
+      "avg_eur_m2": 123.94
+    },
+    "polj_zem": {
+      "count": 545,
+      "value_eur": 7916583.59,
+      "area_m2": 1121905.55,
+      "avg_eur_m2": 7.06
+    },
+    "sumsko_zem": {
+      "count": 54,
+      "value_eur": 539077.67,
+      "area_m2": 110527.4,
+      "avg_eur_m2": 4.88
+    }
+  },
+  "gradijent_gz_zona_mid_x": 34.88,
+  "gradijent_gz_zona_max_min_x": 400.0,
+  "gradijent_naselja_x": 32.03,
+  "csv": "curated/analysis/bid_rent_tax_zones_zg_2026.csv",
+  "csv_naselja": "curated/analysis/bid_rent_tax_zones_zg_2026_naselja.csv"
+}

@@ -1,0 +1,276 @@
+{
+  "city_id": "zagreb",
+  "krug": "OP2 2/3",
+  "godina_izvjesca": 2025,
+  "godina_objave": 2026,
+  "izvor_pdf_url": "https://www.zagreb.hr/UserDocsImages/segi/Izvjesce%20o%20trzistu%20nekretnina_Grad%20Zagreb_%202025.pdf",
+  "izvor_akt": "Izvješće o tržištu nekretnina za područje Grada Zagreba za 2025. godinu (Procjeniteljsko povjerenstvo Grada Zagreba, objavljeno 2026.; Zakon o procjeni vrijednosti nekretnina NN 78/15)",
+  "gradski_proseci_2025": {
+    "stan": {
+      "count": 8550,
+      "value_eur": 1652358067.77,
+      "area_m2": 579166.37,
+      "avg_eur_m2": 2852.99
+    },
+    "poslovni": {
+      "count": 566,
+      "value_eur": 126106035.23,
+      "area_m2": 67968.82,
+      "avg_eur_m2": 1855.35
+    },
+    "gradj_zem": {
+      "count": 1125,
+      "value_eur": 132842530.66,
+      "area_m2": 1071862.7,
+      "avg_eur_m2": 123.94
+    },
+    "polj_zem": {
+      "count": 545,
+      "value_eur": 7916583.59,
+      "area_m2": 1121905.55,
+      "avg_eur_m2": 7.06
+    },
+    "sumsko_zem": {
+      "count": 54,
+      "value_eur": 539077.67,
+      "area_m2": 110527.4,
+      "avg_eur_m2": 4.88
+    }
+  },
+  "gz_zone_namene": [
+    {
+      "zone_rank": 1,
+      "zone_name": "M1 — visoka gradnja, središnji dio grada",
+      "lo_eur_m2": 1500.0,
+      "hi_eur_m2": 6000.0,
+      "mid_eur_m2": 3750.0,
+      "raspon_doslovno": "1.500,00 – 6.000,00 €/m²",
+      "lo_str": "1.500,00",
+      "hi_str": "6.000,00"
+    },
+    {
+      "zone_rank": 2,
+      "zone_name": "S — stambena visoka gradnja, središnji dio grada",
+      "lo_eur_m2": 900.0,
+      "hi_eur_m2": 1200.0,
+      "mid_eur_m2": 1050.0,
+      "raspon_doslovno": "900,00 – 1.200,00 €/m²",
+      "lo_str": "900,00",
+      "hi_str": "1.200,00"
+    },
+    {
+      "zone_rank": 3,
+      "zone_name": "M1, M2 — mješovita visoka gradnja (širi grad)",
+      "lo_eur_m2": 300.0,
+      "hi_eur_m2": 1200.0,
+      "mid_eur_m2": 750.0,
+      "raspon_doslovno": "300,00 – 1.200,00 €/m²",
+      "lo_str": "300,00",
+      "hi_str": "1.200,00"
+    },
+    {
+      "zone_rank": 4,
+      "zone_name": "S, M1, M2 — stambena i mješovita niska gradnja",
+      "lo_eur_m2": 50.0,
+      "hi_eur_m2": 900.0,
+      "mid_eur_m2": 475.0,
+      "raspon_doslovno": "50,00 – 900,00 €/m²",
+      "lo_str": "50,00",
+      "hi_str": "900,00"
+    },
+    {
+      "zone_rank": 5,
+      "zone_name": "K, K1, K2 — poslovna i trgovačka namjena",
+      "lo_eur_m2": 200.0,
+      "hi_eur_m2": 500.0,
+      "mid_eur_m2": 350.0,
+      "raspon_doslovno": "200,00 – 500,00 €/m²",
+      "lo_str": "200,00",
+      "hi_str": "500,00"
+    },
+    {
+      "zone_rank": 6,
+      "zone_name": "G — gospodarska namjena",
+      "lo_eur_m2": 120.0,
+      "hi_eur_m2": 330.0,
+      "mid_eur_m2": 225.0,
+      "raspon_doslovno": "120,00 – 330,00 €/m²",
+      "lo_str": "120,00",
+      "hi_str": "330,00"
+    },
+    {
+      "zone_rank": 7,
+      "zone_name": "I — proizvodna namjena",
+      "lo_eur_m2": 30.0,
+      "hi_eur_m2": 200.0,
+      "mid_eur_m2": 115.0,
+      "raspon_doslovno": "30,00 – 200,00 €/m²",
+      "lo_str": "30,00",
+      "hi_str": "200,00"
+    },
+    {
+      "zone_rank": 8,
+      "zone_name": "GP — građevinsko područje (PPGZ obod)",
+      "lo_eur_m2": 15.0,
+      "hi_eur_m2": 200.0,
+      "mid_eur_m2": 107.5,
+      "raspon_doslovno": "15,00 – 200,00 €/m²",
+      "lo_str": "15,00",
+      "hi_str": "200,00"
+    }
+  ],
+  "broj_naselja_gz": 53,
+  "naselja_top5": [
+    {
+      "city_id": "zagreb",
+      "naselje": "VELIKO POLJE",
+      "gz_transakcija": 3,
+      "gz_vrednost_eur": 768289.5,
+      "gz_povrsina_m2": 3645.0,
+      "gradj_zem_eur_m2": 210.78,
+      "stan_eur_m2": 2347.87,
+      "poslovne_eur_m2": 1840.89,
+      "polj_zem_eur_m2": 32.56,
+      "sumsko_zem_eur_m2": "",
+      "ratio_gradj_polj": 6.47
+    },
+    {
+      "city_id": "zagreb",
+      "naselje": "ZAGREB",
+      "gz_transakcija": 616,
+      "gz_vrednost_eur": 92569763.46,
+      "gz_povrsina_m2": 489067.46,
+      "gradj_zem_eur_m2": 189.28,
+      "stan_eur_m2": 2977.15,
+      "poslovne_eur_m2": 2144.39,
+      "polj_zem_eur_m2": 7.64,
+      "sumsko_zem_eur_m2": 4.65,
+      "ratio_gradj_polj": 24.77
+    },
+    {
+      "city_id": "zagreb",
+      "naselje": "BUZIN",
+      "gz_transakcija": 5,
+      "gz_vrednost_eur": 1197100.0,
+      "gz_povrsina_m2": 9091.0,
+      "gradj_zem_eur_m2": 131.68,
+      "stan_eur_m2": 2599.25,
+      "poslovne_eur_m2": 4389.25,
+      "polj_zem_eur_m2": 3.8,
+      "sumsko_zem_eur_m2": "",
+      "ratio_gradj_polj": 34.65
+    },
+    {
+      "city_id": "zagreb",
+      "naselje": "HRVATSKI LESKOVAC",
+      "gz_transakcija": 52,
+      "gz_vrednost_eur": 7301495.81,
+      "gz_povrsina_m2": 63436.21,
+      "gradj_zem_eur_m2": 115.1,
+      "stan_eur_m2": 1212.05,
+      "poslovne_eur_m2": "",
+      "polj_zem_eur_m2": 17.36,
+      "sumsko_zem_eur_m2": "",
+      "ratio_gradj_polj": 6.63
+    },
+    {
+      "city_id": "zagreb",
+      "naselje": "SESVETE",
+      "gz_transakcija": 115,
+      "gz_vrednost_eur": 10901444.23,
+      "gz_povrsina_m2": 124561.12,
+      "gradj_zem_eur_m2": 87.52,
+      "stan_eur_m2": 1758.4,
+      "poslovne_eur_m2": 491.22,
+      "polj_zem_eur_m2": 11.08,
+      "sumsko_zem_eur_m2": 5.44,
+      "ratio_gradj_polj": 7.9
+    }
+  ],
+  "naselja_bottom5": [
+    {
+      "city_id": "zagreb",
+      "naselje": "ŠIMUNČEVEC",
+      "gz_transakcija": 2,
+      "gz_vrednost_eur": 4000.0,
+      "gz_povrsina_m2": 339.36,
+      "gradj_zem_eur_m2": 11.79,
+      "stan_eur_m2": "",
+      "poslovne_eur_m2": "",
+      "polj_zem_eur_m2": 5.42,
+      "sumsko_zem_eur_m2": "",
+      "ratio_gradj_polj": 2.18
+    },
+    {
+      "city_id": "zagreb",
+      "naselje": "PARUŽEVINA",
+      "gz_transakcija": 5,
+      "gz_vrednost_eur": 29190.88,
+      "gz_povrsina_m2": 2572.26,
+      "gradj_zem_eur_m2": 11.35,
+      "stan_eur_m2": "",
+      "poslovne_eur_m2": "",
+      "polj_zem_eur_m2": 3.12,
+      "sumsko_zem_eur_m2": "",
+      "ratio_gradj_polj": 3.64
+    },
+    {
+      "city_id": "zagreb",
+      "naselje": "VUGROVEC GORNJI",
+      "gz_transakcija": 3,
+      "gz_vrednost_eur": 42500.0,
+      "gz_povrsina_m2": 4089.73,
+      "gradj_zem_eur_m2": 10.39,
+      "stan_eur_m2": "",
+      "poslovne_eur_m2": "",
+      "polj_zem_eur_m2": 7.45,
+      "sumsko_zem_eur_m2": "",
+      "ratio_gradj_polj": 1.39
+    },
+    {
+      "city_id": "zagreb",
+      "naselje": "DRENČEC",
+      "gz_transakcija": 1,
+      "gz_vrednost_eur": 7000.0,
+      "gz_povrsina_m2": 730.0,
+      "gradj_zem_eur_m2": 9.59,
+      "stan_eur_m2": "",
+      "poslovne_eur_m2": "",
+      "polj_zem_eur_m2": 1.36,
+      "sumsko_zem_eur_m2": "",
+      "ratio_gradj_polj": 7.05
+    },
+    {
+      "city_id": "zagreb",
+      "naselje": "GORANEC",
+      "gz_transakcija": 1,
+      "gz_vrednost_eur": 500.0,
+      "gz_povrsina_m2": 76.0,
+      "gradj_zem_eur_m2": 6.58,
+      "stan_eur_m2": "",
+      "poslovne_eur_m2": "",
+      "polj_zem_eur_m2": 2.26,
+      "sumsko_zem_eur_m2": "",
+      "ratio_gradj_polj": 2.91
+    }
+  ],
+  "fiskalni_akti_zagreb": [
+    {
+      "naziv": "Odluka o lokalnim porezima Grada Zagreba (i Odluka o izmjenama)",
+      "glasilo": "Službeni glasnik Grada Zagreba br. 42/23; izmjena br. 32/26 (usvojeno 16.10.2026)",
+      "mehanizam": "Porez na nekretnine jedinstven za ceo grad bez prostornih zona: 5,00 EUR/m² (2025–2026), povećano na 8,00 EUR/m² korisne površine od 01.01.2027."
+    },
+    {
+      "naziv": "Odluka o komunalnoj naknadi Grada Zagreba (pročišćeni tekst)",
+      "glasilo": "Službeni glasnik Grada Zagreba br. 4/19, 11/20, 29/22, 3/23, 33/23",
+      "mehanizam": "9 zona (I–IX) po opremljenosti komunalnom infrastrukturom (Kz I zona = 1,00); godišnji prihod u proračunu 2026: 110,0 mln EUR (konto 6532)."
+    },
+    {
+      "naziv": "Odluka o komunalnom doprinosu Grada Zagreba",
+      "glasilo": "Službeni glasnik Grada Zagreba br. 4/19, 22/20, 42/23",
+      "mehanizam": "Zone I–IV (+ V/VI): I. zona 18,35 EUR/m³, II. 18,00 EUR/m³, III. 16,00 EUR/m³, IV. 12,00 EUR/m³; prihod u proračunu 2026: 38,0 mln EUR (konto 6531)."
+    }
+  ],
+  "csv": "curated/analysis/bid_rent_tax_zones_zg_2026.csv",
+  "csv_naselja": "curated/analysis/bid_rent_tax_zones_zg_2026_naselja.csv"
+}

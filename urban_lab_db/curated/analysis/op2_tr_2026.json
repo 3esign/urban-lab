@@ -1,0 +1,11 @@
+{
+  "city_id": "travnik",
+  "krug": "OP2 3/3",
+  "godina": 2026,
+  "kurs_km_eur": 1.95583,
+  "broj_zona": 6,
+  "gradijent_renta_x": 6.0,
+  "gradijent_komunalna_kz_x": 2.0,
+  "csv": "curated/analysis/bid_rent_tax_zones_tr_2026.csv",
+  "csv_rente": "curated/analysis/bid_rent_tax_zones_tr_2026_rente.csv"
+}

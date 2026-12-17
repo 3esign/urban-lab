@@ -1,0 +1,132 @@
+{
+  "city_id": "travnik",
+  "krug": "OP2 3/3",
+  "godina_primene": 2026,
+  "kurs_km_eur": 1.95583,
+  "osnovice_km_m2": {
+    "stambeno_cl16": 700.0,
+    "proizvodnja_cl17": 500.0,
+    "poslovno_cl18": 800.0
+  },
+  "akti": [
+    {
+      "naziv": "Odluka o građevinskom zemljištu Općine Travnik",
+      "glasilo": "Službene novine Općine Travnik br. 08/2023",
+      "broj": "01-1-01-3-7-31/22",
+      "datum": "2023-02-16",
+      "url": "https://opcinatravnik.com.ba/images/doc/sluzbene_novine/2023/Slu%C5%BEbene_novine_Travnik_08-2023.pdf"
+    },
+    {
+      "naziv": "Odluka o komunalnoj naknadi Općine Travnik",
+      "glasilo": "Općina Travnik (odluke)",
+      "url": "https://opcinatravnik.com.ba/images/doc/odluke/odluka_komunalna_naknada.pdf"
+    }
+  ],
+  "gradijent_renta_x": 6.0,
+  "gradijent_komunalna_kz_x": 2.0,
+  "napomena_trzisna_cijena_zemljista": "Članovi 9 i 13 Odluke 08/2023 propisuju da se tržišna cijena prenosa vlasništva građevinskog zemljišta utvrđuje pojedinačno nalazom sudskog vještaka građevinske struke — Općina Travnik nema zonsku tabelu cijena zemljišta. Prostorno zoniranje (I–VI) zakonski postoji za rentu (čl. 16–18) i komunalnu naknadu (čl. 14). Posebna prostorno-ekonomska odlika Travnika: I ZONA obuhvata i centar Travnika i turistički centar Babanovac (Vlašić), što objašnjava zašto prihod od rente u budžetu 2026 iznosi 6,81 mln KM (17,0% ukupnog budžeta).",
+  "zone": [
+    {
+      "zona": "I zona",
+      "roman": "I",
+      "zone_rank": 1,
+      "procenat_osnovice": 6,
+      "renta_stamb_km_m2": 42.0,
+      "renta_stamb_km_str": "42,00",
+      "renta_stamb_eur_m2": 21.47,
+      "renta_proizv_km_m2": 30.0,
+      "renta_proizv_km_str": "30,00",
+      "renta_proizv_eur_m2": 15.34,
+      "renta_posl_km_m2": 48.0,
+      "renta_posl_km_str": "48,00",
+      "renta_posl_eur_m2": 24.54,
+      "komunalna_kz": 1.0,
+      "obuhvat": "Uže gradsko područje Travnik (Bosanska, Aleja Konzula, Plava Voda, M-5); Uže rekreaciono područje Babanovac (Vlašić: RP Babanovac-Vlašić, Babanovac-Istok, Kukotnica, Kolibe)"
+    },
+    {
+      "zona": "II zona",
+      "roman": "II",
+      "zone_rank": 2,
+      "procenat_osnovice": 5,
+      "renta_stamb_km_m2": 35.0,
+      "renta_stamb_km_str": "35,00",
+      "renta_stamb_eur_m2": 17.9,
+      "renta_proizv_km_m2": 25.0,
+      "renta_proizv_km_str": "25,00",
+      "renta_proizv_eur_m2": 12.78,
+      "renta_posl_km_m2": 40.0,
+      "renta_posl_km_str": "40,00",
+      "renta_posl_eur_m2": 20.45,
+      "komunalna_kz": 0.9,
+      "obuhvat": "Ostalo uže gradsko područje Travnika (Pirota–M-5); Uže urbano područje Turbe; Uže rekreaciono područje Gostilj; Uže rekreaciono područje Galica"
+    },
+    {
+      "zona": "III zona",
+      "roman": "III",
+      "zone_rank": 3,
+      "procenat_osnovice": 4,
+      "renta_stamb_km_m2": 28.0,
+      "renta_stamb_km_str": "28,00",
+      "renta_stamb_eur_m2": 14.32,
+      "renta_proizv_km_m2": 20.0,
+      "renta_proizv_km_str": "20,00",
+      "renta_proizv_eur_m2": 10.23,
+      "renta_posl_km_m2": 32.0,
+      "renta_posl_km_str": "32,00",
+      "renta_posl_eur_m2": 16.36,
+      "komunalna_kz": 0.8,
+      "obuhvat": "Uže urbano područje Travnik (van II zone); Turbe III zona; Šire rekreaciono područje Gostilj i Galica; Građevinsko zemljište Mudrike, Ovčarevo, Han Bila/Orahovo; Šire rekreaciono područje Dukat–Vitovlje"
+    },
+    {
+      "zona": "IV zona",
+      "roman": "IV",
+      "zone_rank": 4,
+      "procenat_osnovice": 3,
+      "renta_stamb_km_m2": 21.0,
+      "renta_stamb_km_str": "21,00",
+      "renta_stamb_eur_m2": 10.74,
+      "renta_proizv_km_m2": 15.0,
+      "renta_proizv_km_str": "15,00",
+      "renta_proizv_eur_m2": 7.67,
+      "renta_posl_km_m2": 24.0,
+      "renta_posl_km_str": "24,00",
+      "renta_posl_eur_m2": 12.27,
+      "komunalna_kz": 0.7,
+      "obuhvat": "Urbano područje Travnika (jug i sjever: Miškovića brdo, Šipovik, Grahovik, Dolac na Lašvi, Malta-Bunar, Lovrići, Tepedžik); Đelilovac 1–3; Šire urbano područje Turbe (Novo Naselje, Varošluk–Tvornička, Bazen); Uže građevinsko zemljište Dolac–Bila i Baje; Uže urbano područje Guča Gora"
+    },
+    {
+      "zona": "V zona",
+      "roman": "V",
+      "zone_rank": 5,
+      "procenat_osnovice": 2,
+      "renta_stamb_km_m2": 14.0,
+      "renta_stamb_km_str": "14,00",
+      "renta_stamb_eur_m2": 7.16,
+      "renta_proizv_km_m2": 10.0,
+      "renta_proizv_km_str": "10,00",
+      "renta_proizv_eur_m2": 5.11,
+      "renta_posl_km_m2": 16.0,
+      "renta_posl_km_str": "16,00",
+      "renta_posl_eur_m2": 8.18,
+      "komunalna_kz": 0.6,
+      "obuhvat": "Šire građevinsko zemljište Dolac–Bila, Baje, Alihodže, Karahodže, Brajići; Prošireno urbano područje Han Bila i Mehurići; Šire urbano područje Guča Gora; Ostala urbana područja Travnika, Nove Bile, Grahovika i Heldova"
+    },
+    {
+      "zona": "VI zona",
+      "roman": "VI",
+      "zone_rank": 6,
+      "procenat_osnovice": 1,
+      "renta_stamb_km_m2": 7.0,
+      "renta_stamb_km_str": "7,00",
+      "renta_stamb_eur_m2": 3.58,
+      "renta_proizv_km_m2": 5.0,
+      "renta_proizv_km_str": "5,00",
+      "renta_proizv_eur_m2": 2.56,
+      "renta_posl_km_m2": 8.0,
+      "renta_posl_km_str": "8,00",
+      "renta_posl_eur_m2": 4.09,
+      "komunalna_kz": 0.5,
+      "obuhvat": "Ostala naselja općine Travnik van zona I–V; obuhvati postojećih i planiranih poslovnih/proizvodnih i industrijskih zona (Rudnik/Luke 52,74 ha, Bazimice 76,79 ha, ostale poslovne zone 19,05 ha)"
+    }
+  ]
+}
