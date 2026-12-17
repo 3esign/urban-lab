@@ -40,6 +40,8 @@ def main():
     check("TR renta 6,806,535 KM potvrđena", abs(data["budzeti_detalj"]["travnik"]["renta_722435_km"] - 6806535.0) < 1.0)
     check("TR LVC udeo > 25%", by["travnik"]["lvc_broad_budget_share_pct"] > 25.0)
     check("SA KS stalni porez = 10,370,842 KM", abs(data["budzeti_detalj"]["sarajevo_ks"]["stalni_porez_nekretnine_km"] - 10370842.0) < 1.0)
+    check("SA konsolidovano 11 budžeta prisutno u budzeti_detalj", data["budzeti_detalj"].get("sarajevo_konsolidovano_11", {}).get("entities_count") == 11)
+    check("SA širi LVC konsolidovano > 55 mln EUR (> 130 EUR/stan)", by["sarajevo"]["lvc_broad_rev_eur"] > 55000000 and by["sarajevo"]["lvc_broad_per_capita_eur"] > 130.0)
     check("BG/NP zadržali efektivnu stopu iz skripte 85",
           abs(by["beograd"]["effective_tax_rate_on_land_pct"] - 0.098) < 0.001
           and abs(by["novi_pazar"]["effective_tax_rate_on_land_pct"] - 0.010) < 0.001)

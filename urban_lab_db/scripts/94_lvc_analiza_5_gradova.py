@@ -167,6 +167,8 @@ def main():
     zg_b = parse_zagreb_budget_lvc()
     ks_b = parse_ks_budget_lvc()
     tr_b = parse_travnik_budget_lvc()
+    sa_kons_p = ANALYSIS / "sarajevo_konsolidacija_2026.json"
+    sa_kons = json.loads(sa_kons_p.read_text(encoding="utf-8"))["sazetak"] if sa_kons_p.exists() else None
 
     # Sarajevo zone min/max (EUR/m2 sredine raspona)
     sa_vals = [float(r["gradj_zem_eur_m2"]) for r in sa_rows]
@@ -249,23 +251,48 @@ def main():
         {
             "city_id": "sarajevo",
             "city_name": "Sarajevo",
-            "fiscal_level": f_sa["entity_name"] + " (4/9 općina za zone)",
-            "population_ref": int(f_sa["population_ref"]),
-            "total_budget_eur": round(f_sa["total_budget_eur"], 0),
+            "fiscal_level": (
+                "Kanton Sarajevo + Grad Sarajevo + 9 općina (neto konsolidovano; 4/9 općina za zone)"
+                if sa_kons else f_sa["entity_name"] + " (4/9 općina za zone)"
+            ),
+            "population_ref": int(sa_kons["population_ks_2024"] if sa_kons else f_sa["population_ref"]),
+            "total_budget_eur": round(sa_kons["net_consolidated_budget_eur"] if sa_kons else f_sa["total_budget_eur"], 0),
             "zones_count": len(sa_rows),
             "zone_basis": "21 zona naknade za zemljište (4 općine KS, Sl. novine KS 2026)",
             "land_price_max_eur_m2": sa_max,
             "land_price_min_eur_m2": sa_min,
             "zone_gradient_x": round(sa_max / sa_min, 2),
             "gradient_metric": f"sredina raspona ({sa_max_z} vs {sa_min_z})",
-            "recurrent_property_rev_eur": round(ks_b["stalni_porez_nekretnine_eur"], 0),
-            "recurrent_property_label": "KS porez na imovinu 714111+714112 (bez mot. vozila i općinskih renti)",
-            "lvc_broad_rev_eur": round(ks_b["stalni_porez_nekretnine_eur"], 0),
-            "lvc_broad_label": "samo kantonalni 714111+714112 (općinske rente/promet nisu konsolidovani u KS budžetu)",
-            "recurrent_budget_share_pct": round(ks_b["stalni_porez_nekretnine_eur"] / f_sa["total_budget_eur"] * 100.0, 2),
-            "lvc_broad_budget_share_pct": round(ks_b["stalni_porez_nekretnine_eur"] / f_sa["total_budget_eur"] * 100.0, 2),
-            "recurrent_per_capita_eur": round(ks_b["stalni_porez_nekretnine_eur"] / f_sa["population_ref"], 2),
-            "lvc_broad_per_capita_eur": round(ks_b["stalni_porez_nekretnine_eur"] / f_sa["population_ref"], 2),
+            "recurrent_property_rev_eur": round(
+                sa_kons["stalni_porez_71411_eur"] if sa_kons else ks_b["stalni_porez_nekretnine_eur"], 0
+            ),
+            "recurrent_property_label": (
+                "KS + 9 općina stalni porez na imovinu 714111+714112/714110 (18,97M KM; procena bez 714113 ~17,06M KM)"
+                if sa_kons else "KS porez na imovinu 714111+714112 (bez mot. vozila i općinskih renti)"
+            ),
+            "lvc_broad_rev_eur": round(
+                sa_kons["lvc_core_eur"] if sa_kons else ks_b["stalni_porez_nekretnine_eur"], 0
+            ),
+            "lvc_broad_label": (
+                "KS + Grad + 9 općina: 71411 stalni (18,97M KM) + 71412/13 promet (47,61M) + 722435 renta (24,02M) + 722433 uređenje (7,21M) + 722431 dodjela (6,13M) + 72232 kom. takse (3,73M)"
+                if sa_kons else "samo kantonalni 714111+714112 (općinske rente/promet nisu konsolidovani u KS budžetu)"
+            ),
+            "recurrent_budget_share_pct": (
+                sa_kons["rekurentni_share_net_budget_pct"]
+                if sa_kons else round(ks_b["stalni_porez_nekretnine_eur"] / f_sa["total_budget_eur"] * 100.0, 2)
+            ),
+            "lvc_broad_budget_share_pct": (
+                sa_kons["lvc_core_share_net_budget_pct"]
+                if sa_kons else round(ks_b["stalni_porez_nekretnine_eur"] / f_sa["total_budget_eur"] * 100.0, 2)
+            ),
+            "recurrent_per_capita_eur": (
+                sa_kons["rekurentni_per_capita_eur"]
+                if sa_kons else round(ks_b["stalni_porez_nekretnine_eur"] / f_sa["population_ref"], 2)
+            ),
+            "lvc_broad_per_capita_eur": (
+                sa_kons["lvc_core_per_capita_eur"]
+                if sa_kons else round(ks_b["stalni_porez_nekretnine_eur"] / f_sa["population_ref"], 2)
+            ),
             "effective_tax_rate_on_land_pct": None,
             "lvc_payback_years": None,
             "gis_zone_polygons": False,
@@ -328,17 +355,17 @@ def main():
         w.writerows(cities)
 
     zakljucci = [
-        "Pet gradova pokazuje tri različita fiskalna modela hvatanja vrednosti zemljišta (LVC): (1) Srbija (BG, NP) se oslanja na ad-valorem godišnji porez na imovinu po poreskim zonama (11,1% budžeta u BG, 8,6% u NP); (2) Hrvatska (ZG) kombinuje niski paušalni porez na nekretnine (10 mln €, bez zona) sa snažnom zonskom komunalnom naknadom (110 mln €), porezom na promet nekretnina (56,5 mln €) i komunalnim doprinosom (38 mln €) — ukupno 214,5 mln € (279,6 €/stan, najviše među 5 gradova); (3) FBiH (SA, TR) ima vrlo nizak godišnji porez na imovinu (~12 €/stan), ali u Travniku jednokratna građevinska renta (6,81 mln KM = 3,48 mln €, podstaknuta I zonom koja uključuje i centar i Babanovac/Vlašić) donosi 17,0% celog budžeta, pa širi LVC paket doseže čak 27,0% budžeta (108,2 €/stan).",
+        "Pet gradova pokazuje tri različita fiskalna modela hvatanja vrednosti zemljišta (LVC): (1) Srbija (BG, NP) se oslanja na ad-valorem godišnji porez na imovinu po poreskim zonama (11,1% budžeta u BG, 8,6% u NP); (2) Hrvatska (ZG) kombinuje niski paušalni porez na nekretnine (10 mln €, bez zona) sa snažnom zonskom komunalnom naknadom (110 mln €), porezom na promet nekretnina (56,5 mln €) i komunalnim doprinosom (38 mln €) — ukupno 214,5 mln € (279,6 €/stan, najviše među 5 gradova); (3) FBiH (SA, TR) ima nizak godišnji stalni porez na imovinu (23,0 €/stan u konsolidovanom SA; 11,6 €/stan u TR), ali snažne transakcione i građevinske naknade: konsolidovano Sarajevo (KS + Grad + 9 općina) prikuplja 107,67 mln KM (55,05 mln €, 130,6 €/stan — iznad Beograda 116,3 €/stan!), dok u Travniku građevinska renta (6,81 mln KM = 17,0% budžeta, Vlašić/Babanovac) diže širi LVC na 27,0% budžeta (108,2 €/stan).",
         "Gradijenti vrednosti zemljišta i naknada potvrđuju tezu 1 (veći grad = strmiji prostorni gradijent): Sarajevo (4 općine KS: Centar Ekstra vs Ilijaš VI) 176,7×; Beograd 82,7×; Zagreb 34,9× po sredinama 8 GZ kategorija (32,0× po 53 naselja, do 400× ekstrem 6.000/15 €/m²); Novi Pazar 10,4×; Travnik 6,0× na zakonskoj renti (2,0× na komunalnoj Kz).",
         "Zemlja-po-zemljište uporedivost zahteva oprez: samo Beograd i Novi Pazar imaju potpunu GIS geometriju poreskih zona nad celom administrativnom površinom, pa su efektivna stopa na ukupnu vrednost zemljišta (BG 0,098%, NP 0,010%) i LVC payback (BG 1.022 god, NP 10.228 god) izračunati samo za njih; za Zagreb, Sarajevo i Travnik zone su tekstualno/planski definisane bez javnih GIS poligona, pa se porede preko gradijenta, budžetskog udela i prihoda po stanovniku.",
-        "Za Sarajevo ostaje institucionalna podeljenost budžeta: 714111+714112 (5,30 mln €) je samo kantonalni stalni porez na imovinu bez općinskih renti i poreza na promet nekretnina u 9 općina KS; konsolidacija svih 9 općinskih budžeta KS podigla bi sarajevski LVC udeo znatno iznad 0,52%.",
+        "Konsolidacija svih 11 budžeta u Kantonu Sarajevo (`95_sarajevo_9_opcina_budzeti_lvc.py`, `docs/27`) rešila je raniju institucionalnu iluziju: sam budžet KS (10,37M KM = 5,30M €, 0,52%) pokrivao je samo 9,6% sarajevskog LVC-a, dok je 90,4% (97,30M KM) bilo u budžetima Grada Sarajeva (9,10M KM prometa) i 9 općina (LVC čini čak 21,6% zbirnih općinskih budžeta; Novi Grad 39,7%, Ilidža 27,5%, Trnovo/Bjelašnica 26,7% i 834 €/stan).",
     ]
 
     payload = {
         "alat": "94_lvc_analiza_5_gradova.py",
         "godina": 2026,
-        "op2_status": "ZATVORENO (3/3: Sarajevo 21 zona, Zagreb 8 GZ zona + 53 naselja, Travnik 6 zona; uz postojeće BG 14 + NP 7)",
-        "budzeti_detalj": {"zagreb": zg_b, "sarajevo_ks": ks_b, "travnik": tr_b},
+        "op2_status": "ZATVORENO (3/3: Sarajevo 21 zona, Zagreb 8 GZ zona + 53 naselja, Travnik 6 zona; uz postojeće BG 14 + NP 7; Sarajevo konsolidovano 11/11 budžeta)",
+        "budzeti_detalj": {"zagreb": zg_b, "sarajevo_ks": ks_b, "sarajevo_konsolidovano_11": sa_kons, "travnik": tr_b},
         "gradovi": cities,
         "zakljucci": zakljucci,
     }
@@ -373,7 +400,7 @@ def main():
         "",
         f"- **Zagreb** (konsolidirani plan 3.154,95 mln €): stalni porez na nekretnine `6131` **10,0 mln €** · komunalna naknada `6532` **110,0 mln €** · porez na promet nekretnina `6134` **56,5 mln €** · komunalni doprinos `6531` **38,0 mln €** · spomenička renta `6423` **3,5 mln €** · zakup imovine `6422` **24,1 mln €**.",
         f"- **Travnik** (budžet 20,43 mln € / 39,96 mln KM): stalni porez na imovinu `714110` **1,155 mln KM** (0,59 mln €) · porez na promet nepokretnosti `714130` **1,540 mln KM** (0,79 mln €) · nasljeđe `714121` **0,130 mln KM** · **građevinska renta `722435` 6,807 mln KM (3,48 mln €, 17,0% budžeta!)** · uređenje zemljišta `722433` **0,150 mln KM** · općinske komunalne takse `722321` **1,000 mln KM**.",
-        f"- **Sarajevo (Kanton)** (budžet 1.021,86 mln €): stalni porez na imovinu fizičkih i pravnih osoba `714111+714112` **10,371 mln KM** (5,30 mln €; isključeno `714113` motorna vozila 5,622 mln KM). Općinske rente i porez na promet nekretnina su u budžetima 9 općina KS.",
+        f"- **Sarajevo (konsolidovano: KS + Grad Sarajevo + 9 općina, neto budžet 1.214,03 mln € / 2.374,43 mln KM, bez 58,63 mln KM intra-KS transfera):** stalni porez na imovinu `71411x` **18,97 mln KM** (9,70 mln €; od toga KS 10,37M + općine 8,60M; isključena prijavljena motorna vozila `714113`) · porez na promet nepokretnosti i nasljeđe `71412x+71413x` **47,61 mln KM** (24,34 mln €, od čega Grad Sarajevo 9,10M) · građevinska renta `722435` (tekuća 2026) **24,02 mln KM** (12,28 mln €) · uređenje zemljišta `722433` **7,21 mln KM** · dodjela/zemljište `722431/34/37` **6,13 mln KM** · komunalne takse `72232x` **3,73 mln KM** — ukupno **107,67 mln KM (55,05 mln €, 4,53% neto konsolidovanog budžeta, 21,59% zbirnih budžeta 9 općina, 130,6 €/stan)**. Dopunski van LVC zbira: zakup poslovnih prostora/zemljišta **20,57 mln KM** (Stari Grad 9,82M, Centar 6,80M), javne površine `72246x` **5,69 mln KM**, prodaja zemljišta `811111` **4,91 mln KM**. Detalji u `docs/27_SARAJEVO_KONSOLIDACIJA_KS_GRAD_9_OPCINA_LVC_2026.md`.",
         "- **Beograd / Novi Pazar** (iz `85_lvc_analiza_bg_np.py`): jedini sa potpunim GIS poligonima poreskih zona — efektivna stopa na ukupnu vrednost zemljišta **0,098%** (BG, payback 1.022 god) i **0,010%** (NP, payback 10.228 god).",
         "",
         "## Ključni zaključci",
@@ -388,6 +415,7 @@ def main():
         "- `curated/analysis/op2_zg_2026.md` + `bid_rent_tax_zones_zg_2026.csv` + `_naselja.csv` (`92` + `test_92`)",
         "- `curated/analysis/op2_tr_2026.md` + `bid_rent_tax_zones_tr_2026.csv` + `_rente.csv` (`93` + `test_93`)",
         "- `curated/analysis/lvc_analiza_5_gradova.csv/.json/.md` (`94` + `test_94`)",
+        "- `curated/analysis/sarajevo_konsolidacija_2026.csv/.json/.md` + `docs/27_SARAJEVO_KONSOLIDACIJA_KS_GRAD_9_OPCINA_LVC_2026.md` (`95` + `test_95`)",
         "",
     ]
     md_text = "\n".join(md)

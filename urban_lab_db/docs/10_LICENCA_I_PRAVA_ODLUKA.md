@@ -55,4 +55,8 @@ Svaki od 31 izvora grupe C razvrstan je u jedan od tri operativna podrežima (be
 - `www.zagreb.hr` (*Izvješće o tržištu nekretnina Grada Zagreba za 2025. godinu*, objavljeno 2026.): zakonski javni dokument po NN 78/15; PDF ostaje u `raw/zagreb/op2/`; javno idu izvedene tabele (`bid_rent_tax_zones_zg_2026.csv`, `_naselja.csv`) uz „Izvor: Grad Zagreb, Procjeniteljsko povjerenstvo, www.zagreb.hr“.
 - `opcinatravnik.com.ba` (*Službene novine Općine Travnik br. 08/2023* i *Odluka o komunalnoj naknadi*): općinski propisi; PDF-ovi ostaju u `raw/travnik/op2/`; javno idu izvedene tabele uz punu referencu na glasilo.
 
+## 4. Novi izvori iz konsolidacije Kantona Sarajevo (skripta 95)
+
+- Zvanični usvojeni budžeti za 2026. godinu Grada Sarajeva (`gradskovijece.sarajevo.ba`) i svih 9 općina KS (`centar.ba`, `starigrad.ba`, `novosarajevo.ba`, `novigradsarajevo.ba`, `opcinailidza.ba`, `vogosca.ba`, `hadzici.ba`, `ilijas.ba`, `trnovo.ba`): podrežim **C3** (službeni javni budžeti — nisu autorsko delo); izvorni PDF/ZIP fajlovi ostaju isključivo u `raw/sarajevo/budzeti_2026/` (van gita, sa SHA-256 u `manifest.jsonl`), a javno idu konsolidovane tabele (`sarajevo_konsolidacija_2026.csv/.json/.md`, `docs/27`) uz punu referencu na svaki organ i URL.
+
 *Napomena: Ovaj dokument beleži operativnu politiku projekta i ne zamenjuje formalni pravni savet.*

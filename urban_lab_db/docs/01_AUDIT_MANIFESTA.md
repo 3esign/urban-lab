@@ -1,23 +1,23 @@
 # Urban Lab — audit manifesta (generisano)
 
-Generisano: 2026-12-17T15:47:07+00:00 · skripta `scripts/37_audit_manifest.py` · režim: brzo (bez SHA). Samo čita; ne uređuje se ručno.
+Generisano: 2026-12-17T16:06:59+00:00 · skripta `scripts/37_audit_manifest.py` · režim: brzo (bez SHA). Samo čita; ne uređuje se ručno.
 
 ## Zbir
 
 | Mera | Vrednost |
 |---|---:|
-| Redova u manifestu | 905 |
-| Uspešnih preuzimanja (`ok`) | 716 |
+| Redova u manifestu | 916 |
+| Uspešnih preuzimanja (`ok`) | 727 |
 | Neuspelih redova (ukupno) | 189 |
 | od toga isti URL ili isto odrediste kasnije uspelo | 142 |
 | Neuspelih otvorenih (URL nikad nije uspeo, bez rucno precrtanih) | 0 |
 | Rucno precrtano sa razlogom | 16 |
 | Uspešni red: tok_bez_fajla | 62 |
-| Uspešni red: velicina_ok | 574 |
-| Uspešni red: velicina_razlicita | 2 |
-| Uspešni red: zamenjen_novijim_redom | 78 |
+| Uspešni red: velicina_ok | 585 |
+| Uspešni red: velicina_razlicita | 1 |
+| Uspešni red: zamenjen_novijim_redom | 79 |
 | Isti `local_path` iz više redova | 44 |
-| Fajlova u `raw/` | 664 |
+| Fajlova u `raw/` | 674 |
 | Fajlova u `raw/` bez reda u manifestu | 97 |
 | od toga poreklo zabeleženo (`provenance_raw_bez_manifesta.jsonl`, SHA se poklapa) | 97 |
 | od toga bez zabeleženog porekla | 0 |
@@ -142,4 +142,3 @@ Zabeleženi samo veličina i SHA-256 (strim, bez `local_path`). Ponovljivost: pr
 ## Problemi uspešnih redova
 
 - {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/curated/analysis/ghsl_gustina_gradijenti.json", "manifest": 11947, "disk": 11533}
-- {"vrsta": "velicina_razlicita", "local_path": "urban_lab_db/curated/analysis/kriterijum_gotovog.json", "manifest": 1091, "disk": 1047}

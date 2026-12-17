@@ -1,17 +1,17 @@
 {
- "napravljeno": "2026-12-17T15:47:07+00:00",
+ "napravljeno": "2026-12-17T16:06:59+00:00",
  "rezim": "brzo (bez SHA)",
- "redova": 905,
+ "redova": 916,
  "neispravan_json": 0,
- "ok": 716,
+ "ok": 727,
  "neuspelih_redova": 189,
  "neuspelih_kasnije_uspelo": 142,
  "neuspelih": 0,
  "stanje_ok_redova": {
-  "velicina_ok": 574,
+  "velicina_ok": 585,
   "tok_bez_fajla": 62,
-  "zamenjen_novijim_redom": 78,
-  "velicina_razlicita": 2
+  "zamenjen_novijim_redom": 79,
+  "velicina_razlicita": 1
  },
  "problemi": [
   {
@@ -19,12 +19,6 @@
    "local_path": "urban_lab_db/curated/analysis/ghsl_gustina_gradijenti.json",
    "manifest": 11947,
    "disk": 11533
-  },
-  {
-   "vrsta": "velicina_razlicita",
-   "local_path": "urban_lab_db/curated/analysis/kriterijum_gotovog.json",
-   "manifest": 1091,
-   "disk": 1047
   }
  ],
  "tokovi_bez_fajla": [
@@ -402,7 +396,7 @@
   }
  ],
  "isti_local_path_vise_redova": 44,
- "raw_fajlova": 664,
+ "raw_fajlova": 674,
  "raw_bez_manifesta": 97,
  "raw_bez_manifesta_po_gradu": {
   "common": 1,

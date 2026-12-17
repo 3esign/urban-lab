@@ -1,20 +1,20 @@
 {
  "alat": "83_kriterijum_gotovog",
  "krug": 46,
- "datum": "2026-12-17T15:47:07.121238+00:00",
+ "datum": "2026-12-17T16:06:59.101082+00:00",
  "kriterijum_gotovog_ispunjen": true,
  "A_audit_manifest": {
   "ok": true,
-  "redova": 905,
-  "ok_redova": 716,
+  "redova": 916,
+  "ok_redova": 727,
   "neuspelih_otvorenih": 0,
-  "raw_fajlova": 664,
+  "raw_fajlova": 674,
   "raw_bez_manifesta": 97,
   "rezim": "brzo (bez SHA)"
  },
  "B_poreklo_raw_bez_manifesta": {
   "ok": true,
-  "raw_ukupno": 664,
+  "raw_ukupno": 674,
   "raw_bez_manifesta": 97,
   "pokriveno_poreklom": 97,
   "bez_porekla": []
